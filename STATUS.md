@@ -1,32 +1,66 @@
-# Status and limitations
+# Proof status and the remaining asymptotic step
 
-**26 November 2026, three comparable primes.** An [exact-bank transfer](research/sparse_threshold_2026_11_26/TRIPLE_TRANSFER.md) covers the identified triple family in at most $2m-1$ positions on its own. In a mixed source the replacement uses two positions per exceptional row and preserves the other main labels by splitting their credited factors. This proves $H(A,I)\le 2n+O(n^{1-c})$ for arbitrary sources when $M\ge n^{10000/8201}$. The full asymptotic remains open.
+Updated 2 December 2026. This is the claim ledger summary for this repository. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md).
 
-**26 November 2026, sparse sources and the cost of adding full cells.** A [level-cover proof](research/sparse_threshold_2026_11_26/README.md) gives a bound of $2n+O_\varepsilon(n^{1-c_\varepsilon})$ on every interval when $M\ge n^{11/9+\varepsilon}$. A separate exact construction shows that adding complete prime-pair cells to an optimal residual cover can cost asymptotically three positions per added source. The unrestricted coefficient two remains open.
+## Established in the written arguments
 
-**26 November 2026, exact covers and residual obstructions.** The [new density certificate and structural results](research/density_and_gluing_2026_11_26/README.md) give exact two-per-row covers for all sufficiently large instances of density at least 39.20%, a reduction of every fixed-gap counterexample to rows with arbitrarily many distinct large prime factors, and simultaneous exact covers on polynomially many selected intersections. The unrestricted coefficient two remains open.
+| Claim | Scope and evidence |
+| --- | --- |
+| $g(n)\le(3+o(1))n$ | [Uniform proof](research/uniform_three_2026_11_26/README.md) for the stronger level-cover cost $H$, for all shifts and densities. |
+| Eventual $\tau(A,I)\le2n$ for $n/M\ge0.3920$ | [Written proof with an outward-rounded numerical certificate](research/density_and_gluing_2026_11_26/DENSITY_THRESHOLD.md). Supersedes the earlier $0.3960$ threshold for this product-cover statement. |
+| $\tau(A,I)\le2n+O(n^{1-c})$ for $M\ge n^{10000/8201}$, sufficiently large $n$ | [Written level-cover proof](research/sparse_threshold_2026_11_26/TRIPLE_TRANSFER.md), with absolute $c>0$. |
+| Strict savings near and beyond the quadratic scale | [Written proof](research/asymptotic_2026_12_02/foundations/quadratic/proof.md). For $M\ge(n-0.0001n^{1/4})^2$ it gives $\tau\le2n-0.001n^{1/4}$, and for $M\ge4n^2$ it gives $\tau\le2n-0.010n^{1/3}$, for sufficiently large $n$. |
+| $\tau(A,I)\le(3-\rho^2/400)n+o_\rho(n)$ at fixed $n/M\ge\rho>0$ | [Written proof with finite arithmetic checks](research/asymptotic_2026_12_02/dual/BelowThree_RU.md). An absolute improvement below three follows on accepting the complete vanishing-density chain described below. |
+| Arbitrary cofactors in several exact-$2n$ families | [Large top factors](research/asymptotic_2026_12_02/dual/ColoredProfiles_RU.md), [near-cubic top pair](research/asymptotic_2026_12_02/dual/NearCubicPairs_RU.md), and [compatible mixtures of source families](research/asymptotic_2026_12_02/dual/SeparatedCore_RU.md). Each theorem applies to the whole source under the stated hypotheses. |
 
-**26 November 2026, progression selection and inverse results.** [Routes 7 and 11](research/fiber_selection_2026_11_26/README.md) give a density increment on unions of prime-pair progressions for any putative fixed-gap violation, shift-uniform covers for source sets determined by prime valuations, and a counterfamily to unrestricted full-union selection with singleton repairs.
+[The December ledger](research/asymptotic_2026_12_02/CLAIMS.md) lists the other support, shift, and price regimes and their verification scope.
 
-**26 November 2026, twelve proof routes.** [New proofs and exact replays](research/twelve_routes_2026_11_26/README.md) give a shift-uniform two-budget price bound on reciprocal-sparse supports, a two-budget cover for dense subsets of unions of progressions, a necessary density increment for a counterexample, and exact centered product costs. The general coefficient two remains open.
+## What remains to the asymptotic
 
-**26 November 2026, uniform upper bound.** The [full proof](research/uniform_three_2026_11_26/README.md) gives g(n) ≤ (3+o(1))n at every source density and every interval shift. The argument assigns a cofactor to each row and controls collisions of pairs of primes using a second moment. The coefficient-two asymptotic remains open.
+### Positive density
 
-**26 November 2026, full-period shifts.** [Simultaneous almost-all-shifts theorem and deterministic extensions](research/unrestricted_shifts_2026_11_26/README.md). Outside a vanishing proportion of shifts, one common bound gives (2+o(1))n for every family of size much larger than M(log log M)²/log M. The centered result now allows every fixed power of log M at all densities. A proof for the worst shift and unrestricted sources is still missing.
+For $J=\{1,\ldots,M\}$ and $0\le w_p\le1$, write
+$$
+X_w(v)=\sum_{p\le M}w_p v_p(v),\qquad
+\Phi_A(w)=\sum_{a\in A}X_w(a)-\sum_{b\in I}(X_w(b)-1)_+ .
+$$
+The maximum of $\Phi_A$ is the fractional product-cover cost by LP duality, using one covering constraint for the sum of valuations at each prime. Prices above one can be clipped to one. On every target multiple of that prime the hinge is linear as its price decreases to one, and the total target valuation is at least the source demand. At a vertex of the primal LP at most $\pi(M)$ positions are fractional, since each such position has neither of its box constraints active and there are $\pi(M)$ covering constraints. Rounding those positions up costs at most $\pi(M)=o(n)$ at $n/M\ge\rho>0$. Thus it suffices, for every fixed $\rho>0$, to prove
+$$
+\sup_{0\le w_p\le1}\Phi_A(w)\le 2n+o(M)
+\quad(n\ge\rho M)
+$$
+uniformly in $A$ and the shift of $I$. The remaining positive-density range has limiting density in $(0,0.3920]$, with the endpoint included to allow approach from below. A sufficient route is the uniform two-threshold comparison
+$$
+\sum_{v\in J}(X_w(v)-2)_+
+\le\sum_{v\in I}(X_w(v)-1)_+ +o(M).
+$$
+Indeed, $\sum_{a\in A}X_w(a)\le 2n+\sum_{v\in J}(X_w(v)-2)_+$. The left and right terms have different thresholds. A pointwise or averaged estimate for the canonical interval alone does not supply this shift-uniform comparison.
 
-**26 November 2026, cofactor matching.** A [written proof](research/cofactor_flow_2026_11_26/README.md) gives the sharp coefficient two at every source density for intervals with start within M(log M)^α of a multiple of lcm(A), for fixed α<13/34, and a 2n−1 bound for fixed reduced rational centers under the stated hypotheses. Arbitrary shifts remain open.
+A putative fixed-gap sequence with $n/M\ge\rho$ and $\tau(A,I)\ge(2+\delta)n$ is constrained as follows.
 
-**26 November 2026 update.** [Publication audit, external results and proof target](research/audit_2026_11_26/README.md). The [density package](research/density_2026_11_26/PROOF-3960.md) gives a written eventual exact 2n bound for n/M ≥ 0.3960 with replayed arithmetic certificates. The general asymptotic remains open.
+- At large $M$, its optimal price vectors have weighted reciprocal mass $\sum_p w_p/p<1.263$, by the [large-mass theorem](research/asymptotic_2026_12_02/dual/MassThreshold_RU.md).
+- For every sequence of optimal vectors the [one-third theorem](research/asymptotic_2026_12_02/dual/OptimalThird_RU.md) imposes
+  $$
+  \liminf_{M\to\infty}\sum_{0<w_p\le1/3}\frac{w_p^2}{p}
+       \ \ge\ \frac{(\delta\rho)^4}{46656}.
+  $$
+  Its exact rounding charge is supported on target rows with one or two occurrences priced above $1/3$ and light load less than $2/3$, with occurrences counted with multiplicity. Concentrated background load admits a corresponding effective one-third threshold.
+- The comparisons in the [December ledger](research/asymptotic_2026_12_02/CLAIMS.md) also exclude particular price mixtures, geometrically separated supports, and reciprocal-sparse supports, including several cases with arbitrary small-prime prices. They do not bound the rounding charge for all remaining price vectors.
 
-- **Uniform upper bound:** the written full-shift theorem gives g(n) ≤ (3+o(1))n.
-- **General asymptotic** g(n) ≤ (2+o(1))n: **OPEN** in this research.
-- **Universal exact** g(n) ≤ 2n: **OPEN** in this research.
-- **Finite g(6)**: claimed exact value 8 in prior packages, with stated smaller-case dependencies.
-- **Finite g(7)**: computer-assisted claim g(7)=9 with prior dependencies; no new complete replay in this update.
-- **Finite g(8)**: computer-assisted upper 11 and unconditional lower 11; the upper relies on g(7)≤9, g(6)≤8, g(5)≤6. Full g(8) verifier was independently replayed on 24 November (57,487 universal certificates, 28 exact CRT residual checks).
-- **Finite g(9)**: 12 ≤ g(9) ≤ 13. Lower witness unconditional; upper conditional on g(8)≤11 and its upstream dependencies. The original upper-13 verifier was independently replayed on 25 November: 658,192 demands, 89,666 maximal vectors, 5,170 residual cases, PASS. Exact value not established. The earlier 12–14 interval is superseded, not erased from the historical archive.
-- **Later g(9) reductions**: recovered packages claim conditional 11-smooth closure at budget 12, at most two large primes, and a smaller high-high frontier. These are not the global exact result; the latest packages have not all been independently replayed in this update.
-- **Asymptotic components**: new weighted overlap, LCM loss, profile exclusivity and separated-support capped-valuation Hall reserve. More general conversational claims remain candidates or conditional deductions; see research/asymptotic_2026_11_25/CLAIM_LEDGER.md.
-- **Unresolved gate**: uniform joint valuation surplus control for growing mixed-prime support, or an alternative covering construction with total leftover repair cost o(n).
+The outstanding task is to control that remaining mixed-price contribution, or to supply another proof of the same uniform dual bound with a single budget for all target positions. An exact gluing theorem for arbitrary complementary sources would be another route. Existing single-family $2n$ covers do not automatically glue, and the [marginal-cost construction](research/sparse_threshold_2026_11_26/MARGINAL_COST.md) explains the obstruction.
 
-This page summarizes the included materials, not worldwide research. No peer review or formal Lean verification is asserted. Original archive records and their limitations remain preserved. See the latest directories linked in README.md.
+### Vanishing density
+
+The [sparse-source theorem](research/sparse_threshold_2026_11_26/TRIPLE_TRANSFER.md) covers the polynomially sparse range $M\ge n^{10000/8201}$. It alone does not cover all sequences $n/M\to0$. The [companion report, Section 11](https://github.com/redlydi/Erdos708-Research/blob/4b319c69ebd69ca2d947dbf3b53961bcb9877975/reports/erdos708-slow-density-and-fixed-gap.md#11-integer-covering-and-complete-density-bookkeeping) gives a synthesis for all vanishing densities, using separate slow-deficit and capped-atom arguments before the polynomially sparse theorem. This repository treats the synthesis as conditional on those written inputs. It was not independently re-proved by the December Lean package.
+
+With the full vanishing-density theorem as input, a subsequence of any fixed-gap counterexample has either vanishing density or a positive limiting density. Resolving the positive-density step above would therefore yield the universal asymptotic. To make the proof self-contained here, the vanishing-density inputs must also be incorporated or justified independently. The universal *exact* $2n$ bound remains a separate question.
+
+## Finite claims
+
+- **$g(6)=8$, $g(7)=9$.** The archived results retain their cited lower-$n$ dependencies. The December release does not rerun the complete [$g(7)$ computation](research/g7_exact/).
+- **$g(8)=11$.** The lower witness is unconditional. The [upper certificate](research/g8_exact/) was replayed on 24 November with 57,487 universal certificates and 28 exact CRT residual checks. It uses $g(5)\le6,\ g(6)\le8,\ g(7)\le9$.
+- **$12\le g(9)\le13$.** The lower witness is unconditional. The [upper-13 certificate](research/g9_12_or_13/) depends on $g(8)\le11$ and its upstream bounds. Its original replay checked 658,192 demands, 89,666 maximal vectors, and 5,170 residual cases. The [December branch exclusion](research/asymptotic_2026_12_02/foundations/g9/README.md) checks 26,044,729 pairs of groups in the specified two-large-prime branch. Other branches remain. No exact value of $g(9)$ or $g(10)$ is established by this release.
+
+## Verification scope
+
+The [Lean model](research/asymptotic_2026_12_02/dual/Erdos708.lean) includes conditional reductions with explicit sparse, dense, and rounding hypotheses. Separate files check local algebra, rational constants, and exact finite grids. The analytic sieve, prime estimates, and asymptotic passages are supplied in written proofs. [Replay instructions](research/asymptotic_2026_12_02/VERIFY.md) list what this release checks.
