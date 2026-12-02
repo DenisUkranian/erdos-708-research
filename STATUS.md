@@ -49,6 +49,8 @@ A putative fixed-gap sequence with $n/M\ge\rho$ and $\tau(A,I)\ge(2+\delta)n$ is
 
 The [rank-six certificate](research/asymptotic_continuation_2026_12_02/MixedRankSix.md) handles arbitrary prices on all feasible configurations of up to six external labels with one polynomial. Its arithmetic transfer treats primes above $M^{1/7}$ with a subpower core and zero intermediate prices. At density at least $\rho$, a fixed gap $\delta$ therefore requires weighted reciprocal mass at least $\delta\rho-o(1)$ between that core and $M^{1/7}$. The [higher-rank price results](research/asymptotic_continuation_2026_12_02/HalfFloorSeven.md) and the [penultimate-band switch](research/asymptotic_continuation_2026_12_02/PrefixSwitch.md) impose additional price or geometry hypotheses.
 
+The [mixed rank-eight theorem](research/asymptotic_continuation_2026_12_02/CubicHeavyThirdLight.md) separately gives a shift-uniform $2n+O(M/\log M)$ dual bound when prices vanish at $p\le M^{1/9}$, are at most one third on $M^{1/9}<p\le M^{1/3}$, and are arbitrary above $M^{1/3}$.
+
 The outstanding task is to control that remaining mixed-price contribution, or to supply another proof of the same uniform dual bound with a single budget for all target positions. An exact gluing theorem for arbitrary complementary sources would be another route. Existing single-family $2n$ covers do not automatically glue, and the [marginal-cost construction](research/sparse_threshold_2026_11_26/MARGINAL_COST.md) explains the obstruction.
 
 ### Vanishing density

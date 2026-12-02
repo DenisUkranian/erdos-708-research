@@ -76,9 +76,23 @@ def unsaturatedTable : Bool :=
 
 theorem unsaturated_check : unsaturatedTable = true := by decide
 
+
+theorem rank_five_pairs (a b c d e : Rat)
+    (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d) (hde : d ≤ e)
+    (hs : a + b + c + d + e ≤ 1) :
+    2*(a+b)+c ≤ 1 ∧ 2*(a+b)+d ≤ 1 ∧ 2*(a+c)+d ≤ 1 ∧
+    2*(a+b)+e ≤ 1 ∧ 2*(a+c)+e ≤ 1 ∧
+    (2*(b+c)+e ≤ 1 ∨ 2*(a+d)+e ≤ 1) := by grind
+
+theorem rank_five_missing_penultimate (a b c d e : Rat)
+    (ha : 0 ≤ a) (hde : d ≤ e) (hs : a + b + c + d + e ≤ 1) (hm : 1 < 2*d+e) :
+    2*(b+c)+d ≤ 1 ∧ 2*(b+c)+e ≤ 1 := by grind
+
 #print axioms source_grid_four
 #print axioms source_grid_five
 #print axioms source_grid_six
+#print axioms rank_five_pairs
+#print axioms rank_five_missing_penultimate
 #print axioms saturated_check
 #print axioms unsaturated_check
 
