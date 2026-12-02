@@ -21,7 +21,7 @@ $$
 | [Three-range audit](VanishingDensityAudit.md) | The slow-deficit and capped-atom results connect to the simpler FIVE_QUARTERS theorem. The integer rounding with unit-cost slacks and restoration are included. Together with the earlier fixed-density estimate this gives some absolute $c>0$ with $\limsup g(n)/n\le3-c$. |
 | [Single-parity certificate](ParityHinge.md) | Arbitrary weights and unbounded ranks when all boundary masks sharing their last label have one parity. An exact example excludes a fixed mixture of the two global schedules. |
 | [Arbitrary rank-five geometry](FiveRank.md) | One polynomial for all feasible masks of rank at most five, with arbitrary prices and both parities. After transfer this treats arbitrary prices on primes above $M^{1/6}$ together with an arbitrary subpower core, with intermediate prices zero. |
-| [Rank-six price regimes](HalfFloorSix.md) | Arbitrary costs through rank six with every nonzero price at least one half. There is a separate [pure certificate for prices up to one half](BelowHalfSix.md) at threshold one, and [rank eight for prices up to one third](ThirdCapEight.md) at threshold one. |
+| [Higher-rank price regimes](HalfFloorSeven.md) | Arbitrary costs through rank seven with every nonzero price at least one half. Separate pure certificates handle [rank six for prices up to one half](BelowHalfSix.md) and [rank eight for prices up to one third](ThirdCapEight.md) at threshold one. |
 | [Penultimate-band parity switch](PrefixSwitch.md) | One certificate for a mixed-parity two-band geometry, including all feasible masks in the earlier .09/.10 example. |
 | [One-spare singleton comparison](OneSpareUnion.md) | Uniform arithmetic comparison for an unconditioned crossing by one qualifying light prime. |
 | [Arbitrary rank-four geometry](FourRank.md) | One exact polynomial for all prices and all additive-cost budget geometries of feasible rank at most four. The [weighted graph proof](RANK_THREE_KNAPSACK_RU.md) independently handles rank three. |
@@ -33,6 +33,8 @@ $$
 | [Joint clique-bank cover](CLIQUE_BANKS_RU.md) | Positive-density level covers for unions of pair cells from edge-disjoint clique groups, under the stated reciprocal overlap condition. The construction pays cofactor demands jointly with the marked primes. |
 
 ## Obstructions and verification
+
+- [Degree barrier](RankDegree.md). On nine equal-cost and equal-price labels with feasible rank five, every common certificate has degree at least four.
 
 - [Guarded-prefix span obstruction](GuardedSpan.md). The 83 guarded atoms have equal means under two probability laws with balanced singleton moments. Their hinge sums are incompatible with the desired certificate. On the same geometry a three-pair polynomial of admissible support verifies both inequalities.
 - [Independent root obstruction](RootInterpolationObstruction.md) and [remaining pair-slack obstruction](PairSlackObstruction.md). The first isolates a finite interpolation limit and the second concerns a particular two-heavy payment using only feasible moments.
