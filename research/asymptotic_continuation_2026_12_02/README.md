@@ -20,6 +20,7 @@ $$
 | --- | --- |
 | [Three-range audit](VanishingDensityAudit.md) | The slow-deficit and capped-atom results connect to the simpler FIVE_QUARTERS theorem. The integer rounding with unit-cost slacks and restoration are included. Together with the earlier fixed-density estimate this gives some absolute $c>0$ with $\limsup g(n)/n\le3-c$. |
 | [Single-parity certificate](ParityHinge.md) | Arbitrary weights and unbounded ranks when all boundary masks sharing their last label have one parity. An exact example excludes a fixed mixture of the two global schedules. |
+| [Arbitrary rank-six geometry](MixedRankSix.md) | One polynomial for all feasible masks of rank at most six and all prices. With an arbitrary subpower core and zero intermediate prices, the arithmetic cutoff drops to $M^{1/7}$. |
 | [Arbitrary rank-five geometry](FiveRank.md) | One polynomial for all feasible masks of rank at most five, with arbitrary prices and both parities. After transfer this treats arbitrary prices on primes above $M^{1/6}$ together with an arbitrary subpower core, with intermediate prices zero. |
 | [Higher-rank price regimes](HalfFloorSeven.md) | Arbitrary costs through rank seven with every nonzero price at least one half. Separate pure certificates handle [rank six for prices up to one half](BelowHalfSix.md) and [rank eight for prices up to one third](ThirdCapEight.md) at threshold one. |
 | [Penultimate-band parity switch](PrefixSwitch.md) | One certificate for a mixed-parity two-band geometry, including all feasible masks in the earlier .09/.10 example. |
@@ -55,10 +56,11 @@ The exact Python replays use the standard library:
     python3 check_twenty_three_tail.py
     python3 check_parity_hinge.py
     python3 check_five_rank.py
+    python3 check_mixed_rank_six.py
     python3 check_prefix_switch.py
     python3 guarded_span_replay.py
     python3 one_spare_replay.py
     python3 replay_pair_only.py
     sha256sum -c SHA256SUMS
 
-The Lean files verify the indicated finite constants, examples, and local inequalities. The $23/123$ finite grid uses Lean’s `native_decide`. The analytic sieve estimates are proved in the written notes. A certificate for unrestricted additive-cost masks, with arbitrary prices and a common target budget, remains open.
+The Lean files verify the indicated finite constants, examples, and local inequalities. The $23/123$ and rank-six finite grids use Lean’s `native_decide`. The analytic sieve estimates are proved in the written notes. A certificate for unrestricted additive-cost masks, with arbitrary prices and a common target budget, remains open.
