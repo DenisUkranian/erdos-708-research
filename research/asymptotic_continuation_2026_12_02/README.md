@@ -19,10 +19,12 @@ $$
 | Result | Coverage |
 | --- | --- |
 | [Three-range audit](VanishingDensityAudit.md) | The slow-deficit and capped-atom results connect to the simpler FIVE_QUARTERS theorem. The integer rounding with unit-cost slacks and restoration are included. Together with the earlier fixed-density estimate this gives some absolute $c>0$ with $\limsup g(n)/n\le3-c$. |
+| [Single-parity certificate](ParityHinge.md) | Arbitrary weights and unbounded ranks when all boundary masks sharing their last label have one parity. An exact example excludes a fixed mixture of the two global schedules. |
 | [Arbitrary rank-four geometry](FourRank.md) | One exact polynomial for all prices and all additive-cost budget geometries of feasible rank at most four. The [weighted graph proof](RANK_THREE_KNAPSACK_RU.md) independently handles rank three. |
 | [Rank interpolation](RankPermutationHinge.md) | Exact finite certificate for arbitrary unequal prices when feasibility is precisely a cardinality bound. It also treats one or two exceptional labels under the written compatibility conditions. The [two-strip certificate](SecondRankAddendum.md) covers arbitrary feasibility at the top rank when every lower rank is feasible and the top rank is at least 12. A [separate extension](SplitRankAddendum.md) permits a partially admissible residual rank for one narrow lower band and primes above $M^{1/3}$. |
 | [Weighted one-spare result](TwentyThreeTail.md) | Arbitrary prices on primes above $M^{23/123}$, together with arbitrary prices on a subpower core. All intermediate prices are zero. The [6/31 proof](SixThirtyOneTail.md) and [quarter-cost proof](QuarterTail.md) give the earlier bounds and dependencies. |
 | [Two-spare attachment](TwoSpareAttachment.md) | Adds arbitrary prices at pairwise incompatible heavy primes to a light base. For cubic-scale heavy primes the remaining contribution is an explicit compatible-triple sum. The note also gives exact perturbation losses at optimal LP prices. |
+| [Closed one-third price floor](ClosedThird.md) | Optimal prices at or above one third reduce exactly to five possible prices. The further reduction has a quantified loss supported on target ties of the form $1/3+2/3=1$. |
 | [Mixed ordered sieve](MixedBudgetSieve.md) | Exact finite certificate when feasible stopping sets contain at most three light labels and obey the stated additional three-light condition. |
 | [Joint clique-bank cover](CLIQUE_BANKS_RU.md) | Positive-density level covers for unions of pair cells from edge-disjoint clique groups, under the stated reciprocal overlap condition. The construction pays cofactor demands jointly with the marked primes. |
 
@@ -42,6 +44,7 @@ The exact Python replays use the standard library:
     python3 second_rank_replay.py
     python3 tail_exact.py
     python3 check_twenty_three_tail.py
+    python3 check_parity_hinge.py
     python3 replay_pair_only.py
     sha256sum -c SHA256SUMS
 
