@@ -8,9 +8,9 @@ G(B)\ge (W(B)-d-1)_+\quad\text{for all masks of rank at most }R,
 $$
 whenever either
 $$
-K(K-1)^2\le R(R-1)\qquad\text{or}\qquad 4K\le R.
+K(K-1)^2\le R(R-1)\qquad\text{or}\qquad 2K\le R.
 $$
-In particular one partially feasible rank is allowed at $R\ge4$, and two at $R\ge7$. The second inequality permits about a quarter of the ranks at the top to have arbitrary feasibility.
+In particular one partially feasible rank is allowed at $R\ge4$, and two at $R\ge7$. The second inequality permits about half of the ranks at the top to have arbitrary feasibility.
 
 ## Second increments and paired interpolation
 
@@ -75,19 +75,50 @@ For the second condition, sample $K$ from the $R$ labels with the additional lab
 $$
 mh-\sum_{i\in D}(h-w_i)_+=\sum_{i\in D}\min(h,w_i)-h\le c\,\mathbf1_{X>c}.
 $$
-The inequality uses $\sum_{i\in D}\min(h,w_i)\le X$ when $h>0$, and the integrand is zero when $h=0$. The losses for $H=0,1$ are zero. Thus the expected loss is at most $c\Pr(X>c)$.
+For $H=0,1$ the loss is zero. We bound the expected loss assuming $p=K/R\le1/2$. Use uniform sampling from the $R$ labels, with the $R-N$ additional labels priced zero. Let $Y=W-X$ be the omitted load.
 
-Write $p=K/R$ and let $b=5/2$. Any particular $a$ labels are selected with probability $(K)_a/(R)_a\le p^a$. Expanding $b^X$ as a product of factors $1+(b^{w_i}-1)\mathbf1_{i\text{ selected}}$, with nonnegative coefficients, gives
-$$
-\mathbb E b^X\le\prod_i(1+p(b^{w_i}-1))\le \exp((3/2)pW).
-$$
-The last inequality uses $b^{w_i}-1\le (b-1)w_i$ by convexity on $[0,1]$. For $p\le1/4$, Markov's inequality and $\log(5/2)\ge183/200$ give
-$$
-c\Pr(X>c)\le e^{3/8}c\exp(-27c/50)\le\frac{50}{27}e^{-5/8}<1.
-$$
-The logarithm bound follows from the first three terms of $2\sum_{j\ge0}(3/7)^{2j+1}/(2j+1)$. The middle bound uses the maximum of $c\exp(-27c/50)$, and the last follows from the first four terms of the exponential series at $5/8$. In both cases the certificate loses at most one from $f(B)$ and is nonnegative, which proves the source bound.
+**When $2<W\le3$.** Sample two disjoint uniform sets of $K$ labels by taking consecutive blocks in a random order. They cannot both have load greater than $c=W-1\ge W/2$. Each has the law of the original sample, so $\Pr(X>c)\le1/2$. The expected loss is therefore at most $c/2\le1$ by the integrand bound above.
 
-[PartialRankStrips.lean](PartialRankStrips.lean) verifies the scalar deletion identity, the factorial-moment algebra, and the rational bounds for the logarithm and exponential series. The interpolation and sampling arguments are given above.
+**When $3<W\le4$.** Dropping $-h$ in the integrand gives an expected loss at most
+$$
+p\sum_i \mathbb E[\min(w_i,(1-Y)_+)\mid i\text{ selected}].
+$$
+Conditional on selection of $i$, the selected other labels form a uniform $(K-1)$-subset of the other $R-1$ labels. Couple two such subsets to be disjoint. Their complements together cover the other labels, so their omitted loads sum to at least $W-w_i\ge2$. At most one omitted load can be below one. Consequently the conditional expectation is at most $w_i/2$, which gives loss at most $pW/2\le1$.
+
+**When $4<W\le5$.** For $0\le w\le1$ and $Y\ge0$,
+$$
+\min(w,(1-Y)_+)\le \frac{w}{1+w}(2-Y)_+.
+$$
+For $Y\le1-w$ the bound follows from $2-Y\ge1+w$. For $1-w<Y<1$ it follows from a linear comparison with equality at $Y=1-w$. For $Y\ge1$ the left side vanishes.
+
+Fix a selected label of price $w$. Given selection of this label, the $R-K$ omitted labels are a uniform subset of the other $R-1$ labels. Let $A_j$ be the average of $(2-s)_+$ with $s$ the sum of a uniform $j$-subset of the other labels. The sequence $A_j$ is decreasing and discretely convex. Monotonicity follows by adjoining a random label. Nonnegative second differences follow by adjoining two at once, since the mixed second difference of a convex function of an additive load is nonnegative. Hence its piecewise-linear interpolation on $[0,R-1]$ is convex and decreasing. By Jensen's inequality its value at $R-K\ge(R-1)/2$ is at most $\mathbb E A_Z$, where $Z\sim\operatorname{Binomial}(R-1,1/2)$. The latter expectation is exactly the mean of $(2-s)_+$ for independent fair choices of the other labels.
+
+This independent mean is convex and coordinatewise decreasing in the other prices. Their total is at least $4-w$. Decrease prices to sum exactly $4-w$, then maximize at a vertex of that slice of the unit cube by moving mass between fractional coordinates. Such a vertex has three unit prices and one price $1-w$, with all additional prices zero. With fair choices, conditioning on whether the price $1-w$ is selected gives
+$$
+\mathbb E A_Z\le \frac12\frac{5}{8}+\frac12\frac{1+4w}{8}
+=\frac{3+2w}{8}\le\frac{3(1+w)}8.
+$$
+The displayed expression follows by counting zero or one of the three unit prices selected. The conditional expectation of $\min(w,(1-Y)_+)$ is therefore at most $3w/8$. Summing shows loss at most $3pW/8\le15/16$.
+
+**When $W>5$.** Dropping $-h$ in the integrand and integrating the minimum over its height bounds the expected loss by
+$$
+\sum_i \Pr(i\text{ selected})\int_0^{w_i}
+                 \Pr(X>c+z\mid i\text{ selected})\,dz .
+$$
+Conditional on selection of $i$, any particular $a$ other labels are selected with probability $(K-1)_a/(R-1)_a\le(1/2)^a$. Set $b=4$, $\lambda=\log b$, and $y=\log(1+(b-1)/2)=\log(5/2)$. Expand $b^{X-w_i}$ as a product of factors $1+(b^{w_j}-1)\mathbf1_{j\text{ selected}}$ over $j\ne i$. Its conditional mean is at most $\prod_{j\ne i}(1+(b^{w_j}-1)/2)\le\exp(y(W-w_i))$. The second inequality uses convexity of $w\mapsto\log((1+b^w)/2)$ and its endpoint values zero and $y$. Exponential Markov and integration give
+$$
+\mathbb E S_{\max(H-1,0)}\le \frac{1}{2\lambda}e^{yW-\lambda c}
+        \sum_i (e^{\lambda w_i}-1)e^{-y w_i} .
+$$
+For $0<w\le1$, the expression $(e^{\lambda w}-1)e^{-yw}/w$ is $\int_{-y}^{\lambda-y}e^{uw}\,du$. It extends continuously to $w=0$ and is convex in $w$, so is at most the larger of its endpoint values $\lambda$ and $(b-1)e^{-y}=6/5$. The latter is at most $\log4$ by the first term of the logarithm series $2\sum_{j\ge0}z^{2j+1}/(2j+1)$ at $z=3/5$. Thus the loss is at most
+$$
+\tfrac12 bW\exp(-(\lambda-y)W)=2W(5/8)^W\le 10(5/8)^5<1.
+$$
+The middle inequality holds because $W(5/8)^W$ decreases for $W\ge5$, using $\log(8/5)\ge6/13>1/5$ from the same first logarithm term. The four cases prove the second sufficient condition.
+
+The degree condition is within two ranks of a necessary one. If $R>2r$, use $R$ labels of price $1/r$ and cost $1/R$. The two bounds force $G=0$ on all masks of rank at most $r$, so the Boolean Möbius formula forces every coefficient of degree at most $r$ to vanish. But the full mask is feasible with load $R/r>2$, and the source bound prohibits the zero polynomial.
+
+[PartialRankStrips.lean](PartialRankStrips.lean) checks the factorial-moment algebra, the scalar conditional estimate, and the rational tail constants. The independent [exact replay](check_partial_rank_strips.py) compares the beta-integrated interpolation loss and sampling probabilities on 98,890 tuples with $2\le R\le30$.
 
 ## Arithmetic application
 
@@ -99,4 +130,4 @@ With costs $x_p=\log p/\log M$, every external mask of size at most $r$ is feasi
 
 If the core prices also vanish, the direct modulus count from [CubicHeavyThirdLight.md](CubicHeavyThirdLight.md) gives an error of $O_R(M/\log M)$. In that count replace the bound eight on degree by $r$ and the smallest prime cutoff by $M^{1/(R+1)}$. The excess valuation contribution at the canonical source is $O_R(M^{1-1/(R+1)})$. Thus for this strip and zero core the dual objective is bounded by $2n+O_R(M/\log M)$.
 
-These strips can contain many consecutive cardinality ranges. For example $R=40,r=32$ satisfies $(R-r+2)/R=1/4$, and treats arbitrary prices on $M^{1/41}<p\le M^{1/32}$. The unrestricted comparison still requires a common polynomial across arbitrary exponent bands.
+These strips can contain many consecutive cardinality ranges. For example $R=60,r=32$ satisfies $(R-r+2)/R=1/2$, and treats arbitrary prices on $M^{1/61}<p\le M^{1/32}$. The unrestricted comparison still requires a common polynomial across arbitrary exponent bands.
