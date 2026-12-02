@@ -51,6 +51,8 @@ The [rank-six certificate](research/asymptotic_continuation_2026_12_02/MixedRank
 
 The [mixed rank-eight theorem](research/asymptotic_continuation_2026_12_02/CubicHeavyThirdLight.md) separately gives a shift-uniform $2n+O(M/\log M)$ dual bound when prices vanish at $p\le M^{1/9}$, are at most one third on $M^{1/9}<p\le M^{1/3}$, and are arbitrary above $M^{1/3}$.
 
+The [partially feasible ranks theorem](research/asymptotic_continuation_2026_12_02/PartialRankStrips.md) handles arbitrary prices when all ranks through $r$ are feasible and no feasible rank exceeds $R$. It allows arbitrary holes in the remaining ranks when $K(K-1)^2\le R(R-1)$ or $4K\le R$, with $K=R-r+2$. The corresponding prime strips allow a subpower core.
+
 The outstanding task is to control that remaining mixed-price contribution, or to supply another proof of the same uniform dual bound with a single budget for all target positions. An exact gluing theorem for arbitrary complementary sources would be another route. Existing single-family $2n$ covers do not automatically glue, and the [marginal-cost construction](research/sparse_threshold_2026_11_26/MARGINAL_COST.md) explains the obstruction.
 
 ### Vanishing density
