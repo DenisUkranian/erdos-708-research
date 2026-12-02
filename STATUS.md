@@ -1,6 +1,6 @@
 # Proof status and the remaining asymptotic step
 
-Updated 2 December 2026. This is the claim ledger summary for this repository. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md).
+Updated 2 December 2026. This is the claim ledger summary for this repository. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md). [Continuation and the finite certificate route](research/asymptotic_continuation_2026_12_02/).
 
 ## Established in the written arguments
 
@@ -10,7 +10,7 @@ Updated 2 December 2026. This is the claim ledger summary for this repository. [
 | Eventual $\tau(A,I)\le2n$ for $n/M\ge0.3920$ | [Written proof with an outward-rounded numerical certificate](research/density_and_gluing_2026_11_26/DENSITY_THRESHOLD.md). Supersedes the earlier $0.3960$ threshold for this product-cover statement. |
 | $\tau(A,I)\le2n+O(n^{1-c})$ for $M\ge n^{10000/8201}$, sufficiently large $n$ | [Written level-cover proof](research/sparse_threshold_2026_11_26/TRIPLE_TRANSFER.md), with absolute $c>0$. |
 | Strict savings near and beyond the quadratic scale | [Written proof](research/asymptotic_2026_12_02/foundations/quadratic/proof.md). For $M\ge(n-0.0001n^{1/4})^2$ it gives $\tau\le2n-0.001n^{1/4}$, and for $M\ge4n^2$ it gives $\tau\le2n-0.010n^{1/3}$, for sufficiently large $n$. |
-| $\tau(A,I)\le(3-\rho^2/400)n+o_\rho(n)$ at fixed $n/M\ge\rho>0$ | [Written proof with finite arithmetic checks](research/asymptotic_2026_12_02/dual/BelowThree_RU.md). An absolute improvement below three follows on accepting the complete vanishing-density chain described below. |
+| $\tau(A,I)\le(3-\rho^2/400)n+o_\rho(n)$ at fixed $n/M\ge\rho>0$ | [Written proof with finite arithmetic checks](research/asymptotic_2026_12_02/dual/BelowThree_RU.md). Combined with the [audited vanishing-density chain](research/asymptotic_continuation_2026_12_02/VanishingDensityAudit.md), it gives an absolute improvement below three. |
 | Arbitrary cofactors in several exact-$2n$ families | [Large top factors](research/asymptotic_2026_12_02/dual/ColoredProfiles_RU.md), [near-cubic top pair](research/asymptotic_2026_12_02/dual/NearCubicPairs_RU.md), and [compatible mixtures of source families](research/asymptotic_2026_12_02/dual/SeparatedCore_RU.md). Each theorem applies to the whole source under the stated hypotheses. |
 
 [The December ledger](research/asymptotic_2026_12_02/CLAIMS.md) lists the other support, shift, and price regimes and their verification scope.
@@ -51,9 +51,9 @@ The outstanding task is to control that remaining mixed-price contribution, or t
 
 ### Vanishing density
 
-The [sparse-source theorem](research/sparse_threshold_2026_11_26/TRIPLE_TRANSFER.md) covers the polynomially sparse range $M\ge n^{10000/8201}$. It alone does not cover all sequences $n/M\to0$. The [companion report, Section 11](https://github.com/redlydi/Erdos708-Research/blob/4b319c69ebd69ca2d947dbf3b53961bcb9877975/reports/erdos708-slow-density-and-fixed-gap.md#11-integer-covering-and-complete-density-bookkeeping) gives a synthesis for all vanishing densities, using separate slow-deficit and capped-atom arguments before the polynomially sparse theorem. This repository treats the synthesis as conditional on those written inputs. It was not independently re-proved by the December Lean package.
+The [vanishing-density audit](research/asymptotic_continuation_2026_12_02/VanishingDensityAudit.md) checks the slow-deficit and capped-atom inputs and uses FIVE_QUARTERS for the remaining polynomially sparse range. Together these written proofs give $\tau(A,I)\le(2+o(1))n$ on every sequence with $n/M\to0$. The audit links both companion inputs at a fixed revision. Lean checks the finite cap and assembly steps. The analytic inputs retain their written proofs.
 
-With the full vanishing-density theorem as input, a subsequence of any fixed-gap counterexample has either vanishing density or a positive limiting density. Resolving the positive-density step above would therefore yield the universal asymptotic. To make the proof self-contained here, the vanishing-density inputs must also be incorporated or justified independently. The universal *exact* $2n$ bound remains a separate question.
+A fixed-gap counterexample sequence now has a subsequence of positive limiting density. The [finite-certificate route](research/asymptotic_continuation_2026_12_02/MomentRoute.md) gives a sufficient simultaneous polynomial inequality and controls its transfer error. The unrestricted certificate remains open, as does the universal exact $2n$ bound.
 
 ## Finite claims
 

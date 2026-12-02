@@ -2,7 +2,7 @@
 
 **Status on 2 December 2026.** The universal bound $g(n)\le (2+o(1))n$ is open in this project. The universal exact bound $g(n)\le 2n$ is also open. The archive contains written proofs for restricted regimes, exact computational certificates, Lean checks of specified steps, and counterexamples to several intermediate approaches.
 
-[What is proved and what remains](STATUS.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
+[What is proved and what remains](STATUS.md) · [Latest work toward the asymptotic](research/asymptotic_continuation_2026_12_02/) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
 
 ## Problem
 
