@@ -6,11 +6,7 @@ G(B)\le (W(B)-d)_+\quad\text{for all masks }B,
 \qquad
 G(B)\ge (W(B)-d-1)_+\quad\text{for all masks of rank at most }R,
 $$
-whenever either
-$$
-K(K-1)^2\le R(R-1)\qquad\text{or}\qquad 2K\le R.
-$$
-In particular one partially feasible rank is allowed at $R\ge4$, and two at $R\ge7$. The second inequality permits about half of the ranks at the top to have arbitrary feasibility.
+if and only if $R\le 2(r-1)$ for the uniform statement over all such families. Equivalently, the minimum uniform degree is $\lceil R/2\rceil+1$. In particular one partially feasible rank is allowed at $R\ge4$ and two at $R\ge6$.
 
 ## Second increments and paired interpolation
 
@@ -56,69 +52,40 @@ where $H$ is the count of original marks in a uniform sample of $K=\Delta+2$ out
 
 Define $S_m=\sum_{j=0}^{m-1}(j+1)C_{N-j}$ for $0\le m\le N-1$. The loss $f(B)-G(B)$ is at most $\mathbb E S_{\max(H-1,0)}$ by nonnegativity of every $C_s$.
 
-## Bounds for the lost increments
+## Exact bound for the lost increments
 
-We only need to bound the loss when $W=W(B)>2$, since $G$ is nonnegative on ranks up to $R$. In that case $N\ge3$. Put $c=W-1$ and let $T_a$ be the average of $(W(D)-c)_+$ at the uniformly chosen $a$-subsets $D$ of $B$. A complementary subset gives $F_{N-a}=W-1-aW/N+T_a$. As $T_0=T_1=0$, telescoping the second differences gives
+Only $W=W(B)>2$ requires a loss bound, since the polynomial is nonnegative on masks of rank at most $R$. Put $c=W-1$ and let $T_a$ be the mean of $(W(D)-c)_+$ on uniform $a$-subsets $D$ of $B$. The complementary load gives $F_{N-a}=W-1-aW/N+T_a$. Since $T_0=T_1=0$, telescoping the second differences yields
 $$
-S_m=mT_{m+1}-(m+1)T_m.
+S_m=mT_{m+1}-(m+1)T_m .
 $$
-The function $T_a$ is convex and coordinatewise decreasing in the original prices when written as the average of $(1-W(B\setminus D))_+$. To maximize it under $W\ge2$, first decrease prices to total exactly two. A convex function on the resulting hypersimplex takes its maximum at some vertex. This follows by moving mass between two fractional coordinates to reach an endpoint with at least as large a value, until all prices are integral. The vertices therefore have two unit prices and all other prices zero. For these prices $T_a$ equals the probability that both unit prices are selected, giving $T_a\le a(a-1)/[N(N-1)]$.
 
-It follows that $S_{\max(H-1,0)}\le H(H-1)^2/[N(N-1)]$. Writing $(u)_b=u(u-1)\cdots(u-b+1)$, the hypergeometric factorial moment is $\mathbb E(H)_b=(K)_b(N)_b/(R)_b$. This follows by summing the indicators that each of the ordered $b$-tuples of original labels is selected. As $H(H-1)^2=(H)_2+(H)_3$, the expected loss is at most
+Pad the $N$ labels by $R-N$ zero prices and sample a uniform $K$-set. Let $D$ be its original labels, $Y=W-W(D)$ and $z=(1-Y)_+$. Conditional on $|D|=m+1$, the average of
 $$
-\frac{(K)_2}{(R)_2}+\frac{(K)_3(N-2)}{(R)_3}
-\le\frac{K(K-1)^2}{R(R-1)}.
+Q(D)=sum_{iin D}min(w_i,z)-z
 $$
-This proves the first sufficient condition.
+is $S_m$. To see this, replace each $min(w_i,z)$ by $z-(z-w_i)_+$ and average the deleted subsets $D\setminus\{i\}$, whose size is $m$. When $|D|=0$ or $1$, $Q(D)=0$. Thus the total interpolation loss is at most $\mathbb E Q(D)$.
 
-For the second condition, sample $K$ from the $R$ labels with the additional labels given zero price, and let $X$ be the sum of the selected prices. Conditional on $H=m+1\ge2$, the original labels form a uniform $(m+1)$-subset $D$ of $B$. Writing $h=(X-c)_+$, the integrand for $S_m$ is
+Set $L=R-K$. Let $J_j$ denote the mean of $(W(E)-1)_+$ over a uniform $j$-subset $E$ of the padded population, and put $\Delta=J_{L+1}-J_L$. Adjoining an omitted label gives a uniform $(L+1)$-subset, so
 $$
-mh-\sum_{i\in D}(h-w_i)_+=\sum_{i\in D}\min(h,w_i)-h\le c\,\mathbf1_{X>c}.
+\mathbb E\sum_{i\in D}\min(w_i,z)=KW/R-K\Delta,qquad
+\mathbb Ez=1-LW/R+J_L.
 $$
-For $H=0,1$ the loss is zero. We bound the expected loss assuming $p=K/R\le1/2$. Use uniform sampling from the $R$ labels, with the $R-N$ additional labels priced zero. Let $Y=W-X$ be the omitted load.
+For the first equality use $\min(w_i,z)=w_i-[(Y+w_i-1)_+-(Y-1)_+]$. The second equality follows by writing the positive part as $z=1-Y+(Y-1)_+$. The loss is therefore at most $W-1-J_L-K\Delta$.
 
-**When $2<W\le3$.** Sample two disjoint uniform sets of $K$ labels by taking consecutive blocks in a random order. They cannot both have load greater than $c=W-1\ge W/2$. Each has the law of the original sample, so $\Pr(X>c)\le1/2$. The expected loss is therefore at most $c/2\le1$ by the integrand bound above.
+The sequence $J_j$ is discretely convex by the average of the nonnegative mixed second differences of the hinge over two adjoined labels. As $J_0=0$, this gives $\Delta\ge J_{L+1}/(L+1)$. Jensen's inequality gives $J_{L+1}\ge(L+1)W/R-1$. Consequently
+$$
+J_L+K\Delta
+=J_{L+1}+(K-1)\Delta
+\ge \frac{R}{L+1}J_{L+1}
+\ge W-\frac{R}{L+1}.
+$$
+The condition $R\le2(r-1)$ is exactly $2K\le R+2$, or $R/(L+1)\le2$. Thus the loss is at most one, proving the source bound.
 
-**When $3<W\le4$.** Dropping $-h$ in the integrand gives an expected loss at most
-$$
-p\sum_i \mathbb E[\min(w_i,(1-Y)_+)\mid i\text{ selected}].
-$$
-Conditional on selection of $i$, the selected other labels form a uniform $(K-1)$-subset of the other $R-1$ labels. Couple two such subsets to be disjoint. Their complements together cover the other labels, so their omitted loads sum to at least $W-w_i\ge2$. At most one omitted load can be below one. Consequently the conditional expectation is at most $w_i/2$, which gives loss at most $pW/2\le1$.
+## Necessity of the degree
 
-**When $4<W\le5$.** For $0\le w\le1$ and $Y\ge0$,
-$$
-\min(w,(1-Y)_+)\le \frac{w}{1+w}(2-Y)_+.
-$$
-For $Y\le1-w$ the bound follows from $2-Y\ge1+w$. For $1-w<Y<1$ it follows from a linear comparison with equality at $Y=1-w$. For $Y\ge1$ the left side vanishes.
+If $R>2(r-1)$, use $m$ labels of equal cost $1/R$ and equal price $1/(r-1)$, where $m$ can be arbitrarily large. Both hinges vanish on subsets of size at most $r-1$. Consequently every coefficient below degree $r$ vanishes by Boolean inversion. Average over permutations of the $m$ labels. The resulting degree-$r$ polynomial is $a\binom{|B|}{r}$, and the lower hinge at rank $R$ forces $a\ge (R/(r-1)-2)/\binom{R}{r}>0$. The upper hinge on the full mask grows only linearly in $m$, whereas $a\binom{m}{r}$ grows like $m^r$. Thus a uniform degree-$r$ certificate requires $R\le2(r-1)$. For $R=7,r=4,m=11$ the contradiction is already finite and checked in [RankSevenDegreeFour.lean](RankSevenDegreeFour.lean).
 
-Fix a selected label of price $w$. Given selection of this label, the $R-K$ omitted labels are a uniform subset of the other $R-1$ labels. Let $A_j$ be the average of $(2-s)_+$ with $s$ the sum of a uniform $j$-subset of the other labels. The sequence $A_j$ is decreasing and discretely convex. Monotonicity follows by adjoining a random label. Nonnegative second differences follow by adjoining two at once, since the mixed second difference of a convex function of an additive load is nonnegative. Hence its piecewise-linear interpolation on $[0,R-1]$ is convex and decreasing. By Jensen's inequality its value at $R-K\ge(R-1)/2$ is at most $\mathbb E A_Z$, where $Z\sim\operatorname{Binomial}(R-1,1/2)$. The latter expectation is exactly the mean of $(2-s)_+$ for independent fair choices of the other labels.
-
-This independent mean is convex and coordinatewise decreasing in the other prices. Their total is at least $4-w$. Decrease prices to sum exactly $4-w$, then maximize at a vertex of that slice of the unit cube by moving mass between fractional coordinates. Such a vertex has three unit prices and one price $1-w$, with all additional prices zero. With fair choices, conditioning on whether the price $1-w$ is selected gives
-$$
-\mathbb E A_Z\le \frac12\frac{5}{8}+\frac12\frac{1+4w}{8}
-=\frac{3+2w}{8}\le\frac{3(1+w)}8.
-$$
-The displayed expression follows by counting zero or one of the three unit prices selected. The conditional expectation of $\min(w,(1-Y)_+)$ is therefore at most $3w/8$. Summing shows loss at most $3pW/8\le15/16$.
-
-**When $W>5$.** Dropping $-h$ in the integrand and integrating the minimum over its height bounds the expected loss by
-$$
-\sum_i \Pr(i\text{ selected})\int_0^{w_i}
-                 \Pr(X>c+z\mid i\text{ selected})\,dz .
-$$
-Conditional on selection of $i$, any particular $a$ other labels are selected with probability $(K-1)_a/(R-1)_a\le(1/2)^a$. Set $b=4$, $\lambda=\log b$, and $y=\log(1+(b-1)/2)=\log(5/2)$. Expand $b^{X-w_i}$ as a product of factors $1+(b^{w_j}-1)\mathbf1_{j\text{ selected}}$ over $j\ne i$. Its conditional mean is at most $\prod_{j\ne i}(1+(b^{w_j}-1)/2)\le\exp(y(W-w_i))$. The second inequality uses convexity of $w\mapsto\log((1+b^w)/2)$ and its endpoint values zero and $y$. Exponential Markov and integration give
-$$
-\mathbb E S_{\max(H-1,0)}\le \frac{1}{2\lambda}e^{yW-\lambda c}
-        \sum_i (e^{\lambda w_i}-1)e^{-y w_i} .
-$$
-For $0<w\le1$, the expression $(e^{\lambda w}-1)e^{-yw}/w$ is $\int_{-y}^{\lambda-y}e^{uw}\,du$. It extends continuously to $w=0$ and is convex in $w$, so is at most the larger of its endpoint values $\lambda$ and $(b-1)e^{-y}=6/5$. The latter is at most $\log4$ by the first term of the logarithm series $2\sum_{j\ge0}z^{2j+1}/(2j+1)$ at $z=3/5$. Thus the loss is at most
-$$
-\tfrac12 bW\exp(-(\lambda-y)W)=2W(5/8)^W\le 10(5/8)^5<1.
-$$
-The middle inequality holds because $W(5/8)^W$ decreases for $W\ge5$, using $\log(8/5)\ge6/13>1/5$ from the same first logarithm term. The four cases prove the second sufficient condition.
-
-The degree condition is within two ranks of a necessary one. If $R>2r$, use $R$ labels of price $1/r$ and cost $1/R$. The two bounds force $G=0$ on all masks of rank at most $r$, so the Boolean Möbius formula forces every coefficient of degree at most $r$ to vanish. But the full mask is feasible with load $R/r>2$, and the source bound prohibits the zero polynomial.
-
-[PartialRankStrips.lean](PartialRankStrips.lean) checks the factorial-moment algebra, the scalar conditional estimate, and the rational tail constants. The independent [exact replay](check_partial_rank_strips.py) compares the beta-integrated interpolation loss and sampling probabilities on 98,890 tuples with $2\le R\le30$.
+[PartialRankStrips.lean](PartialRankStrips.lean) checks the sampled hinge identities and the scalar optimal-degree estimate. The independent [exact replay](check_partial_rank_strips.py) compares the beta-integrated interpolation loss and sampling probabilities on 98,890 tuples with $2\le R\le30$.
 
 ## Arithmetic application
 
@@ -130,4 +97,4 @@ With costs $x_p=\log p/\log M$, every external mask of size at most $r$ is feasi
 
 If the core prices also vanish, the direct modulus count from [CubicHeavyThirdLight.md](CubicHeavyThirdLight.md) gives an error of $O_R(M/\log M)$. In that count replace the bound eight on degree by $r$ and the smallest prime cutoff by $M^{1/(R+1)}$. The excess valuation contribution at the canonical source is $O_R(M^{1-1/(R+1)})$. Thus for this strip and zero core the dual objective is bounded by $2n+O_R(M/\log M)$.
 
-These strips can contain many consecutive cardinality ranges. For example $R=60,r=32$ satisfies $(R-r+2)/R=1/2$, and treats arbitrary prices on $M^{1/61}<p\le M^{1/32}$. The unrestricted comparison still requires a common polynomial across arbitrary exponent bands.
+These strips can contain many consecutive cardinality ranges. For example $R=60,r=31$ satisfies $R=2(r-1)$, and treats arbitrary prices on $M^{1/61}<p\le M^{1/31}$. The unrestricted comparison still requires a common polynomial across arbitrary exponent bands.
