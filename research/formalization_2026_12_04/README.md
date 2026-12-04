@@ -1,6 +1,6 @@
 # Lean formalization and exact covering bounds
 
-The pinned Lean theorem by [@begcdn](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f) proves the corrected universal at-most-cardinality upper asymptotic for positive target intervals. [SignedAndFinite.lean](SignedAndFinite.lean) extends it to every integer interval. The classical lower bound gives $g(n)=(2+o(1))n$ in the written argument. The strong inequality $g(n)\le2n$ for arbitrary sources and all $n$ remains open.
+The pinned Lean theorem by [@begcdn](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f) proves the corrected universal at-most-cardinality upper asymptotic for positive target intervals. [SignedAndFinite.lean](SignedAndFinite.lean) extends it to every integer interval. The [article's Lean development](../article_2026_12_04/) formalizes the classical lower bound and assembles the limit $g(n)/n\to2$. The strong inequality $g(n)\le2n$ for arbitrary sources and all $n$ remains open.
 
 ## Checked statements
 
@@ -21,7 +21,7 @@ The pinned Lean theorem by [@begcdn](https://github.com/begcdn/erdos-708/tree/bb
 
 ## Remaining formal proof dependencies
 
-- The [classical lower bound](https://www.erdosproblems.com/708) and the earlier computer-assisted upper bound at nine have external or project proofs. They still need Lean proofs in this repository.
+- The earlier computer-assisted upper bound at nine still needs a complete Lean proof in this repository.
 - The [exact finite argument](exact-finite-screen.md) still needs a Lean theorem assembling the five screens, including termination of the factor coalescing procedure and the highest-valuation union bound for the computed hard sets.
 - The [four-distinct-prime theorem](../alternative_routes_2026_12_04/three-prime-factors.md) uses arithmetic Hall estimates uniform in $M$ and the shift. The Hall-to-cover implication is formalized, while the full arithmetic construction verifying its hypotheses remains in the written proof.
 - The [occupancy proof](../alternative_routes_2026_12_04/occupancy-route.md) still uses written interval moment and sieve estimates. The upper occupancy band $1.7<\lambda\le2.171$ uses the separately replayed exact-arithmetic certificate. Applying the finite moment and discrepancy bounds to the actual prime cutoffs and periodic loads, and deriving the final asymptotic rate for the [adaptive transfer](../alternative_routes_2026_12_04/adaptive-transfer.md), remain in the written proof.

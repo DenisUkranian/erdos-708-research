@@ -4,6 +4,7 @@ For the current conclusions and verification scope, start with [proof status](..
 
 ## Main proofs and verification
 
+- [Short analytic article with the assembled Lean asymptotic](article_2026_12_04/).
 - [Proof in plain language and a map of the Lean modules](plain_language_2026_12_04/).
 - [External asymptotic proof and independent Lean replay](external_asymptotic_2026_12_04/).
 - [In-repository Lean modules and exact covering bounds](formalization_2026_12_04/).

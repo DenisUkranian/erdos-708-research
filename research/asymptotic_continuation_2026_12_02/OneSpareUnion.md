@@ -54,9 +54,9 @@ Send \(H\to\infty\) and then \(\eta\downarrow0\). Mertens controls the cutoff er
 
 ## Scalar comparison
 
-If \(\lambda\le 1/2\), two-term Bonferroni on the shifted interval gives \(T\ge \lambda-\lambda^2/2-o(1)\ge (3/4)\lambda-o(1)\), whereas the source union bound gives \(S\le(\log2)\lambda+o(1)\). The floor errors are \(O(\pi(\sqrt H)^2/H)\). If \(\lambda\ge2.3\), the same singleton and pair counts give by Cauchy \(T\ge2.3/3.3-o(1)>\log2+o(1)\ge S\) for sufficiently large \(H\). Use a subset of mass \(2.3+o(1)\) if needed.
+For bounded \(\lambda\), the [analytic scalar comparison](../article_2026_12_04/one-spare.md) shows that the lower function in (4) exceeds the upper function in (3) by at least \(\min(\lambda,1)/200\). The proof reduces the inequality to the endpoints of concave quadratic pieces and compares them by elementary inequalities.
 
-For \(1/2\le\lambda\le2.3\), \(0\le s\le\lambda\), compare the rational versions of (3) and (4) on the mesh of step \(1/100\). Both bounds are increasing in each argument. For (3) use the noted monotonicity of \(g_\delta(v)\) separately in \(v,\delta\). It suffices to compare the upper corner for (3) to the lower corner for (4). There are 25,470 cells with lower \(s\)-endpoint at most the upper \(\lambda\)-endpoint. The least certified difference is \(510561943703/93612899737500>0\). [OneSpareUnion.lean](OneSpareUnion.lean) verifies the grid and the scalar monotonicity for \(g_\delta\), and [one_spare_replay.py](one_spare_replay.py) replays the rational grid separately. This proves (1).
+For \(\lambda\ge7/3\), choose a subset of light reciprocal mass \(7/3+o(1)\), possible since each term is at most \(1/Y\). The first and second moments and Cauchy--Schwarz give a shifted hit density at least \(7/10-o(1)\). The canonical density is at most \(\log 2+o(1)<139/200+o(1)\) by counting possible spares. This gives the same surplus when \(\lambda\ge7/3\), and proves (1) in all cases.
 
 ## Connection to the cubic residual
 

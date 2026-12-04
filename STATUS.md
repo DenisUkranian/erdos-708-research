@@ -8,7 +8,7 @@ Updated 4 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. The unrestri
 ## Unrestricted asymptotic
 
 1. **Upper bound.** The corrected theorem `Erdos708.PrizeStatement.main` by @begcdn gives an eventual uniform cover of size at most $(2+\varepsilon)n$ for every $\varepsilon>0$. The independent build at `bb2a4ae` and the corrected catalogue type both passed Lean. [Theorem and verification](research/external_asymptotic_2026_12_04/#verification-and-attribution).
-2. **Lower bound.** The classical Erdős–Surányi construction gives $g(n)\ge(2-o(1))n$. This argument has no Lean proof in this repository. [Problem record and references](https://www.erdosproblems.com/708).
+2. **Lower bound and limit.** An independent Lean proof of the classical construction gives $g(n)\ge(2-o(1))n$ using only Mathlib. The assembled theorem joins it with the attributed upper proof and states $g(n)/n\to2$. [Short paper and Lean](research/article_2026_12_04/).
 3. **Alternative route.** Chen Zhisui's occupancy comparison handles positive density. The audited sparse chain handles $n/M\to0$. The occupancy and sparse estimates in this route use written proofs, with separately identified exact-arithmetic and Lean checks. [Occupancy comparison](research/alternative_routes_2026_12_04/occupancy-route.md) · [Sparse proof](research/asymptotic_continuation_2026_12_02/VanishingDensityAudit.md).
 
 <a id="positive-density"></a>
@@ -26,6 +26,7 @@ The external proof compares weighted prime-valuation excess across intervals and
 | $\sum_{a\in A}\omega(a)\le 2n$, where $\omega(a)$ counts distinct prime factors | Lean theorem `average_rank_two_signed`. This includes every source with at most two prime factors per row, with arbitrary exponents. [Source](research/formalization_2026_12_04/SignedAndFinite.lean). |
 | $\omega(a)\le4$ for every $a\in A$, for sufficiently large $M$ | Written proof, uniform in the shift. Lean checks the conditional Hall-to-cover step. [Proof](research/alternative_routes_2026_12_04/three-prime-factors.md). |
 | $n/M\ge3/8$, for sufficiently large $M$ | Written proof and exact-arithmetic density certificate. [Certificate](research/density_2026_12_04/). |
+| Cofactors satisfying the cycle-capacity test | A written argument bounds the size by $2n-1$, including arbitrary-rank sources whose cofactor graph is a forest. [Proof](research/article_2026_12_04/cofactor-cycles.md). |
 
 The support-budget proof is short. For each prime $p$, let $s_p$ count the members of $A$ divisible by $p$. Choose the $s_p$ positions of greatest $p$-valuation in $I$ and take their union over primes. For every $j\ge1$, the chosen positions for $p$ contain $\min(s_p,\#\{b\in I:p^j\mid b\})$ multiples of $p^j$. This is at least the number of source multiples of $p^j$, because every interval of length $M$ contains at least $\lfloor M/p^j\rfloor$ of them. Summing in $j$ proves product divisibility, and the union costs at most $\sum_p s_p=\sum_{a\in A}\omega(a)$. Reflection handles a negative interval. If zero is available, the singleton $\{0\}$ suffices for every nonempty source. [Lean layer budget](research/formalization_2026_12_04/IntervalLevelCover.lean).
 
@@ -42,6 +43,6 @@ The support-budget proof is short. For each prime $p$, let $s_p$ count the membe
 
 ## Verification scope
 
-The [proof in plain language](research/plain_language_2026_12_04/) includes an index for all tracked Lean files and the two external developments. The companion note gives the [short large-mean comparison and exact covering reductions](research/plain_language_2026_12_04/exact-outlook.md).
+The [short article](research/article_2026_12_04/) gives the analytic asymptotic and the precise raw-moment comparison. The [proof in plain language](research/plain_language_2026_12_04/) indexes the original local formalization and the two external developments. The companion note gives the [large-mean bounds and exact covering reductions](research/plain_language_2026_12_04/exact-outlook.md).
 
-The [Lean module table](research/formalization_2026_12_04/#checked-statements) and the [remaining formal proof dependencies](research/formalization_2026_12_04/#remaining-formal-proof-dependencies) distinguish the checked statements from the written interval estimates, lower bound, and certificate assembly. The [research index](research/) records earlier arguments and the [previous proof-status page](https://github.com/DenisUkranian/erdos-708-research/blob/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/STATUS.md) preserves the detailed release record.
+The [Lean module table](research/formalization_2026_12_04/#checked-statements) and the [remaining formal proof dependencies](research/formalization_2026_12_04/#remaining-formal-proof-dependencies) distinguish the checked statements from the written interval estimates and certificate assembly. The [research index](research/) records earlier arguments and the [previous proof-status page](https://github.com/DenisUkranian/erdos-708-research/blob/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/STATUS.md) preserves the detailed release record.

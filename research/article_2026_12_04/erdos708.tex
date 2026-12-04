@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=21mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{H}
+\hypersetup{pdftitle={The coefficient two in the Erdos--Suranyi covering problem},pdfauthor={Erdos 708 Research Project}}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries The coefficient two in the Erd\H os--Sur\'anyi covering problem\par}
+\vspace{5pt}
+Erd\H os 708 Research Project \quad\textbullet\quad 4 December 2026
+\end{center}
+\textbf{Abstract.} We give a short analytic account of $g(n)=(2+o(1))n$ and sharpen the large-mean branch using the first two raw moments with the exact Bernoulli diagonal. Its Lean proof uses elementary divisor counts. The unrestricted upper bound uses Begcdn's divisor-polynomial and sparse estimates.
+
+\section{The problem and the lower bound}
+Let $A$ be a set of $n$ distinct integers at least two and put $M=\max A$. For a positive interval $I$ of length $M$, let $\tau(A,I)$ be the least size of a subset whose product is divisible by $\prod_{a\in A}a$. Then $g(n)=\sup_{A,I}\tau(A,I)$. It suffices to consider positive intervals. A negative interval reflects to a positive one and an interval containing zero needs at most one entry.
+
+For the classical lower bound \cite{erdos}, take $k=\lfloor\sqrt n\rfloor+1$ and choose two disjoint $k$-element prime sets in a band of ratio at most $5/4$. Such a band exists for every $k$. Divide each dyadic interval into four equal-width bands. Uniformly bounded band populations would make $\sum_p1/p$ converge. Choose $n$ distinct cross-products of the two sets and center an interval of length $M$ at the product of the squares of all $2k$ primes. Every marked pair product exceeds half the interval length and divides the center. It therefore cannot divide the nonzero distance of an off-center entry from the center. Each off-center entry supplies at most one marked prime unit. The central entry supplies $4k$ and the demand is $2n$. Thus every cover has size at least $2n-4k+1$.
+
+\section{An exact comparison by two moments}
+Write $\Hh_d(x)=(x-d)_+$. Let $P$ be a finite prime set, let $0\le w_p\le1$, and put $X(x)=\sum_{p\in P}w_p v_p(x)$. For $Q\subseteq P$, define
+\begin{equation*}
+ U(x)=\sum_{p\in Q}w_p\mathbf 1_{p\mid x},\qquad
+ \mu=\sum_{p\in Q}\frac{w_p}{p},\qquad
+ t=\frac1M\sum_{p\in Q}w_p,\qquad
+ \sigma=\sum_{p\in Q}w_p^2\left(\frac1p-\frac1{p^2}\right).
+\end{equation*}
+\begin{theorem}
+If $\mu>0$ and $4\mu\ge 4+\sigma+2(\mu+2)t$, then for every positive interval $I$ of length $M$,
+\[
+ \sum_{x=1}^M\Hh_2(X(x))\le\sum_{x\in I}\Hh_1(X(x)).
+\]
+\end{theorem}
+\begin{proof}
+On the uniform measure on $[1,M]$, the floor counts give $\E U\ge\mu-t$ and $\E U^2\le\mu^2+\sigma$. Indeed, the frequency of a joint hit at distinct primes is at most $1/(pq)$, and on the diagonal it is at most $1/p$. For $b>2$,
+\[
+ (2-\min(2,x))\,4(b-2)\le (x-b)^2.
+\]
+For $x\le2$ the difference of the two sides is $(x+b-4)^2$. For $x\ge2$ the left side is zero. Take $b=\mu+2$. Expanding the square gives
+\[
+ \E(U-b)^2\le4+\sigma+2(\mu+2)t\le4\mu.
+\]
+Thus $\E\min(2,X)\ge\E\min(2,U)\ge1$. Every length-$M$ interval has at least $\lfloor M/p^j\rfloor$ multiples of each $p^j$, so its total $X$ is at least the canonical total. Subtracting the caps and using $\min(1,X)\le1$ on $I$ proves the comparison.
+\end{proof}
+
+If $Q$ consists of primes up to $\sqrt M$, then $t\le M^{-1/2}$ and $\sigma\le\mu$. Any fixed $\mu\ge4/3+\delta$, with $\delta>0$, therefore suffices for large $M$. The result also holds for every $M$ when $\mu\ge2$. Indeed, $r=|Q|$ then satisfies $r\ge4$ and $r^2\le M$, so $t\le r/M\le1/4$. If the prices in $Q$ are at most $b\le1$, then $\sigma\le b\mu$ and the sufficient asymptotic threshold is any fixed mean above $4/(4-b)$. The Lean theorem is \texttt{Erdos708.Article.RawMoments.zero\_error}.
+
+\newpage
+\section{How the unrestricted upper bound follows}
+Finite linear programming duality gives the fractional covering cost as the maximum of
+\[
+ \sum_{a\in A}X(a)-\sum_{x\in I}\Hh_1(X(x)).
+\]
+Use the primes at most $M$ and cap prices at one. Decreasing a larger price to one decreases the penalty linearly at every target multiple of that prime, and the available valuation dominates demand. Since $X\le2+\Hh_2(X)$, the upper bound at positive density reduces to a comparison of the two excess sums up to $o(M)$.
+
+The divisor-polynomial lemma of \cite{begcdn} gives this comparison. For distinct-prime loads with weights in $[0,1]$ and thresholds $0\le d\le1$, its polynomial is at least $\Hh_{d+1}$ on feasible incidence sets and at most $\Hh_d$ on all sets. The supported monomials are divisors of size at most $M$, with coefficients bounded by one. The construction expands fair averages of hinge increments. It uses a signed recursion for the probability that a fair sample misses a collection of labels. The two largest labels of a feasible set supply the reserves needed for the lower hinge inequality. The lemma is an analytic identity and inequality, with a finite number of operations for each input.
+
+The number of supported divisors is $o(M)$ for a pool of bounded reciprocal mass. Indeed, take a fixed prime set of reciprocal sum larger than the pool's bound by an arbitrarily large constant. A supported divisor avoids its primes omitted from the pool, so a fixed-modulus count bounds its density by an arbitrarily small constant. Floor counts transfer the polynomial with error $o(M)$, also when coefficients depend on a fixed periodic background. Truncating fixed small-prime powers supplies this background, and the discarded source valuations have arbitrarily small total cost. In the remaining branch the mean through $\sqrt M$ is less than two. For a fixed cutoff $b>0$, prices above $b$ give a pool of bounded reciprocal mass. Weak repeats and weak primes above $\sqrt M$ cost $O(bM)$ on the source. The remaining weak first-hit load can be replaced by its mean with error $O(M\sqrt b)$ by the pair-count second moment. Taking $M$ large and then $b$ small gives the $o(M)$ comparison.
+
+A fractional optimum rounds up with at most one extra site per constrained prime. To see this, vary the fractional coordinates along a kernel direction of the prime valuation constraints until a coordinate reaches a boundary, choosing the sign that does not increase the cost. Then round up the remaining coordinates. The needed bound $\pi(x)=o(x)$ follows from the central binomial coefficient. The primes in $(u,2u]$ have product dividing $\binom{2u}{u}\le4^u$. Summing their logarithms over dyadic shells gives $\sum_{p\le x}\log p=O(x)$, and the primes above $\sqrt x$ contribute at least $\tfrac12\log x$ each. The rounding cost is therefore $o(n)$ at positive density.
+
+For vanishing density, the two sparse comparison theorems of \cite{begcdn} bound the fractional cost by $2n+o(n)$ on the source supported on primes at most $4n$. They give the error relative to $n$, which is needed when $M/n$ grows. There are at most $\pi(4n)=o(n)$ constraints. Restore each omitted row by reserving a fresh multiple of its cofactor after deferring one prime $q>4n$, then completing the deferred prime valuations. The cofactor has at least $q$ multiples, so the greedy reservations fit. At any deferred prime the unfilled valuation layers can be covered by adding at most one highest-valuation site per deferred row. This restores the rows at cost at most twice their number. Passing to subsequences with convergent $n/M$ joins the dense and sparse estimates and proves $g(n)\le(2+o(1))n$.
+
+\section*{Scope and verification}
+The raw-moment comparison, binomial prime estimates, and the classical lower bound have accompanying Lean proofs. The known unrestricted upper asymptotic is attributed to Begcdn, whose formal proof supplies the divisor polynomial and the sparse estimates. The assembled Lean theorem states $g(n)/n\to2$. The proof uses neither the numerical occupancy certificate nor the finite searches for particular values of $g(n)$. The unrestricted exact inequality $g(n)\le2n$ remains open.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H os, \emph{Some of my forgotten problems in number theory}, Hardy--Ramanujan Journal 15 (1992), p.~35. \url{https://hrj.episciences.org/125/pdf}.
+\bibitem{begcdn} Begcdn, \emph{Erd\H os problem 708}, written and Lean proofs, revision \texttt{bb2a4ae}. \url{https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f}.
+\end{thebibliography}
+\end{document}
