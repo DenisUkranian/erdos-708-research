@@ -2,7 +2,7 @@
 
 **Status on 4 December 2026.** The external Lean proof by **@begcdn**, with OpenAI Codex assistance, establishes $g(n)=(2+o(1))n$ when combined with the classical lower bound. It supplies the uniform hinge comparison missing from the earlier approach in this repository. The exact all-$n$ bound $g(n)\le 2n$ remains open. The catalogue submission against its corrected statement is pending.
 
-[Full asymptotic and verification](research/external_asymptotic_2026_12_04/) · [Alternative proofs and quantitative bounds](research/alternative_routes_2026_12_04/) · [Proof status](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Eleven-percent theorem for the low-mass family](research/mixed_incidences_2026_12_04/eleven-percent.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
+[Full asymptotic and verification](research/external_asymptotic_2026_12_04/) · [Lean formalization and exact covers](research/formalization_2026_12_04/) · [Alternative proofs and quantitative bounds](research/alternative_routes_2026_12_04/) · [Proof status](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Eleven-percent theorem for the low-mass family](research/mixed_incidences_2026_12_04/eleven-percent.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
 
 ## Problem
 
@@ -30,6 +30,7 @@ These are project results under the stated hypotheses. The links identify which 
 
 ## 4 December results
 
+- The [Lean formalization](research/formalization_2026_12_04/) checks the signed reduction, the exact cases $g(1)=1$ and $g(2)=2$, exact $2n$ covers for sources of at most two distinct prime factors per element, and several analytic and combinatorial components of the alternative proofs. A [new finite screen](research/formalization_2026_12_04/exact-finite-screen.md) gives upper bounds for sizes ten through fourteen from the previously computed upper bound at nine.
 - The [density certificate](research/density_2026_12_04/) proves an eventual integral cover of size at most $2n$ for $n/M\ge3/8$ with arbitrary prices and shifts. Its full replay requires both mean branches.
 - The [mixed incidence theorem](research/mixed_incidences_2026_12_04/) measures the contribution of two heavy primes and one light prime, or one heavy prime and at least three light primes. The same-prime overlap test gives a separate necessary condition at a dual optimum.
 - The [three-price criterion](research/mixed_incidences_2026_12_04/rank-three-cap.md) proves the coefficient two if $Q_A/2+T_A/3\le\rho+o(1)$ or $Q_A\le3\rho/2+o(1)$. Counting divisors at each [price level](research/mixed_incidences_2026_12_04/price-levels.md) extends the family $\mu\le4\rho$ to $\rho\le\sqrt3/16$. [Combining two savings in the triple count](research/mixed_incidences_2026_12_04/eleven-percent.md) extends this sufficient range to $\rho\le11/100$. These restrictions concern price vectors. The density theorem covers all price vectors in its range.
@@ -49,6 +50,7 @@ These are project results under the stated hypotheses. The links identify which 
 | 7 | [Computer-assisted claim $g(7)=9$](research/g7_exact/) with exact certificates and upstream finite-case bounds. The complete verifier has no new replay in this release. |
 | 8 | [Computer-assisted $g(8)=11$](research/g8_exact/). The lower bound is unconditional. The replayed upper certificate uses $g(7)\le9$, $g(6)\le8$, and $g(5)\le6$. |
 | 9 | [$12\le g(9)\le13$](research/g9_12_or_13/). The lower witness is unconditional; the replayed upper bound uses $g(8)\le11$ and its dependencies. The [December computation](research/asymptotic_2026_12_02/foundations/g9/README.md) excludes one branch of a possible upper-12 proof. The exact value remains open here. |
+| 10–14 | [Upper bounds $16,19,22,25,28$](research/formalization_2026_12_04/exact-finite-screen.md) in increasing order of size, from $g(9)\le13$. Lean verifies the finite screens. |
 
 ## Core weighted approach
 

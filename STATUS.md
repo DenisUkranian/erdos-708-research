@@ -6,6 +6,8 @@ Earlier project results are recorded below. [December results, dependencies, and
 
 The [alternative routes](research/alternative_routes_2026_12_04/) include a direct integral proof of exact $2n$ for sources with at most four distinct prime factors per element and a complete proof chain using Chen Zhisui's written occupancy estimate in the dense range. The quantitative argument in that directory also improves the uniform comparison error to $O(M\exp(-c\sqrt{\log\log M}))$ for an absolute $c>0$.
 
+The [Lean formalization](research/formalization_2026_12_04/) checks the signed reduction, $g(1)=1$, $g(2)=2$, $2n$ covers for $M\le2n$ or at most two distinct prime factors per source element, and finite components of the alternative proofs.
+
 ## Established in the written arguments
 
 | Claim | Scope and evidence |
@@ -81,6 +83,7 @@ Together with the external positive-density comparison, the vanishing-density th
 - **$g(6)=8$, $g(7)=9$.** The archived results retain their cited lower-$n$ dependencies. The December release does not rerun the complete [$g(7)$ computation](research/g7_exact/).
 - **$g(8)=11$.** The lower witness is unconditional. The [upper certificate](research/g8_exact/) was replayed on 24 November with 57,487 universal certificates and 28 exact CRT residual checks. It uses $g(5)\le6,\ g(6)\le8,\ g(7)\le9$.
 - **$12\le g(9)\le13$.** The lower witness is unconditional. The [upper-13 certificate](research/g9_12_or_13/) depends on $g(8)\le11$ and its upstream bounds. Its original replay checked 658,192 demands, 89,666 maximal vectors, and 5,170 residual cases. The [December branch exclusion](research/asymptotic_2026_12_02/foundations/g9/README.md) checks 26,044,729 pairs of groups in the specified two-large-prime branch. Other branches remain. No exact value of $g(9)$ or $g(10)$ is established by this release.
+- **Sizes ten through fourteen.** The [finite argument](research/formalization_2026_12_04/exact-finite-screen.md) gives upper bounds $16,19,22,25,28$ in order from $g(9)\le13$. Lean verifies the five finite screens and prime augmentation rules. The written lifting argument joins them.
 
 ## Verification scope
 

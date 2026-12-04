@@ -12,3 +12,5 @@ The [full asymptotic verification](../external_asymptotic_2026_12_04/) credits @
 | [Synthetic interval obstruction](synthetic-interval-obstruction.md) | Exact floor counts at every compatible product and at most one multiple above the length still permit a synthetic covering optimum of $2n-o(M)$ at small fixed positive densities. |
 
 The exact covering proof and the occupancy argument use no half-sampling certificate. In the quantitative transfer that certificate is the only input from the external dense proof. The exact all-$n$ upper bound for unrestricted sources remains open.
+
+The [Lean formalization and replay](../formalization_2026_12_04/) give the precise scope of the checked Hall and interval arguments, occupancy estimates, adaptive budgets, and moment obstruction.
