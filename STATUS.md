@@ -42,4 +42,6 @@ The support-budget proof is short. For each prime $p$, let $s_p$ count the membe
 
 ## Verification scope
 
+The [proof in plain language](research/plain_language_2026_12_04/) includes an index for all tracked Lean files and the two external developments. The companion note gives the [short large-mean comparison and exact covering reductions](research/plain_language_2026_12_04/exact-outlook.md).
+
 The [Lean module table](research/formalization_2026_12_04/#checked-statements) and the [remaining formal proof dependencies](research/formalization_2026_12_04/#remaining-formal-proof-dependencies) distinguish the checked statements from the written interval estimates, lower bound, and certificate assembly. The [research index](research/) records earlier arguments and the [previous proof-status page](https://github.com/DenisUkranian/erdos-708-research/blob/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/STATUS.md) preserves the detailed release record.

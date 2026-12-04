@@ -4,7 +4,7 @@
 
 **Exact problem.** The inequality $g(n)\le 2n$ for every $n$ remains open. The exact results below apply under explicit hypotheses.
 
-[Project site](https://denisukranian.github.io/erdos-708-research/) · [Proof status](STATUS.md) · [Lean and replay](research/formalization_2026_12_04/) · [Research index](research/) · [Problem record](https://www.erdosproblems.com/708)
+[Project site](https://denisukranian.github.io/erdos-708-research/) · [Proof in plain language](research/plain_language_2026_12_04/) · [Proof status](STATUS.md) · [Lean and replay](research/formalization_2026_12_04/) · [Research index](research/) · [Problem record](https://www.erdosproblems.com/708)
 
 ## Problem
 

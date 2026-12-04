@@ -116,6 +116,45 @@ theorem large_prime_row {B M D a p : ℕ} (hD : 0 < D) (ha : 0 < a) (aM : a ≤ 
   obtain ⟨T,utt,tt,sz',pdt⟩ := increment_prime (Nat.mul_pos hD hd) hp sub paid cap
   exact ⟨T,sto.trans utt,tt,by omega,by simpa only [mul_assoc,hdp] using pdt⟩
 
+/-- If the source row has no unused multiple, only its common factor with
+the covered product demand still needs paying. -/
+theorem common_part_finish {D a k : ℕ} (hD : 0 < D) (ha : 0 < a) (hk : 1 ≤ k)
+    {I S : Finset ℕ} (hS : S ⊆ I) (multiple : ∃ b ∈ I, a ∣ b)
+    (covered : D ∣ ∏ x ∈ S, x) (capacity : D * a ∣ ∏ x ∈ I, x)
+    (repair : S.card < (I.filter (fun x => D.gcd a ∣ x)).card ∨
+      (D.gcd a).primeFactorsList.length ≤ k) :
+    ∃ T : Finset ℕ, S ⊆ T ∧ T ⊆ I ∧ T.card ≤ S.card + k ∧
+      D * a ∣ ∏ x ∈ T, x := by
+  classical
+  by_cases fresh : ∃ b ∈ I, b ∉ S ∧ a ∣ b
+  · obtain ⟨b, hI, hnot, hab⟩ := fresh
+    refine ⟨insert b S, subset_insert .., insert_subset hI hS, ?_, ?_⟩
+    · rw [card_insert_of_notMem hnot]
+      omega
+    rw [prod_insert hnot, mul_comm b]
+    exact mul_dvd_mul covered hab
+  obtain ⟨b, hI, hab⟩ := multiple
+  have hmem : b ∈ S := by
+    by_contra hnot
+    exact fresh ⟨b, hI, hnot, hab⟩
+  have rowPaid : a ∣ ∏ x ∈ S, x := hab.trans (dvd_prod_of_mem id hmem)
+  have paidLCM := Nat.lcm_dvd covered rowPaid
+  have merge : D.lcm a * D.gcd a = D * a := by
+    rw [mul_comm (D.lcm a), Nat.gcd_mul_lcm]
+  rcases repair with supply | short
+  · obtain ⟨T, hST, hTI, hcard, hprod⟩ := append_divisor hS supply paidLCM
+    exact ⟨T, hST, hTI, by omega, merge ▸ hprod⟩
+  have lcmPos : 0 < D.lcm a := by
+    by_contra! h
+    have hz : D.lcm a = 0 := by omega
+    simp only [hz, zero_mul] at merge
+    exact (Nat.ne_of_gt (Nat.mul_pos hD ha)) merge.symm
+  have gcdPos := Nat.gcd_pos_of_pos_left a hD
+  obtain ⟨T, hST, hTI, hcard, hprod⟩ := prime_unit_finish lcmPos gcdPos.ne' hS paidLCM
+    (merge.symm ▸ capacity)
+  exact ⟨T, hST, hTI, by omega, merge ▸ hprod⟩
+
+#print axioms common_part_finish
 #print axioms large_prime_row
 
 #print axioms increment_prime
