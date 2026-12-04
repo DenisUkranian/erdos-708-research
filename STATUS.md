@@ -1,13 +1,13 @@
 # Proof status and the remaining asymptotic step
 
-Updated 2 December 2026. This is the claim ledger summary for this repository. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md). [Continuation and the finite certificate route](research/asymptotic_continuation_2026_12_02/).
+Updated 4 December 2026. This is the claim ledger summary for this repository. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md). [Continuation and the finite certificate route](research/asymptotic_continuation_2026_12_02/).
 
 ## Established in the written arguments
 
 | Claim | Scope and evidence |
 | --- | --- |
 | $g(n)\le(3+o(1))n$ | [Uniform proof](research/uniform_three_2026_11_26/README.md) for the stronger level-cover cost $H$, for all shifts and densities. |
-| Eventual $\tau(A,I)\le2n$ for $n/M\ge0.3920$ | [Written proof with an outward-rounded numerical certificate](research/density_and_gluing_2026_11_26/DENSITY_THRESHOLD.md). Supersedes the earlier $0.3960$ threshold for this product-cover statement. |
+| Eventual $\tau(A,I)\le2n$ for $n/M\ge3/8$ | [Density theorem and exact-arithmetic replay](research/density_2026_12_04/). Earlier certificates reached $0.3960$ and $0.3920$. |
 | $\tau(A,I)\le2n+O(n^{1-c})$ for $M\ge n^{10000/8201}$, sufficiently large $n$ | [Written level-cover proof](research/sparse_threshold_2026_11_26/TRIPLE_TRANSFER.md), with absolute $c>0$. |
 | Strict savings near and beyond the quadratic scale | [Written proof](research/asymptotic_2026_12_02/foundations/quadratic/proof.md). For $M\ge(n-0.0001n^{1/4})^2$ it gives $\tau\le2n-0.001n^{1/4}$, and for $M\ge4n^2$ it gives $\tau\le2n-0.010n^{1/3}$, for sufficiently large $n$. |
 | $\tau(A,I)\le(3-\rho^2/400)n+o_\rho(n)$ at fixed $n/M\ge\rho>0$ | [Written proof with finite arithmetic checks](research/asymptotic_2026_12_02/dual/BelowThree_RU.md). Combined with the [audited vanishing-density chain](research/asymptotic_continuation_2026_12_02/VanishingDensityAudit.md), it gives an absolute improvement below three. |
@@ -30,12 +30,14 @@ $$
 \sup_{0\le w_p\le1}\Phi_A(w)\le 2n+o(M)
 \quad(n\ge\rho M)
 $$
-uniformly in $A$ and the shift of $I$. The remaining positive-density range has limiting density in $(0,0.3920]$, with the endpoint included to allow approach from below. A sufficient route is the uniform two-threshold comparison
+uniformly in $A$ and the shift of $I$. A fixed-gap obstruction has limiting density strictly below $3/8$. For a sequence approaching $3/8$ from below, enlarge each source to at least $3M/8$ by adding $o(M)$ elements and apply the density theorem. The [certificate margin](research/density_2026_12_04/strict-margin.md) also gives a small explicit extension by padding. A sufficient route is the uniform two-threshold comparison
 $$
 \sum_{v\in J}(X_w(v)-2)_+
 \le\sum_{v\in I}(X_w(v)-1)_+ +o(M).
 $$
 Indeed, $\sum_{a\in A}X_w(a)\le 2n+\sum_{v\in J}(X_w(v)-2)_+$. The left and right terms have different thresholds. A pointwise or averaged estimate for the canonical interval alone does not supply this shift-uniform comparison.
+
+The [4 December mixed-price estimates](research/mixed_incidences_2026_12_04/) require a positive source contribution from specific mixed triples or quadruples and an overlap on the same light primes at any optimum. The [three-price sharpening](research/mixed_incidences_2026_12_04/rank-three-cap.md) adds a joint pair/triple test and restricts the positive mixed excess to source rows with small-prime load below one half. The [price-level theorem](research/mixed_incidences_2026_12_04/price-levels.md) gives coefficient two throughout $\mu\le4\rho$ for $0<\rho\le\sqrt3/16$. A [positive-density example](research/mixed_incidences_2026_12_04/optimal-overlap-example.md) has two positive overlap terms at an exact optimum of value $n$. The universal fixed-positive-density estimate is still open.
 
 A putative fixed-gap sequence with $n/M\ge\rho$ and $\tau(A,I)\ge(2+\delta)n$ is constrained as follows.
 
