@@ -16,6 +16,8 @@ Updated 4 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. The unrestri
 
 The external proof compares weighted prime-valuation excess across intervals and rounds a fractional cover. The [proof outline](research/external_asymptotic_2026_12_04/) explains the positive- and vanishing-density cases. The rounding estimate supplies an asymptotic error, so the unrestricted exact bound still requires a separate integral argument.
 
+The [local sparse integral bridge](research/article_2026_12_04/independent-sparse-bridge.md) checks rounding and restoration under a fractional hypothesis on the small-prime core. The [alternative upper-route audit](research/article_2026_12_04/upper-route-audit.md) records the remaining Lean inputs for an unrestricted proof along the written occupancy route.
+
 <a id="established-in-the-written-arguments"></a>
 
 ## Exact covering results
@@ -27,6 +29,7 @@ The external proof compares weighted prime-valuation excess across intervals and
 | $\omega(a)\le4$ for every $a\in A$, for sufficiently large $M$ | Written proof, uniform in the shift. Lean checks the conditional Hall-to-cover step. [Proof](research/alternative_routes_2026_12_04/three-prime-factors.md). |
 | $n/M\ge3/8$, for sufficiently large $M$ | Written proof and exact-arithmetic density certificate. [Certificate](research/density_2026_12_04/). |
 | Cofactors satisfying the cycle-capacity test | A written argument bounds the size by $2n-1$, including arbitrary-rank sources whose cofactor graph is a forest. [Proof](research/article_2026_12_04/cofactor-cycles.md). |
+| A core of average distinct-prime count at most two, with sufficiently large prime factors in the remaining rows | Lean checks the exact $2n$ bound by covering the core and then restoring the remaining rows. [Proof](research/formalization_2026_12_04/IndependentRestoration.lean). |
 
 The support-budget proof is short. For each prime $p$, let $s_p$ count the members of $A$ divisible by $p$. Choose the $s_p$ positions of greatest $p$-valuation in $I$ and take their union over primes. For every $j\ge1$, the chosen positions for $p$ contain $\min(s_p,\#\{b\in I:p^j\mid b\})$ multiples of $p^j$. This is at least the number of source multiples of $p^j$, because every interval of length $M$ contains at least $\lfloor M/p^j\rfloor$ of them. Summing in $j$ proves product divisibility, and the union costs at most $\sum_p s_p=\sum_{a\in A}\omega(a)$. Reflection handles a negative interval. If zero is available, the singleton $\{0\}$ suffices for every nonempty source. [Lean layer budget](research/formalization_2026_12_04/IntervalLevelCover.lean).
 

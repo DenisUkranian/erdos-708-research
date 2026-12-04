@@ -1,9 +1,9 @@
-import PrizeStatement
+import CoverBudget
 import IntervalLevelCover
 import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Data.Int.NatAbs
 
-open Finset Filter
+open Finset
 
 namespace Erdos708.SignedAndFinite
 
@@ -78,7 +78,7 @@ theorem lift_positive_cover (A : Finset ℕ) {k : ℕ} (kn : 1 ≤ k)
       omega
 
 theorem positive_to_signed {n k : ℕ} (kn : 1 ≤ k)
-    (h : PrizeStatement.SizeSuffices n k) : SignedSuffices n k := by
+    (h : CoverBudget.PositiveSuffices n k) : SignedSuffices n k := by
   intro A hA hlo
   exact lift_positive_cover A kn (h A hA hlo)
 
@@ -109,23 +109,6 @@ theorem rank_two_signed (A : Finset ℕ) (hlo : ∀ a ∈ A, 2 ≤ a)
       (∏ a ∈ A, (a : ℤ)) ∣ ∏ b ∈ B, b := by
   have hBudget := sum_le_sum (fun a ha => rankTwo a ha)
   exact average_rank_two_signed A hlo (by simpa [Nat.mul_comm] using hBudget) s
-
-/-- Signed form of the checked asymptotic proof by @begcdn. -/
-theorem asymptotic_signed : ∀ ε > (0:ℝ), ∀ᶠ n : ℕ in atTop,
-    ∃ k : ℕ, (k:ℝ) ≤ (2+ε)*n ∧ SignedSuffices n k := by
-  intro ε he
-  filter_upwards [PrizeStatement.main (ε/2) (by positivity), eventually_ge_atTop 1]
-    with n hn hn'
-  obtain ⟨k,hk,cover⟩ := hn
-  refine ⟨max k 1, ?_, positive_to_signed (by omega) ?_⟩
-  · have hn1 : 1 ≤ (n:ℝ) := by exact_mod_cast hn'
-    have mul := mul_le_mul_of_nonneg_right (show 2+ε/2 ≤ 2+ε by linarith)
-      (show (0:ℝ) ≤ n by positivity)
-    push_cast
-    exact max_le (hk.trans mul) (by nlinarith)
-  · intro A hc hl m hm
-    obtain ⟨B,hB,hsize,hd⟩ := cover A hc hl m hm
-    exact ⟨B,hB,hsize.trans (le_max_left _ _),hd⟩
 
 /-- The finite strong bound when the interval itself has at most twice as many positions. -/
 theorem dense_exact (A : Finset ℕ) (s : ℤ) (hA : ∀ x ∈ A, 2 ≤ x)
@@ -297,7 +280,6 @@ theorem two_lower : ¬ SignedSuffices 2 1 := by
       C.card ≤ 1 → ¬ ((6:ℤ) ∣ ∏ b ∈ C,b) := by decide +kernel
   exact bad B fit hc (by simpa using hd)
 
-#print axioms asymptotic_signed
 #print axioms average_rank_two_signed
 #print axioms rank_two_signed
 #print axioms dense_exact

@@ -1,4 +1,3 @@
-import PrimeAugmentation
 import Mathlib.Data.Nat.Factorization.Basic
 
 open Finset

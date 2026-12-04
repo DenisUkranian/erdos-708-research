@@ -21,7 +21,7 @@ Rounding an optimal fractional cover adds at most one position per active prime.
 | Source | Guide |
 | --- | --- |
 | @begcdn's pinned upper asymptotic proof and replay files (74) | [Upstream proof map](begcdn.md) |
-| The current project Lean modules (12) | [Current proof map](../formalization_2026_12_04/HUMAN_PROOF.md) |
+| The current project Lean modules (15) | [Current proof map](../formalization_2026_12_04/HUMAN_PROOF.md) |
 | The earlier Lean files retained by this repository (102) | [Historical module map](archive.md) |
 | Chen Zhisui's alternative route (11) | [Occupancy proof map and remaining hypotheses](chen.md) |
 

@@ -1,5 +1,7 @@
 # Justin Sun Prize and Erdős 708
 
+[Proof references and submission scope](../article_2026_12_04/jsp-000577.md).
+
 Checked on 4 December 2026. The official catalogue entry is **JSP-000577**. It records the problem as open, with no Lean proof formally recognized there. `Eligible to claim: No` means that no submitted proof has passed verification. The procedure still allows a proof-reference submission. The $100 in the entry is the historical Erdős bounty. [Official catalogue](https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0501-0600.md#jsp-000577--how-few-integers-from-the-specified-interval-can-have-a-product-divisible-by-the-product-of-a-given-integer-set) · [Participation rules](https://www.hejustinsun.com/prize/participation).
 
 Erdős explicitly offered his historical bounty for the asymptotic question and identified $g(n)\le2n$ as a stronger possibility. The current Justin Sun catalogue gives a prose title without saying whether this entry includes the stronger requirement. The official operator must confirm the scope. Its rules require complete proofs of the accepted statement and require all parts of a record when it is treated as a combined problem. [Erdős's 1992 account, page 35](https://hrj.episciences.org/125/pdf) · [Official participation and claiming process](https://www.hejustinsun.com/prize/participation).

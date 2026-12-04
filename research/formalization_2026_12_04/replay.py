@@ -52,7 +52,8 @@ def main():
             print(f"=== {name} ===", flush=True)
             print(output, end="", flush=True)
             audits = re.findall(r"depends on axioms: \[([^\]]*)\]", output)
-            forbidden = any(set(audit.split(", ")) - STANDARD_AXIOMS for audit in audits)
+            forbidden = any({axiom.strip() for axiom in audit.split(",")} - STANDARD_AXIOMS
+                            for audit in audits)
             has_audit = audits or "does not depend on any axioms" in output
             if result.returncode or "declaration uses `sorry`" in output or forbidden or not has_audit:
                 raise SystemExit(f"Lean or the axiom audit failed for {name}.")
