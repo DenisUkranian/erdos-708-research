@@ -6,7 +6,7 @@ The pinned Lean theorem by [@begcdn](https://github.com/begcdn/erdos-708/tree/bb
 
 | Module | What Lean checks |
 | --- | --- |
-| [SignedAndFinite](SignedAndFinite.lean) | Transfer by reflection and zero, the external upper asymptotic for signed targets, exact $g(1)=1$ and $g(2)=2$, $\tau(A,I)\le2n$ whenever $M\le2n$, and the signed form of the two-prime-factor theorem. |
+| [SignedAndFinite](SignedAndFinite.lean) | Transfer by reflection and zero, the external upper asymptotic for signed targets, exact $g(1)=1$ and $g(2)=2$, and signed $2n$ covers when $M\le2n$ or the average number of distinct prime factors is at most two. |
 | [IntervalCounts](IntervalCounts.lean) | Exact floor counts, the uniform error of at most one, and the two-base inclusion-exclusion formula for coprime bases. For bases at least two, the formula bounds the surviving count below by $M/(4d)-4$. |
 | [PairCoverPipeline](PairCoverPipeline.lean) and [IntervalLevelCover](IntervalLevelCover.lean) | Finite Hall matching, forest accounting at shared sites, restoration by highest valuations, conversion of prime-power level covers to product divisibility, and an unconditional $2n$ cover if every source element has at most two distinct prime factors. |
 | [HallOccupancy](HallOccupancy.lean) | Reducing Hall's condition to grouped demands, and bounding the size of a candidate union by finite first and second moments. |
@@ -35,4 +35,4 @@ git -C /tmp/erdos708-upstream checkout bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f
 python3 research/formalization_2026_12_04/replay.py /tmp/erdos708-upstream
 ```
 
-The replay compiles every module in dependency order and checks the reported axioms. The accepted axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+The replay compiles every module in dependency order and checks the reported axioms. The accepted axioms are `propext`, `Classical.choice`, and `Quot.sound`. The 4 December replay covered 11 modules and 82 axiom reports.

@@ -82,8 +82,9 @@ theorem positive_to_signed {n k : ℕ} (kn : 1 ≤ k)
   intro A hA hlo
   exact lift_positive_cover A kn (h A hA hlo)
 
-theorem rank_two_signed (A : Finset ℕ) (hlo : ∀ a ∈ A, 2 ≤ a)
-    (rankTwo : ∀ a ∈ A, a.primeFactors.card ≤ 2) (s : ℤ) :
+/-- The coefficient two only requires an average support size at most two. -/
+theorem average_rank_two_signed (A : Finset ℕ) (hlo : ∀ a ∈ A, 2 ≤ a)
+    (rankBudget : (∑ a ∈ A, a.primeFactors.card) ≤ 2 * A.card) (s : ℤ) :
     ∃ B : Finset ℤ, B ⊆ Ico s (s + (A.sup id : ℕ)) ∧ B.card ≤ 2 * A.card ∧
       (∏ a ∈ A, (a : ℤ)) ∣ ∏ b ∈ B, b := by
   by_cases nonempty : A.Nonempty
@@ -93,14 +94,21 @@ theorem rank_two_signed (A : Finset ℕ) (hlo : ∀ a ∈ A, 2 ≤ a)
     have hAM : A ⊆ Ioc 0 (A.sup id) := by
       intro a ha
       exact mem_Ioc.mpr ⟨by have := hlo a ha; omega, le_sup (f := id) ha⟩
-    obtain ⟨B,hB,hk,hd⟩ := IntervalLevelCover.coverRankTwo A (m-1) (A.sup id) hAM rankTwo
-    refine ⟨B, ?_, hk, hd⟩
+    obtain ⟨B, hB, hk, _, hd⟩ := IntervalLevelCover.coverByDistinctPrimeFactors A (m-1) (A.sup id) hAM
+    refine ⟨B, ?_, hk.trans rankBudget, hd⟩
     intro b hb
     have hh := mem_Ioc.mp (hB hb)
     exact mem_Ico.mpr ⟨by omega, by omega⟩
   · rw [not_nonempty_iff_eq_empty] at nonempty
     subst A
     exact ⟨∅, empty_subset _, by simp, by simp⟩
+
+theorem rank_two_signed (A : Finset ℕ) (hlo : ∀ a ∈ A, 2 ≤ a)
+    (rankTwo : ∀ a ∈ A, a.primeFactors.card ≤ 2) (s : ℤ) :
+    ∃ B : Finset ℤ, B ⊆ Ico s (s + (A.sup id : ℕ)) ∧ B.card ≤ 2 * A.card ∧
+      (∏ a ∈ A, (a : ℤ)) ∣ ∏ b ∈ B, b := by
+  have hBudget := sum_le_sum (fun a ha => rankTwo a ha)
+  exact average_rank_two_signed A hlo (by simpa [Nat.mul_comm] using hBudget) s
 
 /-- Signed form of the checked asymptotic proof by @begcdn. -/
 theorem asymptotic_signed : ∀ ε > (0:ℝ), ∀ᶠ n : ℕ in atTop,
@@ -290,6 +298,7 @@ theorem two_lower : ¬ SignedSuffices 2 1 := by
   exact bad B fit hc (by simpa using hd)
 
 #print axioms asymptotic_signed
+#print axioms average_rank_two_signed
 #print axioms rank_two_signed
 #print axioms dense_exact
 #print axioms one_exact
