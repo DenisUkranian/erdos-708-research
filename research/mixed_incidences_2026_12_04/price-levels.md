@@ -11,7 +11,7 @@ Use $y=\exp\sqrt{\log M}$, $z=M^{1-(\log M)^{-1/4}}$, $P=\{p:y<p\le z\}$ and $\m
 $$
  \Phi_A(w)/M\le \rho + \mu f(\rho)+o(1).
 $$
-The full formula for $f$ appears below. In particular, for every fixed $0<\rho\le\sqrt3/16=0.1082531754\ldots$ and $\mu\le4\rho+o(1)$ we have $\Phi_A(w)\le2n+o(M)$. At $\rho=0.001$, the choice $\mu=4\rho$ gives $\Phi_A(w)/n\le1.089454+o(1)$. For $\rho\ge1/6$ the condition $\mu\le\sqrt{3\rho/2}+o(1)$ suffices. These statements bound the indicated price vectors.
+The full formula for $f$ appears below. In particular, for every fixed $0<\rho\le\sqrt3/16=0.1082531754\ldots$ and $\mu\le4\rho+o(1)$ we have $\Phi_A(w)\le2n+o(M)$. At $\rho=0.001$, the choice $\mu=4\rho$ gives $\Phi_A(w)/n\le1.089454+o(1)$. For $\rho\ge1/6$ the condition $\mu\le\sqrt{3\rho/2}+o(1)$ suffices. The prime-size argument at the end extends the $\mu\le4\rho+o(1)$ conclusion through $\rho=68/625=0.1088$. These statements bound the indicated price vectors.
 
 ## Price levels and divisor counts
 
@@ -63,3 +63,27 @@ For $\rho\ge1/6$ one has $f(\rho)=\sqrt{2\rho/3}$. To see the upper bound, drop 
 Set $r=\sqrt3/16$. We show $F_r(m)\le m/4$ for all $m$. For $m\le1/2$ use $m^2/2$. For $1/2\le m\le2/3$ use $r/2+m^2/4$ and $m(1-m)\ge2/9\ge2r$. For $2/3\le m\le\sqrt3/2$ use $r+m^3/6$. The function $m/4-m^3/6$ is concave and its values at both endpoints are at least $r$ (with equality at $\sqrt3/2$). Above $\sqrt3/2$, use $2r\le m/4$. Monotonicity of $F_\rho(m)$ in $\rho$ proves the asserted range. For $r<\rho<1/6$ we have $f(\rho)\ge2\rho/(6\rho)^{1/3}>1/4$, and for $\rho\ge1/6$ the square-root formula exceeds $1/4$. This identifies the exact cutoff for the sufficient condition $4f(\rho)\le1$ supplied by this estimate.
 
 [TieredLayer.lean](TieredLayer.lean) checks the two finite count inequalities, the four linear combinations of their bounds and the scalar endpoint argument for rational inputs satisfying $256\rho^2\le3$. It also checks the two endpoint polynomial inequalities for the [capped rank-three estimate](rank-three-cap.md). Continuity gives the real scalar assertions. The integral identities, the sieve input, the maximization and the asymptotic deductions are justified in writing.
+
+## Prime sizes extend the range to 68/625
+
+**Arithmetic corollary.** Uniformly for $\rho\le68/625=0.1088$ and $\mu\le4\rho+o(1)$, one has $\Phi_A(w)\le2n+o(M)$. This improves the preceding moment-only argument by using restrictions on which products divide the same canonical integer.
+
+Write $r=68/625$. Only the levels with $21/25\le m\le8r=544/625$ need a stronger estimate. Uniformly on those levels we claim
+$$
+ y'\le m^3/6-57/50000+o(1).
+$$
+Let $h$ be the reciprocal mass in $P_t$ above $M^{1/3}$. Three distinct such primes cannot divide a canonical row. If $h\ge19/100$, discarding these incompatible triples subtracts at least $h^3/6-o(1)\ge(19/100)^3/6-o(1)>57/50000-o(1)$ from the unrestricted reciprocal triple sum. Repeated indices in the cube cost $o(1)$ uniformly because every prime in $P$ exceeds $y$ and $m$ is bounded on this interval.
+
+Otherwise the full reciprocal mass of the primes in $(M^{1/4},M^{1/3}]$ is $\log(4/3)+o(1)$ by Mertens' theorem. Consequently, the reciprocal mass of $P_t$ below or at $M^{1/4}$ is greater than $9/25$ for large $M$, using $21/25-19/100-\log(4/3)>9/25$. The numerical logarithm comparison follows already from $\exp(29/100)>1+29/100+(29/100)^2/2+(29/100)^3/6>4/3$. Choose a subfamily of these smaller primes with reciprocal mass $s=9/25+o(1)$ by taking a prefix up to the first crossing; the overshoot is at most $1/y$. Let $k$ count its distinct divisors on a row with full level count $N$. Pointwise,
+$$
+ \binom N3-1_{N\ge3}\ge3\left(\binom k4-5\binom k5\right).
+$$
+For $k=4$ the left-hand side is at least three. For $k=5$ the right-hand side vanishes, and for larger $k$ it is nonpositive. The cases $k<4$ follow from $\binom N3\ge1_{N\ge3}$. All quadruple products of the smaller primes are at most $M$, so the canonical mean of $\binom k4$ is $s^4/24+o(1)$. Their total error from integer parts, normalized by $M$, is $O(\pi(M^{1/4})^4/M)=o(1)$ and repeated-index terms in the reciprocal power are $o(1)$. The mean of $\binom k5$ is at most $s^5/120$ by counting multiples. Thus
+$$
+ \frac1M\sum_J1_{N\ge3}
+ \le m^3/6-\frac{s^4(1-s)}8+o(1)
+ \le m^3/6-57/50000+o(1).
+$$
+Since $A\subseteq J$, this proves the claim for $y'$. Each error is uniform over the subfamilies, hence also over $t$.
+
+To finish, the original estimates give $x+y'\le m/4$ for $m\le1/2$ and $1/2\le m\le2/3$, using $2r\le2/9$ in the second range. For $2/3\le m\le21/25$, the concave function $v(m)=m/4-m^3/6$ is at least $r$ at both endpoints. For $21/25\le m\le8r$, the refined cubic test suffices since $v(m)+57/50000\ge r$ at both endpoints and hence throughout. In particular, $(8r)^3/6-r=0.001101949610\ldots<57/50000$. For $m\ge8r$ use $x+y'\le2r\le m/4$. Integration gives $M^{-1}\sum_A S(a)\le\mu/4+o(1)$ and the stated conclusion. The two rational savings and the resulting scalar implication are checked in [TieredLayer.lean](TieredLayer.lean). The number $68/625$ is a sufficient arithmetic endpoint.

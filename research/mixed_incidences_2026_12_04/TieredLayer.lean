@@ -97,6 +97,44 @@ theorem family_bound (x y r m : Rat)
   unfold g at p
   grind
 
+/-- Arithmetic improvement once the third-moment reserve from the prime
+size split has been supplied in the short critical mass interval. -/
+theorem arithmetic_family_bound (x y r m : Rat)
+    (hr : r ≤ 68/625) (hm : 0 ≤ m)
+    (hy : 0 ≤ y) (hx : x ≤ r) (hyx : y ≤ x)
+    (pair : x+2*y ≤ m*m/2) (triple : y ≤ m*m*m/6)
+    (reserve : 21/25 ≤ m → m ≤ 544/625 → y ≤ m*m*m/6-57/50000) :
+    x+y ≤ m/4 := by
+  obtain ⟨h₁,h₂,h₃,h₄⟩ := level_bounds x y r m hy hx hyx pair triple
+  by_cases h : m ≤ 1/2
+  · have p := Rat.mul_nonneg hm (show 0 ≤ 1/2-m by grind)
+    grind
+  by_cases k : m ≤ 2/3
+  · have p := Rat.mul_nonneg (show 0 ≤ m-1/3 by grind) (show 0 ≤ 2/3-m by grind)
+    grind
+  by_cases l : m ≤ 5/7
+  · -- Keep the actual bound on this intermediate interval.
+    have p₁ := Rat.mul_nonneg (show 0 ≤ 5/7-m by grind) (show 0 ≤ 5/7+m by grind)
+    have p₂ := Rat.mul_nonneg hm (show 0 ≤ (5/7)*(5/7)-m*m by grind)
+    grind
+  by_cases n : m ≤ 21/25
+  · have p := g_decreases m (21/25) (by grind) n
+    unfold g at p
+    grind
+  by_cases q : m ≤ 544/625
+  · have p := g_decreases m (544/625) (by grind) q
+    have hres := reserve (by grind) q
+    unfold g at p
+    grind
+  · grind
+
+theorem arithmetic_constants :
+    (57/50000 : Rat) < (19/100)^3/6 ∧
+    (57/50000 : Rat) < (9/25)^4*(1-9/25)/8 ∧
+    (544/625 : Rat)^3/6-68/625 < 57/50000 := by cbv
+
+#print axioms arithmetic_family_bound
+#print axioms arithmetic_constants
 #print axioms count_tests
 #print axioms level_bounds
 #print axioms two_price_endpoint

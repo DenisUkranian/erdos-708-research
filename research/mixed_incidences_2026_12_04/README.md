@@ -9,7 +9,7 @@ $$
 
 Use the cutoffs $y=\exp\sqrt{\log M}$ and $z=M^{1-(\log M)^{-1/4}}$. Put $P=\{p:y<p\le z\}$ and $\mu=\sum_{p\in P}w_p/p$. Errors are for $M\to\infty$ and are uniform in the prices, source and shift. A subscript $C$ on an error allows dependence on a fixed upper bound $C$ for $\mu$.
 
-The [price-level theorem](price-levels.md) gives a stronger mass test using the second and third greatest prices. For $\mu\le4\rho$ it proves coefficient two through $\rho=\sqrt3/16$. A [fixed-density optimal example](optimal-overlap-example.md) shows why the unsigned overlap costs alone cannot characterize a near-extremal solution.
+The [price-level theorem](price-levels.md) gives a stronger mass test using the second and third greatest prices. For $\mu\le4\rho$ it proves coefficient two through $\rho=\sqrt3/16$ using the moment envelope and through $\rho=68/625=0.1088$ after accounting for prime sizes. A [fixed-density optimal example](optimal-overlap-example.md) shows why the unsigned overlap costs alone cannot characterize a near-extremal solution.
 
 ## 1. Mixed products on the source
 
