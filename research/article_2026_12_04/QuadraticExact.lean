@@ -16,6 +16,15 @@ theorem three_bank_bound {u v w x y z n union : ℝ}
   have byHalf : u+v/2-6 ≤ union := by linarith
   linarith only [hv,hw,byDistance,byHalf]
 
+/-- Use the two consecutive distance bounds and the half bound on the
+outer pair. The consecutive differences telescope. -/
+theorem three_bank_five_halves {u v w x y z n union : ℝ}
+    (hv : n ≤ v) (hw : n ≤ w) (xDistance : x ≤ u-v+1)
+    (zDistance : z ≤ v-w+1) (yHalf : y ≤ w/2+1)
+    (bonferroni : u+v+w-3-x-y-z ≤ union) :
+    (5/2)*n-6 ≤ union := by
+  linarith only [hv,hw,xDistance,zDistance,yHalf,bonferroni]
+
 /-- The pair estimate pays for the cofactor requests for both labels. -/
 theorem two_bank_bound {u v x n s t union : ℝ}
     (ordered : v ≤ u) (cofactorBudget : s+t ≤ n)
@@ -45,8 +54,9 @@ private theorem bank_inter (s M x y : ℕ) :
   simp only [bank,mem_inter,mem_filter,Nat.lcm_dvd_iff]
   tauto
 
-private theorem bank_inter_bounds {s M x y : ℕ}
-    (hx : 0 < x) (hxy : x < y) (close : y < 2*x) :
+/-- Two distinct divisors with neither dividing the other. -/
+theorem incomparable_bank_inter_bounds {s M x y : ℕ}
+    (hx : 0 < x) (hxy : x < y) (incomp : ¬ x ∣ y) :
     ((bank s M x ∩ bank s M y).card:ℝ) ≤ (M:ℝ)/x-(M:ℝ)/y+1 ∧
     ((bank s M x ∩ bank s M y).card:ℝ) ≤ ((M:ℝ)/y)/2+1 := by
   have hy := hx.trans hxy
@@ -70,8 +80,7 @@ private theorem bank_inter_bounds {s M x y : ℕ}
   have lowerLcm : 2*y ≤ x.lcm y := by
     by_contra! hlt
     have he := Nat.eq_of_dvd_of_lt_two_mul hl.ne' (Nat.dvd_lcm_right x y) hlt
-    have he' := Nat.eq_of_dvd_of_lt_two_mul hy.ne' (he ▸ Nat.dvd_lcm_left x y) close
-    omega
+    exact incomp (he ▸ Nat.dvd_lcm_left x y)
   have lowerReal : 2*(y:ℝ) ≤ (x.lcm y:ℝ) := by exact_mod_cast lowerLcm
   have half : (M:ℝ)/(x.lcm y) ≤ ((M:ℝ)/y)/2 := by
     calc
@@ -85,6 +94,16 @@ private theorem bank_inter_bounds {s M x y : ℕ}
         mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right gcd (by positivity)) (by positivity)
       _ = _ := by field_simp
   exact ⟨unit.trans (add_le_add dist (le_refl (1:ℝ))),unit.trans (add_le_add half (le_refl (1:ℝ)))⟩
+
+private theorem not_dvd_of_long {x y : ℕ} (xlt : x < y) (close : y < 2*x) :
+    ¬ x ∣ y := fun dvd => (Nat.ne_of_gt xlt) (Nat.eq_of_dvd_of_lt_two_mul (by omega) dvd close)
+
+/-- The two bounds for long divisors in a common interval of ratio less than two. -/
+private theorem bank_inter_bounds {s M x y : ℕ} (hx : 0 < x) (hxy : x < y)
+    (close : y < 2*x) :
+    ((bank s M x ∩ bank s M y).card:ℝ) ≤ (M:ℝ)/x-(M:ℝ)/y+1 ∧
+      ((bank s M x ∩ bank s M y).card:ℝ) ≤ ((M:ℝ)/y)/2+1 :=
+  incomparable_bank_inter_bounds hx hxy (not_dvd_of_long hxy close)
 
 /-- Two long divisors have enough distinct multiples to pay both cofactor
 demands with room for the small exceptional ordinary demand. -/
@@ -106,11 +125,12 @@ theorem interval_two_bank_bound {s M x y : ℕ} {n t₁ t₂ : ℝ}
       linarith only [equality,loX,loY])
     (by linarith only [equality,left,right])
 
-/-- Three long divisors have at least 9n/4-6 distinct multiples in their union. -/
-theorem interval_three_bank_bound {s M x y z : ℕ} {n : ℝ}
-    (hx : 0 < x) (hxy : x < y) (hyz : y < z) (close : z < 2*x)
+/-- Three pairwise incomparable divisors have at least 5n/2-6 multiples in their union. -/
+theorem interval_three_incomparable_bound {s M x y z : ℕ} {n : ℝ}
+    (hx : 0 < x) (hxy : x < y) (hyz : y < z)
+    (dxy : ¬ x ∣ y) (dxz : ¬ x ∣ z) (dyz : ¬ y ∣ z)
     (hn : n ≤ (M:ℝ)/z) :
-    (9/4)*n-6 ≤ ((bank s M x ∪ bank s M y ∪ bank s M z).card:ℝ) := by
+    (5/2)*n-6 ≤ ((bank s M x ∪ bank s M y ∪ bank s M z).card:ℝ) := by
   let X := bank s M x
   let Y := bank s M y
   let Z := bank s M z
@@ -138,10 +158,22 @@ theorem interval_three_bank_bound {s M x y z : ℕ} {n : ℝ}
     linarith only [h1,h2,h3,sum_eq,sub]
   have ny : n ≤ (M:ℝ)/y := hn.trans (div_le_div_of_nonneg_left
     (Nat.cast_nonneg M) (by exact_mod_cast hx.trans hxy) (by exact_mod_cast hyz.le))
-  have xy := bank_inter_bounds (s:=s) (M:=M) hx hxy (hyz.trans close)
-  have xz := bank_inter_bounds (s:=s) (M:=M) hx (hxy.trans hyz) close
-  have yz := bank_inter_bounds (s:=s) (M:=M) (hx.trans hxy) hyz (by omega)
-  exact three_bank_bound ny hn xy.1 xz.1 yz.1 xy.2 xz.2 yz.2 bound
+  have xy := incomparable_bank_inter_bounds (s:=s) (M:=M) hx hxy dxy
+  have xz := incomparable_bank_inter_bounds (s:=s) (M:=M) hx (hxy.trans hyz) dxz
+  have yz := incomparable_bank_inter_bounds (s:=s) (M:=M) (hx.trans hxy) hyz dyz
+  exact three_bank_five_halves ny hn xy.1 yz.1 xz.2 bound
+
+/-- Three long divisors have at least 9n/4-6 distinct multiples in their union. -/
+theorem interval_three_bank_bound {s M x y z : ℕ} {n : ℝ}
+    (hx : 0 < x) (hxy : x < y) (hyz : y < z) (close : z < 2*x)
+    (hn : n ≤ (M:ℝ)/z) :
+    (9/4)*n-6 ≤ ((bank s M x ∪ bank s M y ∪ bank s M z).card:ℝ) := by
+  have bound := interval_three_incomparable_bound (s:=s) hx hxy hyz (not_dvd_of_long hxy (hyz.trans close))
+    (not_dvd_of_long (hxy.trans hyz) close) (not_dvd_of_long hyz (by omega)) hn
+  by_cases nonnegative : 0 ≤ n
+  · exact (by linarith only [nonnegative] : (9/4)*n-6 ≤ (5/2)*n-6).trans bound
+  · exact (by linarith only [lt_of_not_ge nonnegative] : (9/4)*n-6 ≤ 0).trans
+      (Nat.cast_nonneg _)
 
 /-- A tight cofactor uses every first factor between the cutoff and its cap. -/
 theorem tight_first_factors {labels : Finset ℕ} {n cap : ℕ}
@@ -345,8 +377,11 @@ theorem reserve_ordinary_row (R : Finset ℕ) (left right : ℕ → ℕ)
     omega
 
 #print axioms three_bank_bound
+#print axioms three_bank_five_halves
 #print axioms two_bank_bound
+#print axioms incomparable_bank_inter_bounds
 #print axioms interval_two_bank_bound
+#print axioms interval_three_incomparable_bound
 #print axioms interval_three_bank_bound
 #print axioms tight_first_factors
 #print axioms consecutive_multiples_avoid
