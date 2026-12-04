@@ -2,7 +2,7 @@
 
 **Status on 4 December 2026.** The external Lean proof by **@begcdn**, with OpenAI Codex assistance, establishes $g(n)=(2+o(1))n$ when combined with the classical lower bound. It supplies the uniform hinge comparison missing from the earlier approach in this repository. The exact all-$n$ bound $g(n)\le 2n$ remains open. The catalogue submission against its corrected statement is pending.
 
-[Full asymptotic and verification](research/external_asymptotic_2026_12_04/) · [Proof status](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Eleven-percent theorem for the low-mass family](research/mixed_incidences_2026_12_04/eleven-percent.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
+[Full asymptotic and verification](research/external_asymptotic_2026_12_04/) · [Alternative proofs and quantitative bounds](research/alternative_routes_2026_12_04/) · [Proof status](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Eleven-percent theorem for the low-mass family](research/mixed_incidences_2026_12_04/eleven-percent.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
 
 ## Problem
 

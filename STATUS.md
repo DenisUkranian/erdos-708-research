@@ -4,6 +4,8 @@ Updated 4 December 2026. The asymptotic $g(n)=(2+o(1))n$ follows from the extern
 
 Earlier project results are recorded below. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md). [Continuation and the finite certificate route](research/asymptotic_continuation_2026_12_02/).
 
+The [alternative routes](research/alternative_routes_2026_12_04/) include a direct integral proof of exact $2n$ for sources with at most four distinct prime factors per element and a complete proof chain using Chen Zhisui's written occupancy estimate in the dense range. The quantitative argument in that directory also improves the uniform comparison error to $O(M\exp(-c\sqrt{\log\log M}))$ for an absolute $c>0$.
+
 ## Established in the written arguments
 
 | Claim | Scope and evidence |
