@@ -87,3 +87,5 @@ $$
 Since $A\subseteq J$, this proves the claim for $y'$. Each error is uniform over the subfamilies, hence also over $t$.
 
 To finish, the original estimates give $x+y'\le m/4$ for $m\le1/2$ and $1/2\le m\le2/3$, using $2r\le2/9$ in the second range. For $2/3\le m\le21/25$, the concave function $v(m)=m/4-m^3/6$ is at least $r$ at both endpoints. For $21/25\le m\le8r$, the refined cubic test suffices since $v(m)+57/50000\ge r$ at both endpoints and hence throughout. In particular, $(8r)^3/6-r=0.001101949610\ldots<57/50000$. For $m\ge8r$ use $x+y'\le2r\le m/4$. Integration gives $M^{-1}\sum_A S(a)\le\mu/4+o(1)$ and the stated conclusion. The two rational savings and the resulting scalar implication are checked in [TieredLayer.lean](TieredLayer.lean). The number $68/625$ is a sufficient arithmetic endpoint.
+
+The [two-savings argument](eleven-percent.md) extends the same family to $\rho\le11/100$.

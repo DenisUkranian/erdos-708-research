@@ -2,7 +2,7 @@
 
 **Status on 4 December 2026.** The universal bound $g(n)\le (2+o(1))n$ is open in this project. The universal exact bound $g(n)\le 2n$ is also open. The archive contains written proofs for restricted regimes, exact computational certificates, Lean checks of specified steps, and counterexamples to several intermediate approaches.
 
-[What is proved and what remains](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Price-level theorem](research/mixed_incidences_2026_12_04/price-levels.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
+[What is proved and what remains](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Eleven-percent theorem for the low-mass family](research/mixed_incidences_2026_12_04/eleven-percent.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
 
 ## Problem
 
@@ -30,7 +30,7 @@ These are project results under the stated hypotheses. The links identify which 
 
 - The [density certificate](research/density_2026_12_04/) proves an eventual integral cover of size at most $2n$ for $n/M\ge3/8$ with arbitrary prices and shifts. Its full replay requires both mean branches.
 - The [mixed incidence theorem](research/mixed_incidences_2026_12_04/) measures the contribution of two heavy primes and one light prime, or one heavy prime and at least three light primes. The same-prime overlap test gives a separate necessary condition at a dual optimum.
-- The [three-price criterion](research/mixed_incidences_2026_12_04/rank-three-cap.md) proves the coefficient two if $Q_A/2+T_A/3\le\rho+o(1)$ or $Q_A\le3\rho/2+o(1)$. Counting divisors at each [price level](research/mixed_incidences_2026_12_04/price-levels.md) extends the family $\mu\le4\rho$ to $\rho\le\sqrt3/16$. Accounting for prime sizes extends this sufficient range to $\rho\le68/625=0.1088$. These restrictions concern price vectors. The density theorem covers all price vectors in its range.
+- The [three-price criterion](research/mixed_incidences_2026_12_04/rank-three-cap.md) proves the coefficient two if $Q_A/2+T_A/3\le\rho+o(1)$ or $Q_A\le3\rho/2+o(1)$. Counting divisors at each [price level](research/mixed_incidences_2026_12_04/price-levels.md) extends the family $\mu\le4\rho$ to $\rho\le\sqrt3/16$. [Combining two savings in the triple count](research/mixed_incidences_2026_12_04/eleven-percent.md) extends this sufficient range to $\rho\le11/100$. These restrictions concern price vectors. The density theorem covers all price vectors in its range.
 
 ## Earlier December results
 
