@@ -25,6 +25,7 @@ The [local sparse integral bridge](research/article_2026_12_04/independent-spars
 | When $\tau(A,I)\le 2n$ | Evidence |
 | --- | --- |
 | $M\le 2n$ | Lean theorem `dense_exact`. [Source](research/formalization_2026_12_04/SignedAndFinite.lean). |
+| $M\ge n(n-1)$, for sufficiently large $n$ | Written proof of $2n-1$ with Lean-verified multiple-union estimates, row reservations and tight-factor calculations. [Proof](research/article_2026_12_04/quadratic-exact.md) · [Lean](research/article_2026_12_04/QuadraticExact.lean). |
 | $M\ge 2n^3$ | Lean theorem `cover_wide_interval`. [Proof](research/article_2026_12_04/wide-interval-upper.md) · [Lean](research/article_2026_12_04/WideIntervalUpper.lean). |
 | $\sum_{a\in A}\omega(a)\le 2n$, where $\omega(a)$ counts distinct prime factors | Lean theorem `average_rank_two_signed`. This includes every source with at most two prime factors per row, with arbitrary exponents. [Source](research/formalization_2026_12_04/SignedAndFinite.lean). |
 | $\omega(a)\le4$ for every $a\in A$, for sufficiently large $M$ | Written proof, uniform in the shift. Lean checks the conditional Hall-to-cover step. [Proof](research/alternative_routes_2026_12_04/three-prime-factors.md). |

@@ -13,6 +13,7 @@ The article presents the asymptotic proof as analytic inequalities. Its new dens
 | [BinomialSparse.lean](BinomialSparse.lean) | Elementary dyadic prime estimates and sublinear prime counts through $4n$. It imports only Mathlib. |
 | [BoxRounding.lean](BoxRounding.lean) and [IndependentUpperBridge.lean](IndependentUpperBridge.lean) | Round the small-prime fractional cover by maximizing a quadratic function on its moment fiber, then restore the peeled rows. This proves the sparse integer estimate from the stated small-prime fractional hypothesis using Mathlib and local modules. |
 | [OneSpareScalar.lean](OneSpareScalar.lean) | Complete reserve inequality for one-spare scalar comparison, including every real $0\le s\le\lambda$. It imports only Mathlib. |
+| [QuadraticExact.lean](QuadraticExact.lean) | Multiple-union and reservation lemmas for a cover of size at most $2n-1$ at $M\ge n(n-1)$ for sufficiently large $n$. The [full argument](quadratic-exact.md) is written. |
 | [WideIntervalUpper.lean](WideIntervalUpper.lean) | For $M\ge2n^3$, exact $2n$ covers in every positive interval. [Short proof](wide-interval-upper.md). |
 | [UpperReduction.lean](UpperReduction.lean) | The full limit from two middle-length comparisons. Both hypotheses are restricted to $2n<M<2n^3$. |
 | [FullLimit.lean](FullLimit.lean) | The project's definition of the uniform budget and the limit theorem from a supplied upper asymptotic. This module and its lower proof can build with Mathlib and local definitions alone. |
@@ -35,6 +36,7 @@ export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
 lean -R "$base" -o "$out/CoverBudget.olean" "$base/CoverBudget.lean"
 lean -R "$base" -o "$out/PairCoverPipeline.olean" "$base/PairCoverPipeline.lean"
 lean -R "$base" -o "$out/IntervalLevelCover.olean" "$base/IntervalLevelCover.lean"
+lean -R "$base" -o "$out/IntervalCounts.olean" "$base/IntervalCounts.lean"
 lean -R "$base" -o "$out/ExactFiniteLifting.olean" "$base/ExactFiniteLifting.lean"
 lean -R "$base" -o "$out/IndependentRestoration.olean" "$base/IndependentRestoration.lean"
 lean -R "$article" -o "$out/RawMoments.olean" "$article/RawMoments.lean"
@@ -45,6 +47,7 @@ lean -R "$article" -o "$out/IndependentUpperBridge.olean" "$article/IndependentU
 lean -R "$article" -o "$out/OneSpareScalar.olean" "$article/OneSpareScalar.lean"
 lean -R "$article" -o "$out/FullLimit.olean" "$article/FullLimit.lean"
 lean -R "$article" -o "$out/WideIntervalUpper.olean" "$article/WideIntervalUpper.lean"
+lean -R "$article" -o "$out/QuadraticExact.olean" "$article/QuadraticExact.lean"
 lean -R "$article" -o "$out/UpperReduction.olean" "$article/UpperReduction.lean"
 lean -R "$article" -o "$out/FullAsymptotic.olean" "$article/FullAsymptotic.lean"
 ```
