@@ -1,50 +1,50 @@
-# Смешанные цены 1/3 и от 299/300 до единицы
+# Mixed prices of one third and from 299/300 to one
 
-**Теорема.** Пусть \(y=y(M)\to\infty\), \(P\subseteq[y,M]\) — множество простых и для каждого \(p\in P\) цена \(w_p\) равна \(1/3\) или принадлежит \([299/300,1]\). Положим \(X(v)=\sum_{p\in P}w_pv_p(v)\). Тогда для любого интервала \(I\) из \(M\) последовательных положительных целых равномерно
+**Theorem.** Let \(y=y(M)\to\infty\), let \(P\subseteq[y,M]\) be a set of primes and suppose that for each \(p\in P\) the price \(w_p\) equals \(1/3\) or belongs to \([299/300,1]\). Put \(X(v)=\sum_{p\in P}w_pv_p(v)\). Then uniformly for every interval \(I\) of \(M\) consecutive positive integers,
 \[
  \sum_{v=1}^M(X(v)-2)_+\le\sum_{v\in I}(X(v)-1)_++o(M).
  \tag{1}
 \]
-В частности, этот диапазон смешанных двойственных цен не может обосновать нарушение коэффициента два при \(|A|\asymp M\). Тяжёлые цены могут независимо принимать любые значения из указанного отрезка.
+In particular these mixed dual prices cannot witness failure of coefficient two when \(|A|\asymp M\). Heavy prices may be chosen independently throughout the stated interval.
 
-На источнике замена показателей внешних простых на индикаторы стоит \(o(M)\), поскольку потеря не больше \(M\sum_{p\ge y}1/[p(p-1)]\). На цели восстановление валюаций увеличивает шарнир. Поэтому далее считаем различные метки. Обозначим \(m=\sum_{p\in P}w_p/p\). При \(m\ge1263/1000\) применяется [оценка канонической шапки по большой массе](MassThreshold_RU.md), которая даёт \(\mathbb E_{[1,M]}\min(X,2)\ge1+1/4000-o(1)\) уже для индикаторов. Линейные суммы различимых меток на двух окнах отличаются на \(o(M)\), а целевая шапка при единице не больше единицы, откуда (1). Далее \(m<1263/1000\); положим \(L=3789/1000\), тогда \(\sum_{p\in P}1/p<L\).
+Replacing exterior valuations by first-occurrence indicators on the source costs \(o(M)\) since the loss is at most \(M\sum_{p\ge y}1/[p(p-1)]\). Restoring valuations only increases the target hinge. We therefore count distinct labels. Write \(m=\sum_{p\in P}w_p/p\). For \(m\ge1263/1000\) the [large-mass canonical-cap estimate](MassThreshold_RU.md) gives \(\mathbb E_{[1,M]}\min(X,2)\ge1+1/4000-o(1)\) already on the indicators. Their linear sums on the two windows differ by \(o(M)\), and the target cap at one is at most one, proving (1). Assume \(m<1263/1000\) and put \(L=3789/1000\), so \(\sum_{p\in P}1/p<L\).
 
-## Трёхкратная шкала и базовый перенос
+## Triple scale and baseline transfer
 
-Назовём дорогими метки с ценами \(w_q\ge299/300\), для каждой такой метки положим \(e_q=3w_q-1\in[199/100,2]\). Трёхкратная цена различимой строки равна \(N+\sum_{q\mid v,\ q\text{ дорог}}e_q\), где \(N\) — число присутствующих меток. Базовые шарниры \((N-6)_+\) на источнике и \((N-3)_+\) на цели сравниваются методом [запасных простых](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md).
+Call labels with prices \(w_q\ge299/300\) expensive, and for each set \(e_q=3w_q-1\in[199/100,2]\). Three times the distinct-label load of a row equals \(N+\sum_{q\mid v,\ q\text{ expensive}}e_q\), where \(N\) counts present labels. The baseline hinges \((N-6)_+\) on the source and \((N-3)_+\) on the target compare by the [spare-prime method](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md).
 
-Для явной формы, действующей при произвольном \(y\to\infty\), упорядочим метки численно. При фиксирующем \(q\), который присутствует на строке, базовая исходная строка требует шесть более ранних простых, целевая — три. Выделяем на источнике три наименьшие ранние метки \(p_1<p_2<p_3\), ставим \(r=p_3\), \(d=qp_1p_2p_3\). Из частного по \(d\) выделяем полную \(r\)-гладкую часть \(v\), оставляя составное число из простых \(>r\). Для фиксированного \(d,v\) сравниваем число таких составных до \(H'=M/(dv)\) с числом всех \(r\)-грубых целых в целевом окне частных длины \(H'\). Ошибка \(o(H'/\log r)\) равномерна по \(H'\ge r^2\) и \(r\to\infty\), как в [сравнении смешанных цен 1/2 и 1](RootedMixedFull_RU.md): для ограниченного \(\log H'/\log r\) нижнее линейное решето и функция Бухштаба, для неограниченного — фундаментальная лемма. Целевые классы для фиксированного \(q\) не пересекаются, поскольку на целевой строке восстанавливаются первые три ранние метки и гладкая часть. Полная сумма \(1/v\) по гладким частям \(\ll\log r\) по Мертенсу, сумма \(1/d\) по четвёркам \(\le L^4/24\), так что совокупная ошибка \(o(M)\).
+For an explicit form valid for arbitrary \(y\to\infty\) order the labels by prime size. For a present anchor \(q\) the baseline source requires six earlier primes and the target three. On the source fix the three smallest earlier labels \(p_1<p_2<p_3\) and put \(r=p_3\) and \(d=qp_1p_2p_3\). From the quotient by \(d\) extract its full \(r\)-smooth part \(v\), leaving a composite number with prime factors \(>r\). With \(d,v\) fixed compare the count of such composites up to \(H'=M/(dv)\) with the number of all \(r\)-rough integers in the target quotient window of length \(H'\). The error \(o(H'/\log r)\) is uniform in \(H'\ge r^2\) and \(r\to\infty\) as in the [comparison for prices one half and one](RootedMixedFull_RU.md). For bounded \(\log H'/\log r\) use the lower linear sieve and Buchstab's function; for unbounded parameters use the fundamental lemma. Target classes for fixed \(q\) are disjoint, since the first three earlier labels and the smooth part can be recovered from a target row. The full sum of \(1/v\) over smooth parts is \(\ll\log r\) by Mertens' theorem, and the sum of \(1/d\) over quadruples is \(\le L^4/24\). Hence the total error is \(o(M)\).
 
-## Распределение добавочной части
+## Allocation of the additional contribution
 
-Обозначим число дорогих меток строки через \(K\), их дополнительный вес через \(E=\sum e_q\). Свежая целевая добавка \((N+E-3)_+-(N-3)_+\) не меньше суммы по дорогим \(q\) функций
+Let \(K\) count expensive labels in a row and let \(E=\sum e_q\) be their additional weight. The new target contribution \((N+E-3)_+-(N-3)_+\) dominates the sum over expensive \(q\) of the functions
 \[
  g_{e_q}(N-1),\qquad g_e(0)=0,\qquad g_e(1)=e-1,\qquad g_e(j)=e\  (j\ge2).
  \tag{2}
 \]
-При \(N\ge3\) целевая добавка равна \(E\). При \(N=2\) и \(K\ge1\) она равна \((E-1)_+\ge E-K\); при \(N\le1\) требуемая сумма нулевая.
+For \(N\ge3\) the target contribution equals \(E\). For \(N=2\) and \(K\ge1\) it equals \((E-1)_+\ge E-K\). For \(N\le1\) the required sum is zero.
 
-Для исходной добавки \((N+E-6)_+-(N-6)_+\) получаем верхнее распределение по дорогим \(q\):
+For the source increment \((N+E-6)_+-(N-6)_+\) we obtain the following upper allocation over expensive \(q\):
 \[
  f_{e_q}(N,K)=\left(e_q-\frac{(6-N)_+}{K}\right)_+.
  \tag{3}
 \]
-Действительно, при \(K=0\) добавка нулевая. Если \(K\ge1\), то добавка равна \((E-(6-N)_+)_+\), а положительная часть суммы не превосходит суммы положительных частей.
+Indeed the increment vanishes for \(K=0\). For \(K\ge1\) it equals \((E-(6-N)_+)_+\) and the positive part of a sum is bounded by the sum of its positive parts.
 
-Фиксируем дорогую метку \(q\) и делим её кратные на \(q\), получая окна длины \(H=M/q\). Пусть \(Z\) — число прочих простых меток до \(\sqrt H\), \(s\) — их обратная масса, и \(J\) — число дорогих среди них. На канонике пусть \(Y\in\{0,1\}\) — число прочих меток выше \(\sqrt H\), а \(V\le Y\) — число дорогих среди них. Тогда в (3) \(N=Z+Y+1\), \(K=1+J+V\). Пишем \(C=Y+2(J+V)\). Если исходная добавка от \(q\) ненулевая, то требуется по меньшей мере две прочих метки, откуда \(H\ge y^2\). В противном случае сравнение данной метки следует из неотрицательности цели. На обоих окнах
+Fix an expensive label \(q\) and divide its multiples by \(q\), obtaining windows of length \(H=M/q\). Let \(Z\) count the other labels up to \(\sqrt H\), \(s\) be their reciprocal mass, and \(J\) the number of expensive ones present among them. On the canonical interval let \(Y\in\{0,1\}\) count the other present labels above \(\sqrt H\) and \(V\le Y\) the expensive ones among them. In (3) we then have \(N=Z+Y+1\) and \(K=1+J+V\). Write \(C=Y+2(J+V)\). A nonzero source increment for \(q\) requires at least two other labels, hence \(H\ge y^2\). Otherwise nonnegativity on the target already gives the comparison. On both windows,
 \[
  \mathbb E Z=s+o(1),\qquad \mathbb E\binom Z2=s^2/2+o(1)
  \tag{4}
 \]
-равномерно: все малые парные продукты не превышают \(H\), ошибка \(O(\pi(\sqrt H)^2/H)\) исчезает, а диагональная масса \(\sum_{p\ge y}p^{-2}=o(1)\). На исходном окне \(\mathbb E\binom Z3\le s^3/6\) по кратным. Также \(\mathbb E Y\le\log2+o(1)<694/1000\) для больших \(H\), по Мертенсу, поскольку \(Y\) может использовать только \(\sqrt H<p\le H\). Величина \(\mathbb E[Z+Y+(199/100)(J+V)]\) не превосходит \(3m\) по почленным счётчикам исходных кратных. Из (4) получаем связанную оценку
+uniformly: all small pair products are at most \(H\), the error \(O(\pi(\sqrt H)^2/H)\) vanishes and the diagonal mass is \(\sum_{p\ge y}p^{-2}=o(1)\). Counting canonical multiples yields \(\mathbb E\binom Z3\le s^3/6\). Also \(\mathbb E Y\le\log2+o(1)<694/1000\) for large \(H\) by Mertens' theorem, since \(Y\) can use only \(\sqrt H<p\le H\). The termwise counts of canonical multiples give \(\mathbb E[Z+Y+(199/100)(J+V)]\) at most \(3m\). Thus (4) gives the coupled estimate
 \[
  \mathbb E C\le \frac{200}{199}(L-s)-\frac1{199}\mathbb E Y+o(1).
  \tag{5}
 \]
 
-## Небольшая масса малых меток
+## Small reciprocal mass of small labels
 
-Положим \(z=Z\), \(n=z+Y+1\), \(k=1+J+V\), \(e=e_q\). Имеем поточечные сравнения
+Put \(z=Z\), \(n=z+Y+1\), \(k=1+J+V\) and \(e=e_q\). We have the pointwise comparisons
 \[
 \begin{split}
  f_e(n,k)&\le (e-1)z-(e-3/2)\binom z2+\tfrac3{10}\binom z3,\\
@@ -52,28 +52,28 @@
 \end{split}
  \tag{6}
 \]
-При \(z\le5\) для первого и \(z\le7\) для второго это точная проверка по \(Y\in\{0,1\}\), \(0\le J\le z\) и \(0\le V\le Y\) на двух концах \(e\in[199/100,2]\). Она достаточна: в первом случае левая часть выпукла по \(e\), правая аффинна, во втором обе стороны аффинны. При \(z\ge5\) первая правая часть минимальна по \(e\) при \(e=2\) (коэффициент при \(e\) равен \(z-\binom z2\le0\)); там она не меньше 2 и растёт по Паскалю. Во второй правая часть убывает за \(z\ge7\) по разности \(e-1-(3e-4)z/6<0\), левая постоянна.
+For \(z\le5\) in the first inequality and \(z\le7\) in the second, check the finite ranges \(Y\in\{0,1\}\), \(0\le J\le z\) and \(0\le V\le Y\) at the two endpoints of \(e\in[199/100,2]\). This suffices because in the first inequality the left side is convex in \(e\) and the right side affine, and both sides of the second are affine. For \(z\ge5\) the first right side is minimized in \(e\) at \(e=2\) (the coefficient of \(e\) is \(z-\binom z2\le0\)); there it is at least two and increases by Pascal's identity. In the second inequality the right side decreases beyond \(z\ge7\) by the difference \(e-1-(3e-4)z/6<0\), while the left side is constant.
 
-На цели число всех прочих меток не меньше \(Z\), а функция \(g_e\) не убывает. Поэтому (4) и (6) дают целевое преимущество не меньше
+The number of other target labels is at least \(Z\), and \(g_e\) is nondecreasing. Thus (4) and (6) give a target advantage of at least
 \[
  \frac{s^2}{60}(15e-25-3s)-o(1)\ge-o(1)\qquad(0\le s\le161/100).
  \tag{7}
 \]
-Последний знак следует из \(15(199/100)-25-3(161/100)=1/50\).
+The final sign follows from \(15(199/100)-25-3(161/100)=1/50\).
 
-## Оставшиеся массы
+## Remaining masses
 
-Для \(e\le2\) и \(a\ge0\) верно \((e-a)_+\le(e/2)(2-a)_+\), так что на источнике \(f_e\le(e/2)f_2\). На цели
+For \(e\le2\) and \(a\ge0\) we have \((e-a)_+\le(e/2)(2-a)_+\). Thus on the source \(f_e\le(e/2)f_2\). On the target,
 \[
  g_e(z)=(e/2)\min(2,z)-(1-e/2)\mathbf1_{z=1}.
 \]
-Из (4) и двух поточечных квадратичных минорант \(\min(2,z)\ge z-\binom z2/3\) и \(\min(2,z)\ge 4z/5-\binom z2/5\) получаем \(\mathbb E_I\min(2,Z)\ge T(s)-o(1)\), где
+By (4) and the pointwise quadratic minorants \(\min(2,z)\ge z-\binom z2/3\) and \(\min(2,z)\ge 4z/5-\binom z2/5\) we obtain \(\mathbb E_I\min(2,Z)\ge T(s)-o(1)\), where
 \[
  T(s)=\max\{s-s^2/6,4s/5-s^2/10\}.
 \]
-Миноранты проверяются при \(z\le7\); после этого правые части убывают. Для singleton-вклада \(\Pr_I(Z=1)\le\rho(s)+o(1)\), где \(\rho=1\) при \(s<2\), \(\rho=2/3\) при \(2\le s<3\), \(\rho=3/7\) при \(s\ge3\). Действительно, дисперсия \(Z\) по (4) равна \(s+o(1)\). Односторонняя оценка Чебышёва даёт для \(s\ge2\) вероятность \(Z\le1\) не выше \(s/(s+(s-1)^2)+o(1)\); это выражение убывает по \(s\ge2\). Делим оба сравниваемых средних на \(e/2\), и целевая нижняя граница становится \(T(s)-\rho(s)/199-o(1)\).
+For the minorants check \(z\le7\), after which the right sides decrease. For the singleton term \(\Pr_I(Z=1)\le\rho(s)+o(1)\), with \(\rho=1\) for \(s<2\), \(\rho=2/3\) for \(2\le s<3\) and \(\rho=3/7\) for \(s\ge3\). Indeed the variance of \(Z\) given by (4) is \(s+o(1)\). The one-sided Chebyshev inequality for \(s\ge2\) bounds the probability of \(Z\le1\) by \(s/(s+(s-1)^2)+o(1)\), which decreases in \(s\ge2\). Divide both means in the comparison by \(e/2\) to obtain the target lower bound \(T(s)-\rho(s)/199-o(1)\).
 
-Для канонической функции \(f_2\) используем три поточечных мажоранта
+For the canonical function \(f_2\) use the three pointwise majorants
 \[
  f_2(n,k)\le \min\left\{
  \frac{3\binom z2+2Y+2C}{11},
@@ -82,21 +82,21 @@
  \right\}.
  \tag{8}
 \]
-При \(z<5\) их проверяют конечные таблицы, при \(z\ge5\) все правые выражения не меньше 2. Пусть \(B=694/1000\), \(A_s=\frac{200}{199}(L-s)\). Из (4), (5), (8) следует исходная верхняя граница \(\min(S_1,S_2,S_3)+o(1)\), где
+For \(z<5\) finite tables check them. For \(z\ge5\) all the right sides are at least two. Put \(B=694/1000\) and \(A_s=\frac{200}{199}(L-s)\). By (4), (5) and (8) the source upper bound is \(\min(S_1,S_2,S_3)+o(1)\), where
 \[
  S_1=3s^2/22+\tfrac2{11}(A_s+\tfrac{198}{199}B),\quad
  S_2=s^2/10+\tfrac15(A_s+\tfrac{596}{199}B),\quad
  S_3=s^2/10+\tfrac45 A_s.
 \]
-Знак при \(\mathbb E Y\) в неравенстве для \(S_3\) отрицателен после (5), поэтому там мы применили неотрицательность \(Y\).
+After (5) the coefficient of \(\mathbb E Y\) in the inequality for \(S_3\) is negative, so here we used nonnegativity of \(Y\).
 
-Для всего отрезка \(161/100\le s\le L\) Lean проверяет
+Throughout \(161/100\le s\le L\) Lean verifies
 \[
  T(s)-\rho(s)/199 > \min(S_1(s),S_2(s),S_3(s))+1/2000.
  \tag{9}
 \]
-Для 2179 ячеек ширины \(1/1000\) берём нижний конец для положительных линейных членов в \(T\) и для \(A_s\) в верхней границе \(S_i\). Для всех квадратичных членов берём верхний конец. Значение \(\rho\) на левом конце даёт максимум на ячейке. Поэтому целочисленные сравнения сертификата дают (9) во всех точках. Минимальный запас ячеечного сертификата при независимом расчёте точными дробями равен \(4432007/6965000000\), больше \(1/2000\).
+On 2179 cells of width \(1/1000\) use the left endpoint for positive linear terms in \(T\) and for \(A_s\) in the upper bound \(S_i\). Use the right endpoint for each quadratic term. The value of \(\rho\) on the left gives its cellwise maximum. The integer certificate therefore proves (9) throughout each cell. Independent exact rational calculation gives a minimum cell margin of \(4432007/6965000000\), exceeding \(1/2000\).
 
-Итак, фиксированная добавочная метка \(q\) удовлетворяет сравнению с ошибкой \(o(H)\) по (7) и (9). Ошибка равномерна на окнах с \(H\ge y^2\); суммирование по \(q\) стоит \(o(M)\), так как \(\sum_{q\in P}1/q<L\). Вместе с базовым сравнением и восстановлением валюаций получаем (1).
+Thus each fixed additional label \(q\) satisfies the comparison with error \(o(H)\) by (7) and (9). The error is uniform on windows with \(H\ge y^2\), and summing over \(q\) costs \(o(M)\) since \(\sum_{q\in P}1/q<L\). The baseline comparison and restoration of full valuations give (1).
 
-`MixedThirdNearUnit.lean` проверяет конечные случаи (6) и (8), миноранты цели, 2179 рациональных строк, знак в (7) и \(\log 2<694/1000\) по полиному экспоненты. Теоремы Мертенса и линейного решета используются в письменном доказательстве.
+`MixedThirdNearUnit.lean` checks the finite cases of (6) and (8), the target minorants, the 2179 rational rows, the sign in (7) and \(\log 2<694/1000\) using an exponential polynomial. The written proof uses Mertens' theorem and the linear sieve.

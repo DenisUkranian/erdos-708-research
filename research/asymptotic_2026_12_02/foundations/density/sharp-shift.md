@@ -1,60 +1,60 @@
-# Почему показатель \(1+o(1)\) для правого конца интервала точен
+# Sharpness of the endpoint exponent \(1+o(1)\)
 
-**Теорема.** Для любых \(C>1\) и \(0<\rho<1\) существует \(\varepsilon(C,\rho)>0\) со следующим свойством. Для каждого достаточно большого \(M\) найдутся множество \(A\subseteq[2,M]\) с \(\max A=M\), \(|A|=\lfloor\rho M\rfloor\), и целое \(x\ge0\), для которых
+**Theorem.** For every \(C>1\) and \(0<\rho<1\) there exists \(\varepsilon(C,\rho)>0\) such that for every sufficiently large \(M\) there are a set \(A\subseteq[2,M]\) with \(\max A=M\) and \(|A|=\lfloor\rho M\rfloor\) and an integer \(x\ge0\) satisfying
 \[
  x+M\le M^C,\qquad \tau(A,(x,x+M])\ge(1+\varepsilon(C,\rho))|A|.
 \]
-Таким образом, даже при заданной плотности расширение диапазона правых концов с \(M^{1+o(1)}\) до любой фиксированной степени \(M^C\), \(C>1\), допускает линейный избыток над \(|A|\).
+Thus even at a prescribed density, increasing the right endpoint from \(M^{1+o(1)}\) to any fixed power \(M^C\), \(C>1\), permits a linear excess above \(|A|\).
 
-**Доказательство.** Положим \(J=[1,M]\cap\mathbb Z\). Для конечного множества простых \(Q\) обозначим
+**Proof.** Put \(J=[1,M]\cap\mathbb Z\). For a finite set of primes \(Q\) write
 \[
  W_0(j)=\sum_{q\in Q}v_q(j),\quad Q_*=\prod_{q\in Q}q,\quad
  \chi(j)=\mathbf1_{(j,Q_*)=1},\quad \theta=\prod_{q\in Q}(1-1/q).
 \]
-Плотности множеств \(W_0\ge1\) и \(W_0\ge2\) равны соответственно
+The sets \(W_0\ge1\) and \(W_0\ge2\) have respective densities
 \[
  d_1=1-\theta,\qquad d_2=1-\theta\Big(1+\sum_{q\in Q}1/q\Big).
 \]
-Действительно, события \(W_0=0\) и \(W_0=1\) периодичны по модулю \(Q_*^2\). Китайская теорема об остатках даёт плотность \(\theta/q\) у события «\(v_q=1\), все остальные оценки нулевые».
+Indeed, \(W_0=0\) and \(W_0=1\) are periodic modulo \(Q_*^2\). By the Chinese remainder theorem the event in which \(v_q=1\) and all other valuations vanish has density \(\theta/q\).
 
-Выберем \(Q\) так, чтобы \(d_2<\rho<d_1\). Для этого возьмём \(t>0\), удовлетворяющее \(1-e^{-t}(1+t)<\rho<1-e^{-t}\). Можно взять \(t\) чуть больше \(-\log(1-\rho)\). Набирая простые \(q>Y\) до первого превышения \(t\) суммой \(1/q\), получаем \(\sum_{q\in Q}1/q=t+O(1/Y)\) и \(\log\theta=-t+O_t(1/Y)\). Возможность набора следует из расходимости суммы обратных простых. Достаточно один раз взять \(Y\) большим и затем зафиксировать \(Q\).
+Choose \(Q\) so that \(d_2<\rho<d_1\). For this take \(t>0\) with \(1-e^{-t}(1+t)<\rho<1-e^{-t}\), for example \(t\) just above \(-\log(1-\rho)\). Add primes \(q>Y\) until the sum of \(1/q\) first exceeds \(t\). This gives \(\sum_{q\in Q}1/q=t+O(1/Y)\) and \(\log\theta=-t+O_t(1/Y)\). Such primes exist by divergence of the reciprocal-prime sum. Take \(Y\) large once, then fix \(Q\).
 
-Зафиксируем \(1<D<\min(C,4/3)\) и \(1/3<\alpha<\beta<D/3\), причём \(\lambda=\log(\beta/\alpha)<\rho-d_2\). Пусть \(\mathcal P\) состоит из простых \(M^\alpha<p\le M^\beta\). Для больших \(M\) она не пересекается с \(Q\). По теореме Мертенса \(\sum_{p\in\mathcal P}1/p=\lambda+o(1)\). Положим
+Fix \(1<D<\min(C,4/3)\) and \(1/3<\alpha<\beta<D/3\) with \(\lambda=\log(\beta/\alpha)<\rho-d_2\). Let \(\mathcal P\) consist of primes \(M^\alpha<p\le M^\beta\). For large \(M\) this set is disjoint from \(Q\). By Mertens' theorem \(\sum_{p\in\mathcal P}1/p=\lambda+o(1)\). Put
 \[
  S(j)=\sum_{p\in\mathcal P}\mathbf1_{p\mid j},\qquad
  W(j)=W_0(j)+\sum_{p\in\mathcal P}v_p(j).
 \]
-В \(J\) имеем \(S\le2\), поскольку \(3\alpha>1\). В каждом \(I_x=(x,x+M]\cap\mathbb Z\) с \(M^D\le x\le2M^D\) для больших \(M\) имеем \(S\le3\), поскольку \(4\alpha>D\). Во всех этих интервалах, включая \(J\), замена \(W\) величиной \(W_0+S\) меняет сумму положительных частей \((W-1)_+\) на \(o(M)\). Действительно, показатели простых \(p\in\mathcal P\) равномерно ограничены, а число вхождений \(p^2\mid j\), суммированное по \(p\), не превосходит
+On \(J\) we have \(S\le2\) because \(3\alpha>1\). On each \(I_x=(x,x+M]\cap\mathbb Z\) with \(M^D\le x\le2M^D\), for large \(M\) we have \(S\le3\) because \(4\alpha>D\). On every such interval, including \(J\), replacing \(W\) by \(W_0+S\) changes the sum of \((W-1)_+\) by \(o(M)\). Indeed, the valuations of \(p\in\mathcal P\) are uniformly bounded. Summing the counts for \(p^2\mid j\) over \(p\) gives at most
 \[
  M\sum_{p>M^\alpha}p^{-2}+O(M^\beta)=o(M).
 \]
 
-Число \(j\in J\) с \(W(j)\ge1\) не меньше \((d_1+o(1))M\). Число с \(W(j)\ge2\) не больше \((d_2+\lambda+o(1))M\), поскольку любое добавленное простое должно делить \(j\). Поэтому в \(A\) можно включить все \(j\) с \(W(j)\ge2\) и дополнить их числами с \(W(j)=1\) до \(n=\lfloor\rho M\rfloor\) штук. Если \(M\) ещё не входит в \(A\), заменим им одно число веса один. Такой элемент есть в силу строгого зазора. В обоих случаях
+There are at least \((d_1+o(1))M\) points \(j\in J\) with \(W(j)\ge1\), and at most \((d_2+\lambda+o(1))M\) with \(W(j)\ge2\), since any added prime must divide \(j\). Choose \(A\) to contain every \(j\) with \(W(j)\ge2\) and add points with \(W(j)=1\) until its size is \(n=\lfloor\rho M\rfloor\). If \(M\) is absent from \(A\), use it to replace a point of weight one. The strict margin guarantees such a point. In both cases
 \[
  \sum_{a\in A}W(a)\ge n-1+\sum_{j\in J}(W(j)-1)_+ .
 \]
 
-Осталось выбрать сдвиг. При \(0\le S\le3\) имеет место точное тождество
+It remains to choose the shift. For \(0\le S\le3\) the following is an identity:
 \[
  (W_0+S-1)_+=(W_0-1)_++(1-\chi)S+\chi\binom S2-\chi\binom S3.
 \]
-При \(W_0>0\) обе стороны равны \(W_0-1+S\). При \(W_0=0\) это проверяется на четырёх значениях \(S\).
+For \(W_0>0\) both sides equal \(W_0-1+S\). For \(W_0=0\) check the four possible values of \(S\).
 
-Суммы первых трёх слагаемых справа на \(I_x\) и на \(J\) различаются на \(o(M)\) равномерно по указанным \(x\). Для первого воспользуемся равенством \((W_0-1)_+=W_0-1+\chi\). Для каждого \(q\in Q\) имеется \(O_D(\log M)\) степеней \(q^e\) до \(2M^D+M\), и число кратных каждой степени в двух интервалах одной длины различается не более чем на единицу. Для двух следующих слагаемых раскладываем \(S\) и \(\binom S2\) по простым и парам. При \((d,Q_*)=1\) число кратных \(d\), взаимно простых с \(Q_*\), на любом интервале длины \(M\) равно \(M\theta/d+O_Q(1)\) по включению–исключению. Достаточно просуммировать погрешность по \(O(M^{2\beta})=o(M)\) парам и одиночным простым.
+The sums of the first three terms on \(I_x\) and \(J\) differ by \(o(M)\) uniformly in \(x\). For the first, write \((W_0-1)_+=W_0-1+\chi\). For each \(q\in Q\) there are \(O_D(\log M)\) powers \(q^e\) up to \(2M^D+M\). The counts of multiples of each power in two intervals of equal length differ by at most one. For the next two terms expand \(S\) and \(\binom S2\) over primes and pairs. When \((d,Q_*)=1\), the count of multiples of \(d\) coprime to \(Q_*\) in any interval of length \(M\) is \(M\theta/d+O_Q(1)\) by inclusion–exclusion. Sum the error over \(O(M^{2\beta})=o(M)\) pairs and single primes.
 
-Для последнего слагаемого выберем целое \(x\) равномерно между \(\lceil M^D\rceil\) и \(\lfloor2M^D\rfloor\). Для каждого \(1\le i\le M\) и каждого произведения \(d=p_1p_2p_3\) трёх различных простых из \(\mathcal P\) вероятность того, что \(d\mid x+i\) и \(\chi(x+i)=1\), равна \(\theta/d+O_Q(M^{-D})\). Поскольку \(3\beta<D\), суммарная погрешность по тройкам равна \(o(1)\). Повторяющиеся индексы в кубе суммы обратных простых дают \(o(1)\), так как \(\sum_{p\in\mathcal P}p^{-2}=o(1)\). Следовательно, для некоторого \(x\)
+For the last term choose an integer \(x\) uniformly from \(\lceil M^D\rceil\) through \(\lfloor2M^D\rfloor\). For each \(1\le i\le M\) and each product \(d=p_1p_2p_3\) of three distinct primes of \(\mathcal P\), the probability of both \(d\mid x+i\) and \(\chi(x+i)=1\) equals \(\theta/d+O_Q(M^{-D})\). Since \(3\beta<D\), the total error over triples is \(o(1)\). Repeated indices in the cube of the reciprocal-prime sum contribute \(o(1)\) by \(\sum_{p\in\mathcal P}p^{-2}=o(1)\). Hence for some \(x\),
 \[
  \sum_{j\in I_x}\chi(j)\binom{S(j)}3\ge
  \left(\frac{\theta\lambda^3}{6}-o(1)\right)M .
 \]
-На \(J\) соответствующая сумма равна нулю. Тождество и оценки дают
+On \(J\) the corresponding sum vanishes. The identity and estimates give
 \[
  \sum_{j\in J}(W(j)-1)_+-\sum_{j\in I_x}(W(j)-1)_+
  \ge \left(\frac{\theta\lambda^3}{6}-o(1)\right)M .
 \]
 
-Наконец, \(W\) полностью аддитивна. Для допустимого \(B\subseteq I_x\) делимость произведений влечёт \(\sum_{b\in B}W(b)\ge\sum_{a\in A}W(a)\). При этом \(\sum_{b\in B}W(b)\le |B|+\sum_{j\in I_x}(W(j)-1)_+\). Получаем
+Finally \(W\) is completely additive. For an admissible \(B\subseteq I_x\), product divisibility gives \(\sum_{b\in B}W(b)\ge\sum_{a\in A}W(a)\). Also \(\sum_{b\in B}W(b)\le |B|+\sum_{j\in I_x}(W(j)-1)_+\). Consequently
 \[
  |B|\ge n+\left(\frac{\theta\lambda^3}{6}-o(1)\right)M .
 \]
-Например, годится \(\varepsilon(C,\rho)=\theta\lambda^3/(12\rho)>0\). Наконец, \(x+M\le2M^D+M\le M^C\) для всех достаточно больших \(M\). \(\square\)
+For example take \(\varepsilon(C,\rho)=\theta\lambda^3/(12\rho)>0\). Finally, \(x+M\le2M^D+M\le M^C\) for all sufficiently large \(M\). \(\square\)

@@ -1,84 +1,84 @@
-# Точное покрытие при втором простом между $M^{0.33}$ и $M^{0.34}$
+# Exact cover when the second-largest prime lies between $M^{0.33}$ and $M^{0.34}$
 
-**Теорема.** Пусть $M$ достаточно велико. Если у каждой строки $a\in A\subseteq[2,M]\cap\mathbb Z$ два наибольших простых множителя удовлетворяют
+**Theorem.** Let $M$ be sufficiently large. Suppose the largest two prime factors of each $a\in A\subseteq[2,M]\cap\mathbb Z$ satisfy
 $$
  M^{0.33}<p<M^{0.34},\qquad q\ge M^{0.34},
 $$
-то $\tau(A,I)\le2|A|$ для любого интервала $I$ из $M$ подряд идущих целых. Кофактор $a/(pq)$ произволен. Все разрешённые строки можно смешивать при любой плотности. Верхней границы на $q$ нет. Здесь $p^2q>M$, поэтому обе выделенные степени простых равны единице, а их основания различны.
+Then $\tau(A,I)\le2|A|$ for every interval $I$ of $M$ consecutive integers. The cofactor $a/(pq)$ is arbitrary. All permitted rows may be mixed at any density. There is no upper restriction on $q$ beyond feasibility. Here $p^2q>M$, so the two distinguished primes are distinct and occur to exponent one.
 
-## 1. Первичные позиции
+## 1. Primary positions
 
-Можно считать $I$ положительным, поскольку отрицательный интервал отражается, а содержащий нуль покрывается одной позицией. Пусть $P$ — простые в $(M^{0.33},M^{0.34})$, $Y=M^{0.12}$, а $k=a/(pq)<M^{0.33}$. Строку назовём гладкой, если $k$ является $Y$-гладким. В остальных строках берём наибольший простой $r\mid k$ и пишем $k=rh$, так что $M^{0.12}<r<M^{0.33}$ и $h\le M^{0.21}$. Через $R$ обозначим этот диапазон для $r$, а через $Q$ диапазон $[M^{0.34},M^{0.55}]$ для $q$ негладких строк, поскольку $p r>M^{0.45}$. По Мертенсу обратные массы удовлетворяют
+We may take $I$ positive by reflecting a negative interval or choosing zero when available. Let $P$ denote the primes in $(M^{0.33},M^{0.34})$, put $Y=M^{0.12}$, and let $k=a/(pq)<M^{0.33}$. Call a row smooth if $k$ is $Y$-smooth. On other rows take the largest prime $r\mid k$ and write $k=rh$, with $M^{0.12}<r<M^{0.33}$ and $h\le M^{0.21}$. Denote the indicated range for $r$ by $R$, and that for $[M^{0.34},M^{0.55}]$ on $q$ nonsmooth rows by $Q$, since $p r>M^{0.45}$. Mertens' theorem gives the following reciprocal masses:
 $$
  \lambda_P<0.03,\qquad \lambda_R<1.02,\qquad \lambda_Q<0.482.
  \tag{1}
 $$
-Кроме того, обратная масса простых от $M^{0.12}$ до $M^{0.25}$ меньше $0.74$, а простых от $M^{0.34}$ до $M^{0.42}$ меньше $0.22$. Строгие численные границы логарифмов проверены рядами в Lean.
+The reciprocal mass from $M^{0.12}$ to $M^{0.25}$ is less than $0.74$, and that from $M^{0.34}$ to $M^{0.42}$ is less than $0.22$. The strict bounds for the logarithms are checked by series in Lean.
 
-Для каждого окна длины $X$ применяем линейное решето с уровнем $D=X/(\log M)^4$. Подсчёт кратных каждого модуля имеет ошибку $O(1)$, поэтому сумма остатков равна $O(D)=o(X/\log M)$. Параметр $\log D/\log z$ отличается от $\log X/\log z$ на $o(1)$, когда показатель порога $z$ отделён от нуля. При делении окна на отдельное простое выбираем уровень тем же способом для новой длины.
+In each interval of length $X$ use the linear sieve with level $D=X/(\log M)^4$. The count for each modulus incurs error $O(1)$, so the sum of remainders is $O(D)=o(X/\log M)$. The parameter $\log D/\log z$ differs from $\log X/\log z$ by $o(1)$ when the cutoff exponent $z$ is bounded away from zero. After dividing by a prime, choose the sieve level in the same way for the shorter window.
 
-**Гладкие строки.** Для фиксированного $k$ используем банк позиций с точной $Y$-гладкой частью $k$, а внутри него маркируем $p$. После деления кратных $kp$ на $kp$ требуется отсутствие простых $\le Y$ в окне длины $X=M/(kp)\ge M^{0.34}$. Нижнее линейное решето даёт не меньше $(2\log(11/6)-o(1))X/\log X>\pi(X)$ позиций. Здесь параметр решета $s=\log X/\log Y\ge17/6$, а нормированная нижняя функция равна $2\log(s-1)/s$ на $[2,4]$ и не убывает. Исходные строки фиксированного $k,p$ определяются простым $q\le X$, поэтому этот банк вмещает спрос. Для всего банка с $X=M/k$ та же нижняя оценка, а число исходных строк не больше $\sum_{p\in P,\,p\le\sqrt X}\pi(X/p)\le(2\lambda_P+o(1))X/\log X$ по теореме о простых числах. Банки разных $k$ раздельны.
+**Smooth rows.** For each $k$ use positions with exact $Y$-smooth part $k$ and mark $p$ within that set. Dividing the multiples of $kp$ by $kp$ requires avoiding primes $\le Y$ in a window of length $X=M/(kp)\ge M^{0.34}$. The lower linear sieve supplies at least $(2\log(11/6)-o(1))X/\log X>\pi(X)$ positions. Its parameter is $s=\log X/\log Y\ge17/6$, and the normalized lower sieve function equals $2\log(s-1)/s$ on $[2,4]$ and is nondecreasing. For fixed $k,p$, a source row is determined by its prime $q\le X$, so this set of positions meets demand. For the entire set with $X=M/k$ the same lower bound holds, and the number of sources is at most $\sum_{p\in P,\,p\le\sqrt X}\pi(X/p)\le(2\lambda_P+o(1))X/\log X$ by the prime number theorem. Distinct $k$ give disjoint sets of positions.
 
-Для каждого $p$ выбираем внутри его банка требуемое число различных позиций, объединяем выборки по $p$ и дозаполняем профиль до его числа строк. Если разные метки использовали одну позицию, они дают разные простые единицы. В каждой выбранной позиции оплачиваем одну копию $k$, а также одну единицу по каждому $p$, для которого эта позиция была выбрана. Получаем ровно $n_s$ позиций для гладких строк.
+For each $p$ choose enough distinct positions in its set, take the union over $p$ and augment the profile until its size equals the number of sources. If two labels used the same position they supply distinct prime units. Each chosen position pays for one copy of $k$ and one unit of each $p$ for which it was selected. This yields exactly $n_s$ positions for the smooth rows.
 
-**Негладкие строки.** Для фиксированного $h$ используем точный $M^{0.21}$-гладкий профиль и дополнительно запрещаем **все** простые из $P$ в целевых позициях. Маркируем $q$. После деления кратных $hq$ на $hq$ необходимо исключить малые простые и $P$ в окне длины $X=M/(h q)\ge p r\ge M^{0.45}$. Положим $x=\log_M X$, $z=0.21$. Нижнее линейное решето по малым простым даёт множитель $e^{-\gamma}f(x/z)/z$ в единицах $X/\log M$. Для $p'\in P$ с показателем $v=\log_M p'$ число вычитаемых $M^z$-грубых кратных не превосходит
+**Nonsmooth rows.** For each $h$ use the exact $M^{0.21}$-smooth profile and exclude every prime of $P$ from target positions. Mark $q$. Dividing the multiples of $hq$ by $hq$ requires excluding the small primes and $P$ in a window of length $X=M/(h q)\ge p r\ge M^{0.45}$. Put $x=\log_M X$, $z=0.21$. The lower sieve for small primes gives factor $e^{-\gamma}f(x/z)/z$ in units of $X/\log M$. For $p'\in P$ of exponent $v=\log_M p'$, the number of excluded $M^z$-rough multiples is at most
 $$
  \left(\max\left(\frac2{x-v},\frac2{3z}\right)+o(1)\right)\frac{X}{p'\log M}.
  \tag{2}
 $$
-Для этого после деления на $p'$ применяем верхнее решето с порогом $\min(M^z,(X/p')^{0.99})$. Если параметр решета не превосходит $3$, нормированная верхняя функция $2/s$ даёт первый член. Иначе порог равен $M^z$, и монотонность верхней функции даёт второй член. Ошибки линейного решета равномерны, так как длины и пороги растут положительными степенями $M$, и все интервальные остатки при подсчёте кратных заданного делителя не превосходят единицы.
+After division by $p'$ apply the upper sieve with cutoff $\min(M^z,(X/p')^{0.99})$. If the sieve parameter is at most $3$, the normalized upper function $2/s$ gives the first term. Otherwise the cutoff is $M^z$, and monotonicity of the upper function gives the second term. Errors are uniform since window lengths and cutoffs grow as positive powers of $M$ and the error for each divisor count is at most one.
 
-При $0.45\le x\le0.46$ по Мертенсу и суммированию по частям суммарные исключения дают верхний множитель
+For $0.45\le x\le0.46$, Mertens' theorem and partial summation give the following upper factor for all exclusions:
 $$
  \int_{0.33}^{0.34}\frac{2\,dv}{v(x-v)}+o(1)
  =\frac2x\log\frac{0.34(x-0.33)}{0.33(x-0.34)}+o(1).
 $$
-Действительно, в (2) в этом диапазоне преобладает $2/(x-v)$. Исходный спрос при фиксированных $h,q$ определяется парой $p,r$ с $p r\le X$. По теореме о простых числах и Мертенсу спрос сверху равен не более
+Indeed, the dominant term in (2) on this range is $2/(x-v)$. For fixed $h,q$, source demand is determined by a pair $p,r$ with $p r\le X$. The prime number theorem and Mertens' theorem bound the demand above by
 $$
  \left(\int_{0.33}^{x-0.12}\frac{dv}{v(x-v)}+o(1)\right)\frac X{\log M}
  =\left(\frac1x\log\frac{(x-0.12)(x-0.33)}{0.33\cdot0.12}+o(1)\right)\frac X{\log M}.
 $$
-При этих $x$ разность нижней целевой оценки $\tfrac2x\log(x/0.21-1)$ и двух верхних вкладов имеет строго положительный равномерный запас. После умножения на $x$, экспоненцирования и приведения к общему знаменателю знак равен знаку многочлена
+For these $x$, subtracting the two upper bounds from the target lower bound $\tfrac2x\log(x/0.21-1)$ leaves a uniform positive margin. Multiply by $x$, exponentiate and clear denominators. The sign becomes that of the polynomial
 $$
  (0.33)^3(0.12)(x-0.21)^2(x-0.34)^2
  -(0.21)^2(0.34)^2(x-0.12)(x-0.33)^3.
 $$
-При $x=0.45+0.01t$ его коэффициенты положительной степени отрицательны, а значение в $t=1$ равно $91402299/1250000000000000>0$. Значит, он положителен на $0\le t\le1$, что также проверено в Lean. Формулы Мертенса применяются равномерно к данным интегралам, поскольку области интегрирования компактны, а все знаменатели отделены от нуля.
+For $x=0.45+0.01t$ the positive-degree coefficients are negative, and its value at $t=1$ is $91402299/1250000000000000>0$. It is therefore positive on $0\le t\le1$, also checked in Lean. Compact integration domains and denominators bounded away from zero give uniformity in the applications of Mertens' theorem.
 
-Если $x\ge0.46$, нормированная нижняя функция не убывает, а верхний множитель (2) не возрастает. Поэтому достаточно вычесть оценки в точке $0.46$. Итоговая нижняя оценка в единицах $X/\log M$ не меньше
+For $x\ge0.46$ the normalized lower function is nondecreasing, and the upper factor in (2) is nonincreasing. Evaluate their difference at $0.46$. The resulting lower bound in units of $X/\log M$ is at least
 $$
  \frac2{0.46}\log\frac{4950}{4641}-o(1)>0.25.
 $$
-Последнее следует из $\log(1+t)\ge t-t^2/2$ при $t=309/4641$. Спрос не превосходит $(\lambda_P/0.12+o(1))X/\log M$, что даёт строгий запас по (1). Это доказывает ёмкость всех нужных маркированных банков. Для полного банка $X=M/h\ge M^{0.79}>M^{0.46}$, поэтому целевой множитель также превышает $0.25$. Спрос полного банка не выше $(\lambda_P\lambda_Q/0.12+o(1))X/\log M$ по суммированию над $q$, поэтому он тоже покрывается.
+The last step follows from $\log(1+t)\ge t-t^2/2$ for $t=309/4641$. The demand is at most $(\lambda_P/0.12+o(1))X/\log M$, giving a strict margin by (1). This proves capacity for all required marked sets. For the full set, $X=M/h\ge M^{0.79}>M^{0.46}$, and hence the target factor also exceeds $0.25$. The full demand is at most $(\lambda_P\lambda_Q/0.12+o(1))X/\log M$ by summing over $q$, which is covered as well.
 
-Объединяем выборки для меток $q$ и дозаполняем каждый $h$-банк до числа его строк. В итоге получаем $n_r$ первичных позиций, оплачивающих все $hq$. Они не содержат ни одного простого из $P$ и имеют $Y$-гладкую часть не больше $M^{0.21}$. Чтобы обеспечить раздельность с гладкими первичными позициями, меняем гладкий выбор лишь в профилях $k\le M^{0.21}$. В этих профилях при фиксированной метке $p$ выбираем кратные $kp$, запрещая все другие простые из $P$. После деления на $kp$ длина окна $X\ge M^{0.45}$. Малое решето до $M^{0.12}$ оставляет по меньшей мере $(0.5/0.12-o(1))X/\log M$, потому что $e^{-\gamma}f(0.45/0.12)=(8/15)\log(11/4)>0.5$. По аналогии с (2) удаление других простых из $P$ вычитает не больше $(2\lambda_P/0.11+o(1))X/\log M$. Остаток превосходит $\pi(X)\le(1/0.45+o(1))X/\log M$. Таким образом, в малых гладких профилях выбираем ровно нужное число позиций в попарно непересекающихся маркированных банках, и среди них нет позиций без простых из $P$. В больших гладких профилях $k>M^{0.21}$ разделение с негладкими следует из размера $Y$-гладкой части. Теперь обе семьи первичных позиций раздельны.
+Unite the selections for labels $q$ and augment each $h$-set to its number of rows. The resulting $n_r$ primary positions cover all $hq$. They have no prime from $P$ and their $Y$-smooth part is at most $M^{0.21}$. To separate these positions from the smooth primary positions, modify the smooth selection only in profiles $k\le M^{0.21}$. In these profiles, for fixed $p$ choose multiples of $kp$ and exclude every other prime from $P$. After division by $kp$ the window has length $X\ge M^{0.45}$. The small sieve to $M^{0.12}$ leaves at least $(0.5/0.12-o(1))X/\log M$ since $e^{-\gamma}f(0.45/0.12)=(8/15)\log(11/4)>0.5$. As in (2), excluding the other primes from $P$ costs at most $(2\lambda_P/0.11+o(1))X/\log M$. The remainder exceeds $\pi(X)\le(1/0.45+o(1))X/\log M$. Thus the small smooth profiles have enough positions in disjoint marked sets, all with a divisor from $P$. For the large smooth profiles $k>M^{0.21}$, the size of the $Y$-smooth part separates the smooth and nonsmooth positions. The two primary families are therefore disjoint.
 
-## 2. Парные назначения по Холлу
+## 2. Matching pairs by Hall's theorem
 
-Для каждой негладкой строки требуется позиция, кратная $pr$. Ограничим её множеством позиций, имеющих ровно одно простое основание из $P$, а именно $p$. Поэтому кандидаты для различных $p$ попарно раздельны. Фиксируем $p$ и обозначаем $H=M/p$. Для каждого занятого $r$ имеем $pr\le M^{0.66}$, поскольку в источнике имеется ещё $q\ge M^{0.34}$. Банк кандидатов по $r$ имеет размер
+Each nonsmooth row requires a multiple of $pr$. Restrict it to positions with exactly one prime base in $P$, namely $p$. Candidates for different $p$ are disjoint. Fix $p$ and put $H=M/p$. Each occupied $r$ satisfies $pr\le M^{0.66}$ because the source already contains $q\ge M^{0.34}$. The candidate set for $r$ has size
 $$
  \ge H/r-1-\sum_{p'\in P\setminus\{p\}}(H/(rp')+1)
  \ge(1-\lambda_P-o(1))H/r.
 $$
-Погрешность равномерна, поскольку $H/r\ge M^{0.34}$, а $|P|=O(M^{0.34}/\log M)$. Для разных занятых $r,r'$ верхняя оценка пересечения равна $(1+o(1))H/(rr')$: из $pr,pr'\le M^{0.66}$ получаем $H/(rr')\ge p/M^{0.32}>M^{0.01}$. Верхний счёт диагоналей составляет $(1+o(1))H/r$.
+The error is uniform since $H/r\ge M^{0.34}$ and $|P|=O(M^{0.34}/\log M)$. Distinct occupied $r,r'$ have intersection at most $(1+o(1))H/(rr')$: from $pr,pr'\le M^{0.66}$ we obtain $H/(rr')\ge p/M^{0.32}>M^{0.01}$. The diagonal terms sum to at most $(1+o(1))H/r$.
 
-Для любого подмножества строк того же $p$ пусть $R'$ — встречающиеся у них метки $r$ и $L=\sum_{r\in R'}1/r$. Если $D(b)$ — число банков из $R'$ в позиции $b$, отсюда $\sum D\ge(1-\lambda_P-o(1))HL$ и $\sum D^2\le(1+o(1))H(L+L^2)$. По Коши число позиций в объединении не меньше
+For any subset of the rows with the same $p$, let $R'$ be the set of their labels $r$ and put $L=\sum_{r\in R'}1/r$. If $D(b)$ is the number of sets from $R'$ containing position $b$, we obtain $\sum D\ge(1-\lambda_P-o(1))HL$ and $\sum D^2\le(1+o(1))H(L+L^2)$. By Cauchy–Schwarz the union contains at least
 $$
  \left(\frac{(1-\lambda_P)^2}{1+L}-o(1)\right)H L.
  \tag{3}
 $$
-Все ошибки здесь равномерны и после деления на $HL$, поскольку погрешности каждого счета были относительными.
+The errors remain uniform after division by $HL$, as each count has relative error bounds.
 
-Для фиксированного $r$ исходный спрос не больше $\lambda_Q H/r$, по суммированию $\lfloor M/(p r q)\rfloor$ по $q$. Если $L\le0.90$, (3) превосходит этот верхний счёт по $(1-0.03)^2/(1+0.90)>0.482$. Если $L>0.90$, метки $r\le M^{0.25}$ имеют массу меньше $0.74$, а при $r>M^{0.25}$ обязательно $q\le M^{0.42}$, что уменьшает коэффициент спроса до $0.22$ по (1). Спрос всего подмножества поэтому не превосходит
+For fixed $r$ the source demand is at most $\lambda_Q H/r$ by summing $\lfloor M/(p r q)\rfloor$ over $q$. If $L\le0.90$, (3) exceeds this upper bound by $(1-0.03)^2/(1+0.90)>0.482$. If $L>0.90$, the labels $r\le M^{0.25}$ have mass below $0.74$. When $r>M^{0.25}$, we must have $q\le M^{0.42}$, reducing the demand coefficient to $0.22$ by (1). The demand from the entire subset is therefore at most
 $$
  HL\left(0.22+(0.482-0.22)\frac{0.74}{0.90}\right).
 $$
-Это меньше нижнего коэффициента $(1-0.03)^2/(1+1.02)$ в (3). Условие Холла выполняется для всякого подмножества строк, и каждой негладкой строке можно назначить отдельную позицию, покрывающую её $pr$. Объединяем назначения по различным $p$, их позиции раздельны, всего $n_r$.
+This is below the lower coefficient $(1-0.03)^2/(1+1.02)$ in (3). Hall's condition holds for every subset of rows, and each nonsmooth row can be assigned a distinct position covering its $pr$. The assignments for distinct $p$ are disjoint, giving $n_r$ positions in total.
 
-## 3. Учёт пересечений и окончательный ремонт
+## 3. Overlap and completion
 
-Парные позиции не совпадают ни с одной негладкой первичной позицией, поскольку первая имеет простое основание из $P$, а вторая не имеет ни одного. Они могут совпадать с гладкими первичными позициями. При совпадении гладкая оплата состоит из $Y$-гладкой части и отмеченных $p$ из $P$, а парная оплата — из двух простых больше $Y$, один из которых принадлежит $P$. Парная позиция имеет ровно одно простое основание из $P$, поэтому совпадение может потерять не более одной единицы показателя. Если таких совпадений $s$, число различных позиций равно $n_s+2n_r-s$. Общий оставшийся дефицит показателей не больше $n_s+s$, включая ещё не оплаченные $q$ гладких строк.
+Pair positions cannot coincide with nonsmooth primary positions. Each pair position has a prime base from $P$, while the nonsmooth primary positions have none. Pair positions may coincide with smooth primary positions. At a coincidence the smooth assignment accounts for its $Y$-smooth part and marked $p$ from $P$, whereas the pair assignment accounts for two primes above $Y$, one in $P$. A pair position has exactly one prime base in $P$, so at most one unit of valuation can be lost. With $s$ coincidences the number of distinct positions is $n_s+2n_r-s$. The remaining valuation deficit is at most $n_s+s$, including the unpaid $q$ of the smooth rows.
 
-Полный интервал содержит не меньше кратных каждой простой степени, чем $[1,M]$. Поэтому всякий положительный дефицит по простому можно уменьшить хотя бы на единицу добавлением ещё не выбранного кратного. Это требует не более $n_s+s$ позиций, а общий расход не превосходит $2(n_s+n_r)$. □
+The full interval has at least as many multiples of each prime power as $[1,M]$. Each positive valuation deficit can thus be reduced by at least one by adding an unused multiple. At most $n_s+s$ additions suffice, bringing the total to at most $2(n_s+n_r)$. □
 
-В `FullVerticalBand.lean` проверены переходный многочлен, рациональные оценки решета и парных банков и конечный учёт совпадений. Аналитическая часть использует [линейное решето Россера–Иванца](https://www.notzeb.com/phd-thesis.pdf#page=102), формулу Мертенса, теорему о простых числах и теорему Холла.
+The transition polynomial, rational sieve and pair bounds, and finite overlap count are checked in `FullVerticalBand.lean`. The analytic proof uses the [Rosser–Iwaniec linear sieve](https://www.notzeb.com/phd-thesis.pdf#page=102), Mertens' theorem, the prime number theorem, and Hall's theorem.

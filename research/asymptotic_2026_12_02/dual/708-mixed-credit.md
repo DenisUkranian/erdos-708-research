@@ -1,56 +1,56 @@
-# Совместное сравнение при большой нагрузке цен от 3/4 и примеси произвольных цен
+# A heavy-price margin that pays for arbitrary additional prices
 
-Пусть $a=3/4$, $u=3-\sqrt3$, $0<\varepsilon\le u-1$ фиксировано, $y=M^{o(1)}$. Разобьём внешние активные простые $p>y$ на $H$ и $L$. На $H$ цены лежат в $[a,1]$, на $L$ и всех $p\le y$ цены произвольны в $[0,1]$. Предположим
+Set $a=3/4$ and $u=3-\sqrt3$. Fix $0<\varepsilon\le u-1$ and let $y=M^{o(1)}$ tend to infinity. Split the active external primes $p>y$ into $H$ and $L$. Prices on $H$ belong to $[a,1]$, and prices on $L$ and at $p\le y$ are arbitrary in $[0,1]$. Suppose
 $$
  m_H=\sum_{p\in H}w_p/p\ge1+\varepsilon,\qquad
  m_L=\sum_{p\in L}w_p/p\le3\varepsilon^2/400 .
 $$
-Для $X(n)=\sum_{p\le M}w_pv_p(n)$, всех сдвинутых интервалов $I$ длины $M$ и $0\le t_0\le1$ верно полное сравнение
+For $X(n)=\sum_{p\le M}w_pv_p(n)$, every interval $I$ of $M$ consecutive positive integers, and $0\le t_0\le1$, we have
 $$
  \sum_{b\le M,\,b\ge1}(t_0+X(b)-2)_+
  \le\sum_{b\in I}(t_0+X(b)-1)_+ +o(M).
 $$
-Расположение двух классов на логарифмической шкале произвольно, а обратная масса $\sum_{L}1/p$ не ограничена. В этой теореме предполагается $y\to\infty$; условие на внешнюю $H$-массу относится именно к этому порогу. Для фиксированного малого порога $y$ оно не обязано сохраниться после удаления других фиксированных простых.
+The two classes may occupy arbitrary positions on the logarithmic scale, and $\sum_L1/p$ may be unbounded. The lower bound on the heavy mass applies above the stated growing cutoff. Removing further fixed primes from a heavy class defined using a fixed cutoff need not preserve that bound.
 
-## Зазор в сравнении по тяжёлому классу
+## A strict margin for the heavy class
 
-В обозначениях [вывода для цен от 3/4](708-threequarters.md) при $1+\varepsilon\le m_H<u$ можно выбрать сертификаты с
+Use the notation of the [comparison for prices at least $3/4$](708-threequarters.md). When $1+\varepsilon\le m_H<u$ the certificates can be chosen to satisfy
 $$
  \mathcal R(V-H_{\rm pol})\le-\varepsilon^2/50+o(1).
 $$
-При наличии метки с положительным остатком $F_q$ доказательство там даёт запас $0.099-0.076>\varepsilon^2/50$. Если все остатки неположительны, обозначим через $\alpha$ суммарную взвешенную массу меток стоимости $x_p\le1/3$.
+If some label has positive remainder $F_q$, the proof there gives a margin of $0.099-0.076>\varepsilon^2/50$. If all remainders are nonpositive, let $\alpha$ be the weighted mass of labels with $x_p\le1/3$.
 
-При $\alpha\ge\varepsilon/4$ используем только первые $\varepsilon/4$ единиц взвешенной массы. В том же расчёте $-F_q/w_q\ge z_q(1-z_q)-(1/a-1)(1-a)T$ и $T\le z_q/a$ дают $-F_q/w_q\ge z_q(8/9-z_q)$. Значит резерв не меньше
+If $\alpha\ge\varepsilon/4$, consider the first $\varepsilon/4$ units of weighted mass. The inequalities $-F_q/w_q\ge z_q(1-z_q)-(1/a-1)(1-a)T$ and $T\le z_q/a$ from that proof give $-F_q/w_q\ge z_q(8/9-z_q)$. The margin is at least
 $$
  \int_0^{\varepsilon/4}z(8/9-z)\,dz-o(1)
  \ge (8/9-\varepsilon/4)\varepsilon^2/32-o(1)>\varepsilon^2/50-o(1).
 $$
 
-При $\alpha<\varepsilon/4$ берём целевую миноранту $W_H-1$. Источник $(W_H-2)_+$ ограничен числом допустимых присутствующих троек, так как $W_H\le N_H$ и $(N_H-2)_+\le\binom{N_H}{3}$. В каждой допустимой тройке есть метка стоимости до $1/3$; значит, обратная стоимость источника не больше $(\alpha/a)(u/a)^2/2<2\alpha$, а обратная стоимость цели не меньше $\varepsilon$. Это даёт даже запас $\varepsilon/2$.
+If $\alpha<\varepsilon/4$, use $W_H-1$ as a target minorant. The source hinge $(W_H-2)_+$ is at most the number of feasible triples present, since $W_H\le N_H$ and $(N_H-2)_+\le\binom{N_H}{3}$. Each feasible triple contains a label of cost at most $1/3$. The reciprocal cost of the source majorant is at most $(\alpha/a)(u/a)^2/2<2\alpha$, and that of the target minorant is at least $\varepsilon$. The margin is therefore at least $\varepsilon/2$.
 
-## Произвольные цены и условное ядро
+## Arbitrary additional prices and a conditional small-prime core
 
-Если исходная $m_H\ge u$, уже каноническая шапка тяжёлого класса при пороге два имеет среднее не меньше единицы с ошибкой $o(1)$, а целевая шапка равна не более единицы независимо от $L$. Далее $m_H<u$, и обратная масса $H$ ограничена через $u/a$. После усечения валюаций, как в [доказательстве о малом профиле](708-mass-micro.md), рассмотрим ненасыщенный профиль цены $s$, $d=1-s$ и внешние первые вхождения.
+If the original heavy mass $m_H\ge u$, the mean of the canonical heavy load capped at two is already at least $1-o(1)$. Every target load capped at one is at most one, even after adding $L$. Assume henceforth that $m_H<u$, so the reciprocal mass of $H$ is bounded by $u/a$. Truncate valuations as in the [small-profile proof](708-mass-micro.md). Fix an unsaturated core profile of load $s$, put $d=1-s$, and use first occurrences for the external primes.
 
-Если $d\ge3/8$, нормируем $v_p=\min(w_p/d,1)$. Нормированные цены на $H$ по-прежнему не меньше $a$, их взвешенная масса не меньше $1+\varepsilon$. Если она меньше $u$, используем доказанный запас $\varepsilon^2/50$. Верхний источник после добавления всех $L$ оплачивается дополнительным линейным мономиальным полиномом $\sum_{L}v_p y_p$, а нижняя цель от добавления $L$ только увеличивается. Обратный расход не больше $m_L/d\le\varepsilon^2/50$. Если нормированная масса $H$ уже не меньше $u$, этот же знак получается без всякого расхода: каноническая шапка при двух только от $H$ имеет среднее $\ge1-o(1)$, тогда как целевая при единице не выше единицы. Для локальных полиномов можно использовать $W_{H\cup L}-1$ на цели и $W_{H\cup L}$ минус прежнюю квадратичную каноническую миноранту шапки на источнике. Затем добавляем линейную часть $\sum (w_p-d)_+y_p$ и умножаем нормированные шарниры на $d$, как в основном доказательстве.
+If $d\ge3/8$, set $v_p=\min(w_p/d,1)$. The normalized heavy prices remain at least $a$ and their weighted mass is at least $1+\varepsilon$. When that mass is less than $u$, the margin proved above is $\varepsilon^2/50$. Adding the labels of $L$ to the source costs at most the linear polynomial $\sum_Lv_py_p$, while the target hinge can only increase. Its reciprocal cost is at most $m_L/d\le\varepsilon^2/50$. If the normalized heavy mass is at least $u$, the heavy cap at two again has canonical mean at least $1-o(1)$ and the target cap at one is at most one. Use $W_{H\cup L}-1$ on the target and $W_{H\cup L}$ minus the quadratic lower bound on the heavy cap on the source, with normalized loads in these polynomials. Multiply the normalized hinges by $d$ and restore the common linear term $\sum (w_p-d)_+ y_p$.
 
-Если $0<d<3/8$, запишем $K=\sum_H1/p\ge m_H\ge1$, $N=N_H$, $h=1/(1+K)$. На допустимых масках
+If $0<d<3/8$, let $K=\sum_H1/p\ge m_H\ge1$, $N=N_H$ and $h=1/(1+K)$. On feasible masks,
 $$
  \min(W_{H\cup L},1+d)\ge a1_{N>0}\ge a(2h N-h^2N^2).
 $$
-При раскрытии справа оставляем только допустимые мономы; на канонических масках это тождественно. Обратное среднее полученного полинома не ниже $a(2hK-h^2(K+K^2))=aK/(1+K)\ge3/8\ge d$. Поэтому для цели можно взять $W_{H\cup L}-d$, а для источника $W_{H\cup L}$ минус указанную миноранту; обратная разность неположительна. При насыщенном ядре используется общий линейный сертификат, как в теореме переноса.
+Discard infeasible monomials on expanding the right side, which leaves its value on canonical masks unchanged. The reciprocal mean of the resulting polynomial is at least $a(2hK-h^2(K+K^2))=aK/(1+K)\ge3/8\ge d$. Use $W_{H\cup L}-d$ as a target minorant and $W_{H\cup L}$ minus the cap minorant as a source majorant. Their reciprocal difference (source minus target) is nonpositive. At a saturated core use the common linear certificate from the transfer theorem.
 
-Все нелинейные коэффициенты содержат лишь $H$-метки, чья обратная масса ограничена. Для $L$-меток возникают только линейные полиномы с коэффициентами $O(w_p)$ после обратного масштабирования; их суммарная обратная норма не выше $O(m_L)$. В лемме переноса на модулях $p\le M^{1-\delta}$ ошибка полной вариации поэтому суммируется по $L$ с этим весом. При $p>M^{1-\delta}$ обратный вес всех таких простых не выше $O(\delta)+o(1)$ по Мертенсу. Значит, весь прежний перенос действует даже при неограниченном $\sum_{L}1/p$. Он завершает доказательство.
+Every nonlinear term involves only heavy labels, whose reciprocal mass is bounded. After undoing the normalization, light labels occur only in linear terms with coefficients $O(w_p)$ and total reciprocal norm $O(m_L)$. For $p\le M^{1-\delta}$ sum the total-variation errors with these weights. The remaining primes have reciprocal mass $O(\delta)+o(1)$ by Mertens' theorem. This extends the transfer to unbounded $\sum_L1/p$ and completes the proof.
 
-## Смешивание при произвольном среднем тяжёлой части
+## Mixing at arbitrary heavy mass
 
-Положим
+Put
 $$
  \eta=\min\left(1,\sum_{y<p\le M^{1/3},\,p\in H}\frac{w_p}{p}\right).
 $$
-Тот же вывод действует без нижней границы на $m_H$, если $m_L\le3\eta^3/400+o(1)$. В самом деле, при исходной $m_H\ge u$ достаточно тяжёлой части. При $m_H<u$ и $\eta\ge\eta_0>0$ нормированные тяжёлые цены только увеличиваются, значит на каждой условной нормировке прежняя дешевая взвешенная масса не меньше $\eta$. Для нормированной тяжёлой массы $<u$ наличие положительного $F_q$ даёт запас $>0.023\ge\eta^2/50$. Если все $F_q\le0$, на первых $z_*=\min(0.59,\eta)$ единицах взвешенной массы все предшественники дешёвы. Точная ранняя формула даёт резерв не менее
+The same conclusion holds without a lower bound on $m_H$ if $m_L\le3\eta^3/400+o(1)$. Again $m_H\ge u$ is covered by the heavy class alone. Suppose $m_H<u$ and $\eta\ge\eta_0>0$. Normalization can only increase the heavy prices, so the weighted mass from costs at most $1/3$ is still at least $\eta$. If the normalized heavy mass is below $u$, a positive $F_q$ gives margin greater than $0.023\ge\eta^2/50$. If all $F_q\le0$, all predecessors in the first $z_*=\min(0.59,\eta)$ units of weighted mass are cheap. The early-label formula gives a margin of at least
 $$
  \int_0^{z_*} z(8/9-z)\,dz-o(1)
  \ge (8/9-0.59)z_*^2/2-o(1)>\eta^2/50-o(1),
 $$
-поскольку $z_*\ge0.59\eta$ и $0\le\eta\le1$. Если $d\le3\eta/8$, тяжёлая каноническая шапка одна имеет среднее обычно используемой квадратичной миноранты не меньше $aK_H/(1+K_H)\ge a\eta/(1+\eta)\ge3\eta/8$. Если $d>3\eta/8$, после нормировки цена лёгкой части не превосходит $m_L/d\le\eta^2/50+o(1)$ и оплачивается запасом. Случай нормированной тяжёлой массы $\ge u$ разбирается прежним квадратичным полиномом. Если на подпоследовательности $\eta\to0$, то $m_L=o(1)$; лёгкие метки можно отбросить, увеличив требуемое сравнение не более чем на каноническую среднюю потерянную нагрузку $m_L+o(1)$. Исчерпание подпоследовательностей доказывает утверждение. При $t_0=0$ это даёт тот же верх двойственной цели $2n+o(M)$ на данном классе смешанных свидетелей.
+because $z_*\ge0.59\eta$ and $0\le\eta\le1$. If $d\le3\eta/8$, the heavy quadratic cap minorant has reciprocal mean at least $aK_H/(1+K_H)\ge a\eta/(1+\eta)\ge3\eta/8$. If $d>3\eta/8$, the normalized light cost is at most $m_L/d\le\eta^2/50+o(1)$ and is paid by the margin. When the normalized heavy mass reaches $u$, use the preceding quadratic certificate. On a subsequence where $\eta\to0$, we have $m_L=o(1)$ and dropping the light labels costs at most their canonical mean load $m_L+o(1)$. These subsequence alternatives prove the result. Taking $t_0=0$ bounds the dual objective by $2n+o(M)$ for this class of mixed prices.

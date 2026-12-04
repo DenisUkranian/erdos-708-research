@@ -1,108 +1,108 @@
-# Паросочетание по наибольшему простому делителю и задача Эрдёша–Шураньи № 708
+# A matching by largest prime factor for Erdős–Surányi problem 708
 
-Обозначим через $P^+(m)$ наибольший простой делитель $m>1$. В следующих утверждениях все ошибки равномерны по сдвигу и по выбранным множествам.
+Write $P^+(m)$ for the largest prime divisor of $m>1$. All errors below are uniform over shifts and the sets considered.
 
-**Лемма.** Пусть $J$ — интервал вещественной длины $H$ с одним включённым концом, а $\mathcal P$ — любое множество простых $p\le\sqrt H$. Тогда
+**Lemma.** Let $J$ be a half-open interval of real length $H$ and $\mathcal P$ any set of primes $p\le\sqrt H$. Then
 $$
  \#\{j\in J\cap\mathbb Z:(\exists p\in\mathcal P)\ p\mid j\}
  \ge \#\{2\le m\le H:P^+(m)\in\mathcal P\}-o(H).
  \tag{1}
 $$
 
-**Доказательство.** Пишем $\lambda=\sum_{p\in\mathcal P}1/p$ и $N(j)=\sum_{p\in\mathcal P}1_{p\mid j}$. Число кратных каждого $d$ в $J$ равно $H/d+O(1)$. Поскольку $\pi(\sqrt H)^2=o(H)$, из неравенства Бонферрони получается
+**Proof.** Write $\lambda=\sum_{p\in\mathcal P}1/p$ and $N(j)=\sum_{p\in\mathcal P}1_{p\mid j}$. The number of multiples of each $d$ in $J$ is $H/d+O(1)$. Since $\pi(\sqrt H)^2=o(H)$, Bonferroni gives
 $$
  H^{-1}\#\{j:N(j)>0\}\ge \lambda-\lambda^2/2-o(1).
 $$
-Кроме того, $\sum N\ge H\lambda-O(\sqrt H)$ и $\sum N^2\le H(\lambda+\lambda^2)+o(H)$. Поэтому при $\lambda\ge0.45$ доля целевых чисел с $N>0$ по неравенству Коши не меньше $0.45/1.45-o(1)>1-\log 2$. Среди чисел до $H$ доля тех, у которых есть простой делитель больше $\sqrt H$, равна $\log 2+o(1)$. Это следует из суммирования $\lfloor H/\ell\rfloor$ по $\sqrt H<\ell\le H$ и теоремы Мертенса. Таким образом, (1) уже доказано при $\lambda\ge0.45$.
+Also $\sum N\ge H\lambda-O(\sqrt H)$ and $\sum N^2\le H(\lambda+\lambda^2)+o(H)$. For $\lambda\ge0.45$ Cauchy–Schwarz therefore bounds the proportion of target numbers with $N>0$ below by $0.45/1.45-o(1)>1-\log 2$. Among integers up to $H$ the proportion with a prime divisor greater than $\sqrt H$ is $\log 2+o(1)$, by summing $\lfloor H/\ell\rfloor$ over $\sqrt H<\ell\le H$ and using Mertens' theorem. This proves (1) for $\lambda\ge0.45$.
 
-Пусть $\lambda<0.45$. Для заданного $p$ все $m$ с $P^+(m)=p$ имеют вид $pt$, где $t\le U=H/p$ и $P^+(t)\le p$, с обычной договорённостью о $t=1$. Если $p\le H^{1/3}$, не менее $(\log2-o(1))U$ чисел $t$ имеют простой делитель больше $\sqrt U\ge p$. При $H^{1/3}<p\le\sqrt H$ не менее
+Assume $\lambda<0.45$. For fixed $p$ the integers $m$ with $P^+(m)=p$ take the form $pt$, where $t\le U=H/p$ and $P^+(t)\le p$ with the usual convention for $t=1$. If $p\le H^{1/3}$ at least $(\log2-o(1))U$ of the integers $t$ have a prime divisor greater than $\sqrt U\ge p$. For $H^{1/3}<p\le\sqrt H$ at least
 $$
  U\left(\log\frac{\log U}{\log p}-o(1)\right)
 $$
-чисел $t$ имеют простой делитель больше $p$. Действительно, $p\ge\sqrt U$, так что множества кратных для разных простых $\ell>p$ не пересекаются; ошибки от целых частей суммарно не больше $\pi(U)=o(U)$. Обе оценки равномерны, поскольку $U\ge\sqrt H$. Положим $z_p=\log(\log\sqrt H/\log p)$. Тогда $\log(\log U/\log p)=\log(2e^{z_p}-1)\ge z_p$. Для всех $p\in\mathcal P$ получаем
+of the integers $t$ have a prime divisor greater than $p$. Indeed $p\ge\sqrt U$, so the sets of multiples for distinct primes $\ell>p$ are disjoint. The total floor error is at most $\pi(U)=o(U)$. Both estimates are uniform since $U\ge\sqrt H$. Put $z_p=\log(\log\sqrt H/\log p)$, so $\log(\log U/\log p)=\log(2e^{z_p}-1)\ge z_p$. For all $p\in\mathcal P$ this gives
 $$
  \#\{m\le H:P^+(m)=p\}\le (H/p)\bigl(1-\min(z_p,\log2)+o(1)\bigr).
 $$
-Для $0\le t\le0.45$ обратная масса простых с $z_p\le t$ не превосходит $t+o(1)$ по теореме Мертенса, равномерно по $t$, так как оба конца соответствующего простого интервала — фиксированные положительные степени $H$ или выше. Интегрирование индикаторов уровней даёт
+For $0\le t\le0.45$ the reciprocal mass of primes satisfying $z_p\le t$ is at most $t+o(1)$ by Mertens' theorem, uniformly in $t$ since both endpoints of the prime interval are bounded below by fixed positive powers of $H$. Integrating the level indicators gives
 $$
  \sum_{p\in\mathcal P}\frac{\min(z_p,\log2)}p
  \ge\int_0^{\lambda}(\lambda-t-o(1))\,dt
  =\lambda^2/2-o(1).
 $$
-Значит, источник занимает не более $(\lambda-\lambda^2/2+o(1))H$. Это доказывает (1).
+The source thus occupies at most $(\lambda-\lambda^2/2+o(1))H$. This proves (1).
 
-**Теорема.** Зафиксируем $\delta>0$. Пусть каждое $a\in A$ имеет по меньшей мере два различных простых делителя. Пусть $p(a)<q(a)$ — два наибольших простых основания в его факторизации и
+**Theorem.** Fix $\delta>0$. Suppose every $a\in A$ has at least two distinct prime factors. Let $p(a)<q(a)$ be the two largest prime bases in its factorization and suppose
 $$
  q(a)\ge M^{1/3+\delta},\qquad p(a)^2q(a)\le M.
  \tag{2}
 $$
-Тогда для любого интервала $I$ из $M$ последовательных целых чисел
+Then for every interval $I$ of $M$ consecutive integers,
 $$
  \tau(A,I)\le 2|A|+o_\delta(M).
  \tag{3}
 $$
-В частности, при $|A|\ge\rho M$ для фиксированного $\rho>0$ получается $\tau(A,I)\le(2+o_{\delta,\rho}(1))|A|$. Никакого ограничения на число меньших простых или их показатели нет. Следующее доказательство использует лемму о грубых числах из прежнего отчёта о покрытии с коэффициентом три.
+In particular $|A|\ge\rho M$ for fixed $\rho>0$ gives $\tau(A,I)\le(2+o_{\delta,\rho}(1))|A|$. There is no restriction on the number or exponents of the smaller primes. The proof uses the rough-number lemma in the earlier coefficient-three report.
 
-**Доказательство.** Обозначим $d_a=a/(p^{v_p(a)}q^{v_q(a)})$. Существуют различные $b_a\in I$ с $d_a\mid b_a$. Напомним вывод этого шага. Для подсемейства $S\subseteq A$ обозначим через $T$ объединение банков кратных его $d_a$. Если $T\ne I$, то $d_a>1$ для всех $a\in S$. Назовём произведение захваченным, если все его кратные в $I$ лежат в $T$. Перемножаем простые основания $a$ с повторениями от меньших к большим и останавливаемся на первом захваченном префиксе $d$, не позже $d_a$. Пусть $r$ — последний простой префикса. Тогда $a/d$ составно и не имеет простых делителей меньше $r$. Поскольку $r<p\le M^{1/3-\delta/2}$ и $q\ge M^{1/3+\delta}$, для некоторого $c=c(\delta)>0$ выполняется $M/d\ge pq\ge r^{2+c}$, а также $M/d\ge q\to\infty$. Стандартное сравнение нижнего линейного решета с функцией Бухштаба утверждает, что любое окно длины $X\to\infty$ при $X\ge r^{2+c}$ содержит по меньшей мере столько чисел без простых делителей $<r$, сколько существует *составных* таких чисел до $X$. Для данного префикса берём $X=M/d$. Полученные целевые числа $b=dm$ принадлежат $T$, и у каждого первый захваченный префикс равен $d$, поэтому разные префиксы дают непересекающиеся множества. Так как при заданном $d$ все исходные $a/d$ различны, $|T|\ge|S|$. Теорема Холла даёт нужные $b_a$. В каждом из них используем для покрытия только множитель $d_a$.
+**Proof.** Denote $d_a=a/(p^{v_p(a)}q^{v_q(a)})$. There exist distinct $b_a\in I$ with $d_a\mid b_a$, by the following argument. For a subfamily $S\subseteq A$ let $T$ be the union of the banks of multiples of its $d_a$. For $T\ne I$ we have $d_a>1$ for every $a\in S$. Call a product captured if all its multiples in $I$ lie in $T$. Multiply the prime bases of $a$ in nondecreasing order with multiplicity, stopping at the first captured prefix $d$, no later than $d_a$. Let $r$ be its last prime. Then $a/d$ is composite with no prime divisor smaller than $r$. Since $r<p\le M^{1/3-\delta/2}$ and $q\ge M^{1/3+\delta}$, for some $c=c(\delta)>0$ we have $M/d\ge pq\ge r^{2+c}$ and also $M/d\ge q\to\infty$. The standard lower linear sieve and Buchstab comparison says that every window of length $X\to\infty$ with $X\ge r^{2+c}$ contains at least as many numbers having no prime divisor $<r$ as there are *composites* of this kind up to $X$. For this prefix take $X=M/d$. The resulting target numbers $b=dm$ lie in $T$ and have first captured prefix $d$, so different prefixes give disjoint sets. For fixed $d$ all source $a/d$ are distinct; hence $|T|\ge|S|$. Hall's theorem gives the required $b_a$. Use only the factor $d_a$ of each for coverage.
 
-Число строк, где $q^2\mid a$ или $p^2\mid a$, равно $o(M)$. Действительно, для простых $\ell>Y$ число строк с $\ell^2\mid a$ не больше $M\sum_{\ell>Y}1/\ell^2$. При $p\le Y$ и $q^2\nmid a$ имеем $a=dq$ с $d$ из множества $Y$-гладких чисел. Для фиксированного $Y$ число таких $a$ есть $o_Y(M)$, поскольку $\sum_{P^+(d)\le Y}1/d<\infty$ и $\pi(M/d)/(M/d)\to0$ при каждом фиксированном $d$. Сначала устремляем $M$, затем $Y$ к бесконечности. Две полные степени для каждой исключённой строки оставляем для окончательного индивидуального покрытия.
+The number of rows with $q^2\mid a$ or $p^2\mid a$ is $o(M)$. For primes $\ell>Y$ the number of rows with $\ell^2\mid a$ is at most $M\sum_{\ell>Y}1/\ell^2$. Under $p\le Y$ and $q^2\nmid a$ we have $a=dq$ with $d$ in the set of $Y$-smooth numbers. For fixed $Y$ the number of such $a$ is $o_Y(M)$ because $\sum_{P^+(d)\le Y}1/d<\infty$ and $\pi(M/d)/(M/d)\to0$ for each fixed $d$. First send $M$ and then $Y$ to infinity. Reserve two full prime powers per excluded row for the final individual repair.
 
-Для остальных строк фиксируем $q$ и положим $H=M/q$. Можно назначить на все, кроме $o(H)$ из них, различные целевые позиции, кратные $pq$. Действительно, поделим целевой интервал на $q$, получая окно длины $H$. В каждом подсемействе строк этой группы множество их вторых простых $\mathcal P$ лежит в $[2,\sqrt H]$ в силу (2), а $a/q$ — различные числа до $H$ с $P^+(a/q)\in\mathcal P$. По (1) дефицит в условии Холла не больше $o(H)$ равномерно по всем подсемействам. Версия теоремы Холла с дефицитом даёт назначение. Суммарное число исключений есть $o(M)$: сумма $1/q$ по $M^{1/3+\delta}\le q\le M$ ограничена; для $H\ge H_0$ используем равномерность ошибки, для $H<H_0$ — $\sum_{q>M/H_0}M/q=o_{H_0}(M)$. У всех неназначенных строк оставляем вторые и первые простые для индивидуального покрытия.
+Among the remaining rows fix $q$ and put $H=M/q$. All but $o(H)$ of these rows can be assigned distinct target positions divisible by $pq$. Divide the target interval by $q$ to obtain a window of length $H$. For any subfamily of this group its second primes $\mathcal P$ lie in $[2,\sqrt H]$ by (2), and $a/q$ are distinct integers up to $H$ satisfying $P^+(a/q)\in\mathcal P$. By (1) the Hall deficiency is at most $o(H)$ uniformly over all subfamilies. The deficiency form of Hall's theorem gives an assignment. The total number of exceptions is $o(M)$: the sum of $1/q$ over $M^{1/3+\delta}\le q\le M$ is bounded. For $H\ge H_0$ use uniformity of the error, and for $H<H_0$ use $\sum_{q>M/H_0}M/q=o_{H_0}(M)$. Leave the first and second primes of all unassigned rows for individual repair.
 
-В целевой позиции $b$, получившей $k$ назначенных пар, все $k$ больших простых $q$ различны по выбору паросочетаний. Ни один не встречается среди меньших простых $p$ или внутри уже оплаченного $d_a$ в этой позиции, поскольку все такие простые не превосходят $M^{1/3-\delta/2}$. Поэтому в $b$ можно оплатить все $k$ простых $q$. Если $b$ уже выбрано как $b_a$, то доплата за позицию нулевая и все $k$ малых простых, в случае необходимости, индивидуально оплачиваются ценой не более $k$. Если $b$ ещё не выбрано, добавляем его и помимо больших простых оплачиваем хотя бы один из малых простых; дальнейших индивидуальных оплат не более $k-1$. В обоих случаях полная дополнительная цена не превосходит $k$.
+At a target position $b$ assigned $k$ pairs all $k$ large primes $q$ are distinct by the matching construction. None occurs among the smaller primes $p$ or in the already covered factor $d_a$ at this position, since the primes there are all at most $M^{1/3-\delta/2}$. Thus at $b$ all $k$ primes $q$ can be covered. If $b$ was already selected as $b_a$ the position has no extra cost; all $k$ small primes can be covered individually if necessary at cost at most $k$. If $b$ has not been selected, add it and cover at least one small prime in addition to the large primes. At most $k-1$ individual repairs remain. In either case the additional cost is at most $k$.
 
-В последнем подсчёте индивидуальная оплата полной степени корректна и при пересечениях разных строк. На каждом простом $\ell$ и каждом уровне $\ell^j$ число уже оплаченных вхождений не превосходит числа выбранных различных кратных $\ell^j$. Дефицит на каждом уровне ограничен числом неоплаченных полных степеней основания $\ell$. Добавляем по этому основанию столько ещё не выбранных позиций наибольшей $\ell$-адической оценки, сколько составляет наибольший положительный дефицит по уровням. Весь интервал содержит не меньше кратных каждого уровня, чем исходное множество, и вложенность уровней обеспечивает покрытие. Объединяем добавления по всем простым. Якоря стоят $|A|$, назначенные строки стоят сверху по единице, остальные $o(M)$ строк — по две. Это даёт (3). Для интервалов, содержащих нуль, хватает одной позиции, а отрицательные интервалы отражаются в положительные.
+Individual repairs by full prime powers remain valid when rows overlap. At each prime $\ell$ and level $\ell^j$, the number already credited does not exceed the number of distinct selected multiples of $\ell^j$. The deficit on any level is bounded by the number of unpaid full powers of base $\ell$. For this prime take as many previously unselected positions of largest $\ell$-adic valuation as the maximum positive level deficit. The full interval has at least as many multiples at each level as the source set. The nested levels therefore receive enough positions. Take the union over primes. Anchors cost $|A|$, assigned rows cost at most one each and the remaining $o(M)$ rows cost two each. This proves (3). Choose zero for an interval containing zero and reflect negative intervals.
 
-Доказательство использованного сравнения для грубых чисел дано в [PREFIX_SIEVE.md](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/PREFIX_SIEVE.md), в разделах «Strict rough-number comparison» и «A three-per-row bound». Точная ссылка на коммит предпочтительна для цитирования публичной версии.
+The rough-number comparison used here is proved in [PREFIX_SIEVE.md](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/PREFIX_SIEVE.md), in the sections “Strict rough-number comparison” and “A three-per-row bound.” A commit permalink identifies the cited public version.
 
-## Усиление при смешивании строк
+## Improvement for mixtures of rows
 
-Для произвольного $A$ обозначим через $G_\delta(A)$ подмножество строк с по меньшей мере двумя простыми основаниями, удовлетворяющими (2). Тогда
+For any $A$ let $G_\delta(A)$ consist of the rows having at least two prime bases satisfying (2). Then
 $$
  \tau(A,I)\le 3|A|-|G_\delta(A)|+o_\delta(M).
  \tag{4}
 $$
-Здесь дополнительно используется само прежнее доказательство $3n+o(n)$, а не только лемма о грубых числах. Приведём проверку совместимости. Удалим из $G_\delta$ те $o(M)$ строк, где одно из двух верхних оснований входит в степени больше единицы. В прежней конструкции берём общий набор якорей для всех строк большого ранга, включая все подходящие строки ранга три, если они встречаются. Строки ранга два также можно включить как строки с $d_a=1$: для собственного подсемейства с такой строкой объединение банков равно всему интервалу. При выборе префиксов у подходящих строк ранга три остаётся одно основание, и прежний критерий $M/d\ge r^{2+c}$ выполнен. На всех остальных строках сохраняем старое правило удаления двух либо трёх оснований и посрочные ремонты для ранга не выше трёх. Строкам с ограниченными основаниями предельная оценка допускает суммарно $o(M)$ индивидуальных ремонтов. Если нужно поставить якорь в каждую строку ранга один или два, они не заполнят всего $I$, поскольку $n\le M-1$.
+We use the full earlier proof of $3n+o(n)$ as well as the rough-number lemma. Here are the compatibility details. Remove from $G_\delta$ the $o(M)$ rows where either of the two largest bases occurs to exponent above one. Take a common set of anchors from the earlier construction for all high-rank rows, including the qualifying rows of rank three. Rank-two rows can also be included as rows with $d_a=1$, since any proper subfamily containing one has the whole interval as its union of banks. For qualifying rank-three rows one base remains when selecting prefixes, so the earlier criterion $M/d\ge r^{2+c}$ holds. For the other rows retain the rule removing two or three bases and the rowwise repairs through rank three. The limiting estimate permits a total of $o(M)$ individual repairs on rows of bounded bases. If every rank-one or rank-two row requires an anchor they leave positions free in $I$ since $n\le M-1$.
 
-Пусть параметр исключительного класса старой конструкции есть $\varepsilon$ с $0<\varepsilon<\min(1/4,\delta)$. Строки $G_\delta$ удовлетворяют обычному сравнению, если также $\varepsilon<c(\delta)$, и не попадают в исключительный класс. Прежнее доказательство для исключительных строк назначает пары с непересекающимися основаниями в каждой позиции и отправляет на индивидуальный ремонт не более $O(\varepsilon n)+o_\varepsilon(n)$ дополнительных атомов. У каждой исключительной строки $r<p'<q'<r^{1+\varepsilon}$, где $r$ — третье сверху основание, поэтому $q'\le M^{(1+\varepsilon)/3}$. Сам якорь любой строки кредитует лишь основания, не превосходящие $M^{1/3}$: из неё удалено как минимум два наибольших основания. Значит, на первом этапе можно назначить старые исключительные пары, не кредитуя нигде ни одного большого основания $q\ge M^{1/3+\delta}$ из наших пар. Индивидуальные ремонты пока откладываем.
+Let $\varepsilon$ be the exceptional-class parameter of the earlier construction with $0<\varepsilon<\min(1/4,\delta)$. Rows $G_\delta$ satisfy the ordinary comparison provided $\varepsilon<c(\delta)$ also holds, so are outside the exceptional class. The earlier proof assigns pairs with disjoint bases at each position for the exceptional rows and leaves at most $O(\varepsilon n)+o_\varepsilon(n)$ additional atoms for repair. Each exceptional row satisfies $r<p'<q'<r^{1+\varepsilon}$ with $r$ its third largest base, hence $q'\le M^{(1+\varepsilon)/3}$. Each anchor credits only bases at most $M^{1/3}$ because at least its two largest bases have been removed. Thus we can first assign the exceptional pairs without crediting any large base $q\ge M^{1/3+\delta}$ from the present pairs. Postpone individual repairs.
 
-Теперь применяем (1) ко всем оставшимся строкам $G_\delta$ сразу, как в доказательстве (3). В уже выбранной позиции, включая позицию старой исключительной пары, все новые $q$ различны и свободны. Их кредитуем, а соответствующие малые $p$ при необходимости оставляем на индивидуальный ремонт. В новой позиции можно дополнительно оплатить хотя бы один малый $p$. Получается та же экономия одной позиции для каждой удачно назначенной строки $G_\delta$. Дефициты по всем уровням исправляются единым заключительным шагом. Прежняя оценка с такой заменой даёт $3n-|G_\delta(A)|+O(\varepsilon n)+o_{\varepsilon,\delta}(M)$. Устремляя сначала $M$ к бесконечности, а потом $\varepsilon$ к нулю, получаем (4). Этой оценкой можно пользоваться при любой плотности, существенна она при $n\gg M$ в смысле $n\ge\rho M$.
+Apply (1) to all remaining rows of $G_\delta$ together as in (3). At an already selected position, including a position of an old exceptional pair, all new $q$ are distinct and free. Credit these primes, leaving their corresponding small $p$ for individual repair if necessary. At a new position at least one small $p$ can also be covered. Each successfully assigned row of $G_\delta$ therefore saves one position as before. Repair all remaining level deficits in a single final step. The earlier estimate with this modification gives $3n-|G_\delta(A)|+O(\varepsilon n)+o_{\varepsilon,\delta}(M)$. Taking $M$ to infinity and then $\varepsilon$ to zero proves (4). This estimate holds at all densities and is significant when $n\gg M$ in the sense $n\ge\rho M$.
 
-## Почему требование леса не покрывает противоположный режим
+## A limitation of the forest condition in the complementary regime
 
-Зафиксируем $1/3<\alpha<\beta<1/2$ с $3\beta<4\alpha$ и $3\beta<D<4\alpha$. Для большого $X$ берём все простые из $(X^\alpha,X^\beta]$ и обозначаем их множество через $P$. Выбираем два разных простых $u,v\in P$ и берём $M=uv\lceil X/(uv)\rceil$, так что $M\sim X$. В $A$ берём все положительные $a\le M$, кратные произведению двух различных простых из $P$. Тогда $\max A=M$, и каждая строка порождает ровно одну пару из $P$, так как $3\alpha>1$.
+Fix $1/3<\alpha<\beta<1/2$ satisfying $3\beta<4\alpha$ and $3\beta<D<4\alpha$. For large $X$ take the set $P$ of all primes in $(X^\alpha,X^\beta]$. Choose two distinct primes $u,v\in P$ and put $M=uv\lceil X/(uv)\rceil$, so $M\sim X$. Let $A$ contain all positive $a\le M$ divisible by a product of two distinct primes of $P$. Then $\max A=M$, and each row gives exactly one pair from $P$ because $3\alpha>1$.
 
-Напишем $\lambda=\log(\beta/\alpha)>0$. Сумма $1/p$ по $P$ равна $\lambda+o(1)$. Число строк равно $(\lambda^2/2+o(1))M$, а число требований пары $pq$ точно равно $\lfloor M/(pq)\rfloor$. На любом целевом интервале суммарное число вхождений всех пар равно $n+o(M)$, поскольку число пар не более $X^{2\beta}=o(M)$. Для некоторого целого $x\in[M^D,2M^D]$ среди $b\in(x,x+M]$ есть не менее $(\lambda^3/6-o(1))M$ позиций, кратных трём разным простым из $P$. В самом деле, при равномерном случайном $x$ вероятности по каждой тройке равны $1/(pqr)+O(M^{-D})$, и $3\beta<D$. Четырёх таких делителей быть не может, поскольку $D<4\alpha$. Поэтому суммарная кратность троек равна числу нужных позиций.
+Write $\lambda=\log(\beta/\alpha)>0$. The sum of $1/p$ over $P$ equals $\lambda+o(1)$. The number of rows is $(\lambda^2/2+o(1))M$ and the demand of pair $pq$ is exactly $\lfloor M/(pq)\rfloor$. On any target interval the sum of occurrences of all pairs is $n+o(M)$ since there are at most $X^{2\beta}=o(M)$ pairs. For some integer $x\in[M^D,2M^D]$ there are at least $(\lambda^3/6-o(1))M$ positions among $b\in(x,x+M]$ divisible by three distinct primes of $P$. Indeed with $x$ chosen uniformly the probability for each triple is $1/(pqr)+O(M^{-D})$ and $3\beta<D$. Four such divisors are impossible since $D<4\alpha$. Thus the total triple count equals the number of those positions.
 
-Назначение не более одного вхождения каждой пары на каждую кратную ей позицию с условием, что граф назначенных пар там является лесом, обязано в каждой из этих позиций пропустить хотя бы одно ребро треугольника. Следовательно, при любом таком назначении не покрыто как минимум $(\lambda^3/6-o(1))M$ строк. Нижняя оценка относится исключительно к этому ограниченному виду назначения пар; общего нижнего ограничения на $\tau$ из неё не следует.
+Any assignment requiring the realized pairs at a position to form a forest must omit at least one edge of the triangle at each of these positions. It therefore leaves at least $(\lambda^3/6-o(1))M$ rows uncovered. This lower bound applies only to assignments subject to the forest condition; it gives no general lower bound for $\tau$.
 
-## Линейная экономия для произвольного подмножества второго диапазона
+## A linear saving for arbitrary subsets of the second range
 
-Пусть $0<\delta<1/12$ фиксировано. Обозначим через $k$ число таких строк произвольного $A$, у которых два старших простых основания лежат в полосах
+Fix $0<\delta<1/12$. Given an arbitrary $A$, let $k$ count its rows whose two largest prime bases lie in the bands
 $$
  M^\delta\le p\le M^{1/3-\delta},\qquad
  M^{1/3+\delta}\le q\le M^{1/2-\delta}.
 $$
-В этой формулировке условие $p^2q\le M$ не требуется. Тогда для некоторого $c_\delta>0$ выполняется
+Here $p^2q\le M$ is unnecessary. For some $c_\delta>0$ we have
 $$
  \tau(A,I)\le 3n-c_\delta k^3/M^2+o_\delta(M).
  \tag{5}
 $$
-Оценка улучшает старую границу на линейную величину при положительной плотности этого подкласса даже тогда, когда у всех его строк $p^2q>M$.
+This improves the earlier bound by a linear amount when this subclass has positive density, even if $p^2q>M$ holds on every row of the subclass.
 
-**Доказательство.** Как при выводе (4), используем общие якоря из доказательства $3n+o(n)$. Два старших основания рассматриваемых строк разнесены фиксированным промежутком в показателе, так что они попадают в обычный класс. Квадрат по одному из них может встретиться лишь в $M\sum_{\ell\ge M^\delta}\ell^{-2}=o(M)$ строках. Для доказательства без вреда уменьшим $k$ на эти строки.
+**Proof.** As in (4) use the common anchors from the proof of $3n+o(n)$. The two largest bases of these rows have a fixed gap in their exponents, so they lie in the ordinary class. Only $M\sum_{\ell\ge M^\delta}\ell^{-2}=o(M)$ rows can carry a square of either base. Decrease $k$ by that many rows for the proof.
 
-Пишем $m_{pq}$ для числа рассматриваемых строк с данной парой, а $N_{pq}$ для числа кратных $pq$ в $I$. В силу различности строк $m_{pq}\le\lfloor M/(pq)\rfloor\le N_{pq}$. Обозначим через $N(b)$ и $L(b)$ числа простых делителей $b$ в первой и второй полосах. Имеются равномерные оценки
+Let $m_{pq}$ count the relevant rows of a given pair, and $N_{pq}$ the multiples of $pq$ in $I$. Distinctness of the rows gives $m_{pq}\le\lfloor M/(pq)\rfloor\le N_{pq}$. Let $N(b)$ and $L(b)$ count the prime divisors of $b$ in the first and second bands, respectively. The following bounds are uniform:
 $$
  \sum_{b\in I}N(b)^3\le C_\delta M,\qquad
  \sum_{b\in I}L(b)^2\le C_\delta M.
 $$
-Действительно, при раскрытии все произведения троек из первой полосы и пар из второй стоят меньше $M$. Обратные суммы по каждой полосе ограничены по теореме Мертенса; суммарные ошибки целых частей есть $O(M^{1-3\delta}+M^{1-2\delta})$. С учётом повторов это даёт требуемые оценки. Поэтому при любом целом $K\ge1$
+In the expansions each triple product from the first band and pair product from the second is less than $M$. The reciprocal mass of either band is bounded by Mertens' theorem, and the total floor error is $O(M^{1-3\delta}+M^{1-2\delta})$. Including repetitions gives the required estimates. Hence for every integer $K\ge1$,
 $$
  \sum_{b:N(b)>K} N(b)L(b)
  \le\sqrt{K^{-1}\sum_b N(b)^3\sum_b L(b)^2}
  \le C_\delta M/\sqrt K.
 $$
-Для каждого $q$ строим отдельно дробное паросочетание между строками его группы и позициями. Каждая строка $(p,q)$ посылает каждой позиции $b$, кратной $pq$ и удовлетворяющей $N(b)\le K$, величину $1/(K N_{pq})$. Истраченная масса на строку не превосходит $1/K$. В одну позицию при данном $q$ входит не больше $N(b)/K\le1$, так как $m_{pq}\le N_{pq}$. До удаления позиций $N>K$ полная масса равнялась $k/K$; при удалении теряем не более $K^{-1}\sum_{b:N>K}N(b)L(b)$. По целочисленности двудольного паросочетания можно назначить хотя бы $(k-C_\delta M/\sqrt K)/K$ строк, сохраняя различность позиций для каждого данного $q$. Если $k>0$, выбираем $K=\lceil(2\max(1,C_\delta)M/k)^2\rceil$. С учётом $k\le M$ число успешных назначений не меньше $c_\delta k^3/M^2$. Случай $k=0$ пуст.
+For each $q$ construct a fractional matching between its rows and the target positions. From each row $(p,q)$ send $1/(K N_{pq})$ to every position $b$ divisible by $pq$ and satisfying $N(b)\le K$. The total sent by a row is at most $1/K$. The mass reaching any position for fixed $q$ is at most $N(b)/K\le1$ because $m_{pq}\le N_{pq}$. Before discarding positions $N>K$ the total mass was $k/K$; at most $K^{-1}\sum_{b:N>K}N(b)L(b)$ is discarded. Integrality of bipartite matching assigns at least $(k-C_\delta M/\sqrt K)/K$ rows, using distinct positions for each fixed $q$. For $k>0$ choose $K=\lceil(2\max(1,C_\delta)M/k)^2\rceil$. With $k\le M$ this gives at least $c_\delta k^3/M^2$ successful assignments. The case $k=0$ is empty.
 
-Ни один большой $q$ не кредитуется ранее в якорях либо при обработке исключительных строк старого доказательства, если внутренний параметр старого доказательства взят меньше $\delta$ и промежутка между двумя полосами. Поэтому каждое назначение экономит ровно одну единицу дополнительного бюджета по тому же подсчёту, что и в (4). Неназначенные строки оплачиваем по первоначальной оценке. Это доказывает (5).
+No large $q$ was previously credited at an anchor or on treating exceptional rows in the earlier proof when its inner parameter is less than $\delta$ and the gap between the bands. The count in (4) therefore saves one unit of the additional budget at each assigned row. Use the original estimate for unassigned rows. This proves (5).

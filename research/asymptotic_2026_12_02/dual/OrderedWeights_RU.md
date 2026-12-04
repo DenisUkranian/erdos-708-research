@@ -1,150 +1,150 @@
-# Задача Эрдёша–Шурани №708. Упорядоченное сравнение для цен от 18/25 до 1
+# Ordered hinge comparison for prices from 18/25 to one
 
-**Теорема.** Пусть $M\to\infty$, $y=M^{o(1)}$, $0\le w_p\le1$, и для всех $p>y$ каждая ненулевая цена удовлетворяет $w_p\in[18/25,1]$. При произвольных ценах на $p\le y$, произвольном интервале $I$ из $M$ положительных целых и $0\le t_0\le1$ положим $X(n)=\sum_{p\le M}w_p v_p(n)$. Тогда равномерно по сдвигу и ценам
+**Theorem.** Let $M\to\infty$, $y=M^{o(1)}$ and $0\le w_p\le1$. Suppose each nonzero price at $p>y$ satisfies $w_p\in[18/25,1]$. Allow arbitrary prices on $p\le y$. For any interval $I$ of $M$ positive integers and any $0\le t_0\le1$ put $X(n)=\sum_{p\le M}w_p v_p(n)$. Uniformly in the shift and prices,
 $$
 \sum_{n=1}^{M}(t_0+X(n)-2)_+
 \le\sum_{b\in I}(t_0+X(b)-1)_+ +o(M).
 \tag{1}
 $$
-Ограничения на полную обратную массу поддержки нет. При $t_0=0$, $n=|A|\ge\rho M$ и фиксированном $\rho>0$ это ограничивает двойственную цель для каждой такой системы цен величиной $2n+o(n)$. Применимость результата к оптимальному вектору с произвольными ценами остаётся открытой.
+The total reciprocal mass of the support is unrestricted. For $t_0=0$, $n=|A|\ge\rho M$ and fixed $\rho>0$, the dual objective of every such price system is at most $2n+o(n)$. For optimal vectors with arbitrary prices this conclusion remains open here.
 
-Точные рациональные сравнения проверены в `MassConstants.lean`. Поточечное сравнение для локальных приращений, в том числе при ценах от $2/3$, и телескопирование проверены в `OrderedTwoThirds.lean`. Арифметический перенос и применение теоремы Мертенса изложены ниже.
+The exact rational comparisons are checked in `MassConstants.lean`. The file `OrderedTwoThirds.lean` checks pointwise comparisons for local increments, including prices from $2/3$, and their telescoping sum. We give the arithmetic transfer and the application of Mertens' theorem below.
 
-## 1. Арифметические моменты и большая средняя цена
+## 1. Arithmetic moments and large mean price
 
-После замены $y$ на $\max(y,\log M)$ внешний набор $P=\{p>y:w_p>0\}$ удовлетворяет $\max_{p\in P}1/p=o(1)$. Положим $a=18/25$, $e=1-a$, $\delta=3-4a$, $\kappa=\delta/e$. Вначале рассмотрим внешние цены без малого ядра. Пишем $r_p=1/p$, $x_p=\log p/\log M$, $W(B)=\sum_{p\in B}w_p$. Допустимы мономы $y_E(B)=1_{E\subseteq B}$ при $x(E)=\sum_{p\in E}x_p\le1$. Обратный момент такого монома $\mathcal R(y_E)=\prod_{p\in E}r_p$. Обозначим $m=\sum_{p\in P}w_pr_p$, $u=3-\sqrt3$.
+After replacing $y$ by $\max(y,\log M)$ the exterior set $P=\{p>y:w_p>0\}$ satisfies $\max_{p\in P}1/p=o(1)$. Set $a=18/25$, $e=1-a$, $\delta=3-4a$ and $\kappa=\delta/e$. First consider exterior prices without a small-prime core. Write $r_p=1/p$, $x_p=\log p/\log M$ and $W(B)=\sum_{p\in B}w_p$. A monomial $y_E(B)=1_{E\subseteq B}$ is admissible if $x(E)=\sum_{p\in E}x_p\le1$. Its reciprocal moment is $\mathcal R(y_E)=\prod_{p\in E}r_p$. Set $m=\sum_{p\in P}w_pr_p$ and $u=3-\sqrt3$.
 
-Пусть $m\ge u$. Последовательно включаем простые в $P'\subseteq P$ до первого достижения массы $m'\ge u$. Тогда $m'\le u+\max r_p$. При независимом прореживании меток $p\in P'$ с вероятностями $w_p$ в фиксированной маске $B$ число сохранённых меток $N$ имеет среднее $\sum_{p\in P'\cap B}w_p\le W(B)$. Вогнутость усечения и целочисленное неравенство $\min(N,2)\ge N-\binom N2/3$ дают
+Suppose $m\ge u$. Add primes successively to $P'\subseteq P$ until first reaching mass $m'\ge u$. Thus $m'\le u+\max r_p$. Independently thin labels $p\in P'$ with probabilities $w_p$ on a fixed mask $B$. The number retained $N$ has mean $\sum_{p\in P'\cap B}w_p\le W(B)$. Concavity of the cap and the integer inequality $\min(N,2)\ge N-\binom N2/3$ give
 $$
 \min(W(B),2)\ge
 \sum_{p\in P'}w_p y_p(B)-\frac13\sum_{p<q,\ p,q\in P'}w_pw_qy_{pq}(B).
 $$
-Из канонического подсчёта одиночек с абсолютной ошибкой $\pi(M)/M=o(1)$ и верхней оценки парных моментов величиной $1/(pq)$ правая часть в среднем не меньше $m'-(m')^2/6-o(1)=1-o(1)$. Так как $\min(X+t_0,1)\le1$ на цели, а общая линейная нагрузка на цели не меньше исходной по подсчёту кратных, при большой исходной внешней массе это сразу даёт (1), даже с малым ядром и всеми степенями.
+Single-prime counting with absolute error $\pi(M)/M=o(1)$ and the pair-moment bound $1/(pq)$ give mean at least $m'-(m')^2/6-o(1)=1-o(1)$ on the right. Since the target satisfies $\min(X+t_0,1)\le1$ and its total linear valuation dominates the source by the multiple counts, this proves (1) for large initial exterior mass even with a core and all powers.
 
-Если порог $u$ пересекается только после нормировки малого профиля, можно применять тот же аргумент на уровне полиномов. Берём $H=W-1$ и $V=W$ минус полином для нижней оценки $\min(W,2)$, опуская недопустимые пары. На допустимых масках $V\ge(W-2)_+$. На всех масках $H\le(W-1)_+$. Имеем $\mathcal R(V-H)\le1-m'+(m')^2/6=o(1)$.
+When threshold $u$ is crossed only after normalizing the small profile, use the same argument with polynomials. Take $H=W-1$ and $V=W$ minus the polynomial minorant for $\min(W,2)$, dropping inadmissible pairs. On admissible masks $V\ge(W-2)_+$, on all masks $H\le(W-1)_+$, and $\mathcal R(V-H)\le1-m'+(m')^2/6=o(1)$ holds.
 
-## 2. Поправки к трёхпростому полиному
+## 2. Corrections to the three-prime polynomial
 
-Теперь пусть $m<u$. Упорядочим простые по возрастанию. Для текущей метки $q$, имеющей цену $w=w_q$, положим
+Assume $m<u$. Order primes increasingly. At the current label $q$ of price $w=w_q$ define
 $$
 C=\{p<q:2x_p+x_q\le1\},\qquad
 D=\{p<q:x_p+x_q\le1<2x_p+x_q\}.
 $$
-На допустимой маске, содержащей $q$, одновременно присутствует не более одного предшественника из $D$. Для каждого предшественника $p$ положим $e_p=1-w_p\in[0,e]$. Напишем
+An admissible mask containing $q$ has at most one predecessor from $D$. For each predecessor $p$ put $e_p=1-w_p\in[0,e]$. Write
 $$
 k_{pj}=w-e_p-e_j,\qquad
 c_{pj}=\frac13\bigl(\tfrac32(e_p+e_j)-w\bigr)_+,\qquad
 d_{pjh}=2(e_p+e_j+e_h-w)_+.
 $$
-Все $k_{pj}$ неотрицательны, поскольку $a>2/3$. Верхний полином приращения на источнике состоит из сумм $k_{pj}y_{qpj}$ и $d_{pjh}y_{qpjh}$ по допустимым наборам предшественников. Нижний полином приращения на цели равен
+All $k_{pj}$ are nonnegative since $a>2/3$. The upper source increment polynomial sums $k_{pj}y_{qpj}$ and $d_{pjh}y_{qpjh}$ over admissible predecessor sets. The lower target increment polynomial is
 $$
 y_q\left(\sum_{p\in C}(w-e_p)y_p-\sum_{p<j,\ p,j\in C}(k_{pj}+c_{pj})y_{pj}\right).
 $$
-На источнике при не более одном предшественнике приращение шарнира выше 2 равно нулю. При двух оно равно $k_{pj}$, поскольку исходная предшествующая сумма не превышает 2 и суммарная цена трёх меток превышает 2. При трёх сумма трёх парных коэффициентов и кубической поправки по предшественникам составляет $3w-2E+2(E-w)_+\ge w$, где $E$ — сумма трёх дефицитов. Все дальнейшие слагаемые неотрицательны, а приращение не превосходит $w$.
+With at most one predecessor the threshold-two source hinge increment is zero. With two it is $k_{pj}$ because the previous sum is at most two and the new three-label sum exceeds two. With three, the sum of the three pair coefficients and the cubic predecessor correction is $3w-2E+2(E-w)_+\ge w$, where $E$ sums their three deficits. All further terms are nonnegative and the increment is at most $w$.
 
-На цели при нуле или одной дешёвой предшествующей метке полином даёт правильное приращение, если игнорировать других предшественников. Наличие других предшественников может увеличить приращение, так как шарнир выпуклый. При двух дешёвых предшественниках значение равно $w-c_{pj}\le w$, а истинное приращение равно $w$. При трёх значение равно $E-\sum c_{pj}\le w$, так как $\sum c_{pj}\ge(E-w)_+$. После трёх присутствующих меток добавление очередной метки не увеличивает полином: для каждого из трёх старых $j$ имеем
+On the target the polynomial gives the exact increment with zero or one cheap predecessor if other predecessors are ignored. Including others can only increase the increment by convexity. With two cheap predecessors the polynomial is $w-c_{pj}\le w$ and the true increment is $w$. With three it is $E-\sum c_{pj}\le w$ since $\sum c_{pj}\ge(E-w)_+$. Once three labels are present, adding another cannot increase the polynomial: for each of the three prior $j$,
 $$
 3(k_{pj}+c_{pj})\ge 2w-\tfrac32(e_p+e_j)\ge w-e_p
 $$
-из $e_p,e_j\le w/2$. Все дополнительные вычитаемые коэффициенты неотрицательны. Следовательно, оба поточечных неравенства верны. Суммирование приращений даёт верхний полином $V$ для порога 2 на допустимых масках и нижний $H$ для порога 1 на всех масках.
+by $e_p,e_j\le w/2$. Every additional subtracted coefficient is nonnegative. This proves both pointwise comparisons. Telescoping gives an upper polynomial $V$ for threshold two on admissible masks, and a lower polynomial $H$ for threshold one on all masks.
 
-## 3. Средняя разность полиномов
+## 3. Mean difference of the polynomials
 
-Для метки $q$ обозначим
+For label $q$ write
 $$
 b=\sum_C r_p,\quad T=\sum_{C\cup D} r_p,\quad
 d_C=\sum_C e_pr_p,\quad d_D=\sum_D e_pr_p,\quad m_q=T-d_C-d_D,
 \qquad \kappa_q=(3e-w)_+/e.
 $$
-Без поправок разность соответствующих обратных моментов, делённая на $r_q$, не превосходит
+Before the corrections, the difference of the reciprocal moments divided by $r_q$ is at most
 $$
 F=(T-1)(w b-d_C)-b(d_C+d_D).
 $$
-Действительно, допустимые пары предшественников имеют хотя бы одну метку из $C$. Дважды считаемые пары внутри $C$ и пары из $C\times D$ можно сверху ограничить суммой по прямоугольнику $C\times(C\cup D)$ с диагональю. Вычитание одиночного вклада $\sum_C(w-e_p)r_p$ даёт формулу.
+Each admissible predecessor pair contains a label in $C$. The doubly counted pairs within $C$ and the pairs from $C\times D$ can be bounded by summing over the rectangle $C\times(C\cup D)$ including its diagonal. Subtracting the single-label contribution $\sum_C(w-e_p)r_p$ gives the formula.
 
-Для каждой из трёх меток тройной поправки верно $(e_p+e_j+e_h-w)_+\le\kappa_q e_p$, поскольку $w-2e\ge0$ и $0\le e_p\le e$. При одной дорогой метке начисляем всю поправку на неё. При трёх дешёвых усредняем по трём меткам. Поэтому источник добавляет не более $\kappa_q b^2(d_D+d_C/3)$. Целевая поправка состоит из $c_{pj}\le\kappa_q(e_p+e_j)/6$. Это следует из выпуклости функции $(\tfrac32 s-w)_+$ на $s\in[0,2e]$ и её нулевого значения при $s=0$. Она добавляет в разность не более $\kappa_q b d_C/6$. Итак, при $b>0$ верхняя оценка $F'$ для разности в единицах $r_q$ удовлетворяет
+Each of the three labels in a triple correction satisfies $(e_p+e_j+e_h-w)_+\le\kappa_q e_p$ since $w-2e\ge0$ and $0\le e_p\le e$. If there is an expensive label charge it the entire correction. With three cheap labels average over the three. The source adds at most $\kappa_q b^2(d_D+d_C/3)$. The target correction consists of $c_{pj}\le\kappa_q(e_p+e_j)/6$, by convexity of $(\tfrac32 s-w)_+$ on $s\in[0,2e]$ and its value zero at $s=0$. It adds at most $\kappa_q b d_C/6$ to the difference. Thus at $b>0$ the upper estimate $F'$ for the difference in units of $r_q$ satisfies
 $$
 F'/b\le
 (T-1)(w-d_C/b)-d_C-d_D
 +\kappa_q b(d_D+d_C/3)+\kappa_q d_C/6.
 \tag{2}
 $$
-При $b=0$ обе локальные стороны равны нулю.
+At $b=0$ both local terms vanish.
 
-Пусть $U=317/250>u$, $K=U/a$, $h=e/\kappa=49/75$. Тогда $b\le T\le K$. При $T\le1$ правая часть (2) неположительна, поскольку $w\ge a>e$, $b\le1$ и $\kappa(1+1/6)\le1$.
+Let $U=317/250>u$, $K=U/a$ and $h=e/\kappa=49/75$. Then $b\le T\le K$. For $T\le1$ the right side of (2) is nonpositive by $w\ge a>e$, $b\le1$ and $\kappa(1+1/6)\le1$.
 
-При $T>1$ правая часть (2) равна
+For $T>1$ the right side of (2) equals
 $$
 w(m_q-1)
 +[\kappa_q b-(1-w)]d_D
 +\left[\kappa_q(b/3+1/6)-(1-w)-(T-1)/b\right]d_C.
 $$
-Последняя скобка неположительна. Для $w\ge3e$ это непосредственно следует из $\kappa_q=0$. Для $a\le w\le3e$ она аффинна по $w$ и достаточно проверить концы. При $w=3e$ знак уже установлен. При $w=a$ и $b\le11/10$ годится $\kappa((11/10)/3+1/6)<e$. При $b>11/10$ имеем $(T-1)/b>(1/10)/K$, а $\kappa(K/3+1/6)<e+(1/10)/K$.
+The last bracket is nonpositive. For $w\ge3e$ this follows directly from $\kappa_q=0$. For $a\le w\le3e$ it is affine in $w$, so check the endpoints. Its sign at $w=3e$ has been established. For $w=a$ and $b\le11/10$ use $\kappa((11/10)/3+1/6)<e$. For $b>11/10$ we have $(T-1)/b>(1/10)/K$ and $\kappa(K/3+1/6)<e+(1/10)/K$.
 
-Таким же рассмотрением концов для дорогой части получаем
+The same endpoint argument for the expensive part gives
 $$
 [\kappa_q b-(1-w)]_+\le[\kappa b-e]_+ .
 $$
-Кроме того, $d_D\le e(T-b)$. Неравенство между средним арифметическим и геометрическим даёт
+Also $d_D\le e(T-b)$. Arithmetic-geometric mean gives
 $$
 [\kappa b-e]_+ d_D
 \le \frac{\delta}{4}(T-h)_+^2.
 $$
-Таким образом, при $T>1$
+Thus for $T>1$,
 $$
  F'\le b\left[w(m_q-1)+\frac{\delta}{4}(T-h)^2\right].
 \tag{3}
 $$
 
-## 4. Положительный расход и отрицательный запас
+## 4. Positive cost and negative margin
 
-Положим $z=\sum_{p<q}w_pr_p$. Для очередного $q$ шаг по $z$ равен $\Delta z=w r_q$, так что $b\le z/a$ и $T\le z/a$. Из (3) и неположительности при $T\le1$ верхняя оценка всего положительного расхода есть
+Put $z=\sum_{p<q}w_pr_p$. The step in $z$ for the next $q$ is $\Delta z=w r_q$, giving $b\le z/a$ and $T\le z/a$. By (3) and nonpositivity for $T\le1$ the total positive contribution is at most
 $$
  \frac1a\int_1^U z(z-1)\,dz
  +\frac{\delta}{4a^4}\int_{ah}^U z(z-ah)^2\,dz+o(1)
  <0.079+o(1).
 $$
-Риманово суммирование равномерно, поскольку функции под интегралами фиксированы на компакте, а максимальный шаг $o(1)$.
+Riemann summation is uniform since the integrands are fixed on a compact interval and the maximum step is $o(1)$.
 
-Если некоторый $F'$ положителен, то (3) даёт $m_q>1-\eta$, где $\eta=\delta(K-h)^2/(4a)$. Все его совместимые предшественники имеют стоимость не более $1/2$. По Мертенсу их взвешенная масса с $1/3<x_p\le1/2$ не превосходит $\log(3/2)+o(1)$. Следовательно, среди меток до стоимости $1/3$ содержится больше $L=543/1000$ единиц взвешенной массы с фиксированным запасом. Точное рациональное сравнение $1-\eta-811/2000>L$ проверено в Lean. Верхняя граница $\log(3/2)<811/2000$ следует из суммы первых шести членов ряда экспоненты, также проверенной в Lean.
+If some $F'$ is positive, (3) gives $m_q>1-\eta$, where $\eta=\delta(K-h)^2/(4a)$. Its compatible predecessors cost at most $1/2$. By Mertens their weighted mass with $1/3<x_p\le1/2$ is at most $\log(3/2)+o(1)$. Thus labels of cost at most $1/3$ have weighted mass greater than $L=543/1000$ by a fixed margin. Lean checks the exact rational comparison $1-\eta-811/2000>L$ and the upper bound $\log(3/2)<811/2000$ from the first six exponential-series terms.
 
-Для первых $L$ единиц массы по $z$ все предшественники дешёвы и $b=T$, $d_C=T-z$, $d_D=0$, $T\le L/a+o(1)<1$. Эти слагаемые отсутствуют в положительном расходе. Для исходного $F$
+For the first $L$ units of mass along $z$, all predecessors are cheap and $b=T$, $d_C=T-z$, $d_D=0$ and $T\le L/a+o(1)<1$. Their contribution is absent from the positive cost. For the original $F$,
 $$
 -F/w=T(1-T)+(2T-1)(T-z)/w.
 $$
-Подстановка единицы вместо $1/w$ даёт $z(1-z)+(T-z)^2$. При $T\ge1/2$ действительное выражение не меньше. При $T<1/2$ потеря не превосходит $(e^2/a)T(1-2T)\le e^2/(8a)$, поскольку $T-z\le eT$. Поправки из (2), делённые на $w$, не превосходят
+Replacing $1/w$ by one gives $z(1-z)+(T-z)^2$. For $T\ge1/2$ the actual expression is at least this value. For $T<1/2$ the loss is at most $(e^2/a)T(1-2T)\le e^2/(8a)$ since $T-z\le eT$. The corrections from (2), divided by $w$, are at most
 $$
 \frac{\kappa}{a}\,T(T-z)(T/3+1/6)
 \le \frac{\delta}{a^3}z^2\bigl(z/(3a)+1/6\bigr).
 $$
-Следовательно, ранний запас отрицательных слагаемых составляет не менее
+Hence the early margin from negative terms is at least
 $$
 \frac{L^2}{2}-\frac{L^3}{3}-\frac{Le^2}{8a}
 -\frac{\delta}{a^3}\left(\frac{L^4}{12a}+\frac{L^3}{18}\right)-o(1)
 >0.080-o(1).
 $$
-Он перекрывает положительный расход. Если положительного слагаемого вообще нет, знак следует сразу. Это доказывает $\mathcal R(V-H)\le o(1)$ с абсолютной границей на коэффициенты и степенью не выше четырёх.
+This pays for the positive cost. With no positive term the sign is immediate. This proves $\mathcal R(V-H)\le o(1)$ with absolutely bounded coefficients and degree at most four.
 
-## 5. Возвращение малого ядра и всех показателей
+## 5. Restoring the core and all valuations
 
-Если исходная внешняя масса $m\ge u$, применяется прямой подсчёт из §1. Иначе $\sum_{p\in P}r_p\le u/a$. Внешние показатели заменяем индикаторами первой степени, а малые показатели временно усекаем на фиксированном $k$. На цели штраф от этого уменьшается. На источнике нормированная потеря не превосходит
+If the initial exterior mass satisfies $m\ge u$ the direct count in §1 applies. Otherwise $\sum_{p\in P}r_p\le u/a$. Replace exterior valuations by first-occurrence indicators and temporarily truncate small valuations at fixed $k$. This lowers the target penalty. The normalized canonical loss is at most
 $$
 \sum_{p>y}\frac1{p(p-1)}+\sum_{p}\frac{p^{-k}}{p-1}.
 $$
-Её верхний предел стремится к нулю с ростом $k$.
+Its limsup tends to zero as $k$ increases.
 
-Положим $S=t_0+\sum_{p\le y}w_p\min(v_p,k)$, $s=\min(S,1)$. В (1) общую добавку $(S-1)_+=S-s$ можно вынести равенством справа и верхним неравенством слева. Сумма $S$ на сдвиге не меньше канонической по каждому счётчику кратных. Среднее ограниченной функции $s$ переносится с ошибкой $o(1)$ с помощью [леммы о малых профилях](ReciprocalMass.md).
+Set $S=t_0+\sum_{p\le y}w_p\min(v_p,k)$ and $s=\min(S,1)$. In (1) separate $(S-1)_+=S-s$ exactly on the right and by an upper bound on the left. Counting multiples term by term shows the shifted sum of $S$ dominates its canonical sum. The bounded function $s$ transfers in mean up to $o(1)$ by the [small-profile lemma](ReciprocalMass.md).
 
-При $s=1$ достаточно линейного полинома $W$. При $s<1$ положим $d=1-s$, $v_p=\min(w_p/d,1)$, $b_p=(w_p-d)_+$. Положительные $v_p$ всё ещё принадлежат $[a,1]$. На цели имеем тождество
+For $s=1$ the linear polynomial $W$ suffices. For $s<1$ put $d=1-s$, $v_p=\min(w_p/d,1)$ and $b_p=(w_p-d)_+$. Positive $v_p$ remain in $[a,1]$. On the target we have
 $$
 (s+W-1)_+=\sum b_py_p+d\left(\sum v_py_p-1\right)_+ .
 $$
-На источнике имеем $(s+W-2)_+\le\sum b_py_p+d(\sum v_py_p-2)_+$ по $d\le1$. К $v_p$ применяем сравнение полиномов предыдущих разделов. Выбранный полином может зависеть от малого профиля. Внешняя обратная масса ограничена, коэффициенты ограничены и допустимые мономы имеют произведение не выше $M$. Поэтому для этих полиномов применяется [равномерный перенос по малым профилям](ReciprocalMass.md), включая контроль мономов у границы $M$. Сначала устремляем $M$ к бесконечности при фиксированном $k$, затем $k\to\infty$. Получаем (1).
+On the source $(s+W-2)_+\le\sum b_py_p+d(\sum v_py_p-2)_+$ by $d\le1$. Apply the preceding polynomial comparison to $v_p$. The polynomial may depend on the small profile. Exterior reciprocal mass and coefficients are bounded, and every admissible monomial has modulus at most $M$. The [uniform small-profile transfer](ReciprocalMass.md) therefore applies, including monomials near the boundary $M$. First take $M$ to infinity with $k$ fixed, then $k\to\infty$. This proves (1).
 
-Основа упорядоченных приращений происходит из [доказательства для бинарных цен и малых простых](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/cofactor_flow_2026_11_26/MIXED_BINARY_PRICES.md).
+The ordered-increment construction builds on the [binary-price and small-prime proof](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/cofactor_flow_2026_11_26/MIXED_BINARY_PRICES.md).
 
-## 6. Смешанные цены из одного диапазона выше 1/2
+## 6. Mixed prices in a single band above one half
 
-Если все положительные цены лежат в $[A,B]\subseteq[1/2,1]$ и $11B+7\le25A$, то при $t_0=0$ сравнение (1) также верно. Этот вывод разрешает, например, одновременно цены из $[0.62,0.77]$.
+If every positive price lies in $[A,B]\subseteq[1/2,1]$ and $11B+7\le25A$, then (1) also holds at $t_0=0$. For example the prices in $[0.62,0.77]$ may occur together.
 
-При $B=1/2$ используем [теорему о двух запасных простых](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md). Иначе положим $\lambda=2B-1$. Тогда каждую ненулевую цену представим в виде $w=(1-\lambda)/2+\lambda v$, где $18/25\le v\le1$, а каждая нулевая цена остаётся нулём в обеих системах. Для любого натурального числа, даже при учёте всех показателей, если число ценовых вхождений с кратностью равно 0 или 1, обе ветви дают целевую положительную часть 0. При двух и более вхождениях нагрузка обеих систем не меньше 1, и целевая положительная часть аффинна. В то же время исходная положительная часть выше 2 выпукла. Поэтому неравенства для двух ветвей складываются с коэффициентами $1-\lambda$ и $\lambda$. Конечная алгебра, включая указанный диапазон коэффициентов, проверена в `ConvexGluing.lean`.
+For $B=1/2$ use the [two-spare-prime theorem](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md). Otherwise put $\lambda=2B-1$ and write each positive price as $w=(1-\lambda)/2+\lambda v$ with $18/25\le v\le1$, keeping zero prices zero in both systems. On every integer, counting multiplicities, both target hinges vanish when there is at most one priced occurrence. For two or more, both loads are at least one and the target hinge is affine. The source hinge at two is convex. Add the two comparisons with weights $1-\lambda$ and $\lambda$. The file `ConvexGluing.lean` checks the finite algebra including the range of interpolation coefficients.

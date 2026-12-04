@@ -1,148 +1,128 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=23pt]{geometry}
+\documentclass[10pt,a4paper]{article}
 \usepackage{fontspec}
-\setmainfont{Noto Serif}
-\setsansfont{Noto Sans}
-\usepackage{amsmath,unicode-math,xcolor,fancyhdr,titlesec}
+\setmainfont{DejaVu Serif}
+\usepackage{amsmath,amssymb,unicode-math,geometry,xcolor,hyperref,graphicx,bookmark}
 \setmathfont{Latin Modern Math}
-\definecolor{ink}{HTML}{172636}\definecolor{navy}{HTML}{174456}
-\definecolor{line}{HTML}{ACC0C7}
-\usepackage[unicode,colorlinks=true,allcolors=navy,bookmarksdepth=2,
- pdftitle={Задача Эрдёша 708. Степенной выигрыш при больших максимумах}]{hyperref}
-\setlength{\parskip}{3.3pt plus 0.4pt minus 0.2pt}
-\setlength{\parindent}{0pt}
-\setlength{\emergencystretch}{2.2em}
-\setlength{\jot}{4pt}
-\raggedbottom
-\titleformat{\section}{\normalfont\sffamily\bfseries\color{navy}\Large}{\thesection}{0.65em}{}
-\titleformat{\subsection}{\normalfont\sffamily\bfseries\color{navy}\large}{\thesubsection}{0.65em}{}
-\titlespacing*{\section}{0pt}{15pt plus 2pt}{7pt}
-\titlespacing*{\subsection}{0pt}{11pt plus 1pt}{5pt}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{navy}Задача Эрдёша 708}
-\fancyhead[R]{\sffamily\small\color{navy}Степенной выигрыш при больших максимумах}
-\fancyfoot[C]{\sffamily\small\color{navy}\thepage}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.35pt\hfill}}
-\setlength{\headsep}{13pt}
-\makeatletter\g@addto@macro\normalsize{\setlength\abovedisplayskip{5.2pt plus 1pt minus 1pt}\setlength\belowdisplayskip{5.2pt plus 1pt minus 1pt}}\makeatother
-\clubpenalty=5000\widowpenalty=5000\displaywidowpenalty=5000
-\renewcommand{\refname}{Литература}
+\geometry{margin=23mm}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,pdftitle={A power saving in the quadratic regime}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{-2}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}\LARGE\bfseries A power saving in the quadratic regime\end{center}
+\noindent Erdős–Surányi problem 708. Research note of 2 December 2026.
 
-\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\begin{document}\color{ink}
-\thispagestyle{plain}
-{\sffamily\small\bfseries\color{navy}ЗА\-ДА\-ЧА ЭР\-ДЁША–ШУ\-РА\-НИ 708}\par\vspace{4pt}
-{\sffamily\fontsize{22}{26}\selectfont\bfseries Сте\-пен\-ной вы\-игрыш в квад\-ра\-тич\-ном ре\-жи\-ме\par}\vspace{8pt}
-\textbf{Те\-о\-ре\-ма.} Пусть \(A\subseteq\{2,\ldots,M\}\), \(|A|=n\), а \(I\) --- про\-из\-воль\-ный ин\-тер\-вал из \(M\) по\-сле\-до\-ва\-тель\-ных целых. Через \(\tau(A,I)\) обо\-зна\-чим ми\-ни\-маль\-ную мощ\-ность \(B\subseteq I\), при ко\-то\-рой \(\prod_{a\in A} a\) делит \(\prod_{b\in B} b\). Для всех до\-ста\-точ\-но боль\-ших \(n\) \[
+\textbf{Theorem.} Let \(A\subseteq\{2,\ldots,M\}\), \(|A|=n\), and let \(I\) be an arbitrary interval of \(M\) consecutive integers. Write \(\tau(A,I)\) for the least cardinality of \(B\subseteq I\) such that \(\prod_{a\in A} a\) divides \(\prod_{b\in B} b\). For all sufficiently large \(n\), \[
  M\ge (n-10^{-4}n^{1/4})^2\quad\Longrightarrow\quad \tau(A,I)\le2n-0.001n^{1/4}.
-\] При \(M\ge 4n^2\) по\-ка\-за\-тель вы\-игры\-ша можно уве\-ли\-чить: \[
+\] For \(M\ge 4n^2\) the exponent of the saving can be increased: \[
  \tau(A,I)\le 2n-0.010n^{1/3}.
-\] Если \(M\ge n^2\) или \(M\sim n^2\), то, обо\-зна\-чив \(j=(n-\lfloor\sqrt M\rfloor)_+\), по\-лу\-ча\-ем более точ\-ную оцен\-ку \[
+\] If \(M\ge n^2\) or \(M\sim n^2\), write \(j=(n-\lfloor\sqrt M\rfloor)_+\). The sharper estimate is \[
  \tau(A,I)\le 2n-0.0019n^{1/4}+4j+3.
-\] В част\-но\-сти, при \(M=n^2\) имеем сте\-пен\-ной вы\-игрыш по срав\-не\-нию с \(2n\).
+\] In particular, for \(M=n^2\) this gives a power saving over \(2n\).
 
-Со\-по\-ста\-вим ис\-ход\-ную гра\-ни\-цу. В те\-о\-ре\-ме 2 пре\-прин\-та Qingzhen Hu, \emph{Partial Progress Toward the Asymptotic 2n Upper Bound for Erdős Problem \#708}, от 27 но\-я\-бря 2026 года за\-яв\-ле\-ны \(2n+3\) при \(M\ge n^2\) и \(2n\) при \(M\ge(n+3)^2\). Ниже ис\-поль\-зу\-ет\-ся его раз\-ло\-же\-ние на три клас\-са и оцен\-ка объ\-еди\-не\-ния про\-грес\-сий. До\-пол\-ни\-тель\-ные со\-став\-ля\-ю\-щие до\-ка\-за\-тель\-ства --- выбор боль\-шо\-го под\-мно\-же\-ства с малой сто\-и\-мо\-стью по\-кры\-тия, про\-вер\-ка устой\-чи\-во\-сти па\-ро\-со\-че\-та\-ния после уда\-ле\-ния уже за\-ня\-тых по\-зи\-ций и учёт воз\-ник\-ше\-го де\-фи\-ци\-та. До\-ка\-за\-тель\-ство ниже охва\-ты\-ва\-ет сколь угод\-но боль\-шие зна\-че\-ния \(M\) не\-по\-сред\-ствен\-но. \href{https://aixiv.science/pdf/aixiv.261127.000002v1.0.pdf}{Пре\-принт Ху}
+Theorem 2 of Qingzhen Hu's preprint \emph{Partial Progress Toward the Asymptotic 2n Upper Bound for Erdős Problem \#708} (27 November 2026) states \(2n+3\) for \(M\ge n^2\) and \(2n\) for \(M\ge(n+3)^2\). We use Hu's decomposition into three classes and his bound for the union of progressions. We extract a large subset with a cheap cover, prove that the matching survives removal of occupied positions, and account for the residual deficit. The argument below applies directly to arbitrarily large \(M\). \href{https://aixiv.science/pdf/aixiv.261127.000002v1.0.pdf}{Hu's preprint}
 
-Если \(0\in I\), до\-ста\-точ\-но взять \(0\). От\-ри\-ца\-тель\-ный ин\-тер\-вал можно от\-ра\-зить, по\-это\-му счи\-та\-ем \(I\) по\-ло\-жи\-тель\-ным. Для вся\-ко\-го про\-сто\-го \(p\) \[
+When \(0\in I\) take \(0\). By reflection we may assume \(I\) is positive. For every prime \(p\), \[
  \nu_p\!\left(\prod_{b\in I}b\right)\ge\sum_{e\ge1}\left\lfloor\frac{M}{p^e}\right\rfloor=\nu_p(M!).
-\] По\-сколь\-ку эле\-мен\-ты \(A\) раз\-лич\-ны, \(\prod_{a\in A}a\mid M!\). В част\-но\-сти, если те\-ку\-ще\-му про\-из\-ве\-де\-нию не\-до\-стаёт еди\-ни\-цы \(p\)-адиче\-ской ва\-лю\-а\-ции для по\-кры\-тия части ис\-ход\-но\-го про\-из\-ве\-де\-ния, в \(I\) есть ещё не вы\-бран\-ное крат\-ное \(p\).
+\] Since the elements of \(A\) are distinct, \(\prod_{a\in A}a\mid M!\). In particular, if one unit of \(p\)-adic valuation is missing from a partial cover, \(I\) contains an unused multiple of \(p\).
 
-\section{Выбор и по\-кры\-тие части ис\-ход\-но\-го мно\-же\-ства}\label{ux432ux44bux431ux43eux440-ux438-ux43fux43eux43aux440ux44bux442ux438ux435-ux447ux430ux441ux442ux438-ux438ux441ux445ux43eux434ux43dux43eux433ux43e-ux43cux43dux43eux436ux435ux441ux442ux432ux430}
+\subsection{1. Extracting and covering a subset}\label{extracting-and-covering-a-subset}
 
-Пусть \(M\ge r^2\), где \(r\) до\-ста\-точ\-но ве\-ли\-ко. Для про\-из\-воль\-но\-го мно\-же\-ства \(A_0\subseteq[1,M]\) из \(r\) эле\-мен\-тов по\-ло\-жим \[
+Let \(M\ge r^2\) with \(r\) sufficiently large. Given a set \(A_0\subseteq[1,M]\) of \(r\) elements, put \[
  k=\lfloor r^{1/4}/10\rfloor,\qquad P=M^{1/5},\qquad H=\lfloor M/(2k)\rfloor,\qquad s=\lceil0.49k\rceil.
-\] До\-ка\-жем, что про\-из\-ве\-де\-ние не\-ко\-то\-ро\-го \(k\)-эле\-мент\-но\-го под\-мно\-же\-ства \(A_0\) по\-кры\-ва\-ет\-ся мно\-же\-ством \(F\subseteq I\) мощ\-но\-сти не более \(k+s\).
+\] We show that the product of a subset of \(k\) elements of \(A_0\) can be covered by \(F\subseteq I\) of size at most \(k+s\).
 
-По\-сле\-до\-ва\-тель\-но вы\-би\-ра\-ем раз\-лич\-ные \(a_j\in A_0\) с усло\-ви\-ем \[
+Choose distinct \(a_j\in A_0\) successively subject to \[
  \gcd(a_j,\operatorname{lcm}(a_1,\ldots,a_{j-1}))\le M/k,
-\] на\-чи\-ная с пу\-сто\-го НОК, рав\-но\-го 1. Если вы\-бра\-но \(k\) чисел, со\-по\-ста\-вим каж\-до\-му про\-из\-воль\-ное крат\-ное в \(I\). Для каж\-дой груп\-пы с общим пред\-ста\-ви\-те\-лем этот пред\-ста\-ви\-тель по\-кры\-ва\-ет НОК эле\-мен\-тов груп\-пы. От\-но\-ше\-ние про\-из\-ве\-де\-ния эле\-мен\-тов груп\-пы к их НОК равно про\-из\-ве\-де\-нию НОД каж\-до\-го эле\-мен\-та, кроме пер\-во\-го, с НОК его пред\-ше\-ствен\-ни\-ков в той же груп\-пе. Эти мно\-жи\-те\-ли не пре\-вос\-хо\-дят \(M/k\). Каж\-до\-му со\-по\-ста\-вим новое крат\-ное в \(I\). Есть не менее \(k\) кан\-ди\-да\-тов, а общее число пред\-ста\-ви\-те\-лей и до\-пол\-ни\-тель\-ных мно\-жи\-те\-лей равно \(k\).
+\] taking the lcm of an empty set to be one. If \(k\) numbers can be chosen, assign each to any multiple in \(I\). Each representative covers the lcm of those assigned to it. The product of the assigned numbers divided by their lcm is the product of the gcd of each number after the first with the lcm of its predecessors in that group. These factors are at most \(M/k\). Assign each to a fresh multiple in \(I\). Each has at least \(k\) candidates and the total number of representatives and extra factors is \(k\).
 
-Если выбор оста\-но\-вил\-ся рань\-ше, обо\-зна\-чим те\-ку\-щий НОК через \(N\). Для каж\-до\-го не\-вы\-бран\-но\-го \(a\) имеем \(a/\gcd(a,N)<k<P\), по\-это\-му все его про\-стые де\-ли\-те\-ли боль\-ше \(P\) делят \(N\). В одном ис\-ход\-ном числе не более че\-тырёх таких про\-стых с крат\-но\-стью, так как про\-из\-ве\-де\-ние пяти про\-стых, стро\-го боль\-ших \(P\), стро\-го боль\-ше \(M\). Все они при\-над\-ле\-жат фик\-си\-ро\-ван\-но\-му мно\-же\-ству не более чем из \(4k\) про\-стых. Каж\-до\-му не\-вы\-бран\-но\-му \(a\) со\-по\-ста\-вим метку \(d(a)\), умно\-жив все его про\-стые мно\-жи\-те\-ли боль\-ше \(P\), если таких не более трёх, и любые три из них в про\-тив\-ном слу\-чае. Крат\-но\-сти учи\-ты\-ва\-ем. Воз\-мож\-ных зна\-че\-ний не более \((4k+1)^3\le(5k)^3\), по\-сколь\-ку до\-ста\-точ\-но ука\-зать упо\-ря\-до\-чен\-ную трой\-ку с за\-пол\-не\-ни\-ем пу\-стых мест еди\-ни\-ца\-ми. Для боль\-ших \(r\) имеем \(r-k\ge 2k(5k)^3\). Сле\-до\-ва\-тель\-но, по мень\-шей мере \(2k\) раз\-лич\-ных не\-вы\-бран\-ных чисел имеют одну и ту же метку \(d\), от\-ку\-да \(d\le H\). По основ\-ной те\-о\-ре\-ме ариф\-ме\-ти\-ки число про\-стых со\-мно\-жи\-те\-лей метки опре\-де\-ля\-ет\-ся самим \(d\).
+If the selection stops early, let \(N\) be the current lcm. Each unchosen \(a\) satisfies \(a/\gcd(a,N)<k<P\), so all its prime factors exceeding \(P\) divide \(N\). A source has at most four such factors counted with multiplicity, since five primes exceeding \(P\) have product exceeding \(M\). All belong to a fixed set of at most \(4k\) primes. Label each unchosen \(a\) by \(d(a)\), the product of all its prime factors exceeding \(P\) if there are at most three, or of any three otherwise. Keep multiplicities. There are at most \((4k+1)^3\le(5k)^3\) labels by using ordered triples padded with ones. For large \(r\), \(r-k\ge 2k(5k)^3\). Thus at least \(2k\) distinct unchosen numbers have the same label \(d\), so \(d\le H\). Unique factorization determines the number of primes in \(d\).
 
-Возь\-мём любые \(k\) из этих чисел. Если в \(d\) ровно три боль\-ших про\-стых мно\-жи\-те\-ля, рас\-смот\-рим две воз\-мож\-но\-сти. Когда \(d\ge M^{0.72}\), каж\-дое \(a/d\le M^{0.28}\). Возь\-мём \(k\) за\-да\-ний со зна\-че\-ни\-ем \(d\) и объ\-еди\-ним остат\-ки \(a/d\) по три, по\-лу\-чив не более \(\lceil k/3\rceil\) до\-пол\-ни\-тель\-ных за\-да\-ний со зна\-че\-ни\-я\-ми не выше \(M^{0.84}\). Когда \(d<M^{0.72}\), возь\-мём его наи\-мень\-ший про\-стой со\-мно\-жи\-тель \(p\). Имеем \(M^{0.20}<p<M^{0.24}\). В ка\-че\-стве \(k\) основ\-ных за\-да\-ний берём числа \(a/p<M^{0.80}\), а остав\-ши\-е\-ся копии \(p\) объ\-еди\-ня\-ем по три, по\-лу\-чая не более \(\lceil k/3\rceil\) за\-да\-ний со зна\-че\-ни\-я\-ми не выше \(p^3<M^{0.72}\). В обеих вет\-вях все за\-да\-ния не пре\-вос\-хо\-дят \(H\) в силу \(k\le M^{1/8}/10\).
+Take \(k\) of these numbers. If \(d\) has three large prime factors, consider two cases. If \(d\ge M^{0.72}\), every \(a/d\le M^{0.28}\). Take \(k\) tasks of value \(d\) and combine the remainders \(a/d\) in triples, giving at most \(\lceil k/3\rceil\) additional tasks of value at most \(M^{0.84}\). If \(d<M^{0.72}\), take its smallest prime factor \(p\). Then \(M^{0.20}<p<M^{0.24}\). Use \(k\) main tasks of value \(a/p<M^{0.80}\) and group the remaining copies of \(p\) in triples, giving at most \(\lceil k/3\rceil\) tasks of value at most \(p^3<M^{0.72}\). In both cases all tasks are at most \(H\) because \(k\le M^{1/8}/10\).
 
-Если в общей метке мень\-ше трёх боль\-ших про\-стых мно\-жи\-те\-лей, все про\-стые де\-ли\-те\-ли \(a/d\) не пре\-вос\-хо\-дят \(P\). Для каж\-до\-го вы\-бран\-но\-го числа на\-чнём с \(d\) и будем до\-мно\-жать его на остав\-ши\-е\-ся про\-стые в про\-из\-воль\-ном по\-ряд\-ке, пока это не пре\-вы\-сит \(H\). По\-лу\-ча\-ем мно\-жи\-тель \(q\le H\). Если оста\-лись про\-стые, \(q>H/P\), так что оста\-ток мень\-ше \(MP/H\). Все \(k\) по\-лу\-чен\-ных \(q\) счи\-та\-ем от\-дель\-ны\-ми за\-да\-ни\-я\-ми. Из всех остав\-ших\-ся про\-стых вме\-сте по\-сле\-до\-ва\-тель\-но со\-ста\-вим про\-из\-ве\-де\-ния не более \(H\). Каж\-дое за\-кон\-чен\-ное про\-из\-ве\-де\-ние, кроме по\-след\-не\-го, пре\-вы\-ша\-ет \(H/P\). По\-это\-му число до\-пол\-ни\-тель\-ных за\-да\-ний не пре\-вос\-хо\-дит \[
+If the common label contains fewer than three large prime factors, every prime factor of \(a/d\) is at most \(P\). For each selected number start with \(d\) and multiply by the remaining primes in any order until the next multiplication would exceed \(H\). This gives a factor \(q\le H\). If any primes remain, \(q>H/P\), so the remainder is less than \(MP/H\). Use all \(k\) values of \(q\) as separate tasks. Group all remaining primes into products of at most \(H\). Each completed product except the last exceeds \(H/P\). Hence the number of additional tasks is at most \[
  1+k\frac{\log(MP/H)}{\log(H/P)}
  \le\left(\frac{13}{27}+o(1)\right)k\le s.
-\] Здесь \(\log k/\log M\le1/8\), а \(\log H/\log M\ge7/8-o(1)\) рав\-но\-мер\-но для \(M\ge r^2\). Все по\-лу\-чен\-ные за\-да\-ния, чис\-лом не более \(k+s\), можно вы\-пол\-нить в раз\-лич\-ных точ\-ках, по\-сколь\-ку каж\-дое имеет не менее \(2k\) крат\-ных в \(I\). Утвер\-жде\-ние о \(F\) до\-ка\-за\-но.
+\] Here \(\log k/\log M\le1/8\) and \(\log H/\log M\ge7/8-o(1)\) uniformly for \(M\ge r^2\). Each of the at most \(k+s\) tasks has at least \(2k\) multiples in \(I\), so they can use distinct positions. This proves the assertion about \(F\).
 
-\section{Фак\-то\-ри\-за\-ции и выбор крат\-ных боль\-шим де\-ли\-те\-лям}\label{ux444ux430ux43aux442ux43eux440ux438ux437ux430ux446ux438ux438-ux438-ux432ux44bux431ux43eux440-ux43aux440ux430ux442ux43dux44bux445-ux431ux43eux43bux44cux448ux438ux43c-ux434ux435ux43bux438ux442ux435ux43bux44fux43c}
+\subsection{2. Factorizations and multiples of large divisors}\label{factorizations-and-multiples-of-large-divisors}
 
-По\-ло\-жим \(r=\min(n,\lfloor\sqrt M\rfloor)\) и \(Y=M/r\ge r\). Берём про\-из\-воль\-ные \(r\) ис\-ход\-ных чисел. Из них \(k\) по\-кры\-ва\-ем, как в раз\-де\-ле 1. Осталь\-ные \(r-k\) раз\-би\-ва\-ем на три клас\-са.
+Set \(r=\min(n,\lfloor\sqrt M\rfloor)\) and \(Y=M/r\ge r\). Take any \(r\) sources. Cover \(k\) of them as in Section 1. Divide the other \(r-k\) into three classes.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Числа с про\-стым де\-ли\-те\-лем \(p>Y\). Он един\-ствен и вхо\-дит в пер\-вой сте\-пе\-ни, а со\-мно\-жи\-тель мень\-ше \(r\).
+  Numbers having a prime divisor \(p>Y\). This prime is unique and occurs once. Its cofactor is less than \(r\).
 \item
-  Числа без та\-ко\-го про\-сто\-го, пред\-ста\-ви\-мые как \(uv\) с \(u,v\le Y\). Фик\-си\-ру\-ем одну такую пару, число этих ис\-ход\-ных эле\-мен\-тов обо\-зна\-ча\-ем \(m\).
+  Numbers without such a prime admitting \(uv\) with \(u,v\le Y\). Fix one such pair per number, and let \(m\) count these sources.
 \item
-  Для каж\-до\-го остав\-ше\-го\-ся числа \(a\) берём ми\-ни\-маль\-ный де\-ли\-тель \(d>r\). Он су\-ще\-ству\-ет, так как \(a\le Y\) до\-пус\-ка\-ло бы фак\-то\-ри\-за\-цию \(1\cdot a\). Все про\-стые де\-ли\-те\-ли \(a\) не более \(r\), иначе про\-стой де\-ли\-тель \(x\) с \(r<x\le Y\) дал бы до\-пу\-сти\-мую пару \((x,a/x)\), так как \(a/x<M/r=Y\). По той же при\-чи\-не \(d>Y\), и \(d\) со\-став\-ное.
+  For each remaining \(a\) take its smallest divisor \(d>r\). It exists, since \(a\le Y\) would admit \(1\cdot a\). Every prime divisor of \(a\) is at most \(r\): a prime divisor \(x\) satisfying \(r<x\le Y\) would give the feasible pair \((x,a/x)\) since \(a/x<M/r=Y\). For the same reason \(d>Y\), and \(d\) is composite.
 \end{enumerate}
 
-До\-ка\-жем \(d\le M^{2/3}\). На\-чи\-ная с про\-стых мно\-жи\-те\-лей \(a\), объ\-еди\-ня\-ем два мно\-жи\-те\-ля, если про\-из\-ве\-де\-ние не пре\-вос\-хо\-дит \(M^{2/3}\). В конце оста\-ют\-ся не более двух, иначе про\-из\-ве\-де\-ние трёх по\-пар\-ных про\-из\-ве\-де\-ний пре\-вы\-си\-ло бы \(M^2\). Среди остав\-ших\-ся обя\-за\-тель\-но име\-ет\-ся де\-ли\-тель боль\-ше \(Y\), что и даёт оцен\-ку.
+We prove \(d\le M^{2/3}\). Starting with the prime factors of \(a\), merge two factors whenever their product is at most \(M^{2/3}\). At most two factors remain, since otherwise the product of three pair products would exceed \(M^2\). Some remaining divisor exceeds \(Y\), which gives the bound.
 
-Пусть \(p\) --- наи\-мень\-ший про\-стой де\-ли\-тель \(d\), \(u=d/p\le r\) --- наи\-боль\-ший соб\-ствен\-ный де\-ли\-тель, \(a=dc\). Имеем \(c<r\) и \(pc>Y\), иначе \(u\cdot(pc)\) --- фак\-то\-ри\-за\-ция вто\-ро\-го клас\-са. По\-сколь\-ку \(pc\mid a\) и \(pc>r\), ми\-ни\-маль\-ность \(d\) даёт \(c\ge u\). Число по\-яв\-ле\-ний \(d\) удо\-вле\-тво\-ря\-ет \[
+Let \(p\) be the smallest prime factor of \(d\), let \(u=d/p\le r\) be its largest proper divisor, and put \(a=dc\). We have \(c<r\) and \(pc>Y\), since otherwise \(u\cdot(pc)\) is a class-two factorization. Since \(pc\mid a\) and \(pc>r\), minimality of \(d\) gives \(c\ge u\). The multiplicity of \(d\) satisfies \[
  m_d\le q_d-u+1,\qquad q_d=\lfloor M/d\rfloor.
-\] Дей\-стви\-тель\-но, \(c\in [u,q_d]\), а ис\-ход\-ные числа раз\-лич\-ны.
+\] Indeed \(c\in [u,q_d]\), and the sources are distinct.
 
-По\-ка\-жем, что все эти по\-яв\-ле\-ния имеют раз\-лич\-ные крат\-ные вне \(F\). Обо\-зна\-чим \(K=k+s\), через \(N_d\) число до\-ступ\-ных крат\-ных \(d\), через \(N_{de}\) число общих до\-ступ\-ных крат\-ных. \(N_d\ge q_d-K=(1-o(1))M/d\) рав\-но\-мер\-но, по\-сколь\-ку \(q_d\gg M^{1/3}\). Если \(e\ne d\), эти де\-ли\-те\-ли не\-срав\-ни\-мы по де\-ли\-мо\-сти, так как соб\-ствен\-ные де\-ли\-те\-ли каж\-до\-го не пре\-вос\-хо\-дят \(r\). Сле\-до\-ва\-тель\-но, \(\gcd(d,e)\le u\) и \(N_{de}\le Mu/(de)+1\). При \[
+We show that all occurrences can use distinct multiples outside \(F\). Put \(K=k+s\). Let \(N_d\) count the available multiples of \(d\) and \(N_{de}\) the available common multiples. Uniformly \(N_d\ge q_d-K=(1-o(1))M/d\) because \(q_d\gg M^{1/3}\). For \(e\ne d\) the two divisors are incomparable under divisibility: all proper divisors of either are at most \(r\). Hence \(\gcd(d,e)\le u\) and \(N_{de}\le Mu/(de)+1\). If \[
  E_d=\sum_{e\ne d}\frac{m_eN_{de}}{N_dN_e}
-\] по\-лу\-ча\-ем, ис\-поль\-зуя \(e\le M^{2/3}\), \[
+\] then we obtain, using \(e\le M^{2/3}\), \[
  E_d\le (1+o(1))(r-m_d)\frac uM\left(1+\frac{p}{M^{1/3}}\right).
-\] При этом \(1-m_d/N_d\ge (u-1-K)/(q_d-K)>0\), по\-сколь\-ку \(u\ge\sqrt d>\sqrt r\) и \(K=o(\sqrt r)\). Если бы для по\-сле\-до\-ва\-тель\-но\-сти рас\-ту\-щих па\-ра\-мет\-ров имело место \(E_d+m_d/N_d\ge1\), де\-ле\-ние на этот запас и оцен\-ка \(q_d\le M/d\) дали бы \[
+\] Also \(1-m_d/N_d\ge (u-1-K)/(q_d-K)>0\) because \(u\ge\sqrt d>\sqrt r\) and \(K=o(\sqrt r)\). If \(E_d+m_d/N_d\ge1\) held along a growing sequence, dividing by this margin and using \(q_d\le M/d\) would give \[
  1\le(1+o(1))\left(\frac{r-m_d}{d}+\frac{r}{uM^{1/3}}\right).
-\] Вто\-рой член не пре\-вос\-хо\-дит \(r^{-1/6}\), по\-сколь\-ку \(u>\sqrt r\) и \(M\ge r^2\). При этом \(d>Y\ge r\). От\-сю\-да \(d/r\to1\), \(m_d/r\to0\) и \(M/r^2\to1\). Но тогда \(N_d\sim r\), \(u\le d/2\), \(p\le\sqrt d\), и в ис\-ход\-ной оцен\-ке \(E_d\le1/2+o(1)\). Про\-ти\-во\-ре\-чие до\-ка\-зы\-ва\-ет \(E_d+m_d/N_d<1\).
+\] The second term is at most \(r^{-1/6}\) because \(u>\sqrt r\) and \(M\ge r^2\). Moreover \(d>Y\ge r\). Thus \(d/r\to1\), \(m_d/r\to0\) and \(M/r^2\to1\). But then \(N_d\sim r\), \(u\le d/2\), \(p\le\sqrt d\), and the original bound gives \(E_d\le1/2+o(1)\). This contradiction proves \(E_d+m_d/N_d<1\).
 
-Для про\-из\-воль\-но\-го не\-пу\-сто\-го на\-бо\-ра \(T\) таких де\-ли\-те\-лей по\-ло\-жим на \(I\setminus F\) \[
+For a nonempty family \(T\) of such divisors define on \(I\setminus F\) \[
  f(v)=\sum_{d\in T}\frac{m_d}{N_d}\mathbf1_{d\mid v}.
-\] Имеем \(\sum f=\sum_{d\in T}m_d\), а рас\-кры\-тие квад\-ра\-та даёт \(\sum f^2\le\sum_{d\in T}m_d(m_d/N_d+E_d)<\sum_{d\in T}m_d\). По не\-ра\-вен\-ству Коши мощ\-ность но\-си\-те\-ля боль\-ше \(\sum_{d\in T}m_d\). Те\-о\-ре\-ма Холла даёт тре\-бу\-е\-мую си\-сте\-му раз\-лич\-ных пред\-ста\-ви\-те\-лей со всеми крат\-но\-стя\-ми.
+\] We have \(\sum f=\sum_{d\in T}m_d\), and expanding the square gives \(\sum f^2\le\sum_{d\in T}m_d(m_d/N_d+E_d)<\sum_{d\in T}m_d\). Cauchy--Schwarz makes the support larger than \(\sum_{d\in T}m_d\). Hall's theorem gives distinct representatives for the full family with multiplicities.
 
-Те\-перь рас\-пре\-де\-лим про\-стые \(p>Y\) из клас\-са 1. Если среди за\-ра\-нее по\-кры\-тых \(k\) чисел таких про\-стых \(p\) встре\-ти\-лось \(t_p\), от\-ме\-тим не более \(t_p\) по\-зи\-ций в \(F\), не\-су\-щих нуж\-ные \(t_p\) еди\-ниц ва\-лю\-а\-ции. В \(I\) по мень\-шей мере столь\-ко крат\-ных \(p\), сколь\-ко ис\-ход\-ных чисел из \(A_0\) де\-ли\-лось на \(p\). По\-это\-му остав\-шим\-ся по\-яв\-ле\-ни\-ям дан\-но\-го \(p\) можно на\-зна\-чить раз\-ные не\-от\-ме\-чен\-ные крат\-ные. Раз\-ные про\-стые могут ис\-поль\-зо\-вать одну и ту же по\-зи\-цию. Де\-ли\-те\-ли тре\-тье\-го клас\-са вза\-им\-но про\-сты с этими \(p\). Итак, по\-кры\-ты \(k\) целых ис\-ход\-ных чисел и по од\-но\-му вы\-де\-лен\-но\-му де\-ли\-те\-лю каж\-до\-го числа клас\-сов 1 и 3. Общее число за\-ня\-тых по\-зи\-ций \(R\le r-m+s\).
+Assign the class-one primes \(p>Y\). If the \(k\) sources already covered contain \(p\) with multiplicity \(t_p\), mark at most \(t_p\) positions in \(F\) carrying the required \(t_p\) valuation units. In \(I\) there are at least as many multiples of \(p\) as there are sources in \(A_0\) divisible by \(p\). Therefore assign the remaining occurrences of each \(p\) to distinct unmarked multiples. Different primes may use the same position. The class-three divisors are coprime to these \(p\). We have now covered \(k\) entire sources and one distinguished divisor for every class-one and class-three source. The occupied positions total \(R\le r-m+s\).
 
-\section{Остав\-ши\-е\-ся мно\-жи\-те\-ли и де\-фи\-цит па\-ро\-со\-че\-та\-ния}\label{ux43eux441ux442ux430ux432ux448ux438ux435ux441ux44f-ux43cux43dux43eux436ux438ux442ux435ux43bux438-ux438-ux434ux435ux444ux438ux446ux438ux442-ux43fux430ux440ux43eux441ux43eux447ux435ux442ux430ux43dux438ux44f}
+\subsection{3. Residual factors and the matching deficit}\label{residual-factors-and-the-matching-deficit}
 
-Оста\-лось не более \(r-k+m\) за\-да\-ний: по два для чисел клас\-са 2 и по со\-мно\-жи\-те\-лю для клас\-сов 1 и 3. Мно\-жи\-те\-ли не более \(Y/2\) имеют не мень\-ше \(2r\) крат\-ных, по\-это\-му их можно будет на\-зна\-чить жадно. Рас\-смот\-рим толь\-ко зна\-че\-ния \(v\) с \(Y/2<v\le Y\). Для \(v\) из этого ин\-тер\-ва\-ла пусть \(t_v\) --- число со\-мно\-жи\-те\-лей со зна\-че\-ни\-ем \(v\) из клас\-сов 1 и 3. Если \(t_v>0\), со\-от\-вет\-ству\-ю\-щие \(t_v\) вы\-де\-лен\-ных де\-ли\-те\-лей раз\-лич\-ны и удо\-вле\-тво\-ря\-ют \(Y<d\le M/v\), от\-ку\-да \(\lfloor M/v\rfloor\ge\lfloor Y\rfloor+t_v\ge r+t_v\). При \(t_v=0\) по\-след\-няя оцен\-ка также верна. Через \(C_v\) обо\-зна\-чим все крат\-ные \(v\) в \(I\).
+There are at most \(r-k+m\) tasks left, two for each class-two source and one cofactor for each class-one or class-three source. Factors at most \(Y/2\) have at least \(2r\) multiples and can be assigned greedily later. Consider only \(v\) with \(Y/2<v\le Y\). For \(v\) in this interval let \(t_v\) count the cofactors of value \(v\) from classes one and three. If \(t_v>0\), their \(t_v\) distinguished divisors are distinct and satisfy \(Y<d\le M/v\), giving \(\lfloor M/v\rfloor\ge\lfloor Y\rfloor+t_v\ge r+t_v\). The last estimate also holds for \(t_v=0\). Write \(C_v\) for all multiples of \(v\) in \(I\).
 
-Для од\-но\-го или двух раз\-лич\-ных зна\-че\-ний \(S\) число за\-да\-ний от клас\-са 2 не пре\-вос\-хо\-дит \(m+3\). Каж\-дое число даёт не боль\-ше од\-но\-го, кроме тех, у ко\-то\-рых оба мно\-жи\-те\-ля лежат в \(S\); таких раз\-лич\-ных про\-из\-ве\-де\-ний не более трёх. Для од\-но\-го зна\-че\-ния от\-сю\-да и из \(R\le r-m+s\) сле\-ду\-ет вы\-пол\-не\-ние усло\-вия Холла после до\-бав\-ле\-ния \(s+3\) общих фик\-тив\-ных по\-зи\-ций. Для двух зна\-че\-ний \(x<y\) имеем \(\operatorname{lcm}(x,y)>3Y/2\): если \(x/y=i/j\) в не\-со\-кра\-ти\-мом виде, то \(i\ge2\); при \(i=2\) не\-об\-хо\-ди\-мо \(j=3\), \(y>3Y/4\). По\-это\-му \[
+For one or two distinct values \(S\) the number of class-two tasks is at most \(m+3\). Each source contributes at most one, except when both factors lie in \(S\), giving at most three distinct products. For a single value, this and \(R\le r-m+s\) give Hall's condition after adding \(s+3\) common dummy positions. For two values \(x<y\) we have \(\operatorname{lcm}(x,y)>3Y/2\): if \(x/y=i/j\) in lowest terms, then \(i\ge2\). If \(i=2\) then \(j=3\) and \(y>3Y/4\). Therefore \[
  |C_x\cup C_y|\ge 2r+t_x+t_y-2r/3-1.
-\] После уда\-ле\-ния \(R\) за\-ня\-тых точек этого до\-ста\-точ\-но при боль\-ших \(r\), так как \(s=o(r)\).
+\] This suffices after deleting \(R\) occupied positions for large \(r\), since \(s=o(r)\).
 
-Для любых трёх зна\-че\-ний \(x<y<z\) лемма 2.2 Ху даёт \[
+For any three values \(x<y<z\) Hu's Lemma 2.2 gives \[
  |C_x\cup C_y\cup C_z|\ge(2+1/9)r-6.
-\] При\-ведём вы\-чис\-ле\-ние. Если нет пары в от\-но\-ше\-нии \(2/3\), НОК каж\-дой пары не мень\-ше утро\-ен\-но\-го боль\-ше\-го члена. Фор\-му\-ла вклю\-че\-ний--ис\-клю\-че\-ний с учётом оди\-ноч\-ных и двой\-ных пе\-ре\-се\-че\-ний даёт плот\-ность хотя бы \(1/x+2/(3y)+1/(3z)\), с сум\-мар\-ной ошиб\-кой не более 6 при пе\-ре\-хо\-де к чис\-лен\-но\-сти в \(I\). При \(x\le0.9Y\) плот\-ность хотя бы \(19/(9Y)\), а иначе все от\-но\-ше\-ния боль\-ше \(0.9\), все НОК не мень\-ше де\-ся\-ти\-крат\-но\-го боль\-ше\-го члена и плот\-ность хотя бы \(2.7/Y\). Ис\-клю\-чи\-тель\-ная пара \(v/w=2/3\) может быть лишь одна, так как \((2/3)^2<1/2\). Тогда до\-пол\-ни\-тель\-ная по\-те\-ря от двой\-но\-го пе\-ре\-се\-че\-ния равна \(1/(6w)\), а вы\-игрыш в ука\-зан\-ной сумме от \(v<w\) со\-став\-ля\-ет ми\-ни\-мум \((2/3)(1/v-1/w)=1/(3w)\), по\-сколь\-ку \(v\) не яв\-ля\-ет\-ся наи\-боль\-шим из трёх зна\-че\-ний. По\-лу\-ча\-ем не менее \(2/Y+1/(6w)>19/(9Y)\).
+\] Here is the calculation. Without a pair of ratio \(2/3\), each pair lcm is at least three times the larger number. Inclusion--exclusion through pairs gives density at least \(1/x+2/(3y)+1/(3z)\), with total error at most six in the count on \(I\). If \(x\le0.9Y\) the density is at least \(19/(9Y)\). Otherwise all ratios exceed \(0.9\), all lcms are at least ten times the larger number and the density is at least \(2.7/Y\). At most one exceptional pair \(v/w=2/3\) is possible since \((2/3)^2<1/2\). The additional pair-intersection loss is \(1/(6w)\), while the gain in the indicated sum from \(v<w\) is at least \((2/3)(1/v-1/w)=1/(3w)\) because \(v\) is not the largest of the three. This yields at least \(2/Y+1/(6w)>19/(9Y)\).
 
-Таким об\-ра\-зом, при трёх или боль\-шем числе зна\-че\-ний объ\-еди\-не\-ние со\-дер\-жит не менее \(2r\) точек до уда\-ле\-ния за\-ня\-тых. Этого хва\-та\-ет, по\-сколь\-ку сумма за\-ня\-тых по\-зи\-ций и всех остав\-ших\-ся за\-да\-ний не боль\-ше \(2r-k+s<2r\). Те\-о\-ре\-ма Холла с \(s+3\) об\-щи\-ми фик\-тив\-ны\-ми по\-зи\-ци\-я\-ми на\-зна\-ча\-ет все длин\-ные за\-да\-ния, кроме \(h\le s+3\). Ко\-рот\-ким те\-перь на\-зна\-ча\-ем раз\-лич\-ные сво\-бод\-ные по\-зи\-ции жадно. За\-ня\-то не более \(2r-k+s-h\) точек.
+Thus with three or more values the union contains at least \(2r\) positions before deleting occupied ones. This suffices since the occupied positions plus all outstanding tasks total at most \(2r-k+s<2r\). Hall's theorem with \(s+3\) common dummy positions assigns all but \(h\le s+3\) long tasks. Assign the short tasks successively to free positions. At most \(2r-k+s-h\) positions have been used.
 
-Каж\-дое из \(h\) про\-пу\-щен\-ных зна\-че\-ний \(v\le Y\) раз\-би\-ва\-ет\-ся не более чем на два мно\-жи\-те\-ля, каж\-дый из ко\-то\-рых не пре\-вос\-хо\-дит \(H_1=\lfloor Y/3\rfloor\) либо яв\-ля\-ет\-ся про\-стым. При на\-ли\-чии про\-сто\-го боль\-ше \(H_1\) его со\-мно\-жи\-тель не боль\-ше двух. В осталь\-ных слу\-ча\-ях объ\-еди\-ня\-ем мно\-жи\-те\-ли до \(H_1\); три остав\-ших\-ся мно\-жи\-те\-ля с по\-пар\-ны\-ми про\-из\-ве\-де\-ни\-я\-ми боль\-ше \(H_1\) не\-воз\-мож\-ны, так как \(H_1^{3/2}>Y\). Сна\-ча\-ла на\-зна\-ча\-ем сво\-бод\-ные по\-зи\-ции малым мно\-жи\-те\-лям из числа не менее \(3r\) кан\-ди\-да\-тов на каж\-дый. Затем вос\-пол\-ня\-ем не\-до\-ста\-ю\-щие ва\-лю\-а\-ции боль\-ших про\-стых, ис\-поль\-зуя оцен\-ку через \(M!\) в на\-ча\-ле до\-ка\-за\-тель\-ства. На всё ис\-прав\-ле\-ние идёт не боль\-ше \(2h\) точек. Для \(r\) ис\-ход\-ных чисел ито\-го\-вая сто\-и\-мость не пре\-вос\-хо\-дит \[
+Each of the \(h\) missing factors \(v\le Y\) splits into at most two factors each either at most \(H_1=\lfloor Y/3\rfloor\) or prime. A prime above \(H_1\) has cofactor at most two. Otherwise keep merging factors up to \(H_1\). Three remaining factors with pair products exceeding \(H_1\) would contradict \(H_1^{3/2}>Y\). Assign small factors to free positions from at least \(3r\) candidates each. Supply the missing large-prime valuation units using the \(M!\) bound at the start. Repairs cost at most \(2h\). For \(r\) sources the total cost is at most \[
  2r-k+s+h\le 2r-k+2s+3.
 \]
 
-\section{Воз\-вра\-ще\-ние осталь\-ных чисел}\label{ux432ux43eux437ux432ux440ux430ux449ux435ux43dux438ux435-ux43eux441ux442ux430ux43bux44cux43dux44bux445-ux447ux438ux441ux435ux43b}
+\subsection{4. Restoring the other sources}\label{restoring-the-other-sources}
 
-При \(M\ge n^2\) имеем \(r=n\), и воз\-вра\-щать ис\-ход\-ные числа не тре\-бу\-ет\-ся. Рас\-смот\-рим остав\-ший\-ся слу\-чай \(M<n^2\), \(M\sim n^2\). Оста\-лось \(j=n-r=o(n)\) ис\-ход\-ных чисел. По\-ло\-жим \(H_2=\lfloor M/(3n)\rfloor\asymp n\). Каж\-дое такое число со\-дер\-жит не боль\-ше двух про\-стых боль\-ше \(H_2\). Осталь\-ные про\-стые объ\-еди\-ня\-ют\-ся в не более че\-тырёх мно\-жи\-те\-лей до \(H_2\): пять тер\-ми\-наль\-ных ча\-стей с по\-пар\-ны\-ми про\-из\-ве\-де\-ни\-я\-ми боль\-ше \(H_2\) имели бы про\-из\-ве\-де\-ние боль\-ше \(H_2^{5/2}>M\). Все малые мно\-жи\-те\-ли на\-зна\-чим на новые по\-зи\-ции, так как на каж\-дое име\-ет\-ся не менее \(3n\) кан\-ди\-да\-тов, а будет за\-ня\-то не более \(2r+O(k+j)<3n\). Затем по\-кро\-ем остав\-ши\-е\-ся еди\-ни\-цы ва\-лю\-а\-ций боль\-ших про\-стых. Всего при\-ба\-ви\-лось не боль\-ше \(6j\). По\-лу\-чи\-ли \[
+When \(M\ge n^2\) we have \(r=n\) and there are no sources to restore. Otherwise \(M<n^2\) and \(M\sim n^2\). There are \(j=n-r=o(n)\) sources left. Put \(H_2=\lfloor M/(3n)\rfloor\asymp n\). Each has at most two primes above \(H_2\). Group its other factors into at most four products of size at most \(H_2\), because five final parts with pair products above \(H_2\) would have product above \(H_2^{5/2}>M\). The small factors may use fresh positions, since each has at least \(3n\) candidates and at most \(2r+O(k+j)<3n\) positions are used. Then supply the missing large-prime valuation units. This costs at most \(6j\) extra positions. We obtain \[
  \tau(A,I)\le 2n-k+2s+4j+3.
-\] Здесь \(k\sim n^{1/4}/10\), \(k-2s\ge0.02k-2\), что даёт за\-яв\-лен\-ную ко\-ли\-че\-ствен\-ную оцен\-ку. При \(M\ge(n-10^{-4}n^{1/4})^2\) имеем \(j\le10^{-4}n^{1/4}+1\), по\-это\-му для до\-ста\-точ\-но боль\-ших \(n\) вы\-игрыш со\-став\-ля\-ет не менее \(0.001n^{1/4}\).
+\] Here \(k\sim n^{1/4}/10\) and \(k-2s\ge0.02k-2\), proving the quantitative bound. For \(M\ge(n-10^{-4}n^{1/4})^2\) we have \(j\le10^{-4}n^{1/4}+1\), so the saving for large \(n\) is at least \(0.001n^{1/4}\).
 
-\section{\texorpdfstring{Ку\-би\-че\-ский ко\-рень при \(M\ge4n^2\)}{Ку\-би\-че\-ский ко\-рень при M\textbackslash ge4n\^{}2}}\label{ux43aux443ux431ux438ux447ux435ux441ux43aux438ux439-ux43aux43eux440ux435ux43dux44c-ux43fux440ux438-mge4n2}
+\subsection{\texorpdfstring{5. A cube-root saving for \(M\ge4n^2\)}{5. A cube-root saving for M\textbackslash ge4n\^{}2}}\label{a-cube-root-saving-for-mge4n2}
 
-\textbf{Те\-о\-ре\-ма.} При всех до\-ста\-точ\-но боль\-ших \(n\), рав\-но\-мер\-но по \(M\ge4n^2\), \[
+\textbf{Theorem.} For all sufficiently large \(n\), uniformly for \(M\ge4n^2\), \[
  \tau(A,I)\le 2n-0.010n^{1/3}.
 \]
 
-По\-ло\-жим \(k=\lfloor n^{1/3}/10\rfloor\), \(P=M^{3/10}\), \(H=\lfloor M/(2k)\rfloor\). По\-кро\-ем \(k\) ис\-ход\-ных чисел за \(k+s\) по\-зи\-ций, где \(s=\lceil0.89k\rceil\). Сна\-ча\-ла по\-вто\-рим жад\-ный выбор по усло\-вию на НОД из раз\-де\-ла 1. При успе\-хе хва\-та\-ет \(k\) по\-зи\-ций. При оста\-нов\-ке все про\-стые де\-ли\-те\-ли не\-вы\-бран\-ных чисел, пре\-вос\-хо\-дя\-щие \(P\), делят ранее по\-стро\-ен\-ный НОК. Их общее ко\-ли\-че\-ство не боль\-ше \(3k\), так как \(P^4>M\). Со\-по\-ста\-вим каж\-до\-му не\-вы\-бран\-но\-му \(a\) метку \(d\) сле\-ду\-ю\-щим об\-ра\-зом. Если боль\-ших про\-стых нет, возь\-мём \(d=1\). Если такой мно\-жи\-тель с учётом крат\-но\-сти один, берём его. Если их хотя бы два, за \(d\) берём про\-из\-ве\-де\-ние любых двух из них, с учётом крат\-но\-сти. Число меток не пре\-вос\-хо\-дит \((3k+1)^2\). Так как \(n-k\ge2k(3k+1)^2\), хотя бы \(2k\) раз\-лич\-ных чисел имеют оди\-на\-ко\-вую метку \(d\), ко\-то\-рая по\-это\-му не пре\-вос\-хо\-дит \(H\). Вы\-би\-ра\-ем \(k\) из них. По основ\-ной те\-о\-ре\-ме ариф\-ме\-ти\-ки общая метка опре\-де\-ля\-ет, какой из трёх слу\-ча\-ев про\-изошёл.
+Put \(k=\lfloor n^{1/3}/10\rfloor\), \(P=M^{3/10}\) and \(H=\lfloor M/(2k)\rfloor\). Cover \(k\) sources with \(k+s\) positions, where \(s=\lceil0.89k\rceil\). Begin with the greedy gcd selection from Section 1. If it succeeds, \(k\) positions suffice. If it stops, all prime factors of the unchosen numbers above \(P\) divide the existing lcm. There are at most \(3k\) of them since \(P^4>M\). Give each unchosen \(a\) a label \(d\) as follows. Use \(d=1\) if there are no large prime factors, the sole large factor if there is exactly one with multiplicity, and use as \(d\) the product of any two otherwise, respecting multiplicity. The number of labels is at most \((3k+1)^2\). Since \(n-k\ge2k(3k+1)^2\), at least \(2k\) distinct sources have the same label \(d\) and it is therefore at most \(H\). Select \(k\) such numbers. Unique factorization determines which case the common label represents.
 
-Если \(d\) со\-став\-ная, то \(d>P^2=M^{3/5}\). Тогда каж\-до\-му вы\-бран\-но\-му числу \(a\) со\-от\-вет\-ству\-ет оста\-ток \(a/d<M^{2/5}\). Берём \(k\) за\-да\-ний со зна\-че\-ни\-ем \(d\) и по\-пар\-но объ\-еди\-ня\-ем остат\-ки в \(\lceil k/2\rceil\) за\-да\-ний. Все их зна\-че\-ния не пре\-вы\-ша\-ют \(H\), по\-сколь\-ку \(M^{4/5}\le H\) при \(k\le M^{1/6}/10\) и боль\-ших \(M\).
+If \(d\) is composite, then \(d>P^2=M^{3/5}\). The remainder for each chosen \(a\) is \(a/d<M^{2/5}\). Use \(k\) tasks of value \(d\) and pair the remainders into \(\lceil k/2\rceil\) tasks. All have value at most \(H\) since \(M^{4/5}\le H\) for \(k\le M^{1/6}/10\) and large \(M\).
 
-В двух дру\-гих слу\-ча\-ях все остав\-ши\-е\-ся про\-стые мно\-жи\-те\-ли каж\-до\-го числа не пре\-вос\-хо\-дят \(P\). Ис\-поль\-зу\-ем из раз\-де\-ла 1 за\-пол\-не\-ние пер\-во\-го про\-из\-ве\-де\-ния от \(d\) до \(H\) и груп\-пи\-ров\-ку остав\-ших\-ся про\-стых. По\-ми\-мо \(k\) основ\-ных за\-да\-ний по\-тре\-бу\-ет\-ся не более \[
+In the other two cases all remaining prime factors are at most \(P\). As in Section 1, begin each first product at \(d\) and fill up to \(H\), then group the remaining primes. Alongside the \(k\) main tasks at most the following number of additional tasks is needed: \[
  1+k\frac{\log(MP/H)}{\log(H/P)}
  \le \left(\frac{3/10+1/6}{1-3/10-1/6}+o(1)\right)k
  = (7/8+o(1))k\le s.
-\] Здесь \(\log k/\log M\le1/6\). В обоих слу\-ча\-ях каж\-дое из не более чем \(k+s\) за\-да\-ний имеет не менее \(2k\) до\-ступ\-ных крат\-ных; на\-зна\-ча\-ем раз\-лич\-ные по\-зи\-ции \(F\).
+\] Here \(\log k/\log M\le1/6\). In both cases each of at most \(k+s\) tasks has at least \(2k\) multiples. Assign distinct positions \(F\).
 
-Для остав\-ших\-ся \(n-k\) чисел при\-ме\-ним раз\-ло\-же\-ние раз\-де\-ла 2 с па\-ра\-мет\-ром \(R_0=2n\) на месте \(r\) и \(Y=M/R_0\). Из \(M\ge4n^2\) сле\-ду\-ет \(Y\ge R_0\). До\-ка\-за\-тель\-ство су\-ще\-ство\-ва\-ния па\-ро\-со\-че\-та\-ния для со\-став\-ных де\-ли\-те\-лей до\-слов\-но со\-хра\-ня\-ет\-ся: оно ис\-поль\-зу\-ет лишь верх\-нюю оцен\-ку \(R_0\) на число ис\-ход\-ных эле\-мен\-тов и \(|F|=O(n^{1/3})=o(\sqrt{R_0})\). В част\-но\-сти, \(q_d\gg M^{1/3}\) и \(u>\sqrt{R_0}\) по-преж\-не\-му дают все ис\-поль\-зо\-ван\-ные оцен\-ки после уда\-ле\-ния \(F\). Боль\-шие про\-стые пер\-во\-го клас\-са на\-зна\-ча\-ют\-ся с тем же ре\-зер\-ви\-ро\-ва\-ни\-ем про\-стых ва\-лю\-а\-ций на \(F\).
+For the other \(n-k\) numbers apply the decomposition of Section 2 with \(R_0=2n\) in place of \(r\) and \(Y=M/R_0\). Since \(M\ge4n^2\) we have \(Y\ge R_0\). The matching proof for composite divisors uses only the bound \(R_0\) on the number of sources and \(|F|=O(n^{1/3})=o(\sqrt{R_0})\). In particular \(q_d\gg M^{1/3}\) and \(u>\sqrt{R_0}\) still give all required estimates after deleting \(F\). Reserve valuation units at \(F\) and assign the large class-one primes as before.
 
-Если \(m\) остав\-ших\-ся чисел при\-над\-ле\-жат вто\-ро\-му клас\-су, за\-ня\-то не более \(k+s+(n-k-m)=n-m+s\) по\-зи\-ций. Для осталь\-ных за\-да\-ний, ко\-то\-рых не более \(n-k+m\), все тре\-бу\-е\-мые зна\-че\-ния не пре\-вос\-хо\-дят \(Y=M/(2n)\). Каж\-дое имеет не менее \(2n\) крат\-ных, по\-это\-му все за\-да\-ния вы\-пол\-ни\-мы жадно на новых по\-зи\-ци\-ях, ведь сум\-мар\-ная сто\-и\-мость не пре\-вос\-хо\-дит \(2n-k+s<2n\). Для боль\-ших \(n\) имеем \(k-s\ge0.010n^{1/3}\), что за\-вер\-ша\-ет до\-ка\-за\-тель\-ство.
+If \(m\) remaining sources belong to class two, there are at most \(k+s+(n-k-m)=n-m+s\) occupied positions. Of the at most \(n-k+m\) remaining tasks each has value at most \(Y=M/(2n)\) and therefore at least \(2n\) multiples. Successively assign them all to unused positions since the total cost is at most \(2n-k+s<2n\). For sufficiently large \(n\) we have \(k-s\ge0.010n^{1/3}\), proving the theorem.
 
 \end{document}

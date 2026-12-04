@@ -1,21 +1,21 @@
-# Задача Эрдёша 708. Порог одной трети и новые режимы покрытия
+# The one-third threshold and additional cover families
 
-Основной результат этой работы — точное сравнение произвольного оптимального двойственного вектора с вектором, у которого все цены лежат в [0,1/2] или равны 1. Возможный расход локализован на целевых строках с одним или двумя вхождениями цен выше 1/3. Из него следует необходимая положительная масса цен до 1/3 для любого контрпримера положительной плотности. Полная асимптотика остаётся открытой.
+An optimal dual vector can be compared with one supported on prices in [0,1/2] or equal to 1. The loss can come only from target rows with one or two occurrences priced above 1/3. Any counterexample of fixed positive density therefore requires positive reciprocal mass at prices up to 1/3. The unrestricted asymptotic remains open.
 
-| Результат | Письменное доказательство | Проверка Lean |
+| Result | Written proof | Lean verification |
 | --- | --- | --- |
-| Порог одной трети в оптимальном векторе, устойчивый вариант для концентрированного фона и почти оптимальных цен | [OptimalThird_RU.md](../OptimalThird_RU.md) | [OptimalThird.lean](../OptimalThird.lean) |
-| Дополнительные точные оценки цены округления и устойчивый пример тройных равенств 1/3 | [ComplementaryPath_RU.md](../ComplementaryPath_RU.md) | [OptimalPath.lean](../OptimalPath.lean) |
-| Произвольные лёгкие цены от β до 1/2, тяжёлые от 20(1−β)/(20−17β) с растущим ядром | [WideNearUnitCore_RU.md](../WideNearUnitCore_RU.md) | [WideNearUnitCore.lean](../WideNearUnitCore.lean) |
-| Разнесённые диапазоны внешней поддержки с любыми ценами в верхнем диапазоне | [SeparatedBands_RU.md](../SeparatedBands_RU.md) | [SeparatedBands.lean](../SeparatedBands.lean) |
-| Точное покрытие 2n для p∈(M^.33,M^.331], q∈[M^.34,M^.3536], кофакторы произвольны | [NearCubicPairs_RU.md](../NearCubicPairs_RU.md) | [NearCubicPairs.lean](../NearCubicPairs.lean) |
-| Точное покрытие для разделённых классов простых кофакторов, допускается совместное присутствие разных типов строк | [SeparatedCore_RU.md](../SeparatedCore_RU.md) | [SeparatedCore.lean](../SeparatedCore.lean) |
-| Смешанное сравнение при достаточной массе совместимых дешёвых предшественников | [HeavyLowering_RU.md](../HeavyLowering_RU.md) | [HeavyLowering.lean](../HeavyLowering.lean) |
+| One-third threshold for an optimal vector, with a stable version for concentrated background and nearly optimal prices. | [OptimalThird_RU.md](../OptimalThird_RU.md) | [OptimalThird.lean](../OptimalThird.lean) |
+| Further exact rounding costs and a stable example of tied triples at 1/3. | [ComplementaryPath_RU.md](../ComplementaryPath_RU.md) | [OptimalPath.lean](../OptimalPath.lean) |
+| Light prices from β to 1/2 and heavy prices from 20(1−β)/(20−17β), with a growing core. | [WideNearUnitCore_RU.md](../WideNearUnitCore_RU.md) | [WideNearUnitCore.lean](../WideNearUnitCore.lean) |
+| Separated exterior support bands with arbitrary prices in the upper band. | [SeparatedBands_RU.md](../SeparatedBands_RU.md) | [SeparatedBands.lean](../SeparatedBands.lean) |
+| Exact $2n$ cover for $M^{0.33}<p≤M^{0.331}$ and $M^{0.34}≤q≤M^{0.3536}$, with arbitrary cofactors. | [NearCubicPairs_RU.md](../NearCubicPairs_RU.md) | [NearCubicPairs.lean](../NearCubicPairs.lean) |
+| Exact covers for separated prime cofactor classes, including simultaneous source row types. | [SeparatedCore_RU.md](../SeparatedCore_RU.md) | [SeparatedCore.lean](../SeparatedCore.lean) |
+| Mixed comparison given sufficient mass of compatible inexpensive predecessors. | [HeavyLowering_RU.md](../HeavyLowering_RU.md) | [HeavyLowering.lean](../HeavyLowering.lean) |
 
-Для проверок используется Lean 4.30.0. Пример запуска в каталоге архива
+Run from the parent directory with Lean 4.30.0:
 
     lean OptimalThird.lean
     lean WideNearUnitCore.lean
     lean NearCubicPairs.lean
 
-Конечная алгебра, числовые оценки и локальные неравенства проверены в Lean. Аналитические входы, включая решето, Мертенса и предельные переходы, приведены в текстах доказательств.
+Lean checks the finite algebra, numerical bounds and local inequalities. The written proofs supply the sieve, Mertens estimates and limiting arguments.

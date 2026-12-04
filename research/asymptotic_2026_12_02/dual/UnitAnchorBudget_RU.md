@@ -1,96 +1,96 @@
-# Задача №708. Единичные якоря при лёгкой обратной массе до 11/30
+# Unit anchors with light reciprocal mass up to 11/30
 
-Положим $J=[1,M]\cap\mathbb Z$. Пусть $I$ — произвольный интервал из $M$ положительных целых, $y\to\infty$, $y=M^{o(1)}$, и $X(v)=\sum_p w_pv_p(v)$ при $0\le w_p\le1$. Все ненулевые цены на $p>y$ разделены на лёгкие $0<w_p\le1/2$ и единичные $w_p=1$. Обозначим через $L$ лёгкую внешнюю поддержку и положим
+Put $J=[1,M]\cap\mathbb Z$. Let $I$ consist of $M$ consecutive positive integers. Assume $y\to\infty$, $y=M^{o(1)}$, and let $X(v)=\sum_p w_pv_p(v)$ with $0\le w_p\le1$. The nonzero prices on $p>y$ are light prices $0<w_p\le1/2$ and unit prices $w_p=1$. Denote the exterior light support by $L$ and put
 \[
  m=\sum_{p>y}w_p/p,\qquad \lambda(d)=\sum_{p\in L}\min(w_p/d,1)/p\quad(d>0).
 \]
-Рассматриваем сравнение
+Consider the comparison
 \[
  \sum_{v\in J}(t_0+X(v)-2)_+
  \le \sum_{v\in I}(t_0+X(v)-1)_++o(M),\qquad 0\le t_0\le1.
  \tag{1}
 \]
 
-**Теорема 1.** Если $w_p=0$ при $p\le y$, то для $t_0<1$ достаточно условия $\lambda(1-t_0)\le11/30+o(1)$. Ограничения на полную внешнюю массу и на взаимное положение двух поддержек не нужны.
+**Theorem 1.** If $w_p=0$ for $p\le y$, then $\lambda(1-t_0)\le11/30+o(1)$ suffices for $t_0<1$. The total exterior mass and the relative positions of the two supports are unrestricted.
 
-**Теорема 2.** Цены на $p\le y$ могут быть произвольными. Пусть
+**Theorem 2.** Prices on $p\le y$ may be arbitrary. Suppose
 \[
  \tau(m)=\max\left(\frac m{1+m}, m-\frac{m^2}{2}\right).
 \]
-Если $m>0$ и $\lambda(\tau(m))\le11/30+o(1)$, то (1) для любого $t_0\in[0,1]$. В частности, достаточно $\sum_{p\in L}w_p/p\le (11/30+o(1))\tau(m)$. Если $m=o(1)$, сравнение выполняется независимо от отношения между массами.
+If $m>0$ and $\lambda(\tau(m))\le11/30+o(1)$, then (1) holds for all $t_0\in[0,1]$. In particular $\sum_{p\in L}w_p/p\le (11/30+o(1))\tau(m)$ suffices. If $m=o(1)$, the comparison holds for any ratio of the masses.
 
-**Теорема 3.** Пусть $w_p=0$ при $p\le y$, $t_0=0$ и внешние положительные цены разбиты на лёгкую поддержку $L$, как выше, и произвольную положительную поддержку $H$. Положим $s=\sum_{p\in H,\ p\le M^{1/3}}1/p$. Достаточно
+**Theorem 3.** Suppose $w_p=0$ for $p\le y$ and $t_0=0$. Partition the positive exterior prices into a light support $L$ as above and an arbitrary positive support $H$. Put $s=\sum_{p\in H,\ p\le M^{1/3}}1/p$. A sufficient condition is
 \[
  \sum_{p\in L}w_p/p\le1/3,\qquad
  \sum_{p\in H}(1-w_p)/p\le\frac{\min(s,19/30)^2}{100}.
  \tag{2}
 \]
-Здесь цены на $H$ могут отличаться от единицы. Простой достаточный частный случай (2) — $s\ge c>0$ и достаточно малая максимальная ошибка тяжёлых цен от единицы при ограниченной обратной массе $H$.
+The prices on $H$ may differ from one. A simple sufficient special case of (2) is $s\ge c>0$ together with sufficiently small maximum deviation of the heavy prices from one and bounded reciprocal mass of $H$.
 
-## Запас у единичных якорей
+## Margin at unit anchors
 
-Запишем $U=317/250$, $b=811/2000$, $\lambda_0=11/30$, $S=1-\lambda_0=19/30$, $L_0=S-b$ и $K=U-\lambda_0-b$. Мертенсовская масса простых в $(M^{1/3},M^{1/2}]$ не больше $b+o(1)$, так как $\log(3/2)<b$. Пишем
+Write $U=317/250$, $b=811/2000$, $\lambda_0=11/30$, $S=1-\lambda_0=19/30$, $L_0=S-b$ and $K=U-\lambda_0-b$. The reciprocal prime mass in $(M^{1/3},M^{1/2}]$ is at most $b+o(1)$ by Mertens' estimate since $\log(3/2)<b$. Write
 \[
  R(s)=S s^2/2-s^3/3.
 \]
 
-Используем [разложение по единичным якорям](UnitAnchors_RU.md). Для фиксированного среза $d=1-t_0>0$ сначала идут лёгкие метки, затем единичные по величине простого. Пусть $z_q$ — предшествующая обратная масса единичных меток, $B_q$ — нормированная масса всех дешёвых предшественников ($p^2q\le M$), а $T_q$ — нормированная масса совместимых предшественников ($pq\le M$). На единичном якоре разность обратных моментов мажоранты источника и миноранты цели не больше
+Use the [unit-anchor decomposition](UnitAnchors_RU.md). On a fixed slice $d=1-t_0>0$, order the light labels first and then the unit labels by increasing prime. Let $z_q$ be the preceding reciprocal mass of unit labels, $B_q$ the normalized mass of all cheap predecessors ($p^2q\le M$), and $T_q$ the normalized mass of compatible predecessors ($pq\le M$). At a unit anchor the reciprocal moment of the source majorant minus that of the target minorant is at most
 \[
  d\,q^{-1}B_q(T_q-1). \tag{3}
 \]
-На лёгком префиксе работает метод двух запасных простых. Для нормированной суммы масс $\ge3-\sqrt3$ уже достаточно квадратичной канонической оценки из [доказательства для цен от $16/25$](ProductHinge_RU.md). Предположим пока, что нормированная масса меньше $3-\sqrt3<U$.
+The light prefix is covered by the two-spare-prime argument. When the total normalized mass satisfies $\ge3-\sqrt3$ the canonical quadratic estimate from the [proof for prices from $16/25$](ProductHinge_RU.md) suffices. For now take normalized mass below $3-\sqrt3<U$.
 
-Обозначим $\lambda=\lambda(d)$, $s=\sum_{q\le M^{1/3},\ w_q=1}q^{-1}$ по внешним меткам. Для $q\le M^{1/3}$ все предшествующие единичные метки дешёвы, так что $B_q\ge z_q$, а всегда $B_q\le T_q\le z_q+\lambda$. Таким образом, на начальном участке длины $t\le\min(s,S)$ имеем резерв, в единицах $d$, не меньше
+Write $\lambda=\lambda(d)$, $s=\sum_{q\le M^{1/3},\ w_q=1}q^{-1}$ over exterior labels. For $q\le M^{1/3}$ every preceding unit label is cheap, hence $B_q\ge z_q$, while $B_q\le T_q\le z_q+\lambda$ always holds. Thus the initial interval of length $t\le\min(s,S)$ gives a reserve in units of $d$ of at least
 \[
  (1-\lambda)t^2/2-t^3/3+o(1)\ge R(t)+o(1).
  \tag{4}
 \]
-Это риманова сумма с шагом $1/q=o(1)$. Положительная часть (3) в единицах $d$ не выше
+This is a Riemann sum with step size $1/q=o(1)$. The positive part of (3) in units of $d$ is at most
 \[
  P=\int_1^U v(v-1)\,dv+o(1)
 \]
-по $B_q\le T_q\le z_q+\lambda$ и $v=z_q+\lambda$. Начальный резерв не пересекается с положительной частью.
+by $B_q\le T_q\le z_q+\lambda$ and $v=z_q+\lambda$. The initial reserve is disjoint from this positive contribution.
 
-Если ни один остаток не положителен, сравнение уже доказано. Иначе для одной метки $T_q>1$. Ни один её единичный предшественник не превосходит $M^{1/2}$, поскольку он численно меньше $q$ и совместим с $q$. Значит $T_q\le s+\lambda+b+o(1)$ по Мертенсу, и $s\ge L_0-o(1)$. Если $s\ge S$, используем строгое $R(S)>P-o(1)$.
+If every residual is nonpositive, the comparison follows. Otherwise some label satisfies $T_q>1$. Each of its compatible unit predecessors is at most $M^{1/2}$ since it is smaller than $q$ and compatible with $q$. Hence $T_q\le s+\lambda+b+o(1)$ by Mertens' estimate, and $s\ge L_0-o(1)$. If $s\ge S$ use the strict inequality $R(S)>P-o(1)$.
 
-При $s<S$ все ранние остатки неположительны. Для остальных якорей $q>M^{1/3}$ дешёвый единичный предшественник лежит ниже $M^{1/3}$, значит $B_q\le s+\lambda$. Расход ограничен
+For $s<S$ every early residual is nonpositive. At each remaining anchor $q>M^{1/3}$ a cheap unit predecessor is below $M^{1/3}$, giving $B_q\le s+\lambda$. The cost is bounded by
 \[
  (s+\lambda_0)\int_1^U(\min(v,s+\lambda_0+b)-1)_+\,dv+o(1)
  =(s+\lambda_0)\frac{(U-1)^2-(K-s)_+^2}{2}+o(1),
  \tag{5}
 \]
-при $s\ge L_0$; смещение нижнего края на $o(1)$ безвредно по непрерывности. Если $K\le s<S$, (5) не выше $(U-1)^2/2+o(1)$, тогда как возрастающий $R(s)$ уже превосходит эту величину при $K$. Если $L_0\le s<K$, обозначим разность $R(s)$ и правой части (5) без ошибки через $F(s)$. Для $r=43/100$,
+for $s\ge L_0$. Shifting the lower endpoint by $o(1)$ is harmless by continuity. If $K\le s<S$, expression (5) is at most $(U-1)^2/2+o(1)$, while the increasing $R(s)$ already exceeds this quantity at $K$. If $L_0\le s<K$ write $F(s)$ for the difference between $R(s)$ and the right-hand side of (5) without its error. For $r=43/100$,
 \[
  F(s)=F(r)+F'(r)(s-r)+(s-r)^2\left(\frac{s+2r}{6}+\frac{1-2K}{2}\right).
 \]
-Здесь $F'(r)>0$, $F(r)+F'(r)(L_0-r)>0$, а скобка неотрицательна при $s\ge L_0$. Все строгие сравнения проверяет `UnitAnchorBudget.lean`. Поэтому $R(s)$ покрывает (5) с равномерным запасом. Доказательство устойчиво при $\lambda\le\lambda_0+o(1)$: меняются только непрерывные ограниченные функции на компактных диапазонах и длина раннего участка на $o(1)$. Это доказывает теорему 1 после [переноса допустимых мономов](UnitAnchors_RU.md). При $t_0=1$ сравнение линейное.
+Here $F'(r)>0$, $F(r)+F'(r)(L_0-r)>0$, and the bracket is nonnegative when $s\ge L_0$. All strict comparisons are checked by `UnitAnchorBudget.lean`. Thus $R(s)$ covers (5) with a uniform margin. The proof is stable under $\lambda\le\lambda_0+o(1)$ since only bounded continuous functions on compact ranges and the length of the early interval change, the latter by $o(1)$. Theorem 1 now follows by [transfer of the compatible monomials](UnitAnchors_RU.md). At $t_0=1$ the comparison is linear.
 
-## Произвольный малый профиль
+## An arbitrary small-prime profile
 
-Рассматриваем первые вхождения внешних простых, шаги для степеней и насыщенной части ядра берём из [леммы переноса](ProductHinge_RU.md#возвращение-малых-простых). Условно по малому профилю $s_0\in[0,1]$ усечённой цены, включая $t_0$, положим $d=1-s_0$ и обозначим внешнюю нагрузку через $W$. Требуется сравнить $(W-1-d)_+$ и $(W-d)_+$. При $d=0$ берём общий линейный сертификат. Если нормированная масса велика, работает прежняя квадратичная каноническая оценка. Поэтому на трудных срезах $m\le\sum_{p>y}\min(w_p/d,1)/p<3-\sqrt3$.
+Take first occurrences of exterior primes and handle higher powers and the saturated part of the core by the [transfer lemma](ProductHinge_RU.md). Condition on the small-profile capped price $s_0\in[0,1]$, including $t_0$, and put $d=1-s_0$. Write $W$ for the exterior load. We must compare $(W-1-d)_+$ and $(W-d)_+$. At $d=0$ use the common linear certificate. At large normalized mass the previous canonical quadratic bound suffices. Thus the difficult slices have $m\le\sum_{p>y}\min(w_p/d,1)/p<3-\sqrt3$.
 
-Если $0<d\le\tau(m)$, возьмём квадратичную миноранту канонической шапки $\min(W,1+d)$. Независимое прореживание присутствующих меток с вероятностями $w_p$ порождает число меток $N$ и
+If $0<d\le\tau(m)$, use a quadratic lower bound for the canonical cap $\min(W,1+d)$. Independently retaining present labels with probabilities $w_p$ gives a count $N$ with
 \[
  \min(W,1+d)\ge\min(W,1)\ge\Pr(N>0).
 \]
-Первая квадратичная миноранта — $\mathbb E[N-\binom N2]$. Её обратное среднее не меньше $m-m^2/2$. Вторая — $\mathbb E[2aN-a^2N^2]$, где $a=1/(1+m)$, по $2aN-a^2N^2\le1_{N>0}$. Её обратное среднее не меньше
+The first quadratic minorant is $\mathbb E[N-\binom N2]$, with reciprocal mean at least $m-m^2/2$. The second is $\mathbb E[2aN-a^2N^2]$, where $a=1/(1+m)$, by $2aN-a^2N^2\le1_{N>0}$. Its reciprocal mean is at least
 \[
  2am-a^2(m+m^2)=m/(1+m).
 \]
-В обоих полиномах оставляем допустимые пары; на источнике это тождество. Величину $W$ минус лучшая из этих минорант берём как мажоранту источника, а $W-d$ как миноранту цели. Их обратная разность не выше нуля, так как каноническая шапка имеет миноранту с обратным средним не меньше $\tau(m)\ge d$.
+Retain compatible pairs in each polynomial, which is exact on the source. Use $W$ minus the better minorant as a source majorant, and $W-d$ as a target minorant. Their reciprocal difference is nonpositive because the canonical cap has a minorant of reciprocal mean at least $\tau(m)\ge d$.
 
-На оставшихся срезах $d>\tau(m)$ имеем $\lambda(d)\le\lambda(\tau(m))$, поэтому доказанный бюджет даёт сравнение всех единичных приращений, а лёгкие приращения покрывает метод двух запасных простых с фильтром. Последний зависит только от малого профиля. Версия этого переноса с произвольным ограниченным множителем профиля установлена в [записке о совместимых парах](MixedPairCredit_RU.md#лёгкий-класс-с-фильтром-малого-профиля). Другие условия леммы переноса выполнены по ограниченной нормированной массе на срезах и по коэффициентам мономов, пропорциональным произведению нормированных цен. На срезах с большой нормированной массой выбираем подмножество нормированной массы $3-\sqrt3+o(1)$ для нелинейных членов, остальные члены линейны с коэффициентами, пропорциональными исходной цене после восстановления масштаба. Если исходная внешняя масса $m\ge3-\sqrt3$, общий вывод уже следует из шапки одних внешних цен и монотонности; значит при переносе можно считать $m$ ограниченной. Это доказывает теорему 2.
+On the remaining slices $d>\tau(m)$ we have $\lambda(d)\le\lambda(\tau(m))$. The budget above compares all unit increments, and the two-spare-prime argument with a filter covers the light increments. This filter depends only on the small-prime profile. The [compatible pair argument](MixedPairCredit_RU.md) proves transfer with any bounded profile multiplier. Bounded normalized mass on the slices and monomial coefficients proportional to the product of normalized prices give the other transfer hypotheses. On slices of large normalized mass choose a subset of normalized mass $3-\sqrt3+o(1)$ for the nonlinear terms. After rescaling, the remaining terms are linear with coefficients proportional to the original price. If the original exterior mass satisfies $m\ge3-\sqrt3$, the exterior cap and monotonicity already prove the comparison. Thus $m$ may be assumed bounded during transfer. This proves Theorem 2.
 
-## Тяжёлые цены, близкие к единице в обратной массе
+## Heavy prices close to one in reciprocal mass
 
-В теореме 3 округлим все цены $H$ вверх до 1 и положим $D_H=\sum_{p\in H}(1-w_p)/p$. Положительная часть исходного канонического шарнира не возрастает при возврате к исходным ценам. На цели возврат уменьшает средний шарнир не более чем на $D_H+o(1)$ по липшицевости и подсчёту кратных; степени сверх первой дают $o(1)$.
+In Theorem 3 round every price $H$ up to one and put $D_H=\sum_{p\in H}(1-w_p)/p$. Restoring the original prices does not increase the canonical positive-part hinge. On the target it lowers the average hinge by at most $D_H+o(1)$ by the Lipschitz property and the count of multiples. Occurrences beyond the first are handled at cost $o(1)$.
 
-Если округлённая масса не меньше $U'=51/40$, то исходная масса не меньше $U'-S^2/100>U$, и достаточно канонической шапки для исходных цен. При округлённой массе до $U'$ повторяем (3)–(5), не переключаясь при $3-\sqrt3$. Расход разницы между верхними пределами $U$ и $U'$ не более
+If the rounded mass is at least $U'=51/40$, then the original mass is at least $U'-S^2/100>U$ and its canonical cap suffices. For rounded mass up to $U'$ repeat (3)–(5) without switching at $3-\sqrt3$. In each upper bound the difference between the upper limits $U$ and $U'$ costs at most
 \[
  J_*=\int_U^{U'}v(v-1)\,dv
 \]
-в любой из верхних оценок. Так как $\lambda\le1/3$, ранний резерв на длине $t$ усиливается относительно (4) на $t^2/60$, из которого нужно отдать не более $t^2/100$ за округление, если $t=\min(s,S)$.
+in either estimate. Since $\lambda\le1/3$, the early reserve on the interval of length $t$ gains $t^2/60$ over (4), of which at most $t^2/100$ is spent on rounding if $t=\min(s,S)$.
 
-Если нет положительных остатков, раннего резерва $R(t)\ge S t^2/6$ достаточно для округления, а хвостовой расход нулевой. Если они есть, при $L_0\le s\le K$ касательная, использованная для (5), даёт $F(s)>J_*$ без усиления. При $K\le s<S$ прежняя нижняя грань плюс $K^2/150$ больше $J_*$. При $s\ge S$ прежняя разность $R(S)-P$ плюс $S^2/150$ тоже больше $J_*$. Эти сравнения проверены в Lean. Следовательно, округление сравнением оплачено, и теорема 3 доказана.
+If there are no positive residuals, the early reserve $R(t)\ge S t^2/6$ suffices for rounding and the tail cost vanishes. Otherwise, when $L_0\le s\le K$, the tangent used in (5) gives $F(s)>J_*$ without the gain. At $K\le s<S$ the old lower bound plus $K^2/150$ exceeds $J_*$. At $s\ge S$ the old difference $R(S)-P$ plus $S^2/150$ also exceeds $J_*$. Lean checks these comparisons. This pays for rounding and proves Theorem 3.
 
-При $n\ge cM$ с фиксированным $c>0$ каждое из этих сравнений даёт верхнюю оценку $2n+o(n)$ для двойственного значения с указанными ценами. Проверка Lean охватывает рациональный бюджет, знак касательной на всём отрезке и квадратичную оценку шапки. Аналитический перенос и условия на цены обосновываются в письменном доказательстве.
+For $n\ge cM$ with fixed $c>0$, each comparison gives upper bound $2n+o(n)$ for the dual value of the indicated prices. Lean checks the rational budget, the sign of the tangent bound on the full interval and the quadratic cap estimate. Transfer and the price hypotheses are treated in the written proof.

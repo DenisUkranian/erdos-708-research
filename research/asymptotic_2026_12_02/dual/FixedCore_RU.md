@@ -1,79 +1,79 @@
-# Произвольные цены на фиксированном наборе малых простых
+# Arbitrary prices on a fixed set of small primes
 
-**Следствие сравнения без степенной отсечки.** Пусть \(\mathcal C\) — фиксированный конечный набор простых, \(y(M)\to\infty\). Ненулевые цены могут стоять на \(\mathcal C\) и на произвольных простых \(p\ge y(M)\). Цены на \(\mathcal C\) произвольны в \([0,1]\), а все остальные ненулевые цены лежат в \([1/2,1]\). При \(X(v)=\sum_p w_pv_p(v)\) и любом положительном интервале \(I\) длины \(M\) выполняется
+**Corollary of the comparison without a power cutoff.** Let \(\mathcal C\) be a fixed finite set of primes and \(y(M)\to\infty\). Allow positive prices on \(\mathcal C\) and arbitrary primes \(p\ge y(M)\). On \(\mathcal C\) the prices are arbitrary in \([0,1]\), while the other positive prices belong to \([1/2,1]\). For \(X(v)=\sum_p w_pv_p(v)\) and any positive interval \(I\) of length \(M\),
 \[
  \sum_{a\le M}(X(a)-2)_+
  \le \sum_{b\in I}(X(b)-1)_+ + o_{\mathcal C}(M).
  \tag{1}
 \]
-Погрешность равномерна по ценам и сдвигу при данных \(\mathcal C,y\).
+with error uniform in prices and shifts for given \(\mathcal C,y\).
 
-## Внешнее сравнение внутри фиксированного класса
+## Exterior comparison within one fixed residue class
 
-Докажем, что [сравнение без степенной отсечки](RootedMixedFull_RU.md) верно, если обе суммы ограничить одним классом \(c\bmod D\), где \(D\) фиксировано, а внешние простые всё так же \(\ge y(M)\). Для больших \(M\) они взаимно просты с \(D\). Удаление внешних кратностей на источнике теряет \(o(M)\), а независимое округление цен до \(1/2\) и \(1\) применяется дословно.
+We show that the [comparison without a power cutoff](RootedMixedFull_RU.md) continues to hold when both sums are restricted to one residue class \(c\bmod D\) with \(D\) fixed and the exterior primes still \(\ge y(M)\). For large \(M\) they are coprime to \(D\). Removing repeated exterior factors on the source costs \(o(M)\), and independent rounding to \(1/2\) and \(1\) works as before.
 
-В каждой сумме по частным вместо кратных модуля \(d\) во всём окне считаем кратные \(d\) в одном классе по \(D\). Когда \((d,D)=1\), их число равно \(H/(Dd)+O(1)\) на окне длины \(H\). Поэтому после нормировки на \(H/D\) расчёты (3)–(6) основной записки, включая квадрат Сельберга, остаются прежними. При раздутии ошибки от целых частей на фиксированный множитель \(D\) она всё ещё \(o(1)\). Канонические произведения внешних делителей больше \(H\) невозможны. При замене строгого канонического счёта на верхнюю границу для конечного момента эту погрешность также можно суммировать. Для порядка \(j\) при фиксированном \(j\ge2\) и нормированной массе \(K=O(1)\) рассмотрим веса \(a_p\in[0,1]\) с \(\sum a_p/p\le K\). Модули \(\prod_{p\in E}p\le\sqrt H\) дают \(O(\sqrt H)\) веса ошибок. В других модулях наибольший \(q\) не меньше \(H^{1/(2j)}\). При фиксированном произведении \(e\) остальных простых допустимых \(q\) не больше \(O_j(H/(e\log H))\) по оценке Чебышёва. Сумма весов по \(e\) ограничена \(K^{j-1}/(j-1)!\). Это даёт \(o(H)\). Аргумент работает и в начальной ветви большой взвешенной массы, где применяем порог к прореженным весам \(a_p\) ограниченной массы. Разность линейных сумм в данном классе остаётся вкладом не более \(O(\pi(M))\).
+In each quotient sum count multiples of modulus \(d\) in one residue class instead of the entire window. For multiples of \(d\) in one class modulo \(D\) with \((d,D)=1\), the count is \(H/(Dd)+O(1)\) on a window of length \(H\). Normalizing by \(H/D\) thus preserves calculations (3)–(6) in the main note, including the Selberg square. Inflating the floor error by the fixed factor \(D\) leaves it \(o(1)\). Canonical products of exterior divisors greater than \(H\) are impossible. Floor errors may also be summed when replacing exact canonical counts by upper bounds for a finite moment. For order \(j\) with \(j\ge2\) fixed and normalized mass \(K=O(1)\) consider weights \(a_p\in[0,1]\) with \(\sum a_p/p\le K\). Moduli \(\prod_{p\in E}p\le\sqrt H\) contribute \(O(\sqrt H)\) to the weighted errors. For the other moduli the largest prime \(q\) is at least \(H^{1/(2j)}\). Fix the product \(e\) of the remaining primes. There are at most \(O_j(H/(e\log H))\) admissible \(q\) by Chebyshev's bound. The weighted sum over \(e\) is bounded by \(K^{j-1}/(j-1)!\). This gives \(o(H)\). The argument also applies to the initial large-mass branch where the threshold is applied to thinned weights \(a_p\) of bounded mass. The difference of the linear sums in the chosen class is still at most \(O(\pi(M))\).
 
-Для базового переноса с двумя запасными простыми, условие \(dw\ell\equiv c\bmod D\) либо невозможно, либо равносильно одному классу \(\ell\equiv c_0\bmod D_0\), где \(D_0=D/\gcd(dw,D)\). Если \(\gcd(c_0,D_0)>1\), грубых частных нет при достаточно большом \(r\). Если \(\gcd(c_0,D_0)=1\), используем следующий вариант сравнения грубых составных с грубыми числами:
+For the baseline two-spare-prime transfer the condition \(dw\ell\equiv c\bmod D\) is either impossible or equivalent to a single class \(\ell\equiv c_0\bmod D_0\), where \(D_0=D/\gcd(dw,D)\). If \(\gcd(c_0,D_0)>1\) there are no rough quotients for sufficiently large \(r\). For \(\gcd(c_0,D_0)=1\) we use this comparison of rough composites with rough integers:
 \[
  \#\{\ell\in K:\ \ell\equiv c_0\bmod D_0,\ P^-(\ell)>r\}
  \ge
- \#\{\ell\le H:\ \ell\equiv c_0\bmod D_0,\ P^-(\ell)>r,\ \ell\ \text{составно}\}
+ \#\{\ell\le H:\ \ell\equiv c_0\bmod D_0,\ P^-(\ell)>r,\ \ell\ \text{composite}\}
  -o_D(H/\log r)
  \tag{2}
 \]
-для положительного окна \(K\) длины \(H\ge r^2\) и \(r\to\infty\). Здесь \(P^-\) означает наименьший простой делитель, а для 1 можно положить \(P^-(1)=+\infty\).
+for a positive window \(K\) of length \(H\ge r^2\) and \(r\to\infty\). Here \(P^-\) denotes the least prime divisor, with \(P^-(1)=+\infty\) as a possible convention for one.
 
-Для (2) при ограниченном \(v=\log H/\log r\le V\) канонический грубый счёт в обратимом классе распределён поровну между \(\varphi(D_0)\) классами с ошибкой \(o_{D,V}(H/\log r)\). Действительно, разложим грубое число по наибольшему простому множителю \(q\) и произведению \(e\) остальных, включая кратности и \(e=1\). Простое \(q\) принадлежит отрезку от максимума \(r\) и наибольшего множителя \(e\) до \(H/e\). Для заданного \(e\) условие на класс меняет только класс \(q\bmod D_0\). Теорема о простых в арифметических прогрессиях для фиксированного \(D_0\) даёт ошибку \(o_{D,V}(H/(e\log r))\) равномерно в этих отрезках, через разность двух оценок для концов. У края \(q=r\) точное включение конца меняет счёт не более чем на единицу, что поглощается тем же равномерным \(o_{D,V}\), поскольку \(H/e\ge r\to\infty\). Сумма \(1/e\) ограничена константой по \(V\), поскольку \(e\) имеет не более \(V-1\) множителей из \((r,H]\), а их обратная масса не больше \(\log V+o(1)\). Это работает и для счёта одних простых. Для целевого окна применяем нижнее линейное решето к прогрессии, исключая простые, делящие \(D_0\). Первоначальная длина равна \(H/D_0\), а нормировка решета умножается на \(\prod_{p\mid D_0}(1-1/p)^{-1}=D_0/\varphi(D_0)\). В итоге тот же главный член, что в основной записке, делится на \(\varphi(D_0)\). Неравенство \(e^{-\gamma}f(v)\ge\omega(v)-1/v\) даёт (2). При \(v\ge V\) двусторонняя фундаментальная лемма на уровне \(\sqrt H\) в тех же прогрессиях даёт равные главные члены с относительной ошибкой, стремящейся к нулю при \(V\to\infty\). Округления делимостей по каждому модулю ограничены единицей.
+For (2) with bounded \(v=\log H/\log r\le V\), the canonical rough count is evenly distributed among the \(\varphi(D_0)\) invertible residue classes with error \(o_{D,V}(H/\log r)\). Factor a rough integer as its largest prime \(q\) times the product \(e\) of the others, including multiplicities and \(e=1\). The prime \(q\) lies between the maximum of \(r\) and the largest factor of \(e\), and the upper endpoint \(H/e\). For fixed \(e\) the residue condition affects only \(q\bmod D_0\). The prime number theorem in arithmetic progressions for fixed \(D_0\) gives error \(o_{D,V}(H/(e\log r))\) on these intervals uniformly, by subtracting the endpoint estimates. At the boundary \(q=r\), including or excluding the endpoint changes the count by at most one, absorbed in the same uniform \(o_{D,V}\) since \(H/e\ge r\to\infty\). The sum \(1/e\) is bounded in terms of \(V\) since \(e\) has at most \(V-1\) factors in \((r,H]\) and their reciprocal mass is at most \(\log V+o(1)\). This also works when counting primes alone. On the target apply the lower linear sieve in the progression, excluding the primes dividing \(D_0\). The initial length is \(H/D_0\) and the sieve normalization acquires a factor \(\prod_{p\mid D_0}(1-1/p)^{-1}=D_0/\varphi(D_0)\). The main term from the original note is thus divided by \(\varphi(D_0)\). The inequality \(e^{-\gamma}f(v)\ge\omega(v)-1/v\) gives (2). For \(v\ge V\) the two-sided fundamental lemma at level \(\sqrt H\) in the same progressions gives equal main terms with relative error tending to zero as \(V\to\infty\). Each modulus incurs a rounding error at most one.
 
-Разбиение на классы \(q,p_1,p_2,w\) и подсчёт их ошибок остаются прежними. Сравнение (2) даёт ошибку \(o_D(M)\) при суммировании. Ранний интегральный выигрыш и суммарный возможный проигрыш добавочных переносов умножаются на общий множитель \(1/D\). Строгий запас остаётся. Таким образом, внешнее сравнение верно в заданном классе.
+The partition into classes \(q,p_1,p_2,w\) and the error count are unchanged. Summing (2) incurs error \(o_D(M)\). The early integrated saving and total possible loss in the additional transfers acquire the same factor \(1/D\). This preserves the strict margin and proves the exterior comparison within the class.
 
-## Возвращение фиксированного ядра
+## Restoring the fixed core
 
-Усечём показатели простых из \(\mathcal C\) сверху на целом уровне \(T\ge1\). Берём \(D=\prod_{p\in\mathcal C}p^T\). Усечённая нагрузка ядра постоянна в классе по \(D\). Обозначим её через \(s\), а внешнюю нагрузку по вхождениям с кратностью через \(W\). При \(s\ge1\) источник \((s+W-2)_+\) не больше \(s-1+W\), а на цели это равенство для порога 1. Линейные суммы \(W\) в классе сравниваются с ошибкой \(o(M)\), если на источнике отбросить повторения, а на цели понизить нагрузку до суммы по различным делителям. Оставшаяся каноническая ошибка от повторений равна \(o(M)\).
+Cap the valuations of primes in \(\mathcal C\) at the integer level \(T\ge1\). Take \(D=\prod_{p\in\mathcal C}p^T\). The truncated core load is constant in a class modulo \(D\). Write \(s\) for this load and \(W\) for the exterior load with multiplicities. For \(s\ge1\) the source \((s+W-2)_+\) is at most \(s-1+W\), with equality on the target at threshold one. The linear sums \(W\) in the class compare with error \(o(M)\) after dropping repeated occurrences on the source and reducing the target load to its distinct-prime contribution. The remaining canonical error from repeated occurrences is \(o(M)\).
 
-При \(s<1\) положим \(h=1-s>0\), \(w'_p=\min(w_p/h,1)\) и \(R(v)=\sum_{p\mid v}(w_p-h)_+\) по внешним простым. Для расчёта по различным делителям имеем на цели
+For \(s<1\) put \(h=1-s>0\), \(w'_p=\min(w_p/h,1)\) and \(R(v)=\sum_{p\mid v}(w_p-h)_+\) over the exterior primes. With distinct-prime indicators, the target satisfies
 \[
  (s+W-1)_+=R+h\left(\sum_{p\mid v} w'_p-1\right)_+.
 \]
-Если \(R>0\), одна нормированная цена равна 1 и тождество следует из определения. Если \(R=0\), оно следует вынесением \(h\). На источнике
+If \(R>0\), one normalized price is one and the identity follows directly. If \(R=0\), factor out \(h\). On the source,
 \[
  (s+W-2)_+
  \le R+h\left(\sum_{p\mid v}w'_p-2\right)_+,
 \]
-поскольку \(1+h\ge2h\), \(R\ge0\). Нормированные цены снова принадлежат \([1/2,1]\). Применяем доказанное внешнее сравнение в классе. Линейный член \(R\) переносится с ошибкой \(O(\pi(M))=o(M)\).
+because \(1+h\ge2h\) and \(R\ge0\). The normalized prices again belong to \([1/2,1]\). Apply the exterior comparison within the class; the linear term \(R\) transfers with error \(O(\pi(M))=o(M)\).
 
-Суммируем результат по фиксированному при данном \(T\) модулю \(D\), затем снимаем усечение. На источнике потеря от усечения не превосходит \(M\sum_{p\in\mathcal C}p^{-T}/(p-1)\). На цели восстановление полного ядра лишь увеличивает шарнир. Сначала \(M\to\infty\) при фиксированном \(T\), затем \(T\to\infty\). Это даёт (1). Используется тот же конечный сертификат \`RootedMixedFull.lean\`, а шаг с прогрессиями и снятие усечения доказаны письменно.
+Sum over all classes modulo \(D\), fixed for each \(T\), and remove the truncation. The source truncation costs at most \(M\sum_{p\in\mathcal C}p^{-T}/(p-1)\). Restoring the full core on the target only increases the hinge. First take \(M\to\infty\) for fixed \(T\), then \(T\to\infty\). This proves (1). The finite certificate is `RootedMixedFull.lean`; the progressions and removal of truncation are justified above.
 
-## Следствие без каких-либо ограничений на поддержку
+## Consequence for unrestricted prime support
 
-**Теорема.** Сравнение (1) равномерно верно при произвольном расположении ненулевых цен из \([1/2,1]\). Более общо оно верно, если цены ниже \(1/2\) могут стоять только на любом фиксированном конечном наборе \(\mathcal C_0\).
+**Theorem.** Comparison (1) holds uniformly for any placement of nonzero prices in \([1/2,1]\). More generally it holds if prices below \(1/2\) are confined to any fixed finite set \(\mathcal C_0\).
 
-Действительно, если бы справедливость нарушалась, нашлась бы последовательность \(M_j\to\infty\), на которой разность двух шарниров не меньше \(\eta M_j\) при фиксированном \(\eta>0\). Оценка большой массы исключает \(m_j\ge1.263\), поэтому
+Otherwise there is a sequence \(M_j\to\infty\) along which the difference of hinges is at least \(\eta M_j\) for fixed \(\eta>0\). The large-mass bound excludes \(m_j\ge1.263\), giving
 \[
  \sum_{p\notin\mathcal C_0,\,w_{j,p}>0}1/p\le 2m_j<2.526.
 \]
-Для каждого простого вне \(\mathcal C_0\) индикатор положительной цены принимает два значения. Выбираем диагональную подпоследовательность, где каждый такой индикатор стабилизируется, и обозначим через \(P_\infty\) множество простых, где его предел равен единице. Для каждого конечного множества из \(P_\infty\) его обратная масса не больше \(2.526\), поэтому весь ряд по \(P_\infty\) сходится.
+For each prime outside \(\mathcal C_0\) the positive-price indicator is binary. Pass to a diagonal subsequence on which each indicator stabilizes and let \(P_\infty\) be the set of primes with limiting indicator one. Every finite subset of \(P_\infty\) has reciprocal mass at most \(2.526\), so the reciprocal series on \(P_\infty\) converges.
 
-Выберем конечное \(\mathcal C_1\subset P_\infty\) так, чтобы
-\(\sum_{p\in P_\infty\setminus\mathcal C_1}1/p<\eta/4\). Существует \(y_j\to\infty\), при котором на всех простых \(p<y_j\) вне \(\mathcal C_0\) индикаторы уже совпадают с предельными. Удалим цены для \(p<y_j\) вне \(\mathcal C_0\cup\mathcal C_1\). Уменьшение целевого штрафа может только увеличить оценку исходной разности через разность для изменённых цен. Потеря источника не превосходит
+Choose a finite \(\mathcal C_1\subset P_\infty\) so that
+\(\sum_{p\in P_\infty\setminus\mathcal C_1}1/p<\eta/4\). There exists \(y_j\to\infty\) such that for every prime \(p<y_j\) outside \(\mathcal C_0\) the indicators agree with their limits. Delete prices for \(p<y_j\) outside \(\mathcal C_0\cup\mathcal C_1\). Decreasing the target penalty can only improve the upper bound for the original difference in terms of the modified one. The source loss is at most
 \[
  M_j\sum_{p\in P_\infty\setminus\mathcal C_1}\frac{1}{p-1}
  \le 2M_j\sum_{p\in P_\infty\setminus\mathcal C_1}\frac1p
  <\eta M_j/2.
 \]
-Для изменённых цен применимо сравнение с фиксированным ядром \(\mathcal C_0\cup\mathcal C_1\) и отсечкой \(y_j\). Оно даёт разность \(o(M_j)\). Получаем противоречие.
+Apply the fixed-core comparison to the modified prices with core \(\mathcal C_0\cup\mathcal C_1\) and cutoff \(y_j\). The resulting difference is \(o(M_j)\), a contradiction.
 
-Более общо, для произвольной последовательности цен достаточно, чтобы
+More generally a sufficient condition for a sequence of price vectors is
 \[
  \lim_{R\to\infty}\limsup_{j\to\infty}
  \sum_{\substack{p>R\\0<w_{j,p}<1/2}}\frac{w_{j,p}}p=0.
  \tag{3}
 \]
-Для фиксированного \(R\) удаляем цены ниже \(1/2\) на \(p>R\); изменение канонического среднего не больше удалённой взвешенной массы, умноженной на \(1+1/R\). Для оставшихся цен используем теорему с фиксированным набором простых до \(R\), затем отправляем \(R\) к бесконечности. В частности, если при фиксированной положительной плотности найдётся последовательность с \(\tau(A_j,I_j)\ge(2+\delta)n_j\), то для её оптимальных цен из \([0,1]\) и каждого фиксированного \(R\)
+For fixed \(R\) delete prices below \(1/2\) on \(p>R\). The change in the canonical mean is at most \(1+1/R\) times the discarded weighted mass. Apply the theorem with the remaining prices and the fixed set of primes up to \(R\), then let \(R\) tend to infinity. In particular, if at fixed positive density there exists a sequence with \(\tau(A_j,I_j)\ge(2+\delta)n_j\), then its optimal prices in \([0,1]\) satisfy, for every fixed \(R\),
 \[
  (1+1/R)\sum_{\substack{p>R\\0<w_{j,p}<1/2}}\frac{w_{j,p}}p
  \ \ge\ \delta\frac{n_j}{M_j}-o_R(1).
  \tag{4}
 \]
-Для (4) сравниваем изменённый вектор с коэффициентом два, а потерю всей двойственной цели сверху ограничиваем канонической потерей. Стандартное округление вершины добавляет \(o(M_j)\) по оценке числа простых.
+For (4) apply coefficient two to the modified vector and bound the loss in dual value by the canonical loss. Rounding an optimal vertex adds \(o(M_j)\) by the prime-counting bound.

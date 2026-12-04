@@ -60,7 +60,7 @@ At fixed positive density the maximum of $\Phi_A$ is the fractional product-cove
 
 - [November archive and original correction ledger](research/archive_2026_11_24/) · [recovered packages](research/recovered_2026_11_25/) · [research index at the November checkpoint](https://github.com/DenisUkranian/erdos-708-research/tree/ba57dc6cbd75a8bae687a4ba697a2a3554574a5d#what-is-included).
 - [Earlier density and gluing results](research/density_and_gluing_2026_11_26/) · [progression selection](research/fiber_selection_2026_11_26/) · [twelve proof routes](research/twelve_routes_2026_11_26/) · [unrestricted shifts](research/unrestricted_shifts_2026_11_26/) · [cofactor matching](research/cofactor_flow_2026_11_26/).
-- [December replay instructions](research/asymptotic_2026_12_02/VERIFY.md) · [historical file hashes](MANIFEST_SHA256.txt).
+- [December replay instructions](research/asymptotic_2026_12_02/VERIFY.md) · [current file hashes](MANIFEST_SHA256.txt).
 
 ## Known failed shortcuts
 
@@ -68,4 +68,4 @@ Local inequalities must account for the use of the same target positions by diff
 
 ## Editorial policy
 
-Public research material and commit messages are in English. Publish verified project advances with their hypotheses, evidence, and remaining open questions. Earlier work is indexed separately and its historical commits preserve provenance. See the [contribution instructions](AGENTS.md) and [public-source exclusions](EXCLUDED_THIRD_PARTY.md).
+Public research material and commit messages are in English. Publish verified project advances with their hypotheses, evidence, and remaining open questions. Earlier work is indexed separately. Some English translations retain a historical `_RU` filename so that published links continue to resolve. The [original editions](https://github.com/DenisUkranian/erdos-708-research/tree/520ee3ce44b47c2dc05aceb359ad73c8fed6eaae) preserve provenance. See the [contribution instructions](AGENTS.md) and [public-source exclusions](EXCLUDED_THIRD_PARTY.md).

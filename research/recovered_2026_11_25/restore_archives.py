@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restore the exact recovered research archives from verified binary pieces."""
+"""Restore the English edition of the recovered research archives from verified binary pieces."""
 from argparse import ArgumentParser
 from pathlib import Path, PurePosixPath
 import hashlib
@@ -75,7 +75,7 @@ def main():
                 if "bounds_12_to_13" in path.name:
                     verifier = dest / "G9_12_OR_13_PROOF" / "verify_all.py"
         print("Verified:", path.name)
-    print("Complete original archive restored:", combined_path)
+    print("Complete English-edition archive restored:", combined_path)
     if args.verify_g9:
         require(verifier is not None and verifier.is_file(), "Original g(9) verifier missing")
         subprocess.run([sys.executable, str(verifier.resolve())], cwd=verifier.parent, check=True)

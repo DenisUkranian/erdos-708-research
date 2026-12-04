@@ -1,19 +1,19 @@
-## Положительная плотность сама по себе не даёт коэффициента 1
+## Positive density alone does not imply coefficient one
 
-Положим $P=\{p:M^{1/3}<p\le\sqrt M\}$, $Q=\prod_{p\in P}p$, $\lambda=\log(3/2)$. Возьмём семейство $A$ всех чисел $m\le M$, кратных двум различным простым из $P$, и добавим $M$, если нужно. Тогда
+Set $P=\{p:M^{1/3}<p\le\sqrt M\}$, $Q=\prod_{p\in P}p$ and $\lambda=\log(3/2)$. Let $A$ consist of all $m\le M$ divisible by two distinct primes from $P$, adding $M$ if necessary. Then
 \[
 \frac{n}{M}\longrightarrow\frac{\lambda^2}{2},\qquad
 \liminf_{M\to\infty}\frac{\sup_I\tau(A,I)}{n}\ \ge\ 2-\frac{2(\lambda-1+e^{-\lambda})}{\lambda^2}=1.12249\ldots .
 \]
 
-Действительно, все различные пары удовлетворяют $pq\le M$, три простых из $P$ имеют произведение $>M$, поэтому
+Indeed all distinct pairs satisfy $pq\le M$, and three primes from $P$ have product $>M$. Hence
 \[
 n=\sum_{p<q\in P}\left\lfloor\frac M{pq}\right\rfloor+O(1)=M\frac{\lambda^2}{2}+o(M).
 \]
-Здесь ошибка округления $O(\pi(\sqrt M)^2)=o(M)$, $\sum_{p\in P}1/p=\lambda+o(1)$ по Мертенсу и $\sum_{p\in P}p^{-2}=o(1)$.
+Here the rounding error is $O(\pi(\sqrt M)^2)=o(M)$, Mertens' theorem gives $\sum_{p\in P}1/p=\lambda+o(1)$, and $\sum_{p\in P}p^{-2}=o(1)$.
 
-Положим $X(b)=\sum_{p\in P}v_p(b)$. При равномерном $x\in\{0,\ldots,Q-1\}$ для любого фиксированного $1\le t\le M$ имеем по китайской теореме об остатках $\Pr(X(x+t)\ge1)=1-\prod_{p\in P}(1-1/p)=1-e^{-\lambda}+o(1)$. Также $\mathbb E X(x+t)\le\lambda+o(1)$ равномерно по $t$. В самом деле, первые степени дают $\sum 1/p$ в точности; для остальных считаем $p^j\le Q+M$ с верхней оценкой $1/p^j+1/Q$ на уровень. Сумма $\sum_p\sum_{j\ge2}p^{-j}=o(1)$ по $p\in P$, а $|P|\log_2(Q+M)/Q=o(1)$, например по ПНТ $\log Q\sim\sqrt M$. Поскольку $X$ целочисленно, $\mathbb E(X(x+t)-1)_+\le\lambda-1+e^{-\lambda}+o(1)$. Выбираем наименьший $x\in[0,Q)$, минимизирующий $\sum_{t=1}^M (X(x+t)-1)_+$, и $I=[x+1,x+M]$. Сумма на $I$ не превосходит $M(\lambda-1+e^{-\lambda}+o(1))$. На $A$ имеем $\sum_A X\ge2n-2$. Для всякого допустимого $B\subseteq I$
+Put $X(b)=\sum_{p\in P}v_p(b)$. With $x\in\{0,\ldots,Q-1\}$ uniform, the Chinese remainder theorem gives $\Pr(X(x+t)\ge1)=1-\prod_{p\in P}(1-1/p)=1-e^{-\lambda}+o(1)$ for each fixed $1\le t\le M$. Also $\mathbb E X(x+t)\le\lambda+o(1)$ uniformly in $t$. Indeed first powers give $\sum 1/p$ exactly. For the remaining powers count $p^j\le Q+M$ with upper bound $1/p^j+1/Q$ per level. The sum $\sum_p\sum_{j\ge2}p^{-j}=o(1)$ runs over $p\in P$, and $|P|\log_2(Q+M)/Q=o(1)$, for instance by the prime number theorem $\log Q\sim\sqrt M$. Since $X$ is integer-valued we have $\mathbb E(X(x+t)-1)_+\le\lambda-1+e^{-\lambda}+o(1)$. Choose the smallest $x\in[0,Q)$ minimizing $\sum_{t=1}^M (X(x+t)-1)_+$ and put $I=[x+1,x+M]$. The sum on $I$ is at most $M(\lambda-1+e^{-\lambda}+o(1))$. On $A$ we have $\sum_A X\ge2n-2$. For every admissible $B\subseteq I$,
 \[
 2n-2\le\sum_A X\le\sum_B X\le |B|+\sum_I(X-1)_+.
 \]
-Подстановка доказывает оценку.
+Substitution proves the estimate.

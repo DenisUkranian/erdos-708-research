@@ -1,17 +1,17 @@
-# Задача Эрдёша–Шурани 708 · 2 декабря 2026 г.
+# Erdős–Surányi problem 708, 2 December 2026
 
-| Основной текст | Результат |
-|---|---|
-| [BelowThree_RU.md](../BelowThree_RU.md) | Для фиксированного n ≥ ρM верхняя оценка τ ≤ (3 − ρ²/400)n + o(n) при любом сдвиге |
-| [ProductHinge_RU.md](../ProductHinge_RU.md) | Сравнение двух шарниров для внешних цен 0 или [16/25, 1], с произвольным малым ядром и без ограничения обратной массы |
-| [TieredSpares_RU.md](../TieredSpares_RU.md) | Построчная двойственная оценка для всех цен и количественная локализация оставшихся свидетелей |
-| [MixedPairCredit_RU.md](../MixedPairCredit_RU.md) | Совместное сравнение для тяжёлых и лёгких цен при ограниченном расходе совместимых пар |
+| Proof | Result |
+| --- | --- |
+| [BelowThree_RU.md](../BelowThree_RU.md) | At $n≥ρM$ with fixed $ρ>0$, $τ≤(3−ρ²/400)n+o(n)$ for every shift. |
+| [ProductHinge_RU.md](../ProductHinge_RU.md) | Two-threshold comparison for exterior prices zero or in $[16/25,1]$, an arbitrary small-prime core, and unrestricted reciprocal mass. |
+| [TieredSpares_RU.md](../TieredSpares_RU.md) | Rowwise dual bound for all prices and localization of a remaining witness. |
+| [MixedPairCredit_RU.md](../MixedPairCredit_RU.md) | Joint comparison for heavy and light prices under a bound on the cost of compatible pairs. |
 
-Абсолютная строгая граница ниже 3 следует из первой теоремы и прежней цепочки для исчезающей плотности, ссылка указана в доказательстве. Общая оценка с коэффициентом 2 остаётся открытой.
+The first theorem and the earlier vanishing-density argument give an absolute improvement over the coefficient three. The unrestricted coefficient two remains open.
 
-## Проверка
+## Replay
 
-Lean 4.30.0 проверяет конечную алгебру, знаки и точные рациональные константы. Теоремы решета, теорема Мертенса, равномерное суммирование и выбор подпоследовательностей обоснованы в тексте. Формальные предпосылки общей редукции явно указаны в `Erdos708.lean`.
+Lean 4.30.0 checks finite algebra, signs, and rational constants. The written proofs supply the sieve, Mertens' theorem, uniform summation, and subsequence arguments. The assumptions of the final reduction are explicit in `Erdos708.lean`.
 
 ```sh
 lean Erdos708.lean
@@ -23,4 +23,4 @@ lean TieredSpares.lean
 lean MixedCredit.lean
 ```
 
-Рациональные контрольные суммы проверены также независимо с помощью `fractions.Fraction`. Для основного бюджета получены P = 19781731/246093750, R(S) = 3773/46080, P(L)/L = 18172381/196875000, R(L)/L = 2334703/23040000, R(S)/S = 539/4608.
+Independent checks using `fractions.Fraction` give the following budget values: P = 19781731/246093750, R(S) = 3773/46080, P(L)/L = 18172381/196875000, R(L)/L = 2334703/23040000 and R(S)/S = 539/4608.

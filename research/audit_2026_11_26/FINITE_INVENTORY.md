@@ -1,6 +1,6 @@
 # Historical finite-case source recovery
 
-The ZIP preserves independently located historical drafts and alternate renderings. Its original-language material predates the exact-case packages in the main index. Use the newer packages for current endpoints. Original manifest entries recovered by exact SHA-256: 25 of 48. Additional files are original standalone versions. The older manifest references the following files whose exact bytes were not identified in the available source collection:
+The [current ZIP](finite_historical_sources.zip) contains the English papers, source programs, numerical records and corrections from this historical audit. The [byte-exact earlier ZIP, including its original report and two saved PDF variants](https://github.com/DenisUkranian/erdos-708-research/blob/520ee3ce44b47c2dc05aceb359ad73c8fed6eaae/research/audit_2026_11_26/finite_historical_sources.zip) predates the exact-case packages in the main index. Use those later packages for current endpoints. The original audit recovered 25 of 48 manifest entries by exact SHA-256 and also included additional standalone versions. The older manifest references the following files whose exact bytes were not identified in the available source collection:
 
 - code/recipes.cpp
 - code/residues.cpp

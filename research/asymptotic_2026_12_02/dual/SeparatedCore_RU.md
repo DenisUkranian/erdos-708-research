@@ -1,97 +1,97 @@
-# Точное покрытие при разнесённых диапазонах простых кофактора
+# Exact covering with separated prime ranges in the cofactor
 
-Пусть $M$ достаточно велико и $S$ состоит из всех простых до $M^{0.04}$ вместе со всеми простыми из $[M^{0.29},M^{0.33}]$. Обозначим через $k(a)$ полную $S$-часть числа $a$, то есть произведение его простых степеней с основаниями из $S$.
+Let $M$ be sufficiently large and let $S$ consist of all primes up to $M^{0.04}$ together with all primes in $[M^{0.29},M^{0.33}]$. Write $k(a)$ for the full $S$-part of $a$, namely the product of its prime powers with base in $S$.
 
-**Теорема.** Пусть $A\subseteq[2,M]\cap\mathbb Z$. Для каждого $a\in A$ пусть $a/k(a)$ является простым $q\ge M^{0.34}$ или произведением двух простых $p q$, где $M^{0.33}<p\le q$ и $q\ge M^{0.34}$. В любом интервале $I$ из $M$ подряд идущих целых тогда $\tau(A,I)\le2|A|$. Одно- и двухпростые частные можно смешивать произвольно. Кратности простых в $S$-части не ограничены, возможен и случай $p=q$.
+**Theorem.** Suppose $A\subseteq[2,M]\cap\mathbb Z$. For each $a\in A$ assume $a/k(a)$ is either a prime $q\ge M^{0.34}$ or a product of two primes $p q$ with $M^{0.33}<p\le q$ and $q\ge M^{0.34}$. Then $\tau(A,I)\le2|A|$ in every interval $I$ of $M$ consecutive integers. Single-prime and two-prime quotients may be mixed arbitrarily. Valuations in the $S$-part are unrestricted, and $p=q$ is allowed.
 
-В частности, результат охватывает произвольные множества строк с двумя старшими простыми $p>M^{0.33}$ и $q\ge M^{0.34}$, если в кофакторе $a/(pq)$ есть ещё один простой $r\ge M^{0.29}$. Тогда $r<M^{0.33}$, а $a/(pqr)<M^{0.04}$. Допустимы и строки, у которых весь кофактор $a/(pq)$ гладок по $M^{0.04}$. Классы могут присутствовать в одном множестве $A$ и иметь положительную плотность. Например, насыщая все произведения простых из трёх непересекающихся поддиапазонов с суммой верхних показателей меньше единицы, получаем плотность, стремящуюся к произведению их положительных обратных масс по формуле Мертенса. Приближение числа кратных каждого такого произведения имеет погрешность не более единицы, которая в сумме равна $o(M)$.
+In particular, arbitrary collections of source elements with largest primes $p>M^{0.33}$ and $q\ge M^{0.34}$ are covered when the cofactor $a/(pq)$ has a further prime $r\ge M^{0.29}$. Then $r<M^{0.33}$ and $a/(pqr)<M^{0.04}$. Elements whose entire cofactor $a/(pq)$ is smooth at $M^{0.04}$ are allowed as well. Both types may occur in one set $A$, including at positive density. For example, take all multiples of prime products from three disjoint subranges whose upper exponents sum to less than one. In the indicated ranges the prime in each subrange is uniquely specified by each multiple, and counting multiples gives limiting density equal to the product of the three positive reciprocal masses by Mertens' formula. Each floor error is at most one and their sum is $o(M)$.
 
-## 1. Запас позиций каждого профиля
+## 1. Available positions in each profile
 
-Можно считать $I$ положительным. При наличии нуля достаточно одной позиции, а полностью отрицательный интервал отражается. Каждому фиксированному кофактору $k$ сопоставим банк целевых позиций с точной $S$-частью $k$. Банки попарно не пересекаются. При наличии метки $p$ банк для неё состоит из кратных $kp$ в том же профиле; если метки нет, рассматривается полный банк. Поскольку $p\notin S$, после деления на $kp$ или на $k$ получаем окно $(u,u+X]\cap\mathbb Z$, в котором запрещены все простые из $S$. Для нужного банка с меткой $p$ имеем $X=M/(kp)\ge q\ge M^{0.34}$. Для полного непустого банка также $X=M/k\ge M^{0.34}$, и если в его источнике есть строка с двумя простыми вне $S$, то $X\ge M^{0.67}$.
+We may take $I$ positive since one position suffices in an interval containing zero and negative intervals can be reflected. To each fixed cofactor $k$ associate the target pool with exact $S$-part $k$. These pools are disjoint. For a label $p$ restrict its pool to multiples of $kp$. If there is no label, use the full pool. Since $p\notin S$, dividing by $kp$ or $k$ leaves an interval $(u,u+X]\cap\mathbb Z$ on which all primes in $S$ are excluded. A required pool with label $p$ has $X=M/(kp)\ge q\ge M^{0.34}$. A nonempty full pool also has $X=M/k\ge M^{0.34}$, and if its source has an element with two primes outside $S$ then $X\ge M^{0.67}$.
 
-Положим $Y=M^{0.04}$ и $x=\log_M X$. Нижнее линейное решето на окне длины $X$ даёт по крайней мере
+Put $Y=M^{0.04}$ and $x=\log_M X$. The lower linear sieve on an interval of length $X$ gives at least
 $$
 (109/200-o(1))\, X/\log Y=(109/8-o(1))\, X/\log M
 $$
-целых, не имеющих делителей из простых до $Y$. Действительно, $\log X/\log Y\ge8.5>4$, а нижняя функция решета в нормировке Мертенса не убывает и при $4$ равна $(\log3)/2>109/200$.
+integers free of prime divisors up to $Y$. Indeed $\log X/\log Y\ge8.5>4$ and the lower sieve function in Mertens' normalization is nondecreasing and equals $(\log3)/2>109/200$ at $4$.
 
-Теперь исключим кратные средних простых $r\in[M^{0.29},M^{0.33}]$. Зафиксируем $v=\log_M r$ и используем для верхней оценки порог
+Now exclude multiples of the middle primes $r\in[M^{0.29},M^{0.33}]$. Fix $v=\log_M r$ and for the upper bound use threshold
 $$
 Z_r=M^{\min(0.04,,0.99(0.34-v))}\le Y,
 \qquad s_0=(0.34-v)/\log_M Z_r.
 $$
-После деления кратных $r$ на $r$ получаем окно длины $X/r$ с параметром решета не меньше $s_0\in[1/0.99,1.25]$. Верхняя функция в нормировке Мертенса не возрастает и на этом интервале равна $2/s_0$. Число $Y$-грубых кратных данного $r$ поэтому не превосходит
+Dividing the multiples of $r$ by $r$ gives an interval of length $X/r$ with sieve parameter at least $s_0\in[1/0.99,1.25]$. The upper sieve function in Mertens' normalization is nonincreasing and equals $2/s_0$ in this parameter range. The number of $Y$-rough multiples of a given $r$ is therefore at most
 $$
 \left(\frac2{0.34-v}+o(1)\right)\frac{X}{r\log M}.
 $$
-Обе оценки линейного решета равномерны по сдвигу и параметрам. Например, для окна длины $T$ можно взять уровень $T/(\log T)^C$, так как погрешность подсчёта кратных любого делителя не превосходит единицы, а все логарифмы длин и порогов сравнимы с $\log M$. Погрешность перехода к функциям решета при показанных параметрах стремится к нулю равномерно по непрерывности, и обратная масса применяемых $r$ ограничена.
+Both linear sieve estimates are uniform in the shift and parameters. For instance for an interval of length $T$ take level $T/(\log T)^C$, since the counting error for multiples of any divisor is at most one and the logarithms of all lengths and thresholds are comparable to $\log M$. Continuity gives a uniformly vanishing error in the sieve functions for the indicated parameters, and the reciprocal mass of the $r$ used here is bounded.
 
-По Мертенсу и суммированию по частям сумма исключённых верхних оценок не превосходит
+By Mertens' estimate and partial summation the sum of the subtracted upper bounds is at most
 $$
 \left(\int_{0.29}^{0.33}\frac2{v(0.34-v)}\,dv+o(1)\right)\frac{X}{\log M}
 =\left(\frac{100}{17}\log\frac{165}{29}+o(1)\right)\frac{X}{\log M}
 <\left(\frac{175}{17}+o(1)\right)\frac{X}{\log M},
 $$
-поскольку $\log(165/29)<7/4$. Интегрирование по частям применимо к гладкому весу $(0.34-v)^{-1}$ на фиксированном интервале $[0.29,0.33]$. Таким образом, каждый банк равномерно содержит по крайней мере
+since $\log(165/29)<7/4$. Partial summation applies to the smooth weight $(0.34-v)^{-1}$ on the fixed interval $[0.29,0.33]$. Thus every pool uniformly contains at least
 $$
 (Kx-o(1))\frac X{\log X},\qquad K=\frac{109}{8}-\frac{175}{17}.
 $$
-Имеем $0.34K=453/400>1$ и $0.67K=30351/13600>2$. Обе строгие оценки нужны ниже.
+We have $0.34K=453/400>1$ and $0.67K=30351/13600>2$. Both strict inequalities are used below.
 
-## 2. Выбор и окончательный ремонт
+## 2. Selection and final repair
 
-У фиксированных $k$ и $p$ каждая исходная строка определяется оставшимся простым $q\le X=M/(kp)$. Поэтому спрос для метки $p$ не превосходит $\pi(X)=(1+o(1))X/\log X$ и помещается в её банк. Для заполнения полного профиля положим $X=M/k$. Если в профиле только простые частные, его исходный размер не больше $\pi(X)$ и тоже помещается. Иначе $x\ge0.67$. Число строк с двумя простыми вне $S$ не превосходит
+For fixed $k$ and $p$, the remaining prime $q\le X=M/(kp)$ determines each source element. Thus the demand for label $p$ is at most $\pi(X)=(1+o(1))X/\log X$ and fits in its pool. To fill the whole profile let $X=M/k$. If every quotient in the profile is prime, its source size is at most $\pi(X)$, which also fits. Otherwise $x\ge0.67$. The number of elements with two primes outside $S$ is at most
 $$
 \sum_{M^{0.33}<p\le\sqrt X}\pi(X/p)
 \le\left(2\log(50/33)+o(1)\right)\frac X{\log X}< (1+o(1))\frac X{\log X}.
 $$
-Здесь $\log(X/p)\ge\tfrac12\log X$, теорема о простых числах применима равномерно, а обратную массу $p$ оцениваем формулой Мертенса на всём диапазоне до $M^{1/2}$. Используем $\log(50/33)<1/2$. Общее число исходных строк смешанного профиля тогда не больше $(2+o(1))X/\log X$, что меньше целевой ёмкости.
+Here $\log(X/p)\ge\tfrac12\log X$, the prime number theorem applies uniformly, and Mertens' formula over the full range up to $M^{1/2}$ bounds the reciprocal mass of $p$. Use $\log(50/33)<1/2$. The total number of elements of a mixed profile is then at most $(2+o(1))X/\log X$, below its target capacity.
 
-Для каждого $p$ в одном профиле выбираем требуемое число различных позиций из банка этой метки. Сумма размеров выборок равна числу строк с двумя простыми вне $S$ в данном профиле. Поэтому объединение можно дозаполнить произвольными позициями профиля до числа всех его исходных строк. Каждая итоговая позиция оплачивает одну копию $k$, а выбранные для меток позиции оплачивают вхождения $p$. Эти основания вне $S$, поэтому ни одна копия $k$ не использует то же вхождение. Разные профили имеют раздельные банки, и всего выбрано ровно $n$ позиций, произведение которых делится на $\prod_{a\in A}a/q(a)$.
+For each $p$ in a profile choose the required number of distinct positions from its pool. These numbers sum to the number of source elements with two primes outside $S$ in the profile. Fill the union with arbitrary remaining profile positions up to the number of all source elements of the profile. Each selected position supplies a copy of $k$, and the positions chosen for labels supply the occurrences of $p$. Since these bases lie outside $S$, none of the copies of $k$ uses the same occurrence. Different profiles have disjoint pools. This selects exactly $n$ positions whose product is divisible by $\prod_{a\in A}a/q(a)$.
 
-Осталась одна единица показателя простого $q(a)$ на строку. Для каждого простого суммарный показатель на всём $I$ не меньше исходного, поскольку для каждой простой степени интервал содержит не меньше кратных, чем $[1,M]$. Поэтому, пока есть дефицит по простому, можно выбрать ещё не взятое кратное этого простого. Каждое добавление уменьшает суммарный дефицит хотя бы на единицу. Добавляем не более $n$ позиций, в том числе если $p=q$. □
+One occurrence of prime $q(a)$ per element remains. For each prime its total valuation on the full $I$ is at least the source demand, since each prime power has at least as many multiples as on $[1,M]$. While a prime has positive deficit, select a previously unused multiple of that prime. Each addition reduces the total deficit by at least one. At most $n$ positions are added, including when $p=q$. □
 
-## 3. Общая форма условия на носитель кофакторов
+## 3. A general condition on the cofactor support
 
-Зафиксируем $0<z<\xi<\lambda\le1$, $0<\alpha<1/2$ и $\lambda\ge4z$. Пусть $S$ состоит из всех простых до $M^z$ и произвольного набора $\mathcal R_M\subset(M^z,M^\xi]$. Для каждого источника после деления на полную $S$-часть допустимы простое $q\ge M^\lambda$ или произведение $p q$ простых вне $S$, $p\le q$, $p\ge M^\alpha$, $q\ge M^\lambda$. Тот же аргумент даёт точное покрытие из не более $2|A|$ позиций, если
+Fix $0<z<\xi<\lambda\le1$, $0<\alpha<1/2$ and $\lambda\ge4z$. Let $S$ consist of the primes up to $M^z$ and an arbitrary set $\mathcal R_M\subset(M^z,M^\xi]$. Dividing each source element by its full $S$-part leaves either a prime $q\ge M^\lambda$ or a product $p q$ of primes outside $S$, with $p\le q$, $p\ge M^\alpha$, $q\ge M^\lambda$. The same argument gives an exact cover of at most $2|A|$ positions if
 $$
 \begin{split}
 K&=\frac{109}{200z}-\limsup_{M\to\infty}\sum_{r\in\mathcal R_M}\frac1r\max\left(\frac2{\lambda-\log_M r},\frac2{3z}\right),\\
 K\lambda&>1,\qquad K(\alpha+\lambda)>1+2\log\frac1{2\alpha}.
 \end{split}
 $$
-Для верхней оценки на кратных $r$ используем $Z_r=M^{\min(z,0.99(\lambda-\log_M r))}$. Если соответствующий нижний параметр $s_0$ не выше $3$, подстановка $2/s_0$ даёт первый член максимума. Иначе $Z_r=M^z$ и монотонность верхней функции решета даёт второй член. Первая строгая оценка гарантирует ёмкость банка с меткой и профиля только с простыми частными. Вторая покрывает совместный спрос обоих типов строк. Это условие зависит от расположения и обратного веса разрешённых средних простых.
+For the upper bound on multiples of $r$ use $Z_r=M^{\min(z,0.99(\lambda-\log_M r))}$. When the corresponding lower bound on the sieve parameter $s_0$ is at most $3$, substituting $2/s_0$ gives the first term in the maximum. Otherwise $Z_r=M^z$ and monotonicity of the upper sieve function gives the second. The first strict bound ensures enough capacity for the labeled pool and for a profile with only prime quotients. The second covers the combined demand from both types of elements. This criterion depends on the positions and reciprocal mass of the allowed middle primes.
 
-В `SeparatedCore.lean` проверены рациональные оценки логарифмов через ряд экспоненты, значения запаса банков и конечный расчёт дозаполнения. Аналитическая часть использует линейное решето, теорему Мертенса и теорему о простых числах.
+File `SeparatedCore.lean` checks the rational logarithm bounds from the exponential series, the pool margins and the finite calculation for filling the selection. The analytic inputs are the linear sieve, Mertens' theorem and the prime number theorem.
 
-## 4. Три цвета и третье простое от $M^{0.264}$
+## 4. Three colors and a third prime starting at $M^{0.264}$
 
-**Усиление.** Для каждой строки разрешается выбрать один из трёх профилей простых $S_j$. Каждый $S_j$ состоит из простых до $M^{z_j}$ и простых в диапазоне $[M^{a_j},M^{b_j}]$ из таблицы. Если частное от деления строки на её полную $S_j$-часть является простым $q\ge M^{0.34}$ или произведением $pq$ простых $M^{0.33}<p\le q$, $q\ge M^{0.34}$, то $\tau(A,I)\le2|A|$ для любого смешения таких строк.
+**Strengthening.** For each source element choose one of three prime profiles $S_j$. Each $S_j$ consists of the primes up to $M^{z_j}$ and the primes in range $[M^{a_j},M^{b_j}]$ in the table. If division by the full $S_j$-part gives a prime $q\ge M^{0.34}$ or a product $pq$ of primes $M^{0.33}<p\le q$, $q\ge M^{0.34}$, then $\tau(A,I)\le2|A|$ for any mixture of such elements.
 
-| $j$ | $a_j$ | $b_j$ | $z_j=0.33-a_j$ | Верхняя граница $u_j$ для логарифма | Доля $\theta_j$ позиций цвета |
+| $j$ | $a_j$ | $b_j$ | $z_j=0.33-a_j$ | Upper bound $u_j$ for the logarithm | Retained fraction $\theta_j$ of color positions |
 |---|---:|---:|---:|---:|---:|
 | 1 | 0.264 | 0.291 | 0.066 | 0.538 | 0.582 |
 | 2 | 0.291 | 0.315 | 0.039 | 0.754 | 0.311 |
 | 3 | 0.315 | 0.330 | 0.015 | 0.965 | 0.097 |
 
-В частности, если у каждой строки два старших простых $p>M^{0.33}$, $q\ge M^{0.34}$, а кофактор $a/(pq)$ содержит простой $r\ge M^{0.264}$ или является $M^{0.066}$-гладким, то покрытие существует. В первом случае $r<M^{0.33}$ и $a/(pqr)\le M^{0.33}/r\le M^{z_j}$ для диапазона, содержащего $r$. Во втором случае подходит первый профиль простых. Остаток произвольного состава разрешён, если выполнено одно из этих условий.
+In particular, the cover exists if every element has two largest primes $p>M^{0.33}$, $q\ge M^{0.34}$, and its cofactor $a/(pq)$ contains a prime $r\ge M^{0.264}$ or is $M^{0.066}$-smooth. In the first case $r<M^{0.33}$ and $a/(pqr)\le M^{0.33}/r\le M^{z_j}$ for the range containing $r$. In the second case the first prime profile suffices. The remaining factorization is arbitrary subject to either condition.
 
-**Доказательство.** Для каждого $j$ проводим расчёт §1 с малым порогом $z_j$ и запретом только на исключённые средние простые из $[M^{a_j},M^{b_j}]$. Для каждого $v$ в этом диапазоне $0.34-v\le 3z_j$, поэтому верхняя оценка на каждом запрете снова равна $(2/(0.34-v)+o(1))X/(r\log M)$. Окно длины $X\ge M^{0.34}$ достаточно длинно для нижнего решета, поскольку $0.34/z_j\ge4$. Введём
+**Proof.** For each $j$ repeat the calculation of Section 1 with small-prime threshold $z_j$, excluding only the specified middle primes from $[M^{a_j},M^{b_j}]$. Every $v$ in this range satisfies $0.34-v\le 3z_j$, so the upper bound for each exclusion again equals $(2/(0.34-v)+o(1))X/(r\log M)$. An interval of length $X\ge M^{0.34}$ suffices for the lower sieve since $0.34/z_j\ge4$. Define
 $$
 L_j=0.34\frac{109}{200z_j}-2u_j,
 \qquad u_j>\log\frac{b_j(0.34-a_j)}{a_j(0.34-b_j)}.
 $$
-Тогда каждый используемый банк, до ограничения по цвету, содержит не меньше $((x/0.34)L_j-o(1))X/\log X$ позиций. Границы $u_j$ следуют из первых шести членов ряда экспоненты, а все три неравенства $\theta_j L_j>1$ проверены рационально в Lean.
+Before restricting by color, each required pool then contains at least $((x/0.34)L_j-o(1))X/\log X$ positions. Bounds $u_j$ follow from the first six terms of the exponential series. Lean verifies the three rational inequalities $\theta_j L_j>1$.
 
-Независимо присваиваем каждой целевой позиции один из трёх цветов с вероятностями $0.586,0.315,0.099$. В каждом профиле простых $S_j$ выбираем только позиции цвета $j$. Все банки имеют размеры $\gg M^{0.34}/\log M$, а их число ограничено полиномом от $M$, поскольку банк задаётся $j,k$ и, возможно, $p$. По неравенству Чернова существует раскрас, в котором каждый банк сохраняет не меньше доли $\theta_j$ нужного ему цвета. Разные профили одного цвета отделены точной $S_j$-частью, разных цветов — раскрасом. Если строка допускает несколько цветов, заранее закрепим за ней один из них.
+Color each target position independently with probabilities $0.586,0.315,0.099$. In each prime profile $S_j$ use only color $j$. Every pool has size $\gg M^{0.34}/\log M$, and the number of pools is polynomial in $M$ since a pool is specified by $j,k$ and optionally $p$. By the Chernoff bound there is a coloring for which every pool retains at least fraction $\theta_j$ of its required color. The exact $S_j$-part separates profiles of the same color, and the coloring separates different colors. When a source element qualifies for several colors, assign it one in advance.
 
-Банк с меткой $p$ после ограничения имеет размер больше $(1+\delta)X/\log X$ с одной фиксированной $\delta>0$, так как $x\ge0.34$ и $\theta_jL_j>1$, и поэтому покрывает спрос. Такая же оценка покрывает весь профиль, если в нём только простые частные. Иначе $x\ge0.67$, поэтому целевая ёмкость превышает $(0.67/0.34)X/\log X$. Число исходных строк в смешанном профиле не превосходит $(1+2\log(50/33)+o(1))X/\log X$, как в §2, причём $1+2\log(50/33)<1.9<0.67/0.34$. Далее выбираем метки, дозаполняем профили и покрываем остаточные множители $q$ по §2. □
+A pool marked $p$ retains after the color restriction at least $(1+\delta)X/\log X$, which exceeds $\delta>0$ by $x\ge0.34$ and $\theta_jL_j>1$, and covers its demand. The same estimate covers the whole profile when it has only prime quotients. Otherwise $x\ge0.67$, so the target capacity exceeds $(0.67/0.34)X/\log X$. The number of source elements of a mixed profile is at most $(1+2\log(50/33)+o(1))X/\log X$ by Section 2, where $1+2\log(50/33)<1.9<0.67/0.34$. Then choose the marked positions, fill the profiles and cover the residual factors $q$ as in Section 2. □
 
-## 5. Совместное покрытие с большими старшими множителями
+## 5. Joint covering with larger leading primes
 
-Усиление §4 можно совместить с ещё одним классом в одном множестве $A$. Для строк из §4 здесь потребуем наличие в кофакторе простого из $R=[M^{0.264},M^{0.33}]$. В дополнительном классе можно смешивать строки с двумя старшими простыми $p>M^{0.33}$, $q\ge M^{0.48}$, $pq\ge M^{0.885}$ и строки с одним простым $q\ge M^{0.885}$, оплачиваемым в конце. Кофактор в обоих случаях произволен. При любом смешении этих двух классов по-прежнему верно $\tau(A,I)\le 2|A|$.
+The strengthening of Section 4 can be combined with a further class in the same $A$. In this joint result require the Section 4 elements to have a cofactor with a prime from $R=[M^{0.264},M^{0.33}]$. The additional class may mix elements with two largest primes $p>M^{0.33}$, $q\ge M^{0.48}$, $pq\ge M^{0.885}$, and elements with one prime $q\ge M^{0.885}$ to be supplied in the final step. In both cases the cofactor is arbitrary. Any mixture of the two classes still satisfies $\tau(A,I)\le 2|A|$.
 
-Сначала ограничим три цвета §4 целевыми позициями, которые имеют хотя бы один простой делитель из $R$. Каждый используемый там банк целиком состоит из таких позиций, поскольку его точная $S_j$-часть содержит соответствующий простой. Поэтому все его оценки сохраняются.
+First restrict the three colors of Section 4 to target positions with a prime divisor in $R$. Each pool used there consists entirely of such positions since its exact $S_j$-part includes the corresponding prime. Thus all the estimates on those pools still apply.
 
-Для новых строк остаток $k=a/(pq)$ или $k=a/q$ не превосходит $M^{0.115}$. Выбираем банки по точной $M^{0.115}$-гладкой части $k$, в которых также запрещены все простые из $R$. Они попарно не пересекаются и не пересекаются с использованием трёх цветов. При делении на $kp$ требуется та же система запретов, поскольку метка $p$ больше всех запрещённых простых. Длина частного $X$ не меньше $M^{0.48}$. Нижняя оценка для малого порога имеет множитель $0.545/0.115$ при $X/\log M$. Для исключений используем верхнее решето и суммирование как в §§1, 3, с $\lambda=0.48$: для всех $v\in[0.264,0.33]$ выполнено $0.48-v\le3\cdot0.115$, так что вычитается не более $((2/0.48)\log(9/5)+o(1))X/\log M$. По $\log(9/5)<0.6$ итоговая оценка равна как минимум $(Kx-o(1))X/\log X$ с $K=0.545/0.115-(2/0.48)\cdot0.6$, причём $0.48K>1$. В полном банке $x\ge0.885$, так что $Kx>1.9$, а общий спрос от обоих типов строк не превосходит $(1+2\log(50/33)+o(1))X/\log X<(1.9+o(1))X/\log X$. Получаем позиции для всех $kp$ и $k$ в раздельных банках. Ремонт по $q$ проводим один раз для всего $A$. □
+For the new elements the residual $k=a/(pq)$ or $k=a/q$ is at most $M^{0.115}$. Take pools with exact $M^{0.115}$-smooth part $k$ and exclude all primes from $R$. These pools are disjoint both from one another and from the positions used by the three colors. Dividing by $kp$ imposes the same exclusions since the label $p$ exceeds every excluded prime. The quotient interval has length $X$ at least $M^{0.48}$. The lower estimate at the small threshold has factor $0.545/0.115$ at $X/\log M$. Handle the excluded primes by the upper sieve and summation as in Sections 1 and 3 with $\lambda=0.48$. Every $v\in[0.264,0.33]$ satisfies $0.48-v\le3\cdot0.115$, so the amount subtracted is at most $((2/0.48)\log(9/5)+o(1))X/\log M$. By $\log(9/5)<0.6$ the resulting bound is at least $(Kx-o(1))X/\log X$ with $K=0.545/0.115-(2/0.48)\cdot0.6$, and $0.48K>1$. For the full pool $x\ge0.885$, so $Kx>1.9$. The combined demand from both types of elements is at most $(1+2\log(50/33)+o(1))X/\log X<(1.9+o(1))X/\log X$. We obtain positions for every $kp$ and $k$ in disjoint pools, then perform the repair for $q$ once on the whole $A$. □

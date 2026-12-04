@@ -1,88 +1,88 @@
-# Смешанные цены и простые от \(M^{1/7}\)
+# Mixed prices on primes at least $M^{1/7}$
 
-**Теорема.** Пусть \(P\subseteq[M^{1/7},M]\) — произвольное множество простых, все \(w_p\in[1/2,1]\), \(X(v)=\sum_{p\in P}w_p v_p(v)\), а \(I\) — произвольный интервал из \(M\) последовательных положительных целых. Тогда равномерно
+**Theorem.** Let $P\subseteq[M^{1/7},M]$ be an arbitrary set of primes with $w_p\in[1/2,1]$, let $X(v)=\sum_{p\in P}w_pv_p(v)$, and let $I$ be any interval of $M$ consecutive positive integers. Uniformly in these choices,
 \[
  \sum_{a=1}^M(X(a)-2)_+\le\sum_{b\in I}(X(b)-1)_++o(M).
 \]
-В предыдущей оценке того же типа требовалось \(p\ge M^{1/6}\). Здесь всё ещё не вводится произвольное малое ядро.
+The [preceding estimate](708-half-mixed.md) assumed $p\ge M^{1/6}$. The present theorem also assumes that the active support lies entirely in the specified range.
 
-## Лемма о перекрытии
+## An overlap lemma
 
-Пусть \(H\to\infty\), \(I_H\) — полуоткрытое окно вещественной длины \(H\), \(R\) — произвольное множество простых \(\le H\), \(\min R\to\infty\) и \(s=\sum_{p\in R,\,p\le\sqrt H}1/p\le11/10\). Обозначим через \(N(v)\) число различных делителей \(v\) из \(R\), а через \(Z(v)\) — число таких делителей до \(\sqrt H\). Тогда равномерно
+Let $H\to\infty$. Let $I_H$ be a half-open interval of real length $H$. Let $R$ be any set of primes at most $H$, with $\min R\to\infty$ and $s=\sum_{p\in R,p\le\sqrt H}1/p\le11/10$. Write $N(v)$ for the number of distinct divisors of $v$ in $R$, and $Z(v)$ for the number at most $\sqrt H$. Then, uniformly,
 \[
  \frac1H\#\{v\in I_H:N(v)\ge1\}
  \ge \frac1H\sum_{a\le H}\left(1_{N(a)\ge3}+\tfrac23 1_{N(a)=2}\right)-o(1).
 \tag{1}
 \]
-На исходном отрезке \(N(a)\le Z(a)+1\). Поэтому исходный вклад помажорирован функцией \(f(Z(a))\), где \(f(0)=0\), \(f(1)=2/3\), \(f(k)=1\) при \(k\ge2\). Для каждого целого \(k\) верно
+On the source $N(a)\le Z(a)+1$. Thus the source summand is at most $f(Z)$, with $f(0)=0$, $f(1)=2/3$, and $f(k)=1$ for $k\ge2$. For every integer $k\ge0$,
 \[
  3f(k)+\binom k2\le 2k+\binom k4 .
 \]
-Для \(k\le4\) сравнение прямое, а разность далее приращается на \(2-k+\binom k3\ge0\). Одиночные и парные моменты на исходном отрезке равны \(s+o(1)\) и \(s^2/2+o(1)\), поскольку все парные модули не больше \(H\), ошибок целой части \(O(\pi(\sqrt H)^2)=o(H)\) и \(\sum_{p\in R}p^{-2}=o(1)\). Четвёртый факториальный момент не выше \(s^4/24\) по подсчёту кратных. Следовательно, исходная величина в (1) не больше
+Check $k\le4$ directly. Beyond this range the difference between the right and left sides increases by $2-k+\binom k3\ge0$. The first and unordered pair moments of $Z$ on the source are $s+o(1)$ and $s^2/2+o(1)$: all pair products are at most $H$, all floor errors together are $O(\pi(\sqrt H)^2)=o(H)$, and $\sum_{p\in R}p^{-2}=o(1)$. The mean of $\binom Z4$ is at most $s^4/24$ by counting multiples. Hence the right side of (1), before the error, is at most
 \[
 1-F(s)+o(1),\qquad F(s)=1-\tfrac23s+\tfrac16s^2-\tfrac1{72}s^4.
 \tag{2}
 \]
-Если \(s\le24/25\), нижняя оценка Бонферрони \(s-s^2/2-o(1)\) на целевое объединение уже покрывает (2), поскольку \(s+s^3/24\le1\).
+For $s\le24/25$, the two-term Bonferroni lower bound $s-s^2/2-o(1)$ for the target union already dominates (2), because $s+s^3/24\le1$.
 
-## Целевое дополнение по Сельбергу
+## A Selberg bound for the complement on the target
 
-Пусть \(24/25\le s\le11/10\). Пишем \(P=\{p\in R:p\le\sqrt H\}\) и \(z=\sqrt H/(\log H)^3\). Определим
+Suppose $24/25\le s\le11/10$. Put $P=\{p\in R:p\le\sqrt H\}$ and $z=\sqrt H/(\log H)^3$, and define
 \[
- G=\sum_{\substack{d\le z\\d\text{ квадратсвободно}\\p\mid d\Rightarrow p\in P}}\frac1{\varphi(d)} .
+ G=\sum_{\substack{d\le z\\d\text{ squarefree}\\p\mid d\Rightarrow p\in P}}\frac1{\varphi(d)} .
 \]
-На цели \(H^{-1}\#\{v\in I_H:Z(v)=0\}\le1/G+o(1)\). Доказательство непосредственно из квадрата весов. Индексы \(d\) лежат в сумме для \(G\), и выбираем \(\lambda_d\) с \(\lambda_1=1\). На свободной строке \((\sum_{d\mid v}\lambda_d)^2=1\), а на остальных квадрат неотрицателен. Его нормированное среднее равно
+The target density of $Z=0$ is at most $1/G+o(1)$. Take weights $\lambda_d$ indexed by the summands of $G$, with $\lambda_1=1$. On rows with $Z=0$, the square $(\sum_{d\mid v}\lambda_d)^2$ equals one. Elsewhere it is nonnegative. Its normalized mean is
 \[
  Q+O\left(H^{-1}(\sum_d|\lambda_d|)^2\right),\qquad
  Q=\sum_{d,e}\lambda_d\lambda_e/[d,e]
   =\sum_r\varphi(r)\left(\sum_{d:r\mid d}\lambda_d/d\right)^2.
 \]
-Выбираем \(y_r=\mu(r)/(G\varphi(r))\) и обращаем треугольную систему \(y_r=\sum_{d:r\mid d}\lambda_d/d\). Получаются \(Q=1/G\), \(\lambda_1=\sum_r\mu(r)y_r=1\) и
+Take $y_r=\mu(r)/(G\varphi(r))$ and invert the triangular system $y_r=\sum_{d:r\mid d}\lambda_d/d$. Then $Q=1/G$, $\lambda_1=\sum_r\mu(r)y_r=1$, and
 \[
- |\lambda_d|=\frac{d}{G\varphi(d)}\sum_{\substack{k\le z/d\\(k,d)=1\\k\text{ в носителе }G}}\frac1{\varphi(k)}
+ |\lambda_d|=\frac{d}{G\varphi(d)}\sum_{\substack{k\le z/d\\(k,d)=1\\k\text{ in the support of }G}}\frac1{\varphi(k)}
  \le\frac{d}{\varphi(d)}\ll\log H .
 \]
-Поэтому ошибка \(O(z^2\log^2H/H)=o(1)\) равномерна.
+The total error is therefore $O(z^2\log^2H/H)=o(1)$ uniformly.
 
-## Нижняя оценка \(G\) по взаимно допустимым парам
+## A lower bound on $G$ from feasible prime pairs
 
-Упорядочим простые \(p\in P\) по возрастанию. Разобьём \([0,s]\) на отрезки длины \(1/p\) в этом порядке. Если \(t\) относится к простому \(p\), то равномерно
+Order the primes $p\in P$ increasingly and partition $[0,s]$ into intervals of lengths $1/p$ in that order. Uniformly for $t$ in the interval belonging to $p$,
 \[
  \frac{\log p}{\log H}\le\frac12\exp(t-s+o(1)).
 \tag{3}
 \]
-Для \(p\ge H^{1/10}\) это следует из \(s-t\le\sum_{p\le q\le\sqrt H,\ q\text{ простое}}1/q\) и равномерной формулы Мертенса между двумя такими концами. Для \(p<H^{1/10}\) правая часть не меньше \(\frac12e^{-11/10+o(1)}>1/10\).
+For $p\ge H^{1/10}$ use $s-t\le\sum_{p\le q\le\sqrt H,\ q\text{ prime}}1/q$ and the uniform Mertens estimate between these endpoints. For $p<H^{1/10}$ the right side of (3) is at least $\frac12 e^{-11/10+o(1)}>1/10$.
 
-Берём \(j=960,964,\ldots,1096\) с \(j/1000\le s\le(j+4)/1000\). Разбиваем начальные \(35/50=0.70\) единиц массы по \(t\) на отрезки ширины \(1/50\). Пусть \(C_j\) — число упорядоченных пар номеров \(1\le i,k\le35\), для которых девятые полиномы Тейлора \(E_9(x)=\sum_{\ell=0}^9 x^\ell/\ell!\) удовлетворяют
+Choose $j\in\{960,964,\ldots,1096\}$ with $j/1000\le s\le(j+4)/1000$. Partition the first $35/50=0.70$ units of $t$-mass into intervals of width $1/50$. Let $C_j$ count the ordered pairs $1\le i,k\le35$ whose ninth-degree Taylor polynomials $E_9(x)=\sum_{\ell=0}^9 x^\ell/\ell!$ satisfy
 \[
  E_9(i/50)+E_9(k/50)+10^{-5}\le E_9(j/1000).
 \tag{4}
 \]
-На \([0,11/10]\) остаток экспоненты меньше \(10^{-6}\): первая отброшенная степень не превосходит \(3/10!\), а дальнейшие слагаемые убывают как минимум в десять раз. Таким образом, (3) и (4) оставляют фиксированный строгий запас в суммарной логарифмической стоимости двух простых. Все учитываемые пары лежат ниже \(z\) по произведению при больших \(H\).
+On $[0,11/10]$ the exponential remainder is below $10^{-6}$: the first omitted term is at most $3/10!$, and each subsequent term is at most one tenth of its predecessor. Thus (3) and (4) leave a fixed strict margin in the sum of the two logarithmic costs. Every counted prime product is below $z$ for sufficiently large $H$.
 
-Каждый прямоугольник даёт \(1/2500\) упорядоченной массы пар по весам \(1/p\). Диагональная масса \(\sum p^{-2}=o(1)\) оплачивает совпадение простых, а симметризация делит результат пополам. В \(G\) одиночные веса \(1/(p-1)\ge1/p\) несут не меньше \(s-o(1)\), так как полоса между \(z\) и \(\sqrt H\) имеет массу \(o(1)\). Для пар также \(1/\varphi(pq)\ge1/(pq)\). Следовательно,
+Each rectangle contributes $1/2500$ to the ordered pair mass measured by reciprocal prime weights. Coincident primes cost at most $\sum p^{-2}=o(1)$, and unordered pairs contribute half the off-diagonal mass. In $G$, singleton terms $1/(p-1)\ge1/p$ contribute at least $s-o(1)$, since the mass between $z$ and $\sqrt H$ is $o(1)$. For distinct primes $1/\varphi(pq)\ge1/(pq)$. Thus
 \[
  G\ge 1+j/1000+C_j/5000-o(1).
 \]
-Функция \(F\) убывает на \([0,11/10]\), поскольку \(F'(s)\le-2/3+(11/10)/3<0\). Точная проверка в Lean для 35 строк (4) даёт
+The function $F$ decreases on $[0,11/10]$ because $F'(s)\le-2/3+(11/10)/3<0$. An exact Lean check for the 35 rows of (4) gives
 \[
  F((j+4)/1000)(1+j/1000+C_j/5000)\ge1+1/2000.
 \]
-Таким образом, \(1/G\le F(s)+o(1)\). Вместе с (2) это доказывает (1).
+This proves $1/G\le F(s)+o(1)$ and hence (1), by (2).
 
-## Применение к смешанным ценам
+## Application to mixed prices
 
-Для двух цен \(1/2\) и \(1\), после удаления внешних повторных простых на источнике, обозначим через \(N\) число всех активных меток, а через \(k\) — число единично оценённых. Различимая удвоенная цена равна \(N+k\). На цели и источнике используем соответственно
+First assume prices $1/2$ and $1$. Work with distinct occurrences, dropping repeated external prime factors from the source for now. Let $N$ count all active prime divisors of a row and let $k$ count the unit-price divisors. Twice the distinct-prime load is $N+k$. On the target and source respectively we use
 \[
  (N+k-2)_+=(N-2)_+ +k1_{N\ge2},\qquad
  (N+k-4)_+\le (N-4)_+ +k1_{N\ge4}+\tfrac23 k1_{N=3}.
 \]
-Первое равенство следует по случаям \(N=0,1,\ge2\); во втором единственный неточный случай \(N=3\) использует \((k-1)_+\le2k/3\) при \(k\le3\).
+For the identity, consider $N=0,1,\ge2$. In the inequality the only loss occurs for $N=3$, when $(k-1)_+\le2k/3$ for $k\le3$.
 
-Базовый шарнир переносится сравнением для однородных цен \(1/2\) методом [двух запасных простых](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md), которое работает на индикаторах различных простых. Для единичной метки \(q\) рассматриваем окно частных длины \(H=M/q\) и \(R=P\setminus\{q\}\). Исходный добавочный вклад имеет вид правой стороны (1), а целевой — левой. Если исходный вклад ненулевой, \(H\ge M^{2/7}\). При \(q\ge M^{1/7}\) имеем \(p\le\sqrt{M/q}\le M^{3/7}\) для малых меток в лемме, поэтому \(s\le\log3+o(1)<11/10\) по Мертенсу. Последнее строгое неравенство также проверено полиномом \(E_9\) в Lean. Ошибки \(o(M/q)\) по \(q\) суммируются в \(o(M)\), так как \(\sum_{M^{1/7}\le q\le M}1/q=O(1)\). В действительности условие на поддержку может быть ослаблено до \(p\ge M^\alpha\) при фиксированном \(\alpha>1/(1+2e^{11/10})\).
+Compare the base hinges at homogeneous price $1/2$ using the [two-spare-prime argument](../../uniform_three_2026_11_26/TWO_SPARES.md) on distinct-prime indicators. For each unit-price prime $q$, take the quotient window of length $H=M/q$ and use $R=(P\setminus\{q\})\cap[1,H]$; larger primes cannot occur on the source and can only increase the target. The extra source term for $q$ is the right side of (1), and the extra target term is at least the left side. A positive source term requires $H\ge M^{2/7}$. For $q\ge M^{1/7}$, primes at most $\sqrt{M/q}$ have upper endpoint at most $M^{3/7}$, so $s\le\log3+o(1)<11/10$ by Mertens' theorem. The strict numerical inequality is also checked using $E_9$ in Lean. The $o(M/q)$ errors sum to $o(M)$ because $\sum_{M^{1/7}\le q\le M}1/q=O(1)$. The same proof works for $p\ge M^\alpha$ for any fixed $\alpha>1/(1+2e^{11/10})$, by replacing $\log3$ with $\max(0,\log((1-\alpha)/(2\alpha)))$.
 
-Для произвольных \(w\in[1/2,1]\) округляем каждую отдельную цену до \(1\) с вероятностью \(2w-1\), иначе до \(1/2\). На любой целевой позиции при двух и более различных метках исходный шарнир совпадает со средним округлённым, поскольку все возможные суммы не меньше единицы. Для нуля и одной метки он равен нулю. Исходный шарнир ограничен округлённым средним по выпуклости. Восстановление кратностей увеличивает целевую цену, а суммарная исходная потеря была не больше \(M\sum_{p\ge M^{1/7}}1/(p(p-1))=o(M)\). Теорема доказана.
+For general $w\in[1/2,1]$, independently round each price to $1$ with probability $2w-1$ and to $1/2$ otherwise. On any target position with at least two distinct labels, every rounded load is at least one. The target hinge is affine there, so the mean rounded hinge equals its original value. With at most one label it is zero. The original source hinge is bounded above by its rounded mean by convexity. Restoring multiplicities increases the target hinge and costs at most $M\sum_{p\ge M^{1/7}}1/[p(p-1)]=o(M)$ on the source. For the general exponent use $p\ge M^\alpha$ in the same sum.
 
-## Проверка
+## Verification
 
-`RootedSeven.lean` проверяет все 35 строк и конечные константы. Для каждого \(j\) в Lean вычисляется число прямоугольников через целочисленный числитель \(E_9(j/1000)\), общий знаменатель \(1000^9\cdot9!\) и строго рациональный запас. Ближайшее к единице произведение при независимом пересчёте Python равно \(300302429/300000000\) при \(j=1096\). `MixedHalfOverlap.lean` проверяет базовый квартальный мажорант и локальные сравнения смешанных шарниров. Лемма Сельберга, формула Мертенса и применение к арифметическому сравнению даны письменно.
+[RootedSeven.lean](RootedSeven.lean) checks all 35 rows and the finite numerical constants. For each $j$ it counts the rectangles using an integer numerator of $E_9(j/1000)$, common denominator $1000^9\cdot9!$, and a rational margin. In an independent Python computation the smallest product was $300302429/300000000$ at $j=1096$. [MixedHalfOverlap.lean](MixedHalfOverlap.lean) checks the quartic majorant and the pointwise hinge comparisons. The Selberg estimate, Mertens' theorem, and the arithmetic application are part of the written proof.

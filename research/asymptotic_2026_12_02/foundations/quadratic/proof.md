@@ -1,140 +1,140 @@
-# Степенной выигрыш в квадратичном режиме задачи Эрдёша–Шурани
+# A power saving in the quadratic regime of the Erdős–Surányi problem
 
-**Теорема.** Пусть $A\subseteq\{2,\ldots,M\}$, $|A|=n$, а $I$ — произвольный интервал из $M$ последовательных целых. Через $\tau(A,I)$ обозначим минимальную мощность $B\subseteq I$, при которой $\prod_{a\in A} a$ делит $\prod_{b\in B} b$. Для всех достаточно больших $n$
+**Theorem.** Let $A\subseteq\{2,\ldots,M\}$, $|A|=n$, and let $I$ be an arbitrary interval of $M$ consecutive integers. Write $\tau(A,I)$ for the least cardinality of $B\subseteq I$ such that $\prod_{a\in A} a$ divides $\prod_{b\in B} b$. For all sufficiently large $n$,
 $$
  M\ge (n-10^{-4}n^{1/4})^2\quad\Longrightarrow\quad \tau(A,I)\le2n-0.001n^{1/4}.
 $$
-При $M\ge 4n^2$ показатель выигрыша можно увеличить:
+For $M\ge 4n^2$ the exponent of the saving can be increased:
 $$
  \tau(A,I)\le 2n-0.010n^{1/3}.
 $$
-Если $M\ge n^2$ или $M\sim n^2$, то, обозначив $j=(n-\lfloor\sqrt M\rfloor)_+$, получаем более точную оценку
+If $M\ge n^2$ or $M\sim n^2$, write $j=(n-\lfloor\sqrt M\rfloor)_+$. The sharper estimate is
 $$
  \tau(A,I)\le 2n-0.0019n^{1/4}+4j+3.
 $$
-В частности, при $M=n^2$ имеем степенной выигрыш по сравнению с $2n$.
+In particular, for $M=n^2$ this gives a power saving over $2n$.
 
-Сопоставим исходную границу. В теореме 2 препринта Qingzhen Hu, *Partial Progress Toward the Asymptotic 2n Upper Bound for Erdős Problem #708*, от 27 ноября 2026 года заявлены $2n+3$ при $M\ge n^2$ и $2n$ при $M\ge(n+3)^2$. Ниже используется его разложение на три класса и оценка объединения прогрессий. Дополнительные составляющие доказательства — выбор большого подмножества с малой стоимостью покрытия, проверка устойчивости паросочетания после удаления уже занятых позиций и учёт возникшего дефицита. Доказательство ниже охватывает сколь угодно большие значения $M$ непосредственно. [Препринт Ху](https://aixiv.science/pdf/aixiv.261127.000002v1.0.pdf)
+Theorem 2 of Qingzhen Hu's preprint *Partial Progress Toward the Asymptotic 2n Upper Bound for Erdős Problem #708* (27 November 2026) states $2n+3$ for $M\ge n^2$ and $2n$ for $M\ge(n+3)^2$. We use Hu's decomposition into three classes and his bound for the union of progressions. We extract a large subset with a cheap cover, prove that the matching survives removal of occupied positions, and account for the residual deficit. The argument below applies directly to arbitrarily large $M$. [Hu's preprint](https://aixiv.science/pdf/aixiv.261127.000002v1.0.pdf)
 
-Если $0\in I$, достаточно взять $0$. Отрицательный интервал можно отразить, поэтому считаем $I$ положительным. Для всякого простого $p$
+When $0\in I$ take $0$. By reflection we may assume $I$ is positive. For every prime $p$,
 $$
  \nu_p\!\left(\prod_{b\in I}b\right)\ge\sum_{e\ge1}\left\lfloor\frac{M}{p^e}\right\rfloor=\nu_p(M!).
 $$
-Поскольку элементы $A$ различны, $\prod_{a\in A}a\mid M!$. В частности, если текущему произведению недостаёт единицы $p$-адической валюации для покрытия части исходного произведения, в $I$ есть ещё не выбранное кратное $p$.
+Since the elements of $A$ are distinct, $\prod_{a\in A}a\mid M!$. In particular, if one unit of $p$-adic valuation is missing from a partial cover, $I$ contains an unused multiple of $p$.
 
-## 1. Выбор и покрытие части исходного множества
+## 1. Extracting and covering a subset
 
-Пусть $M\ge r^2$, где $r$ достаточно велико. Для произвольного множества $A_0\subseteq[1,M]$ из $r$ элементов положим
+Let $M\ge r^2$ with $r$ sufficiently large. Given a set $A_0\subseteq[1,M]$ of $r$ elements, put
 $$
  k=\lfloor r^{1/4}/10\rfloor,\qquad P=M^{1/5},\qquad H=\lfloor M/(2k)\rfloor,\qquad s=\lceil0.49k\rceil.
 $$
-Докажем, что произведение некоторого $k$-элементного подмножества $A_0$ покрывается множеством $F\subseteq I$ мощности не более $k+s$.
+We show that the product of a subset of $k$ elements of $A_0$ can be covered by $F\subseteq I$ of size at most $k+s$.
 
-Последовательно выбираем различные $a_j\in A_0$ с условием
+Choose distinct $a_j\in A_0$ successively subject to
 $$
  \gcd(a_j,\operatorname{lcm}(a_1,\ldots,a_{j-1}))\le M/k,
 $$
-начиная с пустого НОК, равного 1. Если выбрано $k$ чисел, сопоставим каждому произвольное кратное в $I$. Для каждой группы с общим представителем этот представитель покрывает НОК элементов группы. Отношение произведения элементов группы к их НОК равно произведению НОД каждого элемента, кроме первого, с НОК его предшественников в той же группе. Эти множители не превосходят $M/k$. Каждому сопоставим новое кратное в $I$. Есть не менее $k$ кандидатов, а общее число представителей и дополнительных множителей равно $k$.
+taking the lcm of an empty set to be one. If $k$ numbers can be chosen, assign each to any multiple in $I$. Each representative covers the lcm of those assigned to it. The product of the assigned numbers divided by their lcm is the product of the gcd of each number after the first with the lcm of its predecessors in that group. These factors are at most $M/k$. Assign each to a fresh multiple in $I$. Each has at least $k$ candidates and the total number of representatives and extra factors is $k$.
 
-Если выбор остановился раньше, обозначим текущий НОК через $N$. Для каждого невыбранного $a$ имеем $a/\gcd(a,N)<k<P$, поэтому все его простые делители больше $P$ делят $N$. В одном исходном числе не более четырёх таких простых с кратностью, так как произведение пяти простых, строго больших $P$, строго больше $M$. Все они принадлежат фиксированному множеству не более чем из $4k$ простых. Каждому невыбранному $a$ сопоставим метку $d(a)$, умножив все его простые множители больше $P$, если таких не более трёх, и любые три из них в противном случае. Кратности учитываем. Возможных значений не более $(4k+1)^3\le(5k)^3$, поскольку достаточно указать упорядоченную тройку с заполнением пустых мест единицами. Для больших $r$ имеем $r-k\ge 2k(5k)^3$. Следовательно, по меньшей мере $2k$ различных невыбранных чисел имеют одну и ту же метку $d$, откуда $d\le H$. По основной теореме арифметики число простых сомножителей метки определяется самим $d$.
+If the selection stops early, let $N$ be the current lcm. Each unchosen $a$ satisfies $a/\gcd(a,N)<k<P$, so all its prime factors exceeding $P$ divide $N$. A source has at most four such factors counted with multiplicity, since five primes exceeding $P$ have product exceeding $M$. All belong to a fixed set of at most $4k$ primes. Label each unchosen $a$ by $d(a)$, the product of all its prime factors exceeding $P$ if there are at most three, or of any three otherwise. Keep multiplicities. There are at most $(4k+1)^3\le(5k)^3$ labels by using ordered triples padded with ones. For large $r$, $r-k\ge 2k(5k)^3$. Thus at least $2k$ distinct unchosen numbers have the same label $d$, so $d\le H$. Unique factorization determines the number of primes in $d$.
 
-Возьмём любые $k$ из этих чисел. Если в $d$ ровно три больших простых множителя, рассмотрим две возможности. Когда $d\ge M^{0.72}$, каждое $a/d\le M^{0.28}$. Возьмём $k$ заданий со значением $d$ и объединим остатки $a/d$ по три, получив не более $\lceil k/3\rceil$ дополнительных заданий со значениями не выше $M^{0.84}$. Когда $d<M^{0.72}$, возьмём его наименьший простой сомножитель $p$. Имеем $M^{0.20}<p<M^{0.24}$. В качестве $k$ основных заданий берём числа $a/p<M^{0.80}$, а оставшиеся копии $p$ объединяем по три, получая не более $\lceil k/3\rceil$ заданий со значениями не выше $p^3<M^{0.72}$. В обеих ветвях все задания не превосходят $H$ в силу $k\le M^{1/8}/10$.
+Take $k$ of these numbers. If $d$ has three large prime factors, consider two cases. If $d\ge M^{0.72}$, every $a/d\le M^{0.28}$. Take $k$ tasks of value $d$ and combine the remainders $a/d$ in triples, giving at most $\lceil k/3\rceil$ additional tasks of value at most $M^{0.84}$. If $d<M^{0.72}$, take its smallest prime factor $p$. Then $M^{0.20}<p<M^{0.24}$. Use $k$ main tasks of value $a/p<M^{0.80}$ and group the remaining copies of $p$ in triples, giving at most $\lceil k/3\rceil$ tasks of value at most $p^3<M^{0.72}$. In both cases all tasks are at most $H$ because $k\le M^{1/8}/10$.
 
-Если в общей метке меньше трёх больших простых множителей, все простые делители $a/d$ не превосходят $P$. Для каждого выбранного числа начнём с $d$ и будем домножать его на оставшиеся простые в произвольном порядке, пока это не превысит $H$. Получаем множитель $q\le H$. Если остались простые, $q>H/P$, так что остаток меньше $MP/H$. Все $k$ полученных $q$ считаем отдельными заданиями. Из всех оставшихся простых вместе последовательно составим произведения не более $H$. Каждое законченное произведение, кроме последнего, превышает $H/P$. Поэтому число дополнительных заданий не превосходит
+If the common label contains fewer than three large prime factors, every prime factor of $a/d$ is at most $P$. For each selected number start with $d$ and multiply by the remaining primes in any order until the next multiplication would exceed $H$. This gives a factor $q\le H$. If any primes remain, $q>H/P$, so the remainder is less than $MP/H$. Use all $k$ values of $q$ as separate tasks. Group all remaining primes into products of at most $H$. Each completed product except the last exceeds $H/P$. Hence the number of additional tasks is at most
 $$
  1+k\frac{\log(MP/H)}{\log(H/P)}
  \le\left(\frac{13}{27}+o(1)\right)k\le s.
 $$
-Здесь $\log k/\log M\le1/8$, а $\log H/\log M\ge7/8-o(1)$ равномерно для $M\ge r^2$. Все полученные задания, числом не более $k+s$, можно выполнить в различных точках, поскольку каждое имеет не менее $2k$ кратных в $I$. Утверждение о $F$ доказано.
+Here $\log k/\log M\le1/8$ and $\log H/\log M\ge7/8-o(1)$ uniformly for $M\ge r^2$. Each of the at most $k+s$ tasks has at least $2k$ multiples in $I$, so they can use distinct positions. This proves the assertion about $F$.
 
-## 2. Факторизации и выбор кратных большим делителям
+## 2. Factorizations and multiples of large divisors
 
-Положим $r=\min(n,\lfloor\sqrt M\rfloor)$ и $Y=M/r\ge r$. Берём произвольные $r$ исходных чисел. Из них $k$ покрываем, как в разделе 1. Остальные $r-k$ разбиваем на три класса.
+Set $r=\min(n,\lfloor\sqrt M\rfloor)$ and $Y=M/r\ge r$. Take any $r$ sources. Cover $k$ of them as in Section 1. Divide the other $r-k$ into three classes.
 
-1. Числа с простым делителем $p>Y$. Он единствен и входит в первой степени, а сомножитель меньше $r$.
-2. Числа без такого простого, представимые как $uv$ с $u,v\le Y$. Фиксируем одну такую пару, число этих исходных элементов обозначаем $m$.
-3. Для каждого оставшегося числа $a$ берём минимальный делитель $d>r$. Он существует, так как $a\le Y$ допускало бы факторизацию $1\cdot a$. Все простые делители $a$ не более $r$, иначе простой делитель $x$ с $r<x\le Y$ дал бы допустимую пару $(x,a/x)$, так как $a/x<M/r=Y$. По той же причине $d>Y$, и $d$ составное.
+1. Numbers having a prime divisor $p>Y$. This prime is unique and occurs once. Its cofactor is less than $r$.
+2. Numbers without such a prime admitting $uv$ with $u,v\le Y$. Fix one such pair per number, and let $m$ count these sources.
+3. For each remaining $a$ take its smallest divisor $d>r$. It exists, since $a\le Y$ would admit $1\cdot a$. Every prime divisor of $a$ is at most $r$: a prime divisor $x$ satisfying $r<x\le Y$ would give the feasible pair $(x,a/x)$ since $a/x<M/r=Y$. For the same reason $d>Y$, and $d$ is composite.
 
-Докажем $d\le M^{2/3}$. Начиная с простых множителей $a$, объединяем два множителя, если произведение не превосходит $M^{2/3}$. В конце остаются не более двух, иначе произведение трёх попарных произведений превысило бы $M^2$. Среди оставшихся обязательно имеется делитель больше $Y$, что и даёт оценку.
+We prove $d\le M^{2/3}$. Starting with the prime factors of $a$, merge two factors whenever their product is at most $M^{2/3}$. At most two factors remain, since otherwise the product of three pair products would exceed $M^2$. Some remaining divisor exceeds $Y$, which gives the bound.
 
-Пусть $p$ — наименьший простой делитель $d$, $u=d/p\le r$ — наибольший собственный делитель, $a=dc$. Имеем $c<r$ и $pc>Y$, иначе $u\cdot(pc)$ — факторизация второго класса. Поскольку $pc\mid a$ и $pc>r$, минимальность $d$ даёт $c\ge u$. Число появлений $d$ удовлетворяет
+Let $p$ be the smallest prime factor of $d$, let $u=d/p\le r$ be its largest proper divisor, and put $a=dc$. We have $c<r$ and $pc>Y$, since otherwise $u\cdot(pc)$ is a class-two factorization. Since $pc\mid a$ and $pc>r$, minimality of $d$ gives $c\ge u$. The multiplicity of $d$ satisfies
 $$
  m_d\le q_d-u+1,\qquad q_d=\lfloor M/d\rfloor.
 $$
-Действительно, $c\in [u,q_d]$, а исходные числа различны.
+Indeed $c\in [u,q_d]$, and the sources are distinct.
 
-Покажем, что все эти появления имеют различные кратные вне $F$. Обозначим $K=k+s$, через $N_d$ число доступных кратных $d$, через $N_{de}$ число общих доступных кратных. $N_d\ge q_d-K=(1-o(1))M/d$ равномерно, поскольку $q_d\gg M^{1/3}$. Если $e\ne d$, эти делители несравнимы по делимости, так как собственные делители каждого не превосходят $r$. Следовательно, $\gcd(d,e)\le u$ и $N_{de}\le Mu/(de)+1$. При
+We show that all occurrences can use distinct multiples outside $F$. Put $K=k+s$. Let $N_d$ count the available multiples of $d$ and $N_{de}$ the available common multiples. Uniformly $N_d\ge q_d-K=(1-o(1))M/d$ because $q_d\gg M^{1/3}$. For $e\ne d$ the two divisors are incomparable under divisibility: all proper divisors of either are at most $r$. Hence $\gcd(d,e)\le u$ and $N_{de}\le Mu/(de)+1$. If
 $$
  E_d=\sum_{e\ne d}\frac{m_eN_{de}}{N_dN_e}
 $$
-получаем, используя $e\le M^{2/3}$,
+then we obtain, using $e\le M^{2/3}$,
 $$
  E_d\le (1+o(1))(r-m_d)\frac uM\left(1+\frac{p}{M^{1/3}}\right).
 $$
-При этом $1-m_d/N_d\ge (u-1-K)/(q_d-K)>0$, поскольку $u\ge\sqrt d>\sqrt r$ и $K=o(\sqrt r)$. Если бы для последовательности растущих параметров имело место $E_d+m_d/N_d\ge1$, деление на этот запас и оценка $q_d\le M/d$ дали бы
+Also $1-m_d/N_d\ge (u-1-K)/(q_d-K)>0$ because $u\ge\sqrt d>\sqrt r$ and $K=o(\sqrt r)$. If $E_d+m_d/N_d\ge1$ held along a growing sequence, dividing by this margin and using $q_d\le M/d$ would give
 $$
  1\le(1+o(1))\left(\frac{r-m_d}{d}+\frac{r}{uM^{1/3}}\right).
 $$
-Второй член не превосходит $r^{-1/6}$, поскольку $u>\sqrt r$ и $M\ge r^2$. При этом $d>Y\ge r$. Отсюда $d/r\to1$, $m_d/r\to0$ и $M/r^2\to1$. Но тогда $N_d\sim r$, $u\le d/2$, $p\le\sqrt d$, и в исходной оценке $E_d\le1/2+o(1)$. Противоречие доказывает $E_d+m_d/N_d<1$.
+The second term is at most $r^{-1/6}$ because $u>\sqrt r$ and $M\ge r^2$. Moreover $d>Y\ge r$. Thus $d/r\to1$, $m_d/r\to0$ and $M/r^2\to1$. But then $N_d\sim r$, $u\le d/2$, $p\le\sqrt d$, and the original bound gives $E_d\le1/2+o(1)$. This contradiction proves $E_d+m_d/N_d<1$.
 
-Для произвольного непустого набора $T$ таких делителей положим на $I\setminus F$
+For a nonempty family $T$ of such divisors define on $I\setminus F$
 $$
  f(v)=\sum_{d\in T}\frac{m_d}{N_d}\mathbf1_{d\mid v}.
 $$
-Имеем $\sum f=\sum_{d\in T}m_d$, а раскрытие квадрата даёт $\sum f^2\le\sum_{d\in T}m_d(m_d/N_d+E_d)<\sum_{d\in T}m_d$. По неравенству Коши мощность носителя больше $\sum_{d\in T}m_d$. Теорема Холла даёт требуемую систему различных представителей со всеми кратностями.
+We have $\sum f=\sum_{d\in T}m_d$, and expanding the square gives $\sum f^2\le\sum_{d\in T}m_d(m_d/N_d+E_d)<\sum_{d\in T}m_d$. Cauchy–Schwarz makes the support larger than $\sum_{d\in T}m_d$. Hall's theorem gives distinct representatives for the full family with multiplicities.
 
-Теперь распределим простые $p>Y$ из класса 1. Если среди заранее покрытых $k$ чисел таких простых $p$ встретилось $t_p$, отметим не более $t_p$ позиций в $F$, несущих нужные $t_p$ единиц валюации. В $I$ по меньшей мере столько кратных $p$, сколько исходных чисел из $A_0$ делилось на $p$. Поэтому оставшимся появлениям данного $p$ можно назначить разные неотмеченные кратные. Разные простые могут использовать одну и ту же позицию. Делители третьего класса взаимно просты с этими $p$. Итак, покрыты $k$ целых исходных чисел и по одному выделенному делителю каждого числа классов 1 и 3. Общее число занятых позиций $R\le r-m+s$.
+Assign the class-one primes $p>Y$. If the $k$ sources already covered contain $p$ with multiplicity $t_p$, mark at most $t_p$ positions in $F$ carrying the required $t_p$ valuation units. In $I$ there are at least as many multiples of $p$ as there are sources in $A_0$ divisible by $p$. Therefore assign the remaining occurrences of each $p$ to distinct unmarked multiples. Different primes may use the same position. The class-three divisors are coprime to these $p$. We have now covered $k$ entire sources and one distinguished divisor for every class-one and class-three source. The occupied positions total $R\le r-m+s$.
 
-## 3. Оставшиеся множители и дефицит паросочетания
+## 3. Residual factors and the matching deficit
 
-Осталось не более $r-k+m$ заданий: по два для чисел класса 2 и по сомножителю для классов 1 и 3. Множители не более $Y/2$ имеют не меньше $2r$ кратных, поэтому их можно будет назначить жадно. Рассмотрим только значения $v$ с $Y/2<v\le Y$. Для $v$ из этого интервала пусть $t_v$ — число сомножителей со значением $v$ из классов 1 и 3. Если $t_v>0$, соответствующие $t_v$ выделенных делителей различны и удовлетворяют $Y<d\le M/v$, откуда $\lfloor M/v\rfloor\ge\lfloor Y\rfloor+t_v\ge r+t_v$. При $t_v=0$ последняя оценка также верна. Через $C_v$ обозначим все кратные $v$ в $I$.
+There are at most $r-k+m$ tasks left, two for each class-two source and one cofactor for each class-one or class-three source. Factors at most $Y/2$ have at least $2r$ multiples and can be assigned greedily later. Consider only $v$ with $Y/2<v\le Y$. For $v$ in this interval let $t_v$ count the cofactors of value $v$ from classes one and three. If $t_v>0$, their $t_v$ distinguished divisors are distinct and satisfy $Y<d\le M/v$, giving $\lfloor M/v\rfloor\ge\lfloor Y\rfloor+t_v\ge r+t_v$. The last estimate also holds for $t_v=0$. Write $C_v$ for all multiples of $v$ in $I$.
 
-Для одного или двух различных значений $S$ число заданий от класса 2 не превосходит $m+3$. Каждое число даёт не больше одного, кроме тех, у которых оба множителя лежат в $S$; таких различных произведений не более трёх. Для одного значения отсюда и из $R\le r-m+s$ следует выполнение условия Холла после добавления $s+3$ общих фиктивных позиций. Для двух значений $x<y$ имеем $\operatorname{lcm}(x,y)>3Y/2$: если $x/y=i/j$ в несократимом виде, то $i\ge2$; при $i=2$ необходимо $j=3$, $y>3Y/4$. Поэтому
+For one or two distinct values $S$ the number of class-two tasks is at most $m+3$. Each source contributes at most one, except when both factors lie in $S$, giving at most three distinct products. For a single value, this and $R\le r-m+s$ give Hall's condition after adding $s+3$ common dummy positions. For two values $x<y$ we have $\operatorname{lcm}(x,y)>3Y/2$: if $x/y=i/j$ in lowest terms, then $i\ge2$. If $i=2$ then $j=3$ and $y>3Y/4$. Therefore
 $$
  |C_x\cup C_y|\ge 2r+t_x+t_y-2r/3-1.
 $$
-После удаления $R$ занятых точек этого достаточно при больших $r$, так как $s=o(r)$.
+This suffices after deleting $R$ occupied positions for large $r$, since $s=o(r)$.
 
-Для любых трёх значений $x<y<z$ лемма 2.2 Ху даёт
+For any three values $x<y<z$ Hu's Lemma 2.2 gives
 $$
  |C_x\cup C_y\cup C_z|\ge(2+1/9)r-6.
 $$
-Приведём вычисление. Если нет пары в отношении $2/3$, НОК каждой пары не меньше утроенного большего члена. Формула включений–исключений с учётом одиночных и двойных пересечений даёт плотность хотя бы $1/x+2/(3y)+1/(3z)$, с суммарной ошибкой не более 6 при переходе к численности в $I$. При $x\le0.9Y$ плотность хотя бы $19/(9Y)$, а иначе все отношения больше $0.9$, все НОК не меньше десятикратного большего члена и плотность хотя бы $2.7/Y$. Исключительная пара $v/w=2/3$ может быть лишь одна, так как $(2/3)^2<1/2$. Тогда дополнительная потеря от двойного пересечения равна $1/(6w)$, а выигрыш в указанной сумме от $v<w$ составляет минимум $(2/3)(1/v-1/w)=1/(3w)$, поскольку $v$ не является наибольшим из трёх значений. Получаем не менее $2/Y+1/(6w)>19/(9Y)$.
+Here is the calculation. Without a pair of ratio $2/3$, each pair lcm is at least three times the larger number. Inclusion–exclusion through pairs gives density at least $1/x+2/(3y)+1/(3z)$, with total error at most six in the count on $I$. If $x\le0.9Y$ the density is at least $19/(9Y)$. Otherwise all ratios exceed $0.9$, all lcms are at least ten times the larger number and the density is at least $2.7/Y$. At most one exceptional pair $v/w=2/3$ is possible since $(2/3)^2<1/2$. The additional pair-intersection loss is $1/(6w)$, while the gain in the indicated sum from $v<w$ is at least $(2/3)(1/v-1/w)=1/(3w)$ because $v$ is not the largest of the three. This yields at least $2/Y+1/(6w)>19/(9Y)$.
 
-Таким образом, при трёх или большем числе значений объединение содержит не менее $2r$ точек до удаления занятых. Этого хватает, поскольку сумма занятых позиций и всех оставшихся заданий не больше $2r-k+s<2r$. Теорема Холла с $s+3$ общими фиктивными позициями назначает все длинные задания, кроме $h\le s+3$. Коротким теперь назначаем различные свободные позиции жадно. Занято не более $2r-k+s-h$ точек.
+Thus with three or more values the union contains at least $2r$ positions before deleting occupied ones. This suffices since the occupied positions plus all outstanding tasks total at most $2r-k+s<2r$. Hall's theorem with $s+3$ common dummy positions assigns all but $h\le s+3$ long tasks. Assign the short tasks successively to free positions. At most $2r-k+s-h$ positions have been used.
 
-Каждое из $h$ пропущенных значений $v\le Y$ разбивается не более чем на два множителя, каждый из которых не превосходит $H_1=\lfloor Y/3\rfloor$ либо является простым. При наличии простого больше $H_1$ его сомножитель не больше двух. В остальных случаях объединяем множители до $H_1$; три оставшихся множителя с попарными произведениями больше $H_1$ невозможны, так как $H_1^{3/2}>Y$. Сначала назначаем свободные позиции малым множителям из числа не менее $3r$ кандидатов на каждый. Затем восполняем недостающие валюации больших простых, используя оценку через $M!$ в начале доказательства. На всё исправление идёт не больше $2h$ точек. Для $r$ исходных чисел итоговая стоимость не превосходит
+Each of the $h$ missing factors $v\le Y$ splits into at most two factors each either at most $H_1=\lfloor Y/3\rfloor$ or prime. A prime above $H_1$ has cofactor at most two. Otherwise keep merging factors up to $H_1$. Three remaining factors with pair products exceeding $H_1$ would contradict $H_1^{3/2}>Y$. Assign small factors to free positions from at least $3r$ candidates each. Supply the missing large-prime valuation units using the $M!$ bound at the start. Repairs cost at most $2h$. For $r$ sources the total cost is at most
 $$
  2r-k+s+h\le 2r-k+2s+3.
 $$
 
-## 4. Возвращение остальных чисел
+## 4. Restoring the other sources
 
-При $M\ge n^2$ имеем $r=n$, и возвращать исходные числа не требуется. Рассмотрим оставшийся случай $M<n^2$, $M\sim n^2$. Осталось $j=n-r=o(n)$ исходных чисел. Положим $H_2=\lfloor M/(3n)\rfloor\asymp n$. Каждое такое число содержит не больше двух простых больше $H_2$. Остальные простые объединяются в не более четырёх множителей до $H_2$: пять терминальных частей с попарными произведениями больше $H_2$ имели бы произведение больше $H_2^{5/2}>M$. Все малые множители назначим на новые позиции, так как на каждое имеется не менее $3n$ кандидатов, а будет занято не более $2r+O(k+j)<3n$. Затем покроем оставшиеся единицы валюаций больших простых. Всего прибавилось не больше $6j$. Получили
+When $M\ge n^2$ we have $r=n$ and there are no sources to restore. Otherwise $M<n^2$ and $M\sim n^2$. There are $j=n-r=o(n)$ sources left. Put $H_2=\lfloor M/(3n)\rfloor\asymp n$. Each has at most two primes above $H_2$. Group its other factors into at most four products of size at most $H_2$, because five final parts with pair products above $H_2$ would have product above $H_2^{5/2}>M$. The small factors may use fresh positions, since each has at least $3n$ candidates and at most $2r+O(k+j)<3n$ positions are used. Then supply the missing large-prime valuation units. This costs at most $6j$ extra positions. We obtain
 $$
  \tau(A,I)\le 2n-k+2s+4j+3.
 $$
-Здесь $k\sim n^{1/4}/10$, $k-2s\ge0.02k-2$, что даёт заявленную количественную оценку. При $M\ge(n-10^{-4}n^{1/4})^2$ имеем $j\le10^{-4}n^{1/4}+1$, поэтому для достаточно больших $n$ выигрыш составляет не менее $0.001n^{1/4}$.
+Here $k\sim n^{1/4}/10$ and $k-2s\ge0.02k-2$, proving the quantitative bound. For $M\ge(n-10^{-4}n^{1/4})^2$ we have $j\le10^{-4}n^{1/4}+1$, so the saving for large $n$ is at least $0.001n^{1/4}$.
 
-## 5. Кубический корень при $M\ge4n^2$
+## 5. A cube-root saving for $M\ge4n^2$
 
-**Теорема.** При всех достаточно больших $n$, равномерно по $M\ge4n^2$,
+**Theorem.** For all sufficiently large $n$, uniformly for $M\ge4n^2$,
 $$
  \tau(A,I)\le 2n-0.010n^{1/3}.
 $$
 
-Положим $k=\lfloor n^{1/3}/10\rfloor$, $P=M^{3/10}$, $H=\lfloor M/(2k)\rfloor$. Покроем $k$ исходных чисел за $k+s$ позиций, где $s=\lceil0.89k\rceil$. Сначала повторим жадный выбор по условию на НОД из раздела 1. При успехе хватает $k$ позиций. При остановке все простые делители невыбранных чисел, превосходящие $P$, делят ранее построенный НОК. Их общее количество не больше $3k$, так как $P^4>M$. Сопоставим каждому невыбранному $a$ метку $d$ следующим образом. Если больших простых нет, возьмём $d=1$. Если такой множитель с учётом кратности один, берём его. Если их хотя бы два, за $d$ берём произведение любых двух из них, с учётом кратности. Число меток не превосходит $(3k+1)^2$. Так как $n-k\ge2k(3k+1)^2$, хотя бы $2k$ различных чисел имеют одинаковую метку $d$, которая поэтому не превосходит $H$. Выбираем $k$ из них. По основной теореме арифметики общая метка определяет, какой из трёх случаев произошёл.
+Put $k=\lfloor n^{1/3}/10\rfloor$, $P=M^{3/10}$ and $H=\lfloor M/(2k)\rfloor$. Cover $k$ sources with $k+s$ positions, where $s=\lceil0.89k\rceil$. Begin with the greedy gcd selection from Section 1. If it succeeds, $k$ positions suffice. If it stops, all prime factors of the unchosen numbers above $P$ divide the existing lcm. There are at most $3k$ of them since $P^4>M$. Give each unchosen $a$ a label $d$ as follows. Use $d=1$ if there are no large prime factors, the sole large factor if there is exactly one with multiplicity, and use as $d$ the product of any two otherwise, respecting multiplicity. The number of labels is at most $(3k+1)^2$. Since $n-k\ge2k(3k+1)^2$, at least $2k$ distinct sources have the same label $d$ and it is therefore at most $H$. Select $k$ such numbers. Unique factorization determines which case the common label represents.
 
-Если $d$ составная, то $d>P^2=M^{3/5}$. Тогда каждому выбранному числу $a$ соответствует остаток $a/d<M^{2/5}$. Берём $k$ заданий со значением $d$ и попарно объединяем остатки в $\lceil k/2\rceil$ заданий. Все их значения не превышают $H$, поскольку $M^{4/5}\le H$ при $k\le M^{1/6}/10$ и больших $M$.
+If $d$ is composite, then $d>P^2=M^{3/5}$. The remainder for each chosen $a$ is $a/d<M^{2/5}$. Use $k$ tasks of value $d$ and pair the remainders into $\lceil k/2\rceil$ tasks. All have value at most $H$ since $M^{4/5}\le H$ for $k\le M^{1/6}/10$ and large $M$.
 
-В двух других случаях все оставшиеся простые множители каждого числа не превосходят $P$. Используем из раздела 1 заполнение первого произведения от $d$ до $H$ и группировку оставшихся простых. Помимо $k$ основных заданий потребуется не более
+In the other two cases all remaining prime factors are at most $P$. As in Section 1, begin each first product at $d$ and fill up to $H$, then group the remaining primes. Alongside the $k$ main tasks at most the following number of additional tasks is needed:
 $$
  1+k\frac{\log(MP/H)}{\log(H/P)}
  \le \left(\frac{3/10+1/6}{1-3/10-1/6}+o(1)\right)k
  = (7/8+o(1))k\le s.
 $$
-Здесь $\log k/\log M\le1/6$. В обоих случаях каждое из не более чем $k+s$ заданий имеет не менее $2k$ доступных кратных; назначаем различные позиции $F$.
+Here $\log k/\log M\le1/6$. In both cases each of at most $k+s$ tasks has at least $2k$ multiples. Assign distinct positions $F$.
 
-Для оставшихся $n-k$ чисел применим разложение раздела 2 с параметром $R_0=2n$ на месте $r$ и $Y=M/R_0$. Из $M\ge4n^2$ следует $Y\ge R_0$. Доказательство существования паросочетания для составных делителей дословно сохраняется: оно использует лишь верхнюю оценку $R_0$ на число исходных элементов и $|F|=O(n^{1/3})=o(\sqrt{R_0})$. В частности, $q_d\gg M^{1/3}$ и $u>\sqrt{R_0}$ по-прежнему дают все использованные оценки после удаления $F$. Большие простые первого класса назначаются с тем же резервированием простых валюаций на $F$.
+For the other $n-k$ numbers apply the decomposition of Section 2 with $R_0=2n$ in place of $r$ and $Y=M/R_0$. Since $M\ge4n^2$ we have $Y\ge R_0$. The matching proof for composite divisors uses only the bound $R_0$ on the number of sources and $|F|=O(n^{1/3})=o(\sqrt{R_0})$. In particular $q_d\gg M^{1/3}$ and $u>\sqrt{R_0}$ still give all required estimates after deleting $F$. Reserve valuation units at $F$ and assign the large class-one primes as before.
 
-Если $m$ оставшихся чисел принадлежат второму классу, занято не более $k+s+(n-k-m)=n-m+s$ позиций. Для остальных заданий, которых не более $n-k+m$, все требуемые значения не превосходят $Y=M/(2n)$. Каждое имеет не менее $2n$ кратных, поэтому все задания выполнимы жадно на новых позициях, ведь суммарная стоимость не превосходит $2n-k+s<2n$. Для больших $n$ имеем $k-s\ge0.010n^{1/3}$, что завершает доказательство.
+If $m$ remaining sources belong to class two, there are at most $k+s+(n-k-m)=n-m+s$ occupied positions. Of the at most $n-k+m$ remaining tasks each has value at most $Y=M/(2n)$ and therefore at least $2n$ multiples. Successively assign them all to unused positions since the total cost is at most $2n-k+s<2n$. For sufficiently large $n$ we have $k-s\ge0.010n^{1/3}$, proving the theorem.

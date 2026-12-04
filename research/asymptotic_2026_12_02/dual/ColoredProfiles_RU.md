@@ -1,25 +1,25 @@
-# Точное покрытие двумя позициями на строку при условии на старшие простые множители
+# Exact covers with two positions per row under a condition on the largest prime factors
 
-**Теорема.** При всех достаточно больших $M$ пусть $A\subseteq[2,M]\cap\mathbb Z$ и для каждого $a\in A$ два наибольших простых множителя $p(a)\le q(a)$, с учётом повторений, удовлетворяют
+**Theorem.** For all sufficiently large $M$, let $A\subseteq[2,M]\cap\mathbb Z$ and suppose that for every $a\in A$ its two largest prime factors $p(a)\le q(a)$, counted with multiplicity, satisfy
 $$
 p(a)>M^{1/8},\qquad q(a)\ge M^{0.48},\qquad p(a)q(a)\ge M^{3/4}. \tag{A}
 $$
-Тогда в каждом интервале $I$ из $M$ последовательных целых существует $B\subseteq I$, $|B|\le2|A|$, такое что $\prod_{a\in A}a\mid\prod_{b\in B}b$.
+Then every interval $I$ of $M$ consecutive integers contains a set $B\subseteq I$ with $|B|\le2|A|$ and $\prod_{a\in A}a\mid\prod_{b\in B}b$.
 
-Множество $A$ может быть произвольным подмножеством допустимых строк, в том числе положительной плотности и с произвольной концентрацией кофакторов. Например, (A) покрывает все строки, у которых $p\ge M^{0.30}$ и $q\ge M^{0.48}$, а также все с $p>M^{1/8}$, $q\ge\sqrt M$ и $p^2q>M$. Строки из этих семейств могут находиться вместе в одном $A$. Первое семейство включает пример из `WeightedGraph_RU.md`, где прежний метод случайных пометок оставлял дефект не меньше $0.87|A|$ при любом фиксированном модуле. Вне (A) этот результат не устанавливает общую асимптотику.
+The set $A$ may be any subset of the admissible rows, including one of positive density and with arbitrary concentration of cofactors. For example (A) covers all rows with $p\ge M^{0.30}$ and $q\ge M^{0.48}$, and all those with $p>M^{1/8}$, $q\ge\sqrt M$ and $p^2q>M$. The two families may occur together in $A$. The first includes the example from `WeightedGraph_RU.md` in which the earlier random-marking method left a deficit of at least $0.87|A|$ for every fixed modulus. The unrestricted asymptotic outside (A) remains open.
 
-## 1. Линейное решето для всех целевых окон
+## 1. The linear sieve on every target window
 
-Можно считать $I$ положительным: интервал с нулём даёт одноэлементное покрытие, а отрицательный интервал отражается. Окно целых при делении кратных $d$ из $I$ на $d$ имеет вид $(u,u+X]\cap\mathbb Z$ при $X=M/d$, поскольку $I$ изначально имеет вид $(u_0,u_0+M]\cap\mathbb Z$.
+We may take $I$ positive: use a singleton cover if zero is present and reflect a negative interval. Dividing the multiples of $d$ in $I$ by $d$ gives a quotient window of the form $(u,u+X]\cap\mathbb Z$ with $X=M/d$, since $I$ originally has the form $(u_0,u_0+M]\cap\mathbb Z$.
 
-Пусть $N(X,Z)$ — число элементов в таком окне длины $X$, не делящихся ни на один простой $\le Z$. Пишем $s=\log X/\log Z$. Нам нужны стандартные границы одномерного линейного решета
+Let $N(X,Z)$ denote the number of integers in such a window of length $X$ divisible by no prime $\le Z$. Write $s=\log X/\log Z$. We use the standard dimension-one linear sieve bounds
 $$
  (e^{-\gamma}f(s)-o(1))\frac{X}{\log Z}\le N(X,Z)
  \le(e^{-\gamma}F(s)+o(1))\frac{X}{\log Z}, \tag{1}
 $$
-где $\gamma$ — постоянная Эйлера. Обе ошибки равномерны по сдвигу и при $\log_M X,\log_M Z$ в фиксированных компактных подынтервалах $(0,\infty)$, в рассматриваемых диапазонах $s>2$. Действительно, в решете можно взять уровень $X/(\log X)^C$ с достаточно большим фиксированным $C$. На каждом квадратсвободном делителе погрешность подсчёта не превосходит единицы, и суммарный остаток тогда $o(X/\log Z)$. Переход к $s=\log X/\log Z$ меняет результат на $o(X/\log Z)$ по непрерывности функций решета и формуле Мертенса.
+where $\gamma$ is Euler's constant. Both errors are uniform in the shift and for $\log_M X,\log_M Z$ in fixed compact subintervals of $(0,\infty)$ in the ranges under consideration, $s>2$. Indeed choose sieve level $X/(\log X)^C$ with a sufficiently large fixed $C$. The counting error for each squarefree divisor is at most one, giving total remainder $o(X/\log Z)$. Replacing the sieve parameter by $s=\log X/\log Z$ incurs $o(X/\log Z)$ by continuity of the sieve functions and Mertens' formula.
 
-Используем $e^{-\gamma}f(s)=2\log(s-1)/s$ при $2\le s\le4$, $e^{-\gamma}F(s)=2/s$ при $1\le s\le3$, а также то, что $f$ не убывает, а $F$ не возрастает. Отсюда
+Use $e^{-\gamma}f(s)=2\log(s-1)/s$ for $2\le s\le4$, $e^{-\gamma}F(s)=2/s$ for $1\le s\le3$, and the facts that $f$ is nondecreasing and $F$ nonincreasing. This gives
 $$
 \begin{array}{ll}
 e^{-\gamma}f(s)>0.54 & (s\ge3.84),\\
@@ -28,32 +28,32 @@ e^{-\gamma}F(s)<0.705 & (s\ge2.84),\\
 e^{-\gamma}F(s)\le 2/3 & (s\ge3).
 \end{array} \tag{2}
 $$
-Например, нижнюю границу при $s=3.84$ даёт $\log(s-1)=\log(71/25)$, используя первые три члена ряда $\log((1+t)/(1-t))=2\sum_{j\ge0}t^{2j+1}/(2j+1)$ при $t=23/48$. При $s=4$ аналогично используем $t=1/2$. Рациональные проверки приведены в `ColoredProfiles.lean`.
+For example at $s=3.84$ the lower bound follows from $\log(s-1)=\log(71/25)$ using the first three terms of the series $\log((1+t)/(1-t))=2\sum_{j\ge0}t^{2j+1}/(2j+1)$ at $t=23/48$. For $s=4$ use $t=1/2$ similarly. The rational checks appear in `ColoredProfiles.lean`.
 
-## 2. Точные профили кофакторов
+## 2. Exact cofactor profiles
 
-Для каждой строки обозначим $k=a/(pq)\le M^{1/4}$. Положим $Y=M^{1/8}$ и $\mathcal R=\{r\text{ простое}:M^{1/8}<r\le M^{1/4}\}$. Под $Z$-гладкой частью целого числа понимаем полный делитель, составленный из простых $\le Z$, с их показателями.
+For each row write $k=a/(pq)\le M^{1/4}$. Put $Y=M^{1/8}$ and $\mathcal R=\{r\text{ prime}:M^{1/8}<r\le M^{1/4}\}$. The $Z$-smooth part of an integer is its full divisor supported on primes $\le Z$, including their valuations.
 
-Если $k$ является $Y$-гладким, его профиль имеет метку $h=k$. Банк этого профиля состоит из целевых позиций с точной $Y$-гладкой частью $h$. Эти банки попарно не пересекаются. Банк для простого $p$ внутри профиля состоит из тех же позиций с дополнительным условием $hp\mid b$. По $p>Y$ после деления на $hp$ нужно лишь отсутствие простых $\le Y$. Для банка с меткой $p$ берём $X=M/(hp)\ge q\ge M^{0.48}$, для всего банка берём $X=M/h\ge M^{3/4}$, если в профиле есть исходная строка. Положив $x=\log_M X$, получаем $s=8x\ge3.84$ и из (1)–(2) нижнюю оценку до раскраса
+If $k$ is $Y$-smooth its profile has label $h=k$. Its bank consists of target positions whose exact $Y$-smooth part is $h$. These banks are pairwise disjoint. Within a profile the bank for prime $p$ adds the restriction $hp\mid b$. By $p>Y$ after division by $hp$ it suffices to forbid primes $\le Y$. For a bank with label $p$ take $X=M/(hp)\ge q\ge M^{0.48}$, and for the full bank take $X=M/h\ge M^{3/4}$ if the profile has a source row. Put $x=\log_M X$. Then $s=8x\ge3.84$ and (1)–(2) give the pre-coloring lower bound
 $$
 (4.32x-o(1))X/\log X. \tag{3}
 $$
 
-Если $k$ не является $Y$-гладким, то в $k$ есть ровно один простой $r\in\mathcal R$ с показателем 1, поскольку произведение двух простых $>M^{1/8}$ строго превосходит $M^{1/4}$. Пишем $k=rh$, $v=\log_M r$ и
+If $k$ is not $Y$-smooth, $k$ contains exactly one prime $r\in\mathcal R$ with exponent one, because the product of two primes $>M^{1/8}$ strictly exceeds $M^{1/4}$. Write $k=rh$ and $v=\log_M r$, and put
 $$
 w=\max(0.01,1/4-v),\qquad Y_r=M^w,\qquad t=8(v-1/8)\in[0,1].
 $$
-Тогда $h\le M^{1/4}/r\le Y_r$ и $w\le1/8$. Целевой банк профиля $(r,h)$ состоит из позиций с наименьшим простым делителем из $\mathcal R$, равным $r$, и с точной $Y_r$-гладкой частью $h$. Профили с разными $r$ или с разными $h$ при том же $r$ попарно не пересекаются. Показатель $r$ в целевой позиции может быть любым положительным.
+Then $h\le M^{1/4}/r\le Y_r$ and $w\le1/8$. The target bank for profile $(r,h)$ consists of positions whose smallest prime factor from $\mathcal R$ equals $r$ and whose exact $Y_r$-smooth part equals $h$. Profiles with different $r$ or different $h$ at the same $r$ are pairwise disjoint. The target valuation at $r$ can be any positive integer.
 
-Банк для метки $p$ получается делением кратных $hrp$ на $hrp$, после чего запрещаем в частном простые $\le Y_r$ и простые $r'\in\mathcal R$ с $r'<r$. Поскольку $p$ — второй наибольший множитель исходной строки, $p\ge r$ и он не попадает под запрет на меньшие простые из $\mathcal R$. При $p=r$ требуется делимость на $hr^2$, а дополнительных ограничений на показатель $r$ нет. Для целого банка делим на $hr$. В обоих случаях $x=\log_M X\ge0.48$, а для целого банка $x\ge3/4$.
+For the bank of label $p$ divide the multiples of $hrp$ by $hrp$ and forbid in the quotient all primes $\le Y_r$ and the primes $r'\in\mathcal R$ with $r'<r$. As $p$ is the second largest factor of the source row, $p\ge r$ and it is not one of the forbidden smaller primes in $\mathcal R$. When $p=r$ require divisibility by $hr^2$ with no additional restriction on the exponent of $r$. For the full bank divide by $hr$. In both cases $x=\log_M X\ge0.48$, and for the full bank $x\ge3/4$.
 
-Если $0\le t\le0.08$, то $w=(1-t)/8$, для нижней оценки числа $Y_r$-грубых частных $x/w\ge3.84$, а для исключаемых кратных $r'$ параметр решета не меньше
+If $0\le t\le0.08$ then $w=(1-t)/8$, the lower bound for the number of $Y_r$-rough quotients uses $x/w\ge3.84$, and the sieve parameter for the excluded multiples $r'$ is at least
 $$
 \frac{x-\log_M r'}{w}\ge\frac{x-v}{w}\ge 1+\frac{0.23}{w}\ge2.84.
 $$
-Если $t\ge0.08$ и $w=(1-t)/8$, то $w\le0.115$, откуда $x/w\ge4$ и $(x-\log_M r')/w\ge3$. Если $w=0.01$, эти последние две оценки тем более верны, поскольку $x-\log_M r'\ge0.23$.
+If $t\ge0.08$ and $w=(1-t)/8$, then $w\le0.115$, whence $x/w\ge4$ and $(x-\log_M r')/w\ge3$. For $w=0.01$ these last two bounds hold as well because $x-\log_M r'\ge0.23$.
 
-Вычитаем число $Y_r$-грубых кратных каждого запрещённого $r'$ из числа всех $Y_r$-грубых частных. Для фиксированного $r'$ деление на него даёт окно длины $X/r'$ и сохраняет условие $Y_r$-грубости. По (1), (2) и формуле Мертенса нижняя оценка на банк равна
+From the total number of $Y_r$-rough quotients subtract the number of $Y_r$-rough multiples of each forbidden $r'$. Dividing by a fixed $r'$ gives a window of length $X/r'$ and preserves $Y_r$-roughness. By (1), (2) and Mertens' formula the bank has lower bound
 $$
 \left(a-b\log(1+t)-o(1)\right)\frac{X}{w\log M},\qquad
 (a,b)=
@@ -62,33 +62,33 @@ $$
 (0.545,2/3), & t>0.08.
 \end{cases} \tag{4}
 $$
-Действительно, $\sum_{r'<r,, r'\in\mathcal R}1/r'=\log(v/(1/8))+o(1)=\log(1+t)+o(1)$ равномерно, поскольку концы лежат в фиксированном положительном степенном диапазоне. Эта сумма ограничена, так что суммирование ошибок решета сохраняет погрешность $o(1)$ в скобках.
+Indeed $\sum_{r'<r,, r'\in\mathcal R}1/r'=\log(v/(1/8))+o(1)=\log(1+t)+o(1)$ uniformly because the endpoints lie in a fixed range of positive powers. This sum is bounded, so accumulating the sieve errors retains the error $o(1)$ in brackets.
 
-При $t\le0.08$ оценка $\log(1+t)\le t$ даёт $a-b\log(1+t)\ge0.524(1-t)$. Для оставшегося диапазона
+For $t\le0.08$ the estimate $\log(1+t)\le t$ gives $a-b\log(1+t)\ge0.524(1-t)$. In the remaining range,
 $$
 0.545-\tfrac23\log(1+t)\ge0.524(1-t). \tag{5}
 $$
-При $t\le2/5$ пользуемся $\log(1+t)\le t-t^2/2+t^3/3$ и $t^3\le(2/5)t^2$. Оставшийся квадратный многочлен положителен, что проверено в Lean завершением квадрата. При $t\ge2/5$ достаточно касательной $\log(1+t)\le128/375+(5/7)(t-2/5)$, следующей из вогнутости и кубического верхнего приближения при $t=2/5$. Когда $w=0.01$, сама левая часть (5) больше $0.545-(2/3)(3/4)=0.045>4.192\cdot0.01$, поскольку $\log2<3/4$. Так или иначе, деление (4) на $w$ даёт равномерную нижнюю оценку до раскраса
+For $t\le2/5$ use $\log(1+t)\le t-t^2/2+t^3/3$ and $t^3\le(2/5)t^2$. Lean verifies positivity of the remaining quadratic by completing the square. For $t\ge2/5$ the tangent $\log(1+t)\le128/375+(5/7)(t-2/5)$ suffices by concavity and the cubic upper approximation at $t=2/5$. When $w=0.01$ the left side of (5) itself exceeds $0.545-(2/3)(3/4)=0.045>4.192\cdot0.01$ since $\log2<3/4$. In either case dividing (4) by $w$ gives the uniform pre-coloring lower bound
 $$
 (4.192x-o(1))X/\log X. \tag{6}
 $$
 
-## 3. Разделение банков, заполнение и ремонт
+## 3. Separating, filling and repairing the banks
 
-Независимо красим каждую целевую позицию одним из двух цветов с вероятностями $1/2$ и $1/2$. Для профилей $h$ оставляем первый цвет, для $(r,h)$ — второй. По (3) и (6) все используемые банки имеют размеры $\gg M^{0.48}/\log M$, а их число ограничено полиномом от $M$, поскольку каждый задаётся не более чем тремя целыми числами $\le M$. Неравенство Чернова и оценка объединения вероятностей дают один раскрас, в котором каждый банк сохраняет не менее $0.498$ позиций требуемого цвета. После ограничения по цвету все профили попарно не пересекаются.
+Independently assign one of two colors to each target position with probabilities $1/2$ and $1/2$. Keep the first color for profiles $h$ and the second for $(r,h)$. By (3) and (6) each bank used has size $\gg M^{0.48}/\log M$ and their number is polynomial in $M$, since each is determined by at most three integers $\le M$. The Chernoff and union bounds give a coloring retaining at least $0.498$ positions of the required color in every bank. The restricted profiles are pairwise disjoint.
 
-Для любого банка с меткой $p$ окрашенный размер превышает $(1+\delta)X/\log X$ с фиксированным $\delta>0$ при больших $M$: достаточно $0.498\cdot4.192\cdot0.48>1$. У исходной строки при фиксированном профиле и $p$ остаётся только выбор простого $q\le X$. Значит, по теореме о простых числах весь спрос по этой метке помещается в банк.
+For every bank with label $p$ the colored size exceeds $(1+\delta)X/\log X$ with fixed $\delta>0$ for large $M$, since $0.498\cdot4.192\cdot0.48>1$ suffices. For a source row of fixed profile and $p$ only the prime $q\le X$ remains to be chosen. The prime number theorem thus shows the bank can meet all demand for this label.
 
-Проверим ёмкость всего банка. С фиксированным кофактором $k$ длина $X=M/k$ и $x=\log_M X\in[3/4,1]$. Исходная строка формы $kpq$ имеет меньший множитель $p\le\sqrt X$, а из $q\ge M^{0.48}$ также $p\le X/M^{0.48}$. Поэтому число строк профиля не больше
+For the capacity of the full bank, fix a cofactor $k$, with length $X=M/k$ and $x=\log_M X\in[3/4,1]$. The smaller factor in a source row of shape $kpq$ satisfies $p\le\sqrt X$, and $q\ge M^{0.48}$ also gives $p\le X/M^{0.48}$. Thus the number of rows of the profile is at most
 $$
 \sum_{M^{1/8}<p\le M^{\min(x/2,x-0.48)}}\pi(X/p)
 \le\left(G(x)+o(1)\right)\frac X{\log X},\qquad
 G(x)=\int_{1/8}^{\min(x/2,x-0.48)}\frac{x}{u(x-u)}\,du. \tag{7}
 $$
-Равномерная замена $\pi(X/p)$ на $(1+o(1))X/(p\log(X/p))$ использует теорему о простых числах, после чего (7) следует по Мертенсу и суммированию по частям, с равномерно ограниченными весом и его производной. Для $x\le0.96$ интеграл равен $\log((x-0.48)(x-1/8)/(0.48/8))$, и $G(x)/x$ возрастает, поскольку $xG'(x)>2>G(x)$. При $x\ge0.96$ интеграл равен $\log(8x-1)\le\log7$. Поэтому во всём диапазоне $G(x)/x\le(\log7)/0.96<2.05$. Последнюю константу можно проверить из $\log7<1.96$ по первым семи членам ряда экспоненты. По (3) и (6) окрашенный банк имеет больше $(2.05x+o(1))X/\log X$ позиций, поскольку $0.498\cdot4.192>2.05$. Значит, он может принять по позиции на каждую исходную строку профиля.
+The prime number theorem permits uniform replacement of $\pi(X/p)$ by $(1+o(1))X/(p\log(X/p))$. Equation (7) then follows from Mertens' formula and partial summation using a uniformly bounded weight and derivative. For $x\le0.96$ the integral is $\log((x-0.48)(x-1/8)/(0.48/8))$, and $G(x)/x$ increases since $xG'(x)>2>G(x)$. For $x\ge0.96$ the integral is $\log(8x-1)\le\log7$. Thus throughout the range $G(x)/x\le(\log7)/0.96<2.05$. The last constant follows from $\log7<1.96$ using the first seven exponential series terms. By (3) and (6) the colored bank contains more than $(2.05x+o(1))X/\log X$ positions since $0.498\cdot4.192>2.05$, giving one for each source row of the profile.
 
-Пусть профиль содержит $n_h$ исходных строк. Для каждой метки $p$ выбираем столько различных позиций внутри соответствующего окрашенного банка, сколько строк имеют эту метку. Сумма размеров выборок равна $n_h$, их объединение имеет не более $n_h$ позиций. Дозаполняем его произвольными различными позициями того же окрашенного профиля до ровно $n_h$, что возможно по (7). Каждая позиция профиля делится на его фиксированный кофактор $k$. Кроме того, в позициях, выбранных для метки $p$, показатель $p$ как минимум на единицу превосходит показатель $p$ в $k$ по условию $kp\mid b$. Поэтому произведение $n_h$ выбранных позиций делится на произведение всех $kp$ этого профиля, даже если $p=r$ или одна позиция выбрана для нескольких различных меток. Между профилями позиции различны, так что произведение всех $n$ выбранных позиций делится на $\prod_{a\in A}a/q(a)$.
+Suppose the profile contains $n_h$ source rows. For each label $p$ select as many distinct positions in its colored bank as there are rows with that label. The sample sizes sum to $n_h$; their union contains at most $n_h$ positions. Fill the union with other positions from this same colored profile up to exactly $n_h$, using (7). Each position is divisible by the fixed cofactor $k$. On a position selected for label $p$ the exponent of $p$ exceeds the exponent of $p$ in $k$ by at least one, by $kp\mid b$. Thus the product of the $n_h$ positions is divisible by the product of all $kp$ of the profile, even if $p=r$ or a position is selected for several distinct labels. Positions in distinct profiles are disjoint. The product of all $n$ selected positions is therefore divisible by $\prod_{a\in A}a/q(a)$.
 
-Остаётся по одной единице показателя простого $q(a)$ на каждую строку. Для каждого простого $\ell$ его суммарный показатель на всём $I$ не меньше, чем на $[1,M]$, поскольку в $I$ не меньше $\lfloor M/\ell^j\rfloor$ кратных каждой степени $\ell^j$. Если у выбранного произведения не хватает показателя $\ell$, выбираем новое кратное $\ell$ из $I$. Оно существует, пока есть такой дефицит. Одно добавление уменьшает суммарный дефицит хотя бы на единицу, а начальный дефицит не больше $n$. После не более $n$ добавлений получаем покрытие размера не более $2n$. □
+One unit of the valuation at prime $q(a)$ remains for each row. For every prime $\ell$ the total valuation on $I$ dominates that on $[1,M]$, since $I$ contains at least $\lfloor M/\ell^j\rfloor$ multiples of every power $\ell^j$. While the selected product has deficient valuation at $\ell$ select a new multiple of $\ell$ from $I$. Such a multiple exists while the deficit persists. Each addition reduces the total deficit by at least one. Initially it is at most $n$, so after at most $n$ additions we obtain a cover of size at most $2n$. □
 
-В `ColoredProfiles.lean` проверены рациональные константы, полиномиальные оценки в (5) и конечная ёмкость при дозаполнении. Аналитические части доказаны выше с использованием линейного решета, формулы Мертенса, теоремы о простых числах и неравенства Чернова.
+`ColoredProfiles.lean` verifies the rational constants, polynomial estimates in (5), and the finite capacity in the filling step. The analytic proof uses the linear sieve, Mertens' formula, the prime number theorem and the Chernoff bound.

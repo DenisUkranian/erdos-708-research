@@ -1,76 +1,76 @@
-# Связанное округление лёгких и тяжёлых цен в задаче №708
+# Coupled rounding of light and heavy prices in problem 708
 
-Пусть $J=[1,M]\cap\mathbb Z$, $I$ — произвольный интервал из $M$ положительных целых. Пусть $w_p=0$ при $p\le y$, где $y\to\infty$, и $X(v)=\sum_p w_pv_p(v)$. Разобьём положительную поддержку на $H$ и $L$. Для $h\in H$ пусть $a\le w_h\le b$, где $1/2<a\le b\le1$ и $b=\max_{h\in H}w_h$. Для $\ell\in L$ пусть $0<w_\ell\le1-a$. Положим
+Let $J=[1,M]\cap\mathbb Z$ and let $I$ be any interval of $M$ consecutive positive integers. Suppose $w_p=0$ for $p\le y$, where $y\to\infty$, and let $X(v)=\sum_p w_pv_p(v)$. Split the positive support into $H$ and $L$. For $h\in H$ assume $a\le w_h\le b$, where $1/2<a\le b\le1$ and $b=\max_{h\in H}w_h$. For $\ell\in L$ assume $0<w_\ell\le1-a$. Put
 \[
  s=\sum_{h\in H,\ h\le M^{1/3}}1/h,qquad
  k=\sum_{h\in H,\ w_h<b}1/h+\sum_{\ell\in L,\ w_\ell>1-b}1/\ell.
 \]
-Предположим $k\le11/15+o(1)$. В частности, если все тяжёлые цены равны $a$, то $k=0$ независимо от массы обеих поддержек.
+Suppose $k\le11/15+o(1)$. In particular, if all heavy prices equal $a$, then $k=0$ regardless of the masses of the two supports.
 
-**Теорема.** Если
+**Theorem.** If
 \[
  \frac1M\sum_{v\in I}\sum_{\ell<j,\ \ell,j\in L}
       \min(w_\ell,w_j)1_{\ell j\mid v}
  \le \frac{(2a-1)\min(s,1)^2}{60}+o(1),
  \tag{1}
 \]
-то
+then
 \[
  \sum_{v\in J}(X(v)-2)_+
  \le\sum_{v\in I}(X(v)-1)_++o(M).
  \tag{2}
 \]
-Если все лёгкие простые не превосходят $M^{1/2}$, достаточно заменить левую часть (1) на
+If all light primes are at most $M^{1/2}$, the left side of (1) can be replaced by
 \[
  \frac12\Big(\sum_{\ell\in L}w_\ell/\ell\Big)
               \Big(\sum_{j\in L}1/j\Big).
 \]
-Для доказательства можно использовать меньшую величину, описанную ниже через фактически отброшенные лёгкие цены на каждой целевой строке.
+The proof below also permits the smaller quantity given by the light prices actually discarded on each target row.
 
-## Связанное округление
+## Coupled rounding
 
-Заменим внешние показатели индикаторами первых вхождений, теряя $o(M)$ на каноническом отрезке и только уменьшая целевой шарнир. Для одного общего $U$, равномерного на $[0,1]$, зададим
+Replace exterior valuations by indicators of first occurrences, losing $o(M)$ on the canonical interval and only decreasing the target hinge. With a shared $U$ uniform on $[0,1]$ set
 \[
  w'_h=\frac12+\frac121_{U\le2w_h-1},\qquad
  w'_\ell=\frac121_{U>1-2w_\ell}.
 \]
-Каждая цена сохраняет среднее. Поэтому исходный канонический шарнир не превосходит среднего округлённого по выпуклости.
+Each price preserves its expectation. Convexity bounds the original canonical hinge by the expected rounded hinge.
 
-Целевой шарнир при наличии не менее двух тяжёлых меток аффинен, так как как исходная, так и любая округлённая нагрузка не меньше единицы. При одной тяжёлой метке и не более одной лёгкой он тоже сохраняет среднее. Без лёгкой метки это нуль, а с лёгкой округлённый шарнир равен $1/2$ тогда и только тогда, когда одновременно $U\le2w_h-1$ и $U>1-2w_\ell$. Его среднее равно $(w_h+w_\ell-1)_+$. При отсутствии тяжёлых меток и наличии не более двух лёгких обе положительные части равны нулю.
+A target row containing at least two heavy labels has both its original load and every rounded load at least one, so the hinge is affine. On a row with one heavy label and at most one light label the hinge also preserves its mean. Without a light label it vanishes. With one light label the rounded hinge equals $1/2$ precisely when $U\le2w_h-1$ and $U>1-2w_\ell$ both hold. Its expectation is $(w_h+w_\ell-1)_+$. Without heavy labels and with at most two light labels both positive parts vanish.
 
-На произвольной строке достаточно оставить одну самую дорогую лёгкую метку при одной тяжёлой, две самые дорогие при отсутствии тяжёлых, и все лёгкие при наличии не менее двух тяжёлых. На уменьшенной строке среднее округлённого шарнира совпадает с исходным. Возврат отброшенных меток добавляет к среднему округлённому шарниру не больше суммы их исходных цен по липшицевости. На исходном шарнире возврат даёт неотрицательное приращение. Следовательно, округление увеличивает целевое среднее не больше средней отброшенной цены. Она в свою очередь не превосходит левой части (1), так как каждая отброшенная лёгкая метка образует пару с сохранённой меткой не меньшей цены. Если лёгкие простые не выше $M^{1/2}$, все парные произведения допустимы и ошибка подсчёта пар не выше $O(\pi(M^{1/2})^2)=o(M)$. Тогда $\min(w_\ell,w_j)\le(w_\ell+w_j)/2$ даёт заявленную оценку.
+On any row retain the highest-priced light label when there is one heavy label, the two highest-priced light labels when there are no heavy labels, and all light labels when there are at least two heavy labels. On the retained row the expected rounded hinge equals the original. By Lipschitz continuity, restoring the discarded labels increases the expected rounded hinge by at most the sum of their original prices. Restoring them also increases the original hinge weakly. The increase of the target mean due to rounding is thus at most the mean discarded price. This is at most the left side of (1), since each discarded light label forms a pair with a retained label of at least its price. If the light primes are at most $M^{1/2}$, all pair products are admissible and the pair-count error is at most $O(\pi(M^{1/2})^2)=o(M)$. Then $\min(w_\ell,w_j)\le(w_\ell+w_j)/2$ gives the stated bound.
 
-## Оплата стоимости округления
+## Paying the rounding cost
 
-При $U\le2a-1$ все тяжёлые цены единичны, а лёгкие отсутствуют. При $U>2b-1$ все положительные округлённые цены равны половине; действует [метод двух запасных простых](TieredSpares_RU.md). В промежуточном диапазоне цена $1/2$ присваивается только тяжёлым меткам с $w_h<b$ и лёгким меткам с $w_\ell>1-b$. Их взвешенная масса не больше $k/2\le11/30+o(1)$. Значит, действует [единичный бюджет](UnitAnchorBudget_RU.md), теорема 1 с $t_0=0$.
+For $U\le2a-1$ every heavy price equals one and there are no light prices. For $U>2b-1$ every positive rounded price equals one half and the [two-spare-prime method](TieredSpares_RU.md) applies. In the intermediate range the price $1/2$ is assigned only to heavy labels satisfying $w_h<b$ and light labels satisfying $w_\ell>1-b$. Their weighted mass is at most $k/2\le11/30+o(1)$, so [the unit-price budget](UnitAnchorBudget_RU.md) applies by Theorem 1 with $t_0=0$.
 
-На чистой единичной ветви есть равномерный дополнительный запас $\min(s,1)^2/60$ в нормированных средних. Действительно, при полной обратной массе не меньше $13/10$ стандартная квадратичная каноническая шапка по подмножеству массы $13/10+o(1)$ даёт среднее не меньше $13/10-(13/10)^2/6+o(1)>1+1/60$. Целевая шапка не выше единицы. При меньшей массе используем (3) из единичного бюджета с $d=1$ и $\lambda=0$. При отсутствии положительных остатков начальный резерв до $t=\min(s,1)$ не меньше $t^2/2-t^3/3+o(1)\ge t^2/6+o(1)$. При наличии положительного остатка имеем $s>1-811/2000-o(1)$, поэтому берём начальный резерв до $t=59/100$. Он превосходит суммарный положительный расход $\int_1^{13/10}v(v-1)\,dv$ более чем на $1/60$. Все указанные рациональные сравнения проверены в Lean.
+The pure unit-price branch gives an additional uniform margin $\min(s,1)^2/60$ in normalized averages. If the total reciprocal mass is at least $13/10$, the usual quadratic canonical cap on a subset of mass $13/10+o(1)$ has mean at least $13/10-(13/10)^2/6+o(1)>1+1/60$, while the target cap is at most one. At smaller mass use (3) of the unit-price budget with $d=1$ and $\lambda=0$. If no remainder is positive, the initial reserve up to $t=\min(s,1)$ is at least $t^2/2-t^3/3+o(1)\ge t^2/6+o(1)$. If there is a positive remainder, then $s>1-811/2000-o(1)$ and we use the initial reserve up to $t=59/100$. It exceeds the total positive cost $\int_1^{13/10}v(v-1)\,dv$ by more than $1/60$. Lean verifies all the stated rational comparisons.
 
-Усреднение ветвей даёт общий запас как минимум $(2a-1)\min(s,1)^2/60-o(1)$. По (1) его хватает, чтобы оплатить целевой эффект округления. Это доказывает (2).
+Averaging the branches leaves a margin of at least $(2a-1)\min(s,1)^2/60-o(1)$. Assumption (1) makes this sufficient to cover the target rounding loss, proving (2).
 
-**Условное обобщение.** Если сравнение установлено для всех цен из $\{0,1/2,1\}$, без ограничения обратной массы, тот же расчёт округления даёт для всех $0\le w_p\le1$ сравнение с дополнительным остатком, равным суммарной отброшенной лёгкой цене на целевых строках. Для этого берём $H=\{p:w_p>1/2\}$, $L=\{p:0<w_p\le1/2\}$ и сохраняем правила округления и удаления. Условие $o(M)$ для этой величины достаточно для (2). Из расчёта не следует такая малость в общем случае.
+**Conditional extension.** If the comparison is proved for every price in $\{0,1/2,1\}$ without a reciprocal-mass restriction, the same calculation gives the comparison for all $0\le w_p\le1$ with an additional error equal to the total discarded light price on target rows. Take $H=\{p:w_p>1/2\}$ and $L=\{p:0<w_p\le1/2\}$ and use the same rounding and deletion. Condition $o(M)$ on this quantity suffices for (2). The calculation alone does not establish this condition in general.
 
-## Общий тяжёлый номинал. Квадратичная оплата весами
+## A common heavy price and a quadratic bound for the cost
 
-**Теорема.** Пусть все тяжёлые цены равны одному $a\in(1/2,1)$, а все лёгкие цены не больше $1-a$. Как выше, $s$ — внешняя обратная масса тяжёлых простых до $M^{1/3}$. Обозначим $A=2a-1$, $B=2(1-a)$, $m_L=\sum_{\ell\in L}w_\ell/\ell$. Если лёгкие простые не больше $\sqrt M$, то для (2) достаточно
+**Theorem.** Suppose all heavy prices equal $a\in(1/2,1)$ and all light prices are at most $1-a$. As above $s$ denotes the exterior reciprocal mass of heavy primes up to $M^{1/3}$. Put $A=2a-1$, $B=2(1-a)$ and $m_L=\sum_{\ell\in L}w_\ell/\ell$. If the light primes are at most $\sqrt M$ then the following suffices for (2):
 \[
  m_L\le \sqrt{AB/20}\min(s,1).
  \tag{3}
 \]
-Невзвешенная обратная масса лёгкого класса может расти. Более общий достаточный критерий для произвольной поддержки — средняя целевая величина из (4) ниже не превосходит $A\min(s,1)^2/60+o(1)$.
+The unweighted reciprocal mass of the light class may grow. For arbitrary support a more general sufficient condition is that the target mean in (4) below be at most $A\min(s,1)^2/60+o(1)$.
 
-Разложим вектор цен в две ветви с вероятностями $A$ и $B$. В первой тяжёлые цены 1, лёгкие 0. Во второй тяжёлые $1/2$, лёгкие $w_\ell/B\le1/2$. Каждая исходная цена равна взвешенному среднему, так что на каноническом шарнире используем выпуклость. Оба сравнительных результата для ветвей известны. Первая даёт дополнительный запас $\min(s,1)^2/60$ до умножения на $A$.
+Split the price vector into two branches of probabilities $A$ and $B$. In the first the heavy prices are one and the light prices zero. In the second the heavy prices are $1/2$ and the light prices $w_\ell/B\le1/2$. The weighted average gives the original price in each coordinate, so convexity applies on the canonical side. Both branch comparisons are known. The first branch contributes additional slack $\min(s,1)^2/60$ before multiplication by $A$.
 
-Пусть на целевой строке $k$ тяжёлых меток и лёгкая нагрузка $L(v)=\sum_{\ell\in L}w_\ell1_{\ell\mid v}$. При $k\ge2$ целевой шарнир аффинен. При $k=1$ первая ветвь даёт нуль, а вторая после умножения на $B$ в точности даёт $(L(v)-B/2)_+=(L(v)+a-1)_+$. Это совпадение сохраняется при любом числе лёгких меток. При $k=0$ расхождение между средним округлённым и исходным шарнирами равно
+Let a target row have $k$ heavy labels and light load $L(v)=\sum_{\ell\in L}w_\ell1_{\ell\mid v}$. For $k\ge2$ the target hinge is affine. For $k=1$ the first branch vanishes, and the second multiplied by $B$ equals $(L(v)-B/2)_+=(L(v)+a-1)_+$ exactly. This holds for any number of light labels. For $k=0$ the difference between the expected rounded and original hinges is
 \[
  (L(v)-B)_+-(L(v)-1)_+ .
  \tag{4}
 \]
-Итак, цена смеси возникает только на строках без тяжёлого простого и не выше $(L(v)-B)_+$.
+Thus the mixture has a cost only on rows with no heavy prime, and this cost is at most $(L(v)-B)_+$.
 
-При $w_\ell/B\le1/2$ независимо заменим присутствующие нормированные цены на $1/2$ с сохранением их средних. Из выпуклости и целочисленного неравенства $(k/2-1)_+\le k(k-1)/12$ получаем
+For $w_\ell/B\le1/2$ independently round the normalized prices of present labels to $1/2$, preserving their means. By convexity and the integer inequality $(k/2-1)_+\le k(k-1)/12$ we obtain
 \[
  (L(v)-B)_+\le\frac{2}{3B}\sum_{\ell<j,\ \ell,j\in L}
        w_\ell w_j1_{\ell j\mid v}.
 \]
-Целочисленное неравенство сводится при $k\ge2$ к $(k-3)(k-4)\ge0$; его проверяет `CoupledPrices.lean`. При $\ell,j\le\sqrt M$ все модули допустимы. Так как $w_\ell w_j/B\le 1/4$, суммарная ошибка целых частей $o(M)$ даже при $B\to0$. Средний расход не больше $m_L^2/(3B)+o(1)$. По (3) это не превосходит $A\min(s,1)^2/60+o(1)$, чем завершается доказательство.
+For $k\ge2$ the integer inequality reduces to $(k-3)(k-4)\ge0$, checked by `CoupledPrices.lean`. Under $\ell,j\le\sqrt M$ every modulus is admissible. Since $w_\ell w_j/B\le 1/4$, the total error from integer parts is $o(M)$ even if $B\to0$. The mean cost is bounded by $m_L^2/(3B)+o(1)$, which by (3) is at most $A\min(s,1)^2/60+o(1)$. This proves the theorem.

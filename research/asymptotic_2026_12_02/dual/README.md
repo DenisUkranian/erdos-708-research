@@ -1,39 +1,39 @@
-# Сравнение двойственных цен и формализация
+# Dual price comparisons and formal verification
 
-Для положительного интервала \(I\) двойственная цель использует цены простых \(w_p\in[0,1]\), нагрузки \(X_w(v)=\sum_p w_pv_p(v)\) и штраф \(\sum_{b\in I}(X_w(b)-1)_+\). При фиксированной положительной плотности округление решения дробной задачи добавляет \(o(n)\) позиций.
+For a positive interval \(I\) the dual objective uses prime prices \(w_p\in[0,1]\), loads \(X_w(v)=\sum_p w_pv_p(v)\) and penalty \(\sum_{b\in I}(X_w(b)-1)_+\). At fixed positive density, rounding a fractional optimum adds \(o(n)\) positions.
 
-Полная асимптотика \(g(n)\le(2+o(1))n\) остаётся открытой. В таблице указаны доказанные режимы и необходимые условия для возможного контрпримера.
+The full asymptotic \(g(n)\le(2+o(1))n\) remains open. The table records proved cases and necessary conditions on a possible counterexample.
 
-| Область | Доказанный результат |
+| Case | Result |
 |---|---|
-| [Оптимальные цены до трети](OptimalThird_RU.md) | Дробное покрытие \(2n+o(M)\) при исчезающей сумме \(\sum_{0<w_p\le1/3}w_p^2/p\) в некотором оптимальном векторе. Для фиксированного нарушения выведена положительная нижняя граница этой суммы |
-| [Дополняющие пути в двойственной задаче](ComplementaryPath_RU.md) | Точные оценки потерь округления и арифметический пример устойчивых тройных равенств \(1/3\) |
-| [Лёгкие и единичные цены](FullMixedCore_RU.md) | Сравнение при внешних ценах в \([0,1/2]\cup\{1\}\) и произвольных ценах на простых до \(M^{o(1)}\) |
-| [Более широкий диапазон тяжёлых цен](WideNearUnitCore_RU.md) | Сравнение для внешних цен из \([\beta,1/2]\cup[20(1-\beta)/(20-17\beta),1]\) и произвольных цен на простых до \(M^{o(1)}\) |
-| [Цены ниже половины](BelowHalfWide_RU.md) | Сравнение при внешних ненулевых ценах от \(511/1026\), включая произвольные цены на простых до \(M^{o(1)}\) |
-| [Смешанные цены около трети](MixedThirdFiveSixths_RU.md) | Сравнение для лёгких цен из \([1/3,1/3+1/75000]\) и тяжёлых от \(5/6\) при указанных условиях |
-| [Концентрированный ценовой фон](ConcentratedPrices_RU.md) и [оценка большой массы](MassThreshold_RU.md) | Сосредоточение блока малых цен, а также режим полной взвешенной обратной массы от \(1.263\) |
-| [Разнесённые внешние диапазоны](SeparatedBands_RU.md) | Склейка нижнего класса с произвольно оценённым верхним классом при условиях на допустимые произведения |
-| [Совместимые моменты](HeavyLowering_RU.md) и [смешанные малые наборы](TripleInteraction_RU.md) | Достаточные условия через обратные массы допустимых смешанных произведений |
-| [Большие старшие множители](ColoredProfiles_RU.md), [точные профили](SeparatedCore_RU.md), [околокубические пары](NearCubicPairs_RU.md) | Точное целочисленное покрытие за \(2n\) позиций в указанных семействах при произвольных кофакторах или разрешённых смесях |
-| [Положительная плотность](BelowThree_RU.md) | Для каждого \(\rho>0\) при \(n\ge\rho M\) доказана оценка \((3-\rho^2/400)n+o(n)\) |
-| [Единичная обратная масса](ReciprocalMass.md) и [строгий запас](MacroMargin.md) | Достаточные условия по массе поддержки и ограниченная надбавка к порогу 1 |
+| [Optimal prices up to one third](OptimalThird_RU.md) | Fractional cover \(2n+o(M)\) when \(\sum_{0<w_p\le1/3}w_p^2/p\) vanishes for some optimal vector. A fixed excess gives a positive lower bound for this moment. |
+| [Complementary paths in the dual](ComplementaryPath_RU.md) | Exact rounding losses and an arithmetic example of persistent triple ties \(1/3\). |
+| [Light and unit prices](FullMixedCore_RU.md) | Comparison for exterior prices in \([0,1/2]\cup\{1\}\) and arbitrary prices on primes up to \(M^{o(1)}\). |
+| [A wider band of heavy prices](WideNearUnitCore_RU.md) | Comparison for exterior prices in \([\beta,1/2]\cup[20(1-\beta)/(20-17\beta),1]\) and arbitrary prices on primes up to \(M^{o(1)}\). |
+| [Prices below one half](BelowHalfWide_RU.md) | Comparison for nonzero exterior prices at least \(511/1026\), with arbitrary prices on primes up to \(M^{o(1)}\). |
+| [Mixed prices near one third](MixedThirdFiveSixths_RU.md) | Comparison for light prices in \([1/3,1/3+1/75000]\) and heavy prices at least \(5/6\) under the stated conditions. |
+| [Concentrated background prices](ConcentratedPrices_RU.md) and [large-mass bound](MassThreshold_RU.md) | Concentration of a block of low prices and total weighted reciprocal mass at least \(1.263\). |
+| [Separated exterior bands](SeparatedBands_RU.md) | Combining a lower class with arbitrary prices in the upper class under restrictions on admissible products. |
+| [Compatible moments](HeavyLowering_RU.md) and [mixed small sets](TripleInteraction_RU.md) | Sufficient conditions using reciprocal masses of compatible mixed products. |
+| [Large leading factors](ColoredProfiles_RU.md), [exact profiles](SeparatedCore_RU.md), [near-cubic pairs](NearCubicPairs_RU.md) | Exact integral covers using at most \(2n\) positions in the indicated families, with arbitrary cofactors or the allowed mixtures. |
+| [Positive density](BelowThree_RU.md) | For every \(\rho>0\) the assumption \(n\ge\rho M\) gives \((3-\rho^2/400)n+o(n)\). |
+| [Unit reciprocal mass](ReciprocalMass.md) and [strict margin](MacroMargin.md) | Sufficient support-mass conditions and a positive allowance above threshold one. |
 
-[Математические основы, специальные семейства и конечные проверки](../foundations/README.md) находятся в соседнем каталоге. [Оглавления исходных выпусков](provenance/README.md) перечисляют промежуточные результаты и дают команды для их воспроизведения.
+The adjacent directory contains [mathematical foundations, special families and finite checks](../foundations/README.md). The [original release indexes](provenance/README.md) list intermediate results and commands for reproducing them.
 
-## Дополнительные доказательства и промежуточные оценки
+## Additional proofs and intermediate estimates
 
-- [Паросочетание по старшему простому](708-largest-factor-hall.md), [насыщенные семейства пар](708-saturated-pairs.md) и [двудольная компрессия](708-bipartite-compression.md).
-- [Множества Бора и корреляции дилатаций](708-katai.md), [нижняя граница при фиксированной плотности](708-dense-lower.md).
-- [Смешанный дефект двух оставшихся простых](MixedSpares.md) и [конечный сертификат при ограниченных дефицитах цены](708-deficit-sieve.md).
-- [Упорядоченные цены](OrderedWeights_RU.md), [сравнение от половины до единицы для макроскопических простых](708-half-mixed.md), [промежуточный вариант с простыми от \(M^{1/7}\)](708-rooted-seven.md), [более ранняя нижняя граница цен](708-below-half.md) и [предыдущий вариант смешанных цен \(1/3\) и около единицы](708-mixed-third-near-unit.md). Для последних сравнений более общие теоремы указаны в таблице выше.
-- [Дополнительная записка к явной конечной оценке](708-595.md). Её воспроизведение находится в [соседнем каталоге](../foundations/finite-bound/proof.md).
+- [Matching by largest prime](708-largest-factor-hall.md), [saturated pair families](708-saturated-pairs.md) and [bipartite compression](708-bipartite-compression.md).
+- [Bohr sets and correlations of dilates](708-katai.md) and [a lower bound at fixed density](708-dense-lower.md).
+- [Mixed two-spare defect](MixedSpares.md) and [finite certificate for bounded price deficits](708-deficit-sieve.md).
+- [Ordered prices](OrderedWeights_RU.md), [comparison from one half to one for macroscopic primes](708-half-mixed.md), [intermediate result for primes from \(M^{1/7}\)](708-rooted-seven.md), [earlier lower price bound](708-below-half.md) and [earlier mixed result around \(1/3\) and near one](708-mixed-third-near-unit.md). The table lists the subsequent generalizations.
+- [Additional note on the explicit finite bound](708-595.md). Its [replay is in the adjacent directory](../foundations/finite-bound/proof.md).
 
-## Что проверяет Lean
+## Scope of the Lean checks
 
-Файл [Erdos708.lean](Erdos708.lean) формулирует исходное утверждение для произвольного целочисленного интервала и доказывает условную редукцию при гипотезах SparseSequential, DenseHinge, VertexRounding и SublinearPrimeCount. Гипотеза DenseHinge о равномерном сравнении остается открытой. Остальные файлы Lean проверяют конкретные локальные неравенства, рациональные вычисления, конечные сертификаты и контрпримеры к более сильным промежуточным утверждениям. Аналитические части изложены в письменных доказательствах.
+[Erdos708.lean](Erdos708.lean) states the original assertion for arbitrary integer intervals and proves a conditional reduction assuming SparseSequential, DenseHinge, VertexRounding and SublinearPrimeCount. The uniform DenseHinge comparison remains open. The other Lean files check local inequalities, rational computations, finite certificates and counterexamples to stronger intermediate statements. The analytic arguments are given in the written proofs.
 
-Для примеров достаточно Lean 4.30.0. Команды из этого каталога
+The examples require Lean 4.30.0. From this directory run
 
     lean Erdos708.lean
     lean OptimalThird.lean

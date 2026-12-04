@@ -1,6 +1,6 @@
 # Recovered original research archives — 25 November 2026
 
-All eight original ZIP packages omitted from the previous public archive are stored here **byte-for-byte**, together with the new independent g(9) replay log. Because the connector could not send the combined binary in one request, it is stored as ten binary pieces. Each Git blob SHA-1 was independently compared to the corresponding local bytes before the pieces were committed. The manifest also records the SHA-256 of each piece and the complete ZIP.
+The eight research packages and their upper-13 replay log are distributed here in an English edition. Five companion README files in the archives and their nested dependencies have been translated or replaced with their English proof notes. Numerical payloads and verifier sources retain their original bytes. The split-file manifest authenticates the current edition. The [original bytes, manifests and restoration script](https://github.com/DenisUkranian/erdos-708-research/blob/520ee3ce44b47c2dc05aceb359ad73c8fed6eaae/research/recovered_2026_11_25/README.md) are available at the pinned historical revision.
 
 ## Restore
 
@@ -10,7 +10,7 @@ From the repository root, run:
 python3 research/recovered_2026_11_25/restore_archives.py --output recovered_2026_11_25
 ~~~
 
-The script reconstructs the exact 6,921,905-byte ZIP, checks every part and the combined SHA-256, checks the original packages' SHA-256 and ZIP integrity, and extracts the original ZIPs and replay log to the output directory. It refuses unsafe archive paths and different existing output files. To additionally extract the contents of each original ZIP, add --unpack. To rerun the original g(9) upper-13 verifier, use --verify-g9 (Python 3 and g++ C++17 required). This is separate from replaying its upstream finite-case dependencies.
+The script reconstructs the English-edition ZIP, checks every part and the combined SHA-256, checks the English-edition packages' SHA-256 and ZIP integrity, and extracts the ZIPs and replay log to the output directory. It refuses unsafe archive paths and different existing output files. To additionally extract the contents of each original ZIP, add --unpack. To rerun the original g(9) upper-13 verifier, use --verify-g9 (Python 3 and g++ C++17 required). This is separate from replaying its upstream finite-case dependencies.
 
 ## Inventory
 
@@ -29,7 +29,7 @@ The original packages are historical research, not independently refereed or uni
 
 ## Browseable files
 
-[Source index](SOURCE_INDEX.md): 67 original proof, code, small data and log files, available directly on GitHub in addition to the complete byte-preserving archives.
+[Source index](SOURCE_INDEX.md): 67 original proof, code, small data and log files, available directly on GitHub in addition to the complete English-edition archives.
 
 ## Additional original analytical report
 

@@ -1,69 +1,69 @@
-# Внешние цены от \(2199/4400\) с произвольным малым ядром
+# Exterior prices from \(2199/4400\) with an arbitrary small core
 
-**Теорема.** Пусть \(y=M^{o(1)}\), \(0\le w_p\le1\) для простых \(p\le M\), и каждая ненулевая цена на \(p>y\) не меньше \(2199/4400=1/2-1/4400\). Положим \(X(v)=\sum_{p\le M}w_pv_p(v)\). Для каждого интервала \(I\) из \(M\) положительных целых и каждого \(t_0\in[0,1]\) равномерно
+**Theorem.** Let \(y=M^{o(1)}\), with \(0\le w_p\le1\) on primes \(p\le M\), and assume every nonzero price on \(p>y\) is at least \(2199/4400=1/2-1/4400\). Put \(X(v)=\sum_{p\le M}w_pv_p(v)\). For every interval \(I\) of \(M\) consecutive positive integers and every \(t_0\in[0,1]\) we have uniformly
 \[
  \sum_{1\le v\le M}(t_0+X(v)-2)_+\le
  \sum_{v\in I}(t_0+X(v)-1)_++o(M).
  \tag{1}
 \]
-Здесь разрешены одновременно цены по обе стороны \(1/2\), произвольное расположение внешних простых и произвольные цены на \(p\le y\). Для двойственной задачи при \(|A|\asymp M\) перенос исключает такие ценовые векторы из возможных нарушителей коэффициента два.
+The prices may lie on both sides of \(1/2\), exterior primes may be placed arbitrarily, and prices on \(p\le y\) may be arbitrary. For the dual problem at \(|A|\asymp M\), this transfer rules out these price vectors as violations of the coefficient-two bound.
 
-Обозначим
+Write
 \[
  \eta=1/4400,\quad a=1/2-\eta,\quad
  \sigma_0=99/500,\quad K_0=223/250,\quad L=127/50,\quad m_0=253/200.
 \]
-Используем доказанное [сравнение для цен от \(1/2\) без степенной отсечки](RootedMixedFull_RU.md) и [его перенос с растущим ядром](SubpowerCore_RU.md). В частности, если \(b(v)\in[0,1]\) зависит только от профиля \((v_p(v))_{p\le y}\), а \(\beta\) — его среднее в модели независимых геометрических показателей, то параграф «Малые профили и допустимые мономы» даёт следующий факт. На окне вещественной длины \(H\ge M^\theta\) с фиксированным \(\theta>0\) среднее любого полинома фиксированной степени по внешним индикаторам, с равномерно ограниченными коэффициентами и модулями \(d\le H\), после умножения на \(b\) равно \(\beta\) умножить на его обратное среднее, с погрешностью \(o(1)\). Предполагается ограниченная обратная масса внешней поддержки. Ниже это применяем на исходном и произвольном сдвинутом окнах, в том числе после деления на внешний простой \(q\): при таком делении профиль \(b\) сохраняется.
+Use the [comparison for prices from \(1/2\) without a power cutoff](RootedMixedFull_RU.md) and [its growing-core version](SubpowerCore_RU.md). In particular, suppose \(b(v)\in[0,1]\) depends only on the profile \((v_p(v))_{p\le y}\) and \(\beta\) is its mean in the model of independent geometric valuations. The section on small profiles and admissible monomials gives the following fact. On a window of real length \(H\ge M^\theta\) for fixed \(\theta>0\), consider a polynomial of fixed degree in the exterior indicators with uniformly bounded coefficients and moduli \(d\le H\). Its average after multiplication by \(b\) equals \(\beta\) times its reciprocal mean, with error \(o(1)\), provided the exterior support has bounded reciprocal mass. We apply this on the canonical and shifted windows, also after division by an exterior prime \(q\), since this division preserves profile \(b\).
 
-## Большая взвешенная масса и нормировка
+## Large weighted mass and normalization
 
-[Аргумент Дикмана для большой массы](MassThreshold_RU.md) применим с \(t=m_0=1.265\). Указанная в нём сеточная нижняя граница \(\rho(71/20)\ge3/250\) вместе с \(e^{m_0}<71/20\) даёт
+The [Dickman argument for large mass](MassThreshold_RU.md) applies with \(t=m_0=1.265\). Its grid lower bound \(\rho(71/20)\ge3/250\) together with \(e^{m_0}<71/20\) gives
 \[
  \frac1M\sum_{1\le v\le M}\min(X(v),2)
  \ge m_0-(1-3/250)m_0^2/6-o(1) > 1+3/2500-o(1)
 \]
-при \(\sum_{p\le M}w_p/p\ge m_0\). Значит, (1) уже верно: каноническая шапка с \(t_0\) лишь увеличивается, целевая шапка при пороге 1 не выше единицы, а линейная сумма валюаций на цели не меньше канонической по подсчёту кратных. Далее \(\sum w_p/p<m_0\).
+for \(\sum_{p\le M}w_p/p\ge m_0\). This proves (1) in this case: adding \(t_0\) only increases the canonical cap, the target cap at one is at most one, and counting multiples shows that the linear sum of target valuations dominates its canonical counterpart. Henceforth \(\sum w_p/p<m_0\).
 
-Можно заменить \(y\) на \(\max(y,\log M)\), так что \(y\to\infty\). Внешние валюации учитываем по первым вхождениям. Каноническая потеря не больше \(M\sum_{p>y}1/(p(p-1))=o(M)\), а на цели такая замена уменьшает штраф. Пусть \(P\) — внешняя положительная поддержка, \(Y_p=\mathbf1_{p\mid v}\), \(W=\sum_{p\in P}w_pY_p\). Тогда \(K=\sum_{p\in P}1/p<m_0/a<L\).
+Replace \(y\) by \(\max(y,\log M)\) to ensure \(y\to\infty\). Use first occurrences for exterior valuations. The canonical loss is at most \(M\sum_{p>y}1/(p(p-1))=o(M)\), and this replacement decreases the target penalty. Let \(P\) be the positive exterior support, \(Y_p=\mathbf1_{p\mid v}\) and \(W=\sum_{p\in P}w_pY_p\). Then \(K=\sum_{p\in P}1/p<m_0/a<L\).
 
-Чтобы выделить ядро, пишем \(T=t_0+\sum_{p\le y}w_pv_p(v)\), \(t=\min(T,1)\). Целевой шарнир точно равен \((T-1)_++(t+W-1)_+\), исходный не выше \((T-1)_++(t+W-2)_+\). Общая первая часть переправляется по подсчёту кратных и по закону профиля для \(t\), поскольку \((T-1)_+=T-t\). Достаточно округлить \(t\) на фиксированную сетку с шагом \(1/J\), заплатить \(2M/J\), обработать по отдельности каждое сеточное значение по индикатору его класса \(b\), и затем устремить \(J\) к бесконечности.
+To separate the core write \(T=t_0+\sum_{p\le y}w_pv_p(v)\) and \(t=\min(T,1)\). The target hinge equals \((T-1)_++(t+W-1)_+\) and the source hinge is at most \((T-1)_++(t+W-2)_+\). The common first term transfers by counting multiples and using the profile law on \(t\), since \((T-1)_+=T-t\). Round \(t\) on a fixed grid of mesh \(1/J\) at cost \(2M/J\), treat each grid value using its class indicator \(b\), then let \(J\) tend to infinity.
 
-В фиксированном классе положим \(d=1-t\). При \(d=0\) хватает линейного переноса внешних индикаторов. Иначе положим \(u_p=\min(w_p/d,1)\), \(U=\sum_{p\in P}u_pY_p\), \(R=\sum_{p\in P}(w_p-d)_+Y_p\). Тогда \(W=dU+R\), и при \(R>0\) верно \(U\ge1\). Поэтому
+On a fixed class set \(d=1-t\). For \(d=0\), linear transfer of the exterior indicators suffices. Otherwise put \(u_p=\min(w_p/d,1)\), \(U=\sum_{p\in P}u_pY_p\) and \(R=\sum_{p\in P}(w_p-d)_+Y_p\). Then \(W=dU+R\), and \(R>0\) implies \(U\ge1\). Hence
 \[
  (W-d)_+=R+d(U-1)_+,
  \qquad (W-1-d)_+\le R+d(U-2)_+.
  \tag{2}
 \]
-Общий линейный \(bR\) переправляется по лемме о профилях. Если \(d\le1-2\eta\), все нормированные цены не меньше \(1/2\), так что достаточно прежнего взвешенного сравнения. Далее считаем \(1-2\eta<d\le1\); тогда \(u_p\in[a,1]\). Надо доказать сравнение \(b(U-2)_+\) с \(b(U-1)_+\).
+The common linear term \(bR\) transfers by the profile lemma. For \(d\le1-2\eta\) the normalized prices are all at least \(1/2\) and the earlier weighted comparison suffices. Assume \(1-2\eta<d\le1\), so \(u_p\in[a,1]\). It remains to compare \(b(U-2)_+\) with \(b(U-1)_+\).
 
-## Если до \(M^{1/4}\) набирается масса \(\sigma_0\)
+## When the mass up to \(M^{1/4}\) reaches \(\sigma_0\)
 
-Пусть \(\sigma=\sum_{p\in P,\,p\le M^{1/4}}1/p\ge\sigma_0\). Заменим \(u_p\) на \(u'_p=\max(u_p,1/2)\), что сохраняет поддержку. Величина замены каждой цены не выше \(\eta\), и
+Assume \(\sigma=\sum_{p\in P,\,p\le M^{1/4}}1/p\ge\sigma_0\). Replace \(u_p\) by \(u'_p=\max(u_p,1/2)\), preserving the support. Each price changes by at most \(\eta\), and
 \[
  m'=\sum_{p\in P}u'_p/p\le (m_0+\eta L)/(1-2\eta)<1.267<3-\sqrt3.
  \tag{3}
 \]
-Действительно, \(u'_p\le(w_p+\eta)/d\). Округлим \(u'_p\) независимо к \(1/2,1\) с сохранением среднего. Обратная средняя цена округлённого вектора имеет среднее \(m'\) и дисперсию \(\le\sum_{p>y}p^{-2}=o(1)\). По (3) вероятность достижения \(3-\sqrt3\) есть \(o(1)\). Такие исходы стоят \(o(1)\) в среднем сравнении, поскольку каноническая нормированная сумма шарниров не больше \(K<L\).
+Indeed \(u'_p\le(w_p+\eta)/d\). Independently round \(u'_p\) to \(1/2,1\) preserving the mean. The rounded reciprocal mass has mean \(m'\) and variance \(\le\sum_{p>y}p^{-2}=o(1)\). By (3) the probability that it reaches \(3-\sqrt3\) is \(o(1)\). These outcomes cost \(o(1)\) in the averaged comparison since the normalized canonical hinge sum is at most \(K<L\).
 
-В каждом оставшемся исходе из доказательства для двух цен извлекается строгий взвешенный запас. Если нет дорогой добавочной метки, базовые якоря с \(q\le M^{1/4}\) до накопления массы \(\sigma_0\) дают запас \(\beta R_0(\sigma_0)M\) до деления удвоенного шарнира на 2, где
+For every other outcome the two-price proof yields a strict weighted margin. If there is no expensive additional label, baseline anchors with \(q\le M^{1/4}\) until accumulated mass \(\sigma_0\) give a margin \(\beta R_0(\sigma_0)M\) before division of the doubled hinge by two, where
 \[
  R_0(s)=s^3/6-s^4/12-s^5/120.
 \]
-Это ровно интеграл ранних якорей из указанного доказательства, и все остальные якоря сравниваются с погрешностью \(o(M)\). Если дорогая добавочная метка существует, то \(\sigma>3/5\) при больших \(M\); тогда соответствующий запас не меньше \(\beta [R_0(3/5)-(L-13/10)/56]M\). Точная проверка даёт
+This is the early-anchor integral in that proof. The other anchors compare with error \(o(M)\). If an expensive additional label exists, then \(\sigma>3/5\) for large \(M\), and the corresponding margin is at least \(\beta [R_0(3/5)-(L-13/10)/56]M\). The exact check gives
 \[
  \eta L<R_0(\sigma_0)/2<
  [R_0(3/5)-(L-13/10)/56]/2 .
 \]
-Значит, после обратного деления на два в обоих случаях сохраняется запас \(\beta R_0(\sigma_0)M/2-o(M)\). Усреднение округлений сохраняет запас: целевой шарнир аффинен на возможных суммах для каждой строки, исходный выпуклый. При обратной замене \(u'\) на \(u\) исходный шарнир не увеличивается, целевой теряет не больше \(\sum_{p\in P}(u'_p-u_p)Y_p\). Взвешенное среднее этой суммы не выше \(\beta\eta L+o(1)\) по лемме о профилях. Запас покрывает потерю.
+After division by two both cases retain a margin \(\beta R_0(\sigma_0)M/2-o(M)\). Averaging rounded outcomes preserves it because the target hinge is affine on the possible loads of a row and the source hinge is convex. Replacing \(u'\) by \(u\) does not increase the source hinge. The target loses at most \(\sum_{p\in P}(u'_p-u_p)Y_p\). By the profile lemma the weighted average of this sum is at most \(\beta\eta L+o(1)\), which the margin covers.
 
-## Если масса до \(M^{1/4}\) мала
+## When the mass up to \(M^{1/4}\) is small
 
-Пусть \(\sigma<\sigma_0\). По формуле Мертенса и строгому \(\log2<347/500\)
+Assume \(\sigma<\sigma_0\). Mertens' formula and the strict inequality \(\log2<347/500\) give
 \[
  \sum_{p\in P,\,p\le\sqrt M}1/p \le \sigma+\log2+o(1)<K_0.
  \tag{4}
 \]
-Пишем \(e_p=(u_p-1/2-\eta)_+\), \(u_p=1/2+z_p+e_p\), где \(-\eta\le z_p\le\eta\) и \(e_p>0\) влечёт \(z_p=\eta\). Для строки с \(N\) активными внешними метками обозначим \(E=\sum_{p}e_pY_p\). Получаем поточечно
+Write \(e_p=(u_p-1/2-\eta)_+\) and \(u_p=1/2+z_p+e_p\), where \(-\eta\le z_p\le\eta\) and \(e_p>0\) implies \(z_p=\eta\). On a row with \(N\) active exterior labels write \(E=\sum_{p}e_pY_p\). Pointwise,
 \[
 \begin{aligned}
  (U-1)_+&\ge(1/2-3\eta)(N-2)_++E\mathbf1_{N\ge2},\
@@ -74,45 +74,45 @@
 \end{aligned}
 \tag{5}
 \]
-В первой строке при \(N\ge3\) сумма отрицательных поправок не хуже \(-\eta N\), а \(N\le3(N-2)\). При \(N=2\) в случае \(E>0\) хотя бы одна поправка \(z_p\) равна \(\eta\), поэтому их сумма неотрицательна. Во второй строке при \(N\ge4\) просто используем \(\sum z_pY_p\le\eta N\). При \(N=3\) имеем \(0\le E\le3/2-3\eta\), и \((E-1/2+3\eta)_+\le rE\) как неравенство хорды выпуклой функции. Случаи \(N\le2\) для источника и \(N\le1\) для цели непосредственны.
+For the first line with \(N\ge3\) the sum of negative corrections is bounded below by \(-\eta N\), and \(N\le3(N-2)\). If \(N=2\) and \(E>0\), some correction \(z_p\) equals \(\eta\), so their sum is nonnegative. For the second line in the case \(N\ge4\) use \(\sum z_pY_p\le\eta N\). When \(N=3\) we have \(0\le E\le3/2-3\eta\), and \((E-1/2+3\eta)_+\le rE\) follows from the chord bound for a convex function. The cases \(N\le2\) on the source and \(N\le1\) on the target are immediate.
 
-### Добавочные вклады \(E\)
+### Additional contributions \(E\)
 
-Для каждого \(q\) с \(e_q>0\) делим кратные на \(q\) и кладём \(H=M/q\). Пусть \(N'\) считает прочие метки, \(Z\) — прочие метки до \(\sqrt H\), \(s\) — их обратная масса, \(s<K_0\) по (4). Сравниваем целевую долю \(N'>0\) с исходной \(\mathbf1_{N'\ge3}+r\mathbf1_{N'=2}\) в нормировке на \(H\), с весом \(b\). Достаточно пока \(q\le M^{1-\theta}\). На источнике \(N'\le Z+1\) и \(\Pr(N'=2)\le \mathbb E Z\). Как в прежнем доказательстве для двух цен, при \(r=2/3\) зазор сравнения по двум членам Бонферрони и исходному квартальному мажоранту не меньше
+For each \(q\) with \(e_q>0\) divide the multiples by \(q\) and put \(H=M/q\). Let \(N'\) count other labels and \(Z\) those among them up to \(\sqrt H\). Let \(s\) be their reciprocal mass, with \(s<K_0\) by (4). Compare the target proportion \(N'>0\) with the source \(\mathbf1_{N'\ge3}+r\mathbf1_{N'=2}\) after normalizing by \(H\), with filter \(b\). Initially restrict to \(q\le M^{1-\theta}\). On the source \(N'\le Z+1\) and \(\Pr(N'=2)\le \mathbb E Z\). As in the earlier two-price proof, for \(r=2/3\) two-term Bonferroni and the canonical quartic majorant give a gap of at least
 \[
  \beta\,s(1-s-s^3/24)/3-o(1).
 \]
-Все мономы имеют модуль \(\le H\) после удаления канонически невозможных четвёрок, поэтому профильный перенос применим. Увеличение коэффициента с \(2/3\) до \(r\) стоит не больше \(\beta(r-2/3)s+o(1)\). Поскольку \((1-K_0-K_0^3/24)/3>r-2/3\), этого достаточно. Суммируем по \(q\) с весом \(e_q H/M=e_q/q\). Удалённые большие \(q>M^{1-\theta}\) стоят на источнике \(O(\theta M)+o(M)\) по Мертенсу. После \(\theta\to0\) добавочные члены (5) сравниваются с ошибкой \(o(M)\).
+After dropping quadruples impossible on the canonical interval, all monomials have modulus \(\le H\), so profile transfer applies. Increasing the coefficient from \(2/3\) to \(r\) costs at most \(\beta(r-2/3)s+o(1)\). Since \((1-K_0-K_0^3/24)/3>r-2/3\) this suffices. Sum over \(q\) with weight \(e_q H/M=e_q/q\). By Mertens' theorem the discarded large \(q>M^{1-\theta}\) cost \(O(\theta M)+o(M)\) on the source. After \(\theta\to0\) the additional terms of (5) compare with error \(o(M)\).
 
-### Базовые вклады и сравнение рёбер со смежными парами
+### Baseline terms and the comparison of edges with adjacent pairs
 
-Для фиксированного \(q\) теперь считаем только предшественников \(p<q\). В окне частных длины \(H=M/q\) обозначим через \(T_q\) нормированное взвешенное целевое число частных с как минимум двумя предшественниками; через \(S_{3,q},S_{4,q}\) — нормированные взвешенные канонические числа с как минимум тремя и четырьмя соответственно. Пишем \(P_q=\{p\in P:p<q,\ p\le H\}\). На канонике предшественников вне \(P_q\) нет, а на цели их игнорирование безопасно. Каждый \(p\in P_q\) не больше \(\sqrt M\), так как либо \(q\le\sqrt M\), либо \(H<\sqrt M\). Следовательно, \(\sum_{p\in P_q}1/p<K_0\).
+For each fixed \(q\) count only predecessors \(p<q\). In the quotient window of length \(H=M/q\) let \(T_q\) be the normalized weighted target count of quotients having at least two predecessors. Write \(S_{3,q},S_{4,q}\) for the normalized weighted canonical counts having at least three and at least four predecessors, respectively. Put \(P_q=\{p\in P:p<q,\ p\le H\}\). On the canonical side no predecessor lies outside \(P_q\); on the target they can be ignored. Each \(p\in P_q\) is at most \(\sqrt M\) because either \(q\le\sqrt M\) or \(H<\sqrt M\). Hence \(\sum_{p\in P_q}1/p<K_0\).
 
-Для \(S_{4,q}\) берём \(C=\{p\in P_q:p\le H^{1/3}\}\) и \(A_C=\sum_{p<r\in C}1/(pr)\). В любой исходной четвёрке предшественников два меньших лежат в \(C\), так как три простых больше \(H^{1/3}\) уже превысили бы \(H\). Суммирование по этим двум и ещё двум множителям сверху даёт \(S_{4,q}\le\beta A_C K_0^2/2+o(1)\). На цели с \(Z_C\) присутствующими метками из \(C\) используем \(\mathbf1_{Z_C\ge2}\ge\binom{Z_C}2-2\binom{Z_C}3\). Все тройные модули из \(C\) допустимы, а тройная обратная масса не больше \(K_0 A_C/3\). Получаем
+For \(S_{4,q}\) put \(C=\{p\in P_q:p\le H^{1/3}\}\) and \(A_C=\sum_{p<r\in C}1/(pr)\). The two smallest predecessors in every source quadruple belong to \(C\), since the product of three primes above \(H^{1/3}\) exceeds \(H\). Summing over these two and bounding the sums over the other two gives \(S_{4,q}\le\beta A_C K_0^2/2+o(1)\). On a target row containing \(Z_C\) labels from \(C\) use \(\mathbf1_{Z_C\ge2}\ge\binom{Z_C}2-2\binom{Z_C}3\). All triple moduli from \(C\) are admissible and their reciprocal mass is at most \(K_0 A_C/3\). We get
 \[
  S_{4,q}\le \frac{K_0^2}{2(1-2K_0/3)} T_q+o(1).
  \tag{6}
 \]
 
-Для \(S_{3,q}\) берём граф на \(P_q\), где \(p<j\) соединены, если \(pj^2\le H\). Положим \(A_E=\sum_{\{p,j\}\text{ ребро}}1/(pj)\). В каждой исходной тройке \(p<j<k\) два меньших образуют ребро, поскольку \(pj^2\le pjk\le H\). Следовательно, \(S_{3,q}\le\beta K_0 A_E+o(1)\).
+For \(S_{3,q}\) use the graph on \(P_q\) in which \(p<j\) are adjacent when \(pj^2\le H\). Put \(A_E=\sum_{\{p,j\}\text{ an edge}}1/(pj)\). The two smaller primes in each canonical triple \(p<j<k\) form an edge since \(pj^2\le pjk\le H\). Hence \(S_{3,q}\le\beta K_0 A_E+o(1)\).
 
-На целевой строке рассматриваем граф её присутствующих меток. Если есть ребро, минимальная присутствующая метка \(p_0\) соединена с большим концом любого ребра. Чтобы увидеть поточечную оценку \(\mathbf1_{\text{есть ребро}}\ge E_v-W_v\), где \(E_v\) — число рёбер, \(W_v\) — число неупорядоченных пар смежных рёбер, выбираем одно опорное ребро через \(p_0\). Каждое ребро без \(p_0\) записываем в пару с ребром от его большего конца к \(p_0\), а каждое другое ребро через \(p_0\) — в пару с опорным. Все пары различны, так что \(W_v\ge E_v-1\). У любой смежной пары рёбер произведение трёх её простых не больше \(H\): большее простое \(s\) является концом ребра \(rs\) и \(rs^2\le H\), а оставшееся простое не больше \(s\). Суммарная обратная масса смежных пар не превосходит \(K_0 A_E\): для каждого ребра \(\{p,j\}\) учитываем массу возможных третьих простых у каждого из его концов, не больше \(2K_0\), и делим на два. Значит, \(T_q\ge \beta(1-K_0)A_E-o(1)\), откуда
+Consider the graph induced by the labels present on a target row. If an edge is present, the smallest present label \(p_0\) is adjacent to the larger endpoint of every edge. To prove \(\mathbf1_{\text{an edge occurs}}\ge E_v-W_v\), where \(E_v\) counts edges and \(W_v\) counts unordered pairs of adjacent edges, choose a reference edge through \(p_0\). Pair every edge avoiding \(p_0\) with the edge joining its larger endpoint to \(p_0\), and every other edge through \(p_0\) with the reference edge. The pairs are distinct, so \(W_v\ge E_v-1\). The product of the three primes of an adjacent edge pair does not exceed \(H\): its largest prime \(s\) belongs to an edge \(rs\) satisfying \(rs^2\le H\) and the remaining prime is at most \(s\). The total reciprocal mass of adjacent pairs is at most \(K_0 A_E\). For each edge \(\{p,j\}\) sum the mass of possible third primes at each endpoint, bounded by \(2K_0\), and divide by two. Hence \(T_q\ge \beta(1-K_0)A_E-o(1)\), giving
 \[
  S_{3,q}\le\frac{K_0}{1-K_0}T_q+o(1).
  \tag{7}
 \]
-В (6) и (7) полиномиальный перенос используется только для степеней не выше четырёх. Многочлены для источника можно сразу ограничить допустимыми модулями, так как прочих кратных нет. Коэффициенты равномерно ограничены числом способов выбрать выделенную пару внутри монома. Коэффициент смежных пар на одном тройном мономе не выше трёх.
+The polynomial transfers in (6) and (7) have degree at most four. Restrict source polynomials to admissible moduli, since the others have no source multiples. Coefficients are uniformly bounded by the number of choices for a distinguished pair within the monomial. On each triple monomial the coefficient for adjacent pairs is at most three.
 
-В разложении базового целевого шарнира \((N-2)_+\) по нарастающим меткам \(q\) каждому \(q\) соответствует событие с двумя предшественниками, то есть \(T_q\). Аналогично \((N-4)_+\) раскладывается по событиям \(S_{4,q}\), а \(\mathbf1_{N\ge4}\le(N-3)_+\) мажорируется суммой по \(S_{3,q}\). В точной рациональной арифметике
+Expand the baseline target hinge \((N-2)_+\) in increasing order of the labels \(q\). Each \(q\) contributes the event of having two predecessors, counted by \(T_q\). Similarly \((N-4)_+\) expands into events \(S_{4,q}\), and the sum of \(S_{3,q}\) majorizes \(\mathbf1_{N\ge4}\le(N-3)_+\). Exact rational arithmetic gives
 \[
  (1/2+\eta)\frac{K_0^2}{2(1-2K_0/3)}
  +4\eta\frac{K_0}{1-K_0}
  <1/2-3\eta.
 \]
-Это покрывает базовые члены (5) по (6)–(7). Как ранее, при фиксированном \(\theta>0\) рассматриваем \(q\le M^{1-\theta}\), явно суммируем равномерные ошибки \(o(1)\) с весами \(1/q\), а источник прочих \(q\) имеет суммарную нормированную стоимость \(O(\theta)+o(1)\). Устремляем \(\theta\) к нулю, получая требуемый взвешенный перенос.
+This covers the baseline terms of (5) by (6)–(7). As before, for fixed \(\theta>0\) restrict to \(q\le M^{1-\theta}\) and sum the uniform errors \(o(1)\) with weights \(1/q\). The remaining \(q\) have total normalized canonical cost \(O(\theta)+o(1)\). Sending \(\theta\) to zero proves the weighted transfer.
 
-Суммирование по классам ядра в (2) и затем \(J\to\infty\) доказывают (1).
+Summing (2) over core classes and then taking \(J\to\infty\) proves (1).
 
-## Проверка
+## Verification
 
-`BelowHalf.lean` проверяет численные неравенства, обе основные локальные оценки в (5), неравенство хорды и допустимость модулей смежных рёбер. `GrowingCore.lean` проверяет отсечение и масштабирование в (2). Рациональная граница Дикмана при \(71/20\) проверена в `MassThreshold.lean`. Теоремы о решете, Мертенсе, переносе малых профилей, а также разбиения сумм доказаны или указаны письменно. Сравнение для всех внешних цен в \([0,1]\) остаётся открытым.
+`BelowHalf.lean` checks the numerical inequalities, the two principal local estimates of (5), the chord inequality and admissibility of the adjacent-edge moduli. `GrowingCore.lean` checks truncation and scaling in (2). `MassThreshold.lean` checks the rational Dickman bound at \(71/20\). The sieve results, Mertens' theorem, small-profile transfer and the sum decompositions are proved or referenced in the text. The comparison for all exterior prices in \([0,1]\) remains open.

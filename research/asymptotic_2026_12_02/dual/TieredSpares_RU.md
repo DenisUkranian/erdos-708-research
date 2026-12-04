@@ -1,53 +1,68 @@
-# Две простые степени с построчным выбором цен
+# Two reserved prime factors with a row-dependent price bound
 
-Пусть $J=[1,M]\cap\mathbb Z$, $I$ — произвольный интервал из $M$ положительных целых, $0\le w_p\le1$ и $X(v)=\sum_{p\le M}w_pv_p(v)$. Выбираем любое $y=y(M)\ge1$ с $\log(2y)=o(\log M)$. Для $v\in J$ возьмём различные простые $p>y$ с $p\mid v$, $w_p>0$. Если множество непусто, временно удалим простой наибольшей **цены** (при равенстве удаляем численно наибольший). В оставшемся множестве берём два численно наибольших простых и обозначим сумму их цен через $C(v)$; при нехватке берём имеющиеся. Тогда независимо от сдвига и цен при $0\le t\le1$ имеем
-\[
+Let $J=[1,M]\cap\mathbb Z$, let $I$ be an arbitrary interval of $M$ positive integers, and set $X(v)=\sum_{p\le M}w_p v_p(v)$ for prices $0\le w_p\le1$. Choose any $y=y(M)\ge1$ such that $\log(2y)=o(\log M)$. On each $v\in J$ consider the distinct primes $p>y$ dividing $v$ with positive price. If the set is nonempty, temporarily remove its highest-priced prime, breaking ties by removing the largest prime. Let $C(v)$ be the sum of the prices of the two numerically largest remaining primes, taking only those available if fewer than two remain. Uniformly in the shift and the prices, for $0\le t\le1$,
+$$
  \mathbb E_I\min(t+X,1)\le\mathbb E_J\min(t+X,1+C(v))+o(1). \tag{1}
-\]
-Здесь и ниже $\mathbb E$ означает равномерное среднее по указанному интервалу. В частности, при $t=0$ для любого $A\subseteq J$ мощности $n$
-\[
+$$
+Here each expectation denotes the uniform average on the indicated interval. In particular, for $t=0$ and any $A\subseteq J$ of size $n$,
+$$
  \sum_A X-\sum_I(X-1)_+\le n+\sum_{v\in A} C(v)+o(M). \tag{2}
-\]
-Коэффициент $C(v)$ не превосходит суммы второй и третьей наибольших цен на данной строке, с нулями вместо отсутствующих. Оценка (2) остаётся верной с этой более простой суммой. При $w_p\le1/2$ вне ядра получаем прежнее сравнение с пределом шапки 2; (1) допускает также большие и малые цены на одной строке. При $n\ge\rho_0M$ нарушение $(2+\varepsilon)n$ требует среднего $C(v)$ на $A$ не меньше $1+\varepsilon-o(1)$ у соответствующего двойственного свидетеля.
+$$
+The sum of the second- and third-highest exterior prices on the row, padded with zeros, also bounds $C(v)$ and can replace it on the right of (2). Exterior prices at most $1/2$ recover the earlier comparison with cap two. Formula (1) permits light and heavy prices on the same row. At $n\ge\rho_0M$ for fixed $\rho_0>0$, a witness exceeding $(2+\varepsilon)n$ requires the average of $C(v)$ on $A$ to be at least $1+\varepsilon-o(1)$.
 
-**Дискретный расчёт.** Зафиксируем целое $j\ge3$, $Y=M^{1/j}$, и сначала рассматриваем ряд различных активных простых $p>Y$. Повторы внешних простых меняют средние ограниченных шапок на $o_j(1)$: доля строк с $p^2\mid v$ не больше $\sum_{p>Y}p^{-2}+O(\pi(M)/M)$ на обоих интервалах. Если временно используем $C_Y$ по порогу $Y$ вместо $y$, то $C_y\ge C_Y$ при $y\le Y$. В самом деле, вновь добавляемые простые численно меньше всех старых. Если удаляемый максимум цены прежний, они лишь заполняют пустые места. Если удаляется новый простой, старый максимальный по цене возвращается и при вытеснении одного из двух прежних численно наибольших заменяет его ценой не меньшей. Поэтому достаточно доказать (1) сначала с $C_Y$ и последовательным пределом по $j$.
+## Discrete calculation
 
-Пишем $s=t+\sum_{p\le Y}w_pv_p(v)$, $h=1-s$ на срезе $s<1$, $W$ — сумма цен различных внешних активных делителей. На $s\ge1$ целевая шапка равна единице, а каноническая не меньше единицы. На $s<1$ имеем тождества $\min(s+W,1)=s+W-(W-h)_+$ и $\min(s+W,1+C_Y)=s+W-(W-h-C_Y)_+$. Следовательно, достаточно сравнить средние двух шарниров на этих несатурированных строках и перенести общие линейные члены. Последний перенос указан ниже.
+Fix an integer $j\ge3$, let $Y=M^{1/j}$, and first consider the distinct active primes above $Y$. Repeated exterior occurrences change the average of either bounded cap by $o_j(1)$. On either interval the fraction of rows divisible by the square of some $p>Y$ is at most $\sum_{p>Y}p^{-2}+O(\pi(M)/M)$. Let $C_Y$ denote the corresponding cost at cutoff $Y$. We have $C_y\ge C_Y$ if $y\le Y$. All newly admitted primes are smaller than every old prime. If the deleted highest-price prime stays the same, a new prime can only fill an empty slot. If a new prime is deleted instead, the former price maximum returns. If it displaces one of the two previous numerically largest primes, its price is at least the displaced price. Thus it suffices to establish (1) with $C_Y$, and then take the successive limits in $M$ and $j$.
 
-Внешние метки упорядочиваем по возрастанию цены, при равенстве — по численному значению простого. В каждой отдельной строке перед добавлением очередного присутствующего $q$ обозначим через $D_q$ сумму цен присутствующих предшественников, исключив два наибольших *по величине* простых. При наличии менее двух предшественников выходит нуль. Изменение $D$ при одном добавлении — либо нуль, либо цена добавленного простого, либо цена вытесненного из двух зарезервированных. Во всех случаях $0\le\Delta D\le w_q$. Положим
-\[
+Write $s=t+\sum_{p\le Y}w_p v_p(v)$, $h=1-s$ on $s<1$, and let $W$ be the sum of the prices of the distinct active exterior divisors. On $s\ge1$ the target cap equals one, and the canonical cap is at least one. On $s<1$ we have
+$$
+ \min(s+W,1)=s+W-(W-h)_+,\qquad
+ \min(s+W,1+C_Y)=s+W-(W-h-C_Y)_+ .
+$$
+It suffices to compare the hinges on these unsaturated rows and transfer the common linear terms. The latter transfer is given below.
+
+Order the exterior primes by increasing price, with ties settled by increasing numerical value. Before adding a prime $q$ present on a given row, let $D_q$ be the total price of its present predecessors, omitting the two numerically largest. Take $D_q=0$ if there are fewer than two predecessors. The change in this total after adding $q$ is zero, the price of $q$, or the price of the displaced reserved prime. In each case $0\le\Delta D\le w_q$. Define
+$$
  m_{h,w}(a)=(a+w-h)_+-(a-h)_+=\int_0^w1_{a>h-z}\,dz .
-\]
-Тогда $m_{h,w_q}(D_q)\ge (D_q+\Delta D-h)_+-(D_q-h)_+$. Складывая до последнего присутствующего $q_*$ и оставляя его собственное приращение с полным $w_{q_*}$, получаем
-\[
- \sum_{q\mid v}m_{h,w_q}(D_q)\ge (D_{q_*}+w_{q_*}-h)_+=(W-C_Y(v)-h)_+. \tag{3}
-\]
-При пустой строке обе стороны нулевые. Важно, что выбор порога зависит от всей строки только после этой оценки; выбор среза в решете от него не зависит.
+$$
+Then $m_{h,w_q}(D_q)\ge(D_q+\Delta D-h)_+-(D_q-h)_+$. Sum up to the last present prime $q_*$, retaining the full increment for $w_{q_*}$ in the last step. This yields
+$$
+ \sum_{q\mid v}m_{h,w_q}(D_q)\ge (D_{q_*}+w_{q_*}-h)_+
+ =(W-C_Y(v)-h)_+. \tag{3}
+$$
+Both sides vanish on an empty row. Only the resulting upper cap depends on the complete row. The sieve threshold for a given increment can be chosen before applying (3).
 
-**Сравнение приращений.** Выбранный порядок относится к перечислению внешних меток $q$. Внутри множества предшественников одного $q$ ищем первый переход порога по возрастанию *численного простого*, как в прежнем доказательстве [Two spares](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md). Для фиксированных $q,z$, $u=h-z\ge0$, каноническая строка с $q\mid v$, $D_q>u$ имеет кратчайший начальный отрезок $B$ присутствующих активных предшественников, цена которого превышает $u$. Положим $r=\max B$. За $r$ остаются как минимум два различных предшественника большей численной величины. Пусть $d=q\prod_{p\in B}p$, а $w$ — полный $r$-гладкий делитель $v/d$. Тогда $v=dwm$ и $m$ — составное число без простых делителей $\le r$. В частности, $H=M/(dw)\ge r^2$. Для таких фиксированных $B,w$ исходный малый профиль определяет $s$, поскольку $d$ состоит из простых $>Y$ и $m$ не имеет делителя $\le Y$. Само $w$ не содержит предшественников $q$ из $(Y,r]$, пропущенных в $B$. Если $q\le r$, то присутствие $q$ в $d$ ничего не меняет: $q$ не является собственным предшественником.
+## Comparing the increments
 
-Каждое $b=dwm'$ в $I$ с $m'$ без простых делителей $\le r$ имеет тот же первый переход $B$ и ту же величину $h$. Для данных $q,z$ целевые классы не пересекаются: из $b$ восстанавливаются $B$, затем $d$ и полный $r$-гладкий делитель $b/d$. В этом месте используется только то, что множество предшественников $q$ фиксировано до рассмотрения строки. Для $v_0=\log H/\log r\in[2,j]$ прежнее сравнение грубых составных даёт
-\[
+The price order prescribes the sequence of exterior indices $q$. Within the predecessor set of each fixed $q$, locate the first threshold crossing in order of **increasing prime size**, as in the [two-spare comparison](../../uniform_three_2026_11_26/TWO_SPARES.md). Fix $q,z$ and consider the rows with $u=h-z\ge0$. A canonical row with $q\mid v$ and $D_q>u$ has a shortest initial segment $B$ of its present active predecessors whose total price exceeds $u$. Write $r=\max B$. At least two distinct numerically larger predecessors remain after $r$. Set $d=q\prod_{p\in B}p$, and let $w$ be the full $r$-smooth part of $v/d$. Then $v=dwm$, with $m$ composite and free of primes $\le r$. Thus $H=M/(dw)\ge r^2$. At fixed $B,w$ the small profile fixes $s$, because all factors of $d$ exceed $Y$ and $m$ has no factor at most $Y$. The factor $w$ contains none of the predecessors of $q$ in $(Y,r]$ omitted from $B$. If $q\le r$, the occurrence of $q$ in $d$ causes no difficulty since $q$ is not its own predecessor.
+
+Each target $b=dwm'$ with $P^-(m')>r$ has the same first crossing $B$ and the same $h$. For fixed $q,z$ these target classes are disjoint. From $b$ one recovers $B$, then $d$, then the full $r$-smooth part of $b/d$. This requires only that the predecessor set of $q$ be fixed before looking at the row. For $v_0=\log H/\log r\in[2,j]$, the rough-composite comparison gives
+$$
  \#\{m\le H:P^-(m)>r,\ \Omega(m)\ge2\}
- \le \#\{m':dwm'\in I,\ P^-(m')>r\}+o_j(H/\log r).
-\]
-Оценка единообразна по $d,w,r,I$. Она следует из оценки Бухштаба на канонике и нижнего линейного решета на сдвиге, используя $e^{-\gamma}f(v_0)\ge\omega(v_0)-1/v_0$; доказательство неравенства функций и единообразности приведено в указанной заметке. Ошибки можно суммировать: $\sum_w 1/w\le1+\log M$ при полном допустимом диапазоне, $\log r\ge(\log M)/j$, а $\sum_d 1/d\le\prod_{Y<p\le M}(1+1/p)=O_j(1)$ по всем различным квадратсвободным $d$. Выделенный $q$ может не быть наибольшим численно; на каждый $d$ приходится не более $j$ вариантов $q$, что при фиксированном $j$ сохраняет $o_j(M)$. Интегралы по $z$ имеют длину не выше единицы.
+ \le\#\{m':dwm'\in I,\ P^-(m')>r\}+o_j(H/\log r).
+$$
+The error is uniform in $d,w,r,I$. This follows from Buchstab's estimate on the canonical interval and the lower linear sieve on the shifted interval, using $e^{-\gamma}f(v_0)\ge\omega(v_0)-1/v_0$ as proved in the two-spare comparison. To sum the errors use $\sum_w1/w\le1+\log M$, $\log r\ge(\log M)/j$, and the bound $\sum_d1/d\le\prod_{Y<p\le M}(1+1/p)=O_j(1)$ on distinct squarefree $d$. Though the distinguished $q$ may not be the largest numerical prime, there are at most $j$ choices of $q$ for a given $d$. At fixed $j$ the aggregate error is $o_j(M)$. Each integral in $z$ has length at most one.
 
-В результате при $u\ge0$ сумма канонических приращений из (3) сравнивается снизу на цели с суммой обычных приращений $m_{h,w_q}$ от *всей* предшествующей нагрузки. Последние телескопируются в $(W-h)_+$. При $u<0$ индикатор на цели равен единице, а на источнике не выше единицы, и работает перенос по одному простому с фиксированным условием на ядро.
+For $u\ge0$, the resulting target contributions to the ordinary increments $m_{h,w_q}$ of the **whole** preceding load dominate the canonical increments in (3) up to the stated error. The ordinary increments telescope to $(W-h)_+$. For $u<0$ the target indicator is one and the canonical indicator at most one. Transfer of a single prime with a fixed core condition handles this case.
 
-**Малое ядро и порядок пределов.** Для полноты, как в исходном аргументе, на любом интервале длины не менее $M^{1/\sqrt j}/2$ профиль $v_p$ по $p\le Y$ отличается в полной вариации от независимых геометрических показателей не более чем на $O(e^{-c\sqrt j\log j})+o_j(1)$ при достаточно большом фиксированном $j$; это использует [сравнение малых профилей](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/unrestricted_shifts_2026_11_26/SUBPOWER_PROFILES.md). На кратных $q>Y$ можно делить интервал на $q$, профиль малых простых при этом не меняется. Для $q\le M^{1-1/\sqrt j}$ суммирование ошибок переноса ограниченных функций ядра стоит $O((1+\log j)e^{-c\sqrt j\log j})+o_j(1)$ в единицах $M$; концевые погрешности $O(\pi(M)/M)=o(1)$. Для больших $q$ сумма обратных $O(j^{-1/2})+o_j(1)$. Это переносит $\min(s,1)$, $W1_{s<1}$ и вклад $u<0$; каждый коэффициент для одного внешнего простого ограничен единицей. Сначала $M\to\infty$ при фиксированном $j$, затем $j\to\infty$. Это доказывает (1). Для (2) используем $\sum_I X\ge\sum_J X$ по счётчикам простых степеней и оцениваем вклады $J\setminus A$ неравенством $\min(X,1+C)\le X$.
+## The small core and the limits
 
-**Проверка Lean.** Файл `TieredSpares.lean` (Lean 4.30.0, без дополнительных библиотек) проверяет шаг обновления двух зарезервированных меток, сохранение суммы, границы приращения и телескопирование с последним полным весом для произвольного конечного списка рациональных цен. Аналитические утверждения о линейном решете и малых профилях используются в письменном доказательстве.
+On every interval of length at least $M^{1/\sqrt j}/2$, the total variation distance between the valuation profile through $Y$ and independent geometric valuations is $O(e^{-c\sqrt j\log j})+o_j(1)$ for sufficiently large fixed $j$, by the [small-profile comparison](../../unrestricted_shifts_2026_11_26/SUBPOWER_PROFILES.md). On multiples of $q>Y$ one can divide the interval by $q$ without changing the small-prime profile. For $q\le M^{1-1/\sqrt j}$ the errors on bounded core functions sum to $O((1+\log j)e^{-c\sqrt j\log j})+o_j(1)$ after division by $M$. Endpoint errors contribute $O(\pi(M)/M)=o(1)$. Larger $q$ have total reciprocal mass $O(j^{-1/2})+o_j(1)$. This transfers $\min(s,1)$, $W1_{s<1}$ and the contribution from $u<0$, since the coefficient for each exterior prime is bounded by one. First send $M\to\infty$ at fixed $j$, then $j\to\infty$. This proves (1). To obtain (2), use $\sum_I X\ge\sum_J X$ by counting multiples of prime powers, and $\min(X,1+C)\le X$ on $J\setminus A$.
 
-**Насыщение малыми ценами на одной строке.** На самом деле при фиксированном $j$ та же аргументация даёт в правой части сравнения ещё более точную каноническую стоимость: $G_j(v)=1$ на $s\ge1$, а при $s<1$
-\[
- G_j(v)=s+\sum_{q\in B(v)}\min\bigl(w_q,(1-s-D_q)_+\bigr),\qquad B(v)=\{q>Y:q\mid v,w_q>0\}.
-\]
-Так получается при вычитании из $s+W$ всей суммы в левой части (3), поскольку $w-m_{h,w}(D)=\min(w,(h-D)_+)$. Оценка $\mathbb E_I\min(t+X,1)\le\mathbb E_J G_j+\eta_j+o_j(1)$ имеет $\eta_j\to0$. Всегда $G_j\le\min(t+X,1+C_y(v))$ по (3) и монотонности при смене отсечки. На строках с макроскопическим квадратом применение индикаторов вместо показателей не влияет на итог: сравниваемые величины ограничены числом 3, доля таких строк $o_j(1)$.
+[The Lean checks](TieredSpares.lean), using Lean 4.30.0 and its standard library, verify conservation and monotonicity in the update of the two reserved primes, the increment bounds, and telescoping up to a last pivot at full price for any finite list of rational prices. The sieve and small-profile estimates enter in the written argument.
 
-Пусть $0\le c\le1/2$ и $L_c(v)=\sum_{p:w_p\le c}w_pv_p(v)$. На строках без макроскопического квадрата условие $t+L_c(v)\ge1+2c$ влечёт $G_j(v)\le1+2c$. При $s<1$ низкие внешние цены обрабатываются первыми. К моменту завершения этих меток их нагрузка вне двух зарезервированных составляет не меньше полной внешней низкой нагрузки минус $2c$, следовательно, не меньше $1-s$. Поскольку $D$ впредь не убывает, всякая следующая метка имеет нулевую остаточную стоимость. Для ранних низких меток формула (3), применённая к одному лишь низкому префиксу, ограничивает остаточную стоимость числом $1+2c$ вместе с ядром. При $s\ge1$ утверждение непосредственно. Это доказывает для $t=0$ без ограничений на $A$, на взаимное расположение двух ценовых классов и на суммарную обратную массу
-\[
+## Saturation by light prices on a row
+
+At fixed $j$ the proof gives a smaller canonical cost. Set $G_j(v)=1$ on $s\ge1$ and on $s<1$ put
+$$
+ G_j(v)=s+\sum_{q\in B(v)}\min\bigl(w_q,(1-s-D_q)_+\bigr),
+ \qquad B(v)=\{q>Y:q\mid v,\ w_q>0\}.
+$$
+Subtract all the increments on the left of (3) from $s+W$ and use $w-m_{h,w}(D)=\min(w,(h-D)_+)$. We obtain $\mathbb E_I\min(t+X,1)\le\mathbb E_J G_j+\eta_j+o_j(1)$ with $\eta_j\to0$. Equation (3) and monotonicity under a change of cutoff give $G_j\le\min(t+X,1+C_y(v))$. Rows containing an exterior prime square have density $o_j(1)$, and the compared quantities are at most three, so treating exterior divisibility there by indicators has no effect on the limiting bound.
+
+For $0\le c\le1/2$ let $L_c(v)=\sum_{p:w_p\le c}w_p v_p(v)$. On rows without an exterior prime square, $t+L_c(v)\ge1+2c$ implies $G_j(v)\le1+2c$. If $s<1$, the exterior light prices are processed first. After their last occurrence the price outside the two reserved entries is at least the exterior light load minus $2c$, hence at least $1-s$. As $D$ cannot subsequently decrease, later entries have zero remaining cost. Applying (3) to just the light prefix bounds its remaining cost, including the core, by $1+2c$. For $s\ge1$ the claim follows directly. Thus for $t=0$,
+$$
  \sum_A X-\sum_I(X-1)_+
- \le \sum_{v\in A}\bigl[1+C_y(v)-1_{L_c(v)\ge1+2c}\,(C_y(v)-2c)_+\bigr]+o(M).
-\]
-Таким образом, при $c=1/2$ из нарушения $(2+\varepsilon)n$ на положительной плотности следует, что доля строк $a\in A$, на которых одновременно $C_y(a)>1+\varepsilon/2$ и $L_{1/2}(a)<2$, не меньше $(\varepsilon/2)/(1-\varepsilon/2)-o(1)$ при $0<\varepsilon<1$. Это следует из априорного $C_y\le2$. В Lean-файле дополнительно проверены точная формула остаточной стоимости одного шага и равенство его цены и приращения при насыщении.
+ \le\sum_{v\in A}\bigl[1+C_y(v)-1_{L_c(v)\ge1+2c}\,(C_y(v)-2c)_+\bigr]+o(M).
+$$
+This requires no restriction on $A$, the relative placement of the two price classes or their total reciprocal mass. In particular, take $c=1/2$, $0<\varepsilon<1$ and fixed positive density. Exceeding $(2+\varepsilon)n$ requires a fraction at least $(\varepsilon/2)/(1-\varepsilon/2)-o(1)$ of $a\in A$ to satisfy both $C_y(a)>1+\varepsilon/2$ and $L_{1/2}(a)<2$. This follows from $C_y\le2$. The Lean file also checks the exact remaining cost of one update and equality between its price and its hinge increment at saturation.

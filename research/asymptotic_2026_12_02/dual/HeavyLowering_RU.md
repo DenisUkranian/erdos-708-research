@@ -1,15 +1,15 @@
-# Задача Эрдёша–Шурани 708. Один минорант для понижения дробных тяжёлых цен
+# A single minorant for lowering fractional heavy prices
 
-Пусть \(y=y(M)\to\infty\), \(w_p\in[0,1]\) и \(w_p=0\) при \(p\le y\). Обозначим \(H=\{p:w_p>1/2\}\), \(L=\{p:0<w_p\le1/2\}\), \(F=\{h\in H:w_h<1\}\). Для \(h\in F\) положим \(e_h=w_h-1/2\) и \(\delta_h=1-w_h\), а для любого \(j\in H\) положим \(\delta_j=1-w_j\). Пусть \(m_H=\sum_Hw_h/h\), \(m_L=\sum_Lw_p/p\), \(m=m_H+m_L\), \(K=\sum_H1/h\).
+Let \(y=y(M)\to\infty\), \(w_p\in[0,1]\) and \(w_p=0\) for \(p\le y\). Write \(H=\{p:w_p>1/2\}\), \(L=\{p:0<w_p\le1/2\}\) and \(F=\{h\in H:w_h<1\}\). For \(h\in F\) put \(e_h=w_h-1/2\) and \(\delta_h=1-w_h\), and for each \(j\in H\) put \(\delta_j=1-w_j\). Let \(m_H=\sum_Hw_h/h\), \(m_L=\sum_Lw_p/p\), \(m=m_H+m_L\) and \(K=\sum_H1/h\).
 
-Для \(h\in F\) индивидуально дешёвыми назовём метки \(p\ne h\) с \(hp^2\le M\). Зададим им цены
+For \(h\in F\) call labels \(p\ne h\) individually cheap if \(hp^2\le M\). Assign them prices
 \[
  u_{h,p}=\begin{cases}
  1,&p\in H,\\
  (w_p-\delta_h)_+/e_h,&p\in L.
  \end{cases}
 \]
-Положим \(B_h=\sum_{p:\,hp^2\le M,\ p\ne h}u_{h,p}/p\), опуская метки нулевой цены. Также определим
+Define \(B_h=\sum_{p:\,hp^2\le M,\ p\ne h}u_{h,p}/p\), omitting zero-price labels. Also put
 \[
 C_h=\sum_{\substack{\{j,k\}\subseteq H\setminus\{h\}\\hjk\le M}}\frac1{jk},\qquad
 D_h=\sum_{\substack{j\in H\setminus\{h\}\\hj\le M}}
@@ -20,109 +20,109 @@ E_h=\sum_{\substack{\{p,q,r\}\subseteq L\\hpqr\le M}}
        \frac{w_pw_qw_r}{pqr}.
 \]
 
-**Теорема.** Если
+**Theorem.** If
 \[
  \sum_{h\in F}\frac{e_h}{h}\left(B_h-\frac{B_h^2}2-C_h-D_h-8E_h\right)\ge-o(1),
  \tag{1}
 \]
-то при \(X_w(v)=\sum_{p\le M}w_pv_p(v)\) и любом положительном интервале \(I\) длины \(M\) равномерно
+then for \(X_w(v)=\sum_{p\le M}w_pv_p(v)\) and every positive interval \(I\) of length \(M\), uniformly,
 \[
  \sum_{v=1}^M (X_w(v)-2)_+
  \le \sum_{v\in I}(X_w(v)-1)_++o(M).
  \tag{2}
 \]
-Допустимы произвольные значения и расположение тяжёлых и лёгких цен, удовлетворяющих (1). Условие использует информацию о совместимости мономов и всё ещё ограничивает класс векторов цен.
+Heavy and light prices may take arbitrary values and locations satisfying (1). The condition uses compatibility of monomials and restricts the class of price vectors.
 
-В частности, достаточно \(m<1/3\) и
+In particular it suffices that \(m<1/3\) and
 \[
  (1-3m)\sum_{h\in F}\frac{e_h B_h}{h}
  \ge
  (m^2+4m^3/3)\sum_{h\in F}\frac{e_h}{h}-o(1).
  \tag{3}
 \]
-При \(m\le1/6\) хватит \(\sum_{h\in F} e_h B_h/h\ge (m/2)\sum_{h\in F}e_h/h-o(1)\). Эта версия позволяет компенсировать метки без дешёвых предшественников запасом других меток и не ограничивает невзвешенную обратную массу \(L\).
+For \(m\le1/6\) the condition \(\sum_{h\in F} e_h B_h/h\ge (m/2)\sum_{h\in F}e_h/h-o(1)\) suffices. The margin from other labels can then pay for labels without cheap predecessors. This does not bound the unweighted reciprocal mass of \(L\).
 
-## Один базовый вектор и единое целевое приращение
+## A base vector and a common target increment
 
-Заменим внешние валюации индикаторами первых вхождений \(y_p\). Каноническая потеря не больше \(M\sum_{p>y}1/[p(p-1)]=o(M)\), а целевая положительная часть после восстановления валюаций возрастает. Если \(m\ge3-\sqrt3\), (2) даёт [квадратичная оценка канонической шапки](ProductHinge_RU.md). Поэтому считаем \(m<3-\sqrt3\), в частности \(K\le 2m\).
+Replace exterior valuations by first-occurrence indicators \(y_p\). The canonical error is at most \(M\sum_{p>y}1/[p(p-1)]=o(M)\) and restoring target valuations can only increase the hinge. For \(m\ge3-\sqrt3\) the [quadratic canonical cap bound](ProductHinge_RU.md) gives (2). Hence assume \(m<3-\sqrt3\), in particular \(K\le 2m\).
 
-Понизим все цены в \(F\) до \(1/2\), не меняя остальные. Базовый вектор \(v\) содержит только цены из \([0,1/2]\cup\{1\}\). Для него (2) следует из [сравнения для единичных и произвольных лёгких цен](FullMixedCore_RU.md). Возвращаем цены \(w_h\) последовательно в некотором общем порядке \(h\in F\). Обозначим через \(Z\) текущую остальную нагрузку на строке с \(y_h=1\). Приращение целевого шарнира равно
+Lower every price in \(F\) to \(1/2\), keeping other prices fixed. The resulting base vector \(v\) has prices in \([0,1/2]\cup\{1\}\) and satisfies (2) by the [comparison for unit and arbitrary light prices](FullMixedCore_RU.md). Restore \(w_h\) in a common order \(h\in F\). Let \(Z\) be the current load from the other labels on a row with \(y_h=1\). The target hinge increment is
 \[
  (Z+w_h-1)_+-(Z+1/2-1)_+
  =\min(e_h,(Z-\delta_h)_+).
  \tag{4}
 \]
-При наличии другой тяжёлой метки \(Z\ge1/2\), поэтому оно равно \(e_h\). Иначе \(Z\) равно сумме лёгких цен, а \(\sum (w_p-\delta_h)_+\le (Z-\delta_h)_+\) для любых присутствующих дешёвых лёгких меток. Последнее следует из того, что при \(k\ge1\) положительных слагаемых слева вычитается \(k\delta_h\).
+If another heavy label occurs then \(Z\ge1/2\), and the increment is \(e_h\). Otherwise \(Z\) is the sum of light prices, and \(\sum (w_p-\delta_h)_+\le (Z-\delta_h)_+\) for any cheap light labels present: with \(k\ge1\) positive terms the left side subtracts \(k\delta_h\).
 
-Для дешёвых лёгких меток \(0\le u_{h,p}\le2w_p\le1\). Тем самым приращение из (4), умноженное на \(y_h\), не меньше
+For cheap light labels \(0\le u_{h,p}\le2w_p\le1\). Thus the increment (4), multiplied by \(y_h\), is at least
 \[
  e_h y_h
- \left[\sum_{p\ {\rm дешёвый}}u_{h,p}y_p-
-       \sum_{\{p,q\}\ {\rm дешёвые}}u_{h,p}u_{h,q}y_{pq}\right].
+ \left[\sum_{p\ {\rm cheap}}u_{h,p}y_p-
+       \sum_{\{p,q\}\ {\rm cheap}}u_{h,p}u_{h,q}y_{pq}\right].
  \tag{5}
 \]
-При наличии дешёвой тяжёлой метки скобка не больше единицы по Бонферрони. При её отсутствии (4) не меньше \(e_h\min(1,\sum_pu_{h,p}y_p)\), а эта величина также мажорирует скобку. Все мономы допустимы, поскольку для дешёвых \(p,q\) выполняется \(hpq\le M\).
+In the presence of a cheap heavy label the bracket is at most one by Bonferroni. Otherwise (4) is at least \(e_h\min(1,\sum_pu_{h,p}y_p)\), which also bounds the bracket above. All monomials are admissible since cheap \(p,q\) satisfy \(hpq\le M\).
 
-Складываем (5) по тем же шагам изменения цен. Получаем один нижний полином для разности целевых шарниров. Коэффициент при каждом мономе ограничен постоянной, умноженной на \(e_h\) для его фиксирующей метки, и на \(1\) либо \(2w_p\) для остальных тяжёлых или лёгких меток. Суммарная обратная норма ограничена, поскольку \(K,m_L=O(1)\). Граничные модули \((M^{1-\varepsilon},M]\) имеют малый суммарный вес. При фиксированных остальных множителях наибольший простой лежит в полосе логарифмических показателей ширины \(\varepsilon\) и не ниже \((1-\varepsilon)/3\), а обратная масса такой полосы \(O(\varepsilon)+o_\varepsilon(1)\) по Мертенсу. Для остальных модулей ошибка счёта относительная \(O(M^{-\varepsilon})\). Следовательно, после деления на \(M\) средний вклад (5) не меньше \((e_h/h)(B_h-B_h^2/2)\) с общей по \(h\) ошибкой \(o(1)\).
+Add (5) over the same price-restoration steps to get a single lower polynomial for the target hinge difference. Each monomial coefficient is bounded by a constant times \(e_h\) for its anchor label and \(1\) or \(2w_p\) for each other heavy or light label. Its total reciprocal norm is bounded because \(K,m_L=O(1)\). Boundary moduli \((M^{1-\varepsilon},M]\) have small total weight: fixing the other factors restricts the largest prime to an exponent band of width \(\varepsilon\) above \((1-\varepsilon)/3\), with reciprocal mass \(O(\varepsilon)+o_\varepsilon(1)\) by Mertens. Other moduli have relative counting error \(O(M^{-\varepsilon})\). Therefore, after dividing by \(M\), (5) contributes at least \((e_h/h)(B_h-B_h^2/2)\) in mean with a total error \(o(1)\) over \(h\).
 
-## Плата на источнике
+## Source cost
 
-В шаге \(h\) истинное приращение исходного шарнира не больше
+In step \(h\) the true source hinge increment is at most
 \[
  y_h\min(e_h,(X_w-2)_+).
  \tag{6}
 \]
-Это следует из монотонности нагрузки вдоль пути и 1-липшицевости шарнира. Пусть \(V\) — полная лёгкая цена строки.
+by monotonicity of the load along the path and the hinge's Lipschitz constant one. Let \(V\) be the total light price on the row.
 
-Если с \(h\) присутствуют не менее двух других тяжёлых меток, счётчик таких канонических строк после деления на \(M\) не больше \(C_h/h\), по сумме по совместимым тройкам. При этом \(C_h\le B_h K\), поскольку в каждой допустимой тройке \(h,j,k\) хотя бы одна из \(j,k\) дешёвая.
+If at least two other heavy labels occur with \(h\), the canonical row count divided by \(M\) is at most \(C_h/h\) by summing compatible triples. Also \(C_h\le B_h K\) since at least one of \(j,k\) is cheap in every admissible triple \(h,j,k\).
 
-Если есть ровно другая тяжёлая метка \(j\), имеем
+If \(j\) is the only other heavy label, then
 \[
  \min(e_h,(V-\delta_h-\delta_j)_+)
  \le \frac{e_h V}{1/2+\delta_j}.
  \tag{7}
 \]
-Для \(d,e,x\ge0\) общее неравенство \((d+e)\min(e,(x-d)_+)\le ex\) проверяется на интервалах \(x\le d\), \(d\le x\le d+e\), \(x\ge d+e\). Здесь \(d=\delta_h+\delta_j\) и \(d+e_h=1/2+\delta_j\). Суммирование (7) по всем кратным допустимым тройкам \(hjp\) даёт верхнюю оценку \(e_h D_h/h\) для среднего.
+For \(d,e,x\ge0\) check \((d+e)\min(e,(x-d)_+)\le ex\) on the intervals \(x\le d\), \(d\le x\le d+e\) and \(x\ge d+e\). Here \(d=\delta_h+\delta_j\) and \(d+e_h=1/2+\delta_j\). Summing (7) over canonical multiples of admissible triples \(hjp\) bounds the mean by \(e_h D_h/h\).
 
-Если \(h\) единственная тяжёлая метка, (6) не больше \(2e_h(V-1)_+\). При \(V\le1\) это нуль. При \(V>1\) используем ту же скалярную оценку с \(x=V-1\), \(d=\delta_h\) и \(d+e_h=1/2\). Для лёгких цен выполняется
+If \(h\) is the only heavy label, (6) is at most \(2e_h(V-1)_+\). For \(V\le1\) it vanishes. For \(V>1\) use the same scalar estimate with \(x=V-1\), \(d=\delta_h\) and \(d+e_h=1/2\). The light prices satisfy
 \[
  (V-1)_+\le4\sum_{\{p,q,r\}\subseteq L}w_pw_qw_r y_{pqr}.
  \tag{8}
 \]
-Действительно, независимо сохраним каждую присутствующую лёгкую метку с вероятностью \(2w_p\). Если \(N\) — число сохранённых, то \(2V=\mathbb E N\), а \((N-2)_+\le\binom N3\) на целых. По выпуклости получаем (8). Канонический расход этого случая не больше \(8e_hE_h/h\).
+Independently retain each light label present with probability \(2w_p\). For the number retained \(N\) we have \(2V=\mathbb E N\) and the integer inequality \((N-2)_+\le\binom N3\). Convexity gives (8). This case costs the source at most \(8e_hE_h/h\).
 
-Сравнение всех шагов в (1) и базовое сравнение дают (2). Для (3) используем \(B_h\le K+2m_L\le2m\), \(C_h\le B_h K\), \(D_h\le2K m_L\), \(8E_h\le(4/3)m_L^3\). Затем
+Comparing all steps using (1) and the base comparison proves (2). For (3) use \(B_h\le K+2m_L\le2m\), \(C_h\le B_h K\), \(D_h\le2K m_L\) and \(8E_h\le(4/3)m_L^3\). Then
 \[
  B_h-B_h^2/2-C_h\ge B_h(1-3m),\qquad
  2K m_L+(4/3)m_L^3\le m^2+(4/3)m^3,
 \]
-где \(2K m_L\le4m_Hm_L\le m^2\). При \(m\le1/6\) имеем \((m/2)(1-3m)\ge m^2+(4/3)m^3\), что даёт последнюю формулировку.
+where \(2K m_L\le4m_Hm_L\le m^2\). When \(m\le1/6\) we have \((m/2)(1-3m)\ge m^2+(4/3)m^3\), proving the last assertion.
 
-## Точное округление оптимальных цен
+## Exact rounding for optimal prices
 
-Здесь можно оставить все валюации и не требовать \(w_p=0\) на малых простых. Пусть \(w\) максимизирует
+Here retain all valuations and drop the assumption \(w_p=0\) on small primes. Let \(w\) maximize
 \[
  \Phi(w)=\sum_{a\in A}X_w(a)-\sum_{b\in I}(X_w(b)-1)_+
 \]
-на кубе. Выполнимость полного покрытия и стандартное ограничение цен единицей позволяют использовать двойственность линейного программирования. Из дополняющей нежёсткости существует оптимальное дробное покрытие \(u_b\in[0,1]\) с \(u_b=1\) при \(X_w(b)>1\), \(u_b=0\) при \(X_w(b)<1\), и \(\sum_A v_p(a)=\sum_Iu_bv_p(b)\) для координат \(0<w_p<1\). Поэтому для любого \(v\), совпадающего с \(w\) на его граничных координатах,
+on the cube. Feasibility of the full cover and the usual clipping of dual prices at one give LP duality. Complementary slackness supplies an optimal fractional cover \(u_b\in[0,1]\) with \(u_b=1\) for \(X_w(b)>1\), \(u_b=0\) for \(X_w(b)<1\), and \(\sum_A v_p(a)=\sum_Iu_bv_p(b)\) for coordinates \(0<w_p<1\). Consequently, for each \(v\) agreeing with \(w\) on its boundary coordinates,
 \[
  \Phi(w)-\Phi(v)=\sum_{b\in I}
  \big[(X_v(b)-1)_+-u_b(X_v(b)-1)\big].
  \tag{9}
 \]
 
-Оставим все лёгкие и единичные цены, а каждую цену \(h\in F\) заменим на \(1/2\) или \(1\). В (9) ненулевые члены возможны только при ровно одном тяжёлом вхождении, то есть \(v_h(b)=1\) и остальные тяжёлые показатели нулевые. Пусть \(J_h\subseteq I\) — эти строки и \(V(b)=\sum_Lw_pv_p(b)\). Тогда независимо выбираем для каждого \(h\) меньшую из двух точных цен округления
+Keep all light and unit prices, and replace every \(h\in F\) by \(1/2\) or \(1\). A nonzero contribution in (9) requires exactly one heavy occurrence, namely \(v_h(b)=1\) with all other heavy valuations zero. Let \(J_h\subseteq I\) be those rows and put \(V(b)=\sum_Lw_pv_p(b)\). Independently for each \(h\) choose the smaller of the exact rounding costs
 \[
  A_h=\sum_{b\in J_h}(1-u_b)V(b),\qquad
  Z_h=\sum_{b\in J_h}u_b(1/2-V(b))_+.
  \tag{10}
 \]
-Первая цена соответствует единице, вторая половине. Для второй формулы при \(V(b)\ge1/2\) имеем \(X_w>1\) и \(u_b=1\). При \(V(b)<1/2\) формула следует из (9) непосредственно. Таким образом, существует вектор в классе \([0,1/2]\cup\{1\}\) с точной потерей \(\sum_{h\in F}\min(A_h,Z_h)\).
+The first choice rounds to one and the second to one half. In the second formula \(V(b)\ge1/2\) gives \(X_w>1\) and \(u_b=1\). For \(V(b)<1/2\) it follows directly from (9). Thus there is a vector in \([0,1/2]\cup\{1\}\) with exact loss \(\sum_{h\in F}\min(A_h,Z_h)\).
 
-При \(s_h=\sum_{b\in J_h}u_b\), \(n_h=|J_h|>0\) дополнительно
+For \(s_h=\sum_{b\in J_h}u_b\) and \(n_h=|J_h|>0\) we also have
 \[
  \min(A_h,Z_h)\le\frac{s_h(n_h-s_h)}{2n_h}.
 \]
-Действительно \(A_h\le\delta_h(n_h-s_h)\), \(Z_h\le e_hs_h\), так как \(u_b<1\) влечёт \(V(b)\le\delta_h\), а \(u_b>0\) влечёт \(V(b)\ge\delta_h\). Среднее этих двух оценок с весами \(s_h/n_h\) и \(1-s_h/n_h\) даёт формулу, поскольку \(\delta_h+e_h=1/2\). При \(n_h=0\) вклад равен нулю. В частности, если по всем \(h\in F\) суммарная цена (10) равна \(o(M)\), то \(\Phi(w)\le2|A|+o(M)\) без ограничения на расположение простых и массы.
+Indeed \(A_h\le\delta_h(n_h-s_h)\) and \(Z_h\le e_hs_h\) since \(u_b<1\) implies \(V(b)\le\delta_h\) and \(u_b>0\) implies \(V(b)\ge\delta_h\). Average these two bounds with weights \(s_h/n_h\) and \(1-s_h/n_h\) and use \(\delta_h+e_h=1/2\). For \(n_h=0\) the cost is zero. In particular, if the total cost in (10) over \(h\in F\) is \(o(M)\), then \(\Phi(w)\le2|A|+o(M)\) for arbitrary prime locations and masses.
 
-Lean 4.30 проверяет скалярные шаги (4), (6), (7), (10) и рациональную оценку (3) в [HeavyLowering.lean](HeavyLowering.lean). Неравенство (8) также проверено в [TripleInteraction.lean](TripleInteraction.lean). Аналитические переходы и применение линейного программирования обоснованы письменно.
+[HeavyLowering.lean](HeavyLowering.lean) checks (4), (6), (7), (10) and the rational estimate (3) with Lean 4.30. [TripleInteraction.lean](TripleInteraction.lean) also checks (8). The written proof supplies the analytic limits and the LP argument.

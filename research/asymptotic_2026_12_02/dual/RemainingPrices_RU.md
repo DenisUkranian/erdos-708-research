@@ -1,24 +1,24 @@
-# Какие смешанные цены ещё могут дать нарушение коэффициента два
+# Mixed prices required for a possible excess above coefficient two
 
-Зафиксируем последовательность \(M\to\infty\) и отсечку \(y\to\infty\) с \(\log y=o(\log M)\). Пусть \(w=(w_p)\) — произвольные двойственные цены из \([0,1]\). Обозначим
+Fix a sequence \(M\to\infty\) and a cutoff \(y\to\infty\) with \(\log y=o(\log M)\). Take arbitrary dual prices \(w=(w_p)\) in \([0,1]\). Write
 \[
  B_-(w)=\sum_{\substack{p>y\\0<w_p<1/2}}\frac{\min(w_p,1/2-w_p)}p,\qquad
  B_+(w)=\sum_{p>y}\frac{(w_p-1/2)_+}p .
 \]
-Из сравнений с произвольным малым ядром для внешних цен \(\{0\}\cup[1/2,1]\) и \([0,1/2]\) следует
+The comparisons with arbitrary small-prime core for exterior prices \(\{0\}\cup[1/2,1]\) and \([0,1/2]\) imply
 \[
  \Phi_A(w)\le 2n+M\min\{B_-(w),B_+(w)\}+o(M).
  \tag{1}
 \]
-Сравнение для первого диапазона доказано в [SubpowerCore_RU.md](SubpowerCore_RU.md), второй диапазон покрывает [теорема о двух запасных простых](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md).
+The first comparison is proved in [SubpowerCore_RU.md](SubpowerCore_RU.md) and the second in the [two-spare-prime theorem](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md).
 
-Действительно, заменим внешние валюации на индикаторы различных простых для сравнения шарниров. На источнике это стоит не более \(M\sum_{p>y}1/[p(p-1)]=o(M)\), а справа уменьшает штраф, что достаточно для верхней оценки разности. Обозначим соответствующие нагрузки через \(X\). Оба шарнира монотонны и 1-липшицевы. Внешняя цена, уменьшенная на \(e_p\), может увеличить оценку исходной разности через новую на каноническую суммарную потерю до \(Me_p/p\). Внешняя цена, увеличенная на \(e_p\), может увеличить эту оценку через новую на целевой рост штрафа до \(e_p(M/p+1)\). Для одновременных изменений это следует из суммы отдельных односторонних Lipschitz-оценок. Все погрешности \(+1\) при суммировании не превосходят \(\pi(M)=o(M)\).
+Replace exterior valuations by indicators of distinct prime factors. This costs the source at most \(M\sum_{p>y}1/[p(p-1)]=o(M)\) and decreases the target penalty, which suffices for an upper bound on the difference. Write \(X\) for the resulting loads. Both hinges are monotone and 1-Lipschitz. Decreasing an exterior price by \(e_p\) costs at most the canonical linear loss \(Me_p/p\) when bounding the old difference by the new one. Increasing a price by \(e_p\) costs at most the target penalty increase \(e_p(M/p+1)\). For simultaneous changes sum these one-sided Lipschitz bounds. The sum of the \(+1\) errors is at most \(\pi(M)=o(M)\).
 
-Для первой ветви округлим каждую внешнюю цену из \((0,1/2)\) к ближайшей из \(0,1/2\). Получим диапазон \(\{0\}\cup[1/2,1]\) и заплатим не более \(MB_-+o(M)\). При применении готовой теоремы к индикаторам вместо внешних валюаций достаточно заметить, что её доказательство сразу работает для индикаторов. Для второй ветви уменьшим все внешние цены выше \(1/2\) до \(1/2\), получив цену не более \(MB_++o(M)\). В версии с двумя запасными простыми определённая там шапка использует именно различные внешние простые. Эквивалентность для шарниров следует из переноса линейной суммы внешних индикаторов с ошибкой \(O(\pi(M))\) и из того, что целевая линейная сумма ядра не меньше канонической по подсчёту кратных простых степеней. Переход от разности шарниров к (1) использует \(X(a)-2\le(X(a)-2)_+\) для полного \(X\).
+In the first branch round each exterior price in \((0,1/2)\) to the nearer endpoint in \(0,1/2\). This gives prices in \(\{0\}\cup[1/2,1]\) at cost at most \(MB_-+o(M)\). The existing theorem's proof applies directly to indicators in place of exterior valuations. In the second branch clip all exterior prices above \(1/2\) to \(1/2\) at cost at most \(MB_++o(M)\). The cap in the two-spare-prime theorem counts distinct exterior primes. Its hinge reformulation follows by transferring the linear sum of exterior indicators with error \(O(\pi(M))\) and by target domination for the linear core valuation from counts of prime-power multiples. To pass from the hinge difference to (1) use \(X(a)-2\le(X(a)-2)_+\) for the full \(X\).
 
-Если при \(n\ge cM\) и фиксированных \(c,\delta>0\) найдётся последовательность с \(\tau(A,I)\ge(2+\delta)n\), то за счёт стандартного округления LP её оптимальные двойственные цены обязаны одновременно удовлетворять
+If \(n\ge cM\) and fixed \(c,\delta>0\) admit a sequence with \(\tau(A,I)\ge(2+\delta)n\), standard LP rounding forces its optimal prices to satisfy simultaneously
 \[
  \sum_p w_p/p<1.263,\qquad
  B_-(w)\ge\delta n/M-o(1),\qquad B_+(w)\ge\delta n/M-o(1).
 \]
-В частности, сохраняется положительная взвешенная масса цен строго между 0 и \(1/2\), измеренная расстоянием до ближайшего конца, и остаётся положительная взвешенная масса превышений \(1/2\). Остаточные ограничения относятся к каждому заданному \(y\to\infty\) с \(\log y=o(\log M)\).
+In particular, a positive weighted mass of prices strictly between zero and \(1/2\), measured by distance to the nearer endpoint, and a positive weighted mass of excesses above \(1/2\) are both necessary. The residual conditions hold for each chosen \(y\to\infty\) satisfying \(\log y=o(\log M)\).

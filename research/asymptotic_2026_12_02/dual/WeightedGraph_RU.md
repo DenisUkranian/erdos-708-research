@@ -1,8 +1,8 @@
-# Сжатие графов простых пар с произвольными рёбрами и фиксированным малым профилем
+# Compression of prime-pair graphs with arbitrary edges and a fixed small-prime profile
 
-Пусть $P\subseteq[M^{0.30},M^{0.31}]$ и $Q\subseteq[M^{0.48},M^{0.49}]$ — наборы простых. Фиксируем целое $D\ge1$. Пусть $A$ — произвольное множество различных целых $a\le M$, каждое из которых делится на $pq$ для некоторых $p\in P,q\in Q$. Тогда эти $p,q$ однозначны и входят в первой степени. Для каждого класса $c\pmod D$ пишем $A_c=A\cap(c\bmod D)$, $n_c=|A_c|$, $H=M/D$, $\rho_c=n_c/H$. Для любой простой степени $d=r^j$ с $r\notin P\cup Q$ положим $m_{d,c}=|\{a\in A_c:d\mid a\}|$ и $d^*=d/\gcd(d,D)$.
+Let $P\subseteq[M^{0.30},M^{0.31}]$ and $Q\subseteq[M^{0.48},M^{0.49}]$ be sets of primes and fix an integer $D\ge1$. Let $A$ be any set of distinct integers $a\le M$, each divisible by $pq$ for some $p\in P,q\in Q$. The primes $p,q$ are then unique and occur to the first power. In each class $c\pmod D$ write $A_c=A\cap(c\bmod D)$, $n_c=|A_c|$, $H=M/D$ and $\rho_c=n_c/H$. For each prime power $d=r^j$ with $r\notin P\cup Q$ set $m_{d,c}=|\{a\in A_c:d\mid a\}|$ and $d^*=d/\gcd(d,D)$.
 
-**Теорема.** Для произвольного интервала $I$ из $M$ последовательных целых
+**Theorem.** For every interval $I$ of $M$ consecutive integers,
 $$
 \tau(A,I)\le 2|A|-\frac15\sum_{c\bmod D}\rho_c^2 H+
 \sum_{c\bmod D}\sum_{\substack{d=r^j,\ r\notin P\cup Q\\ m_{d,c}>0}}
@@ -10,120 +10,120 @@ $$
 +o_D(M).
 \tag{1}
 $$
-Выбор покрывает количество вхождений каждой простой степени отдельно, что сильнее сравнения общих валюаций.
+The construction covers the required number of multiples of each prime power separately, which implies the comparison of total valuations.
 
-**Следствие.** Для каждого класса можно выбрать произвольный граф рёбер $E_c\subseteq P\times Q$. Если $A_c$ состоит из **всех** чисел в классе $c$ до $M$, делящихся на произведение какой-либо пары из $E_c$, то
+**Corollary.** Choose an arbitrary edge set $E_c\subseteq P\times Q$ for each class. If $A_c$ consists of **all** integers in class $c$ up to $M$ divisible by a pair product from $E_c$, then
 $$
  \tau(A,I)\le 2|A|-\frac{|A|^2}{5M}+o_D(M).
  \tag{2}
 $$
-Итак, граф может не быть полным, а разрешённые рёбра могут произвольно зависеть от фиксированного малого профиля. При положительной плотности экономия линейна. Для общих подсемейств (1) точно указывает, где метод платит за концентрацию кофакторов.
+Thus the graph may be incomplete and the edge sets may depend arbitrarily on the fixed small-prime profile. At positive density the saving is linear. For general subfamilies the last term in (1) measures the cost of cofactor concentration.
 
-## 1. Обозначения и выбор позиций
+## 1. Notation and selection of positions
 
-Достаточно рассмотреть положительный $I$, поскольку нуль даёт одноэлементное покрытие, а отрицательный интервал отражается. Работать будем отдельно в одном классе $c$, временно опуская индекс $c$. Пишем $m_r=|\{a\in A_c:r\mid a\}|$, $x=\sum_{p\in P}1/p$, $y=\sum_{q\in Q}1/q$, $\rho=n_c/H$. Для больших $M$ все простые из $P\cup Q$ взаимно просты с фиксированным $D$. По теореме Мертенса с фиксированным запасом $x,y<1/25$. Из подсчёта кратных $pq$ в данном классе следует
+It suffices to take positive $I$ since an interval containing zero admits a one-element cover, and one can reflect negative intervals. Work in a single class $c$ and suppress its index $c$. Write $m_r=|\{a\in A_c:r\mid a\}|$, $x=\sum_{p\in P}1/p$, $y=\sum_{q\in Q}1/q$ and $\rho=n_c/H$. For large $M$ every prime in $P\cup Q$ is coprime to the fixed $D$. By Mertens' theorem $x,y<1/25$ with a fixed margin. Counting multiples of $pq$ in this class gives
 $$
  \rho\le xy+o_D(1),\qquad \sum_{p\in P}m_p=\sum_{q\in Q}m_q=n_c.
 $$
-Погрешность здесь $O_D(M^{-0.20})$. Если $n_c=0$, класс не требует позиций. Далее $n_c>0$. Положим
+The error here is $O_D(M^{-0.20})$. If $n_c=0$, no positions are required in this class. Henceforth suppose $n_c>0$. Put
 $$
 \alpha_p=pm_p/H,\qquad \beta_q=qm_q/H,qquad
 t=\rho+\rho^2/100,\qquad s=1-\sqrt{1-2t}.
 $$
-Равномерно $\alpha_p\le y+o_D(1)$ и $\beta_q\le x+o_D(1)$, поскольку при подсчёте кратных каждого $pq$ ошибка $O(1)$, и соответственно для фиксированного $p$ или $q$ ошибка не превосходит $O(|Q|)$ или $O(|P|)$, до деления на $H/p$ или $H/q$. В частности, при больших $M$ можно брать $\rho\le1/625$, $\alpha_p,\beta_q\le1/25$. Имеем $s-s^2/2=t$ и
+Uniformly $\alpha_p\le y+o_D(1)$ and $\beta_q\le x+o_D(1)$, since the error in counting each $pq$ is $O(1)$. Thus for a fixed $p$ or $q$ the total error is at most $O(|Q|)$ or $O(|P|)$ before dividing by $H/p$ or $H/q$. In particular, for large $M$ we may take $\rho\le1/625$ and $\alpha_p,\beta_q\le1/25$. We have $s-s^2/2=t$ and
 $$
  \rho\le s\le 2t\le(201/100)\rho.
 $$
 
-В целевом классе $I_c=I\cap(c\bmod D)$ независимо помечаем каждую пару $(b,p)$, $p\mid b$, с вероятностью $u_p=(s/\rho)\alpha_p$. Таким образом $u_p<1/10$ и $\sum_p u_p/p=s$. Через $B_0$ обозначаем объединение помеченных позиций, через $C_d$ — число выбранных кратных $d$ в $I_c$.
+In the target class $I_c=I\cap(c\bmod D)$ mark independently each pair $(b,p)$, $p\mid b$ with probability $u_p=(s/\rho)\alpha_p$. Hence $u_p<1/10$ and $\sum_p u_p/p=s$. Write $B_0$ for the union of marked positions and $C_d$ for the number of selected multiples of $d$ in $I_c$.
 
-Для $d=r^j\notin\{p^k:p\in P\cup Q\}$ с положительным требованием необходимо $\gcd(d,D)\mid c$. Если $v$ — произведение отличных от $r$ различных простых из $P\cup Q$, китайская теорема об остатках даёт
+For $d=r^j\notin\{p^k:p\in P\cup Q\}$ with positive demand, $\gcd(d,D)\mid c$ is necessary. If $v$ is a product of distinct primes from $P\cup Q$ different from $r$, the Chinese remainder theorem gives
 $$
  \#\{b\in I_c:dv\mid b\}=H/(d^*v)+O(1).
 $$
-Все рассматриваемые остаточные уровни $d$ не превосходят $M^{0.22}$, поскольку $dpq\mid a$ для одного исходного $a$. По двум членам Бонферрони
+Every residual level $d$ under consideration is at most $M^{0.22}$ since $dpq\mid a$ for some source integer $a$. The two-term Bonferroni bound gives
 $$
  \mathbb E C_d\ge (s-s^2/2)H/d^*-O(|P|^2+|P|)
  =tH/d^*-O(M^{0.62}).
 $$
-Разные $b$ выбираются независимо, так что стандартное отклонение $C_d$ не превосходит $\sqrt{H/d^*+1}$. Сумма ошибок от счёта кратных равна $O(M^{0.84})=o(M)$, а сумма стандартных отклонений по $d\le M^{0.22}$ равна $O_D(M^{0.61}+M^{0.22})$. Поэтому средняя сумма положительных дефицитов остаточных уровней не превышает
+Different $b$ are selected independently, so the standard deviation of $C_d$ is at most $\sqrt{H/d^*+1}$. The sum of errors from counting multiples is $O(M^{0.84})=o(M)$ and the sum of standard deviations over $d\le M^{0.22}$ is $O_D(M^{0.61}+M^{0.22})$. Thus the expected sum of positive deficits at residual levels is at most
 $$
  \sum_{d:m_d>0}(m_d-tH/d^*)_+ +o_D(M).
 $$
-Требование по $p\in P$ покрывается собственными $p$-пометками со средней ошибкой $O(1)$ и отклонением $O(\sqrt{H/p+1})$. По всем $p$ это $o_D(M)$ единиц. Квадратов по $P\cup Q$ у источника нет.
+The demand for $p\in P$ is covered by its own $p$-marks with mean error $O(1)$ and standard deviation $O(\sqrt{H/p+1})$. Summed over $p$ this costs $o_D(M)$ units. There are no squares of primes from $P\cup Q$ on the source.
 
-Три члена Бонферрони для $d=1$ дают верхнюю оценку стоимости
+Three terms of Bonferroni for $d=1$ give the cost upper bound
 $$
  \frac{\mathbb E|B_0|}{H}\le s-s^2/2+s^3/6+o_D(1)=t+s^3/6+o_D(1).
 $$
-Здесь диагональные погрешности в квадратичном члене не выше $O(\sum_{p\in P}p^{-2})=o(1)$, а все ошибки округлений суммарно $O(M^{0.93})=o(M)$. Для положительного кубического члена сумму по трём различным меткам ограничиваем $s^3/6$.
+Here the diagonal errors in the quadratic term are at most $O(\sum_{p\in P}p^{-2})=o(1)$ and the total floor error is $O(M^{0.93})=o(M)$. Bound the sum over three distinct labels in the positive cubic term by $s^3/6$.
 
-## 2. Оплата части требований по второму набору
+## 2. Covering part of the demand from the second set
 
-На $I_c$ определим интенсивности
+On $I_c$ define the intensities
 $$
  U(b)=\sum_{p\mid b,\,p\in P}u_p,\qquad
  V(b)=\sum_{q\mid b,\,q\in Q}\beta_q.
 $$
-Угловыми скобками обозначим сумму по $I_c$, делённую на $H$, что отличается от равномерного среднего на относительную ошибку $O_D(M^{-1})$. Суммарные ошибки округлений дают
+Angle brackets mean the sum over $I_c$ divided by $H$, which differs from the uniform mean by relative error $O_D(M^{-1})$. The total rounding errors give
 $$
  \langle UV\rangle=s\rho+o_D(1),\qquad
  \langle V^2\rangle\le \rho^2+\rho/25+o_D(1),\qquad
  \left\langle\sum_{p<p'<p'',\,pp'p''\mid b}u_pu_{p'}u_{p''}\right\rangle\le s^3/6+o_D(1).
 $$
-Действительно, произведения смешанных пар, пар из $Q$ и троек из $P$ имеют суммарные количества ошибок соответственно $O(M^{0.80}),O(M^{0.98}),O(M^{0.93})$. Повторная метка в $V^2$ оплачивается не более чем $(\max_q\beta_q)\rho\le\rho/25$.
+Indeed, the total errors in counting mixed pairs, pairs from $Q$ and triples from $P$ are respectively $O(M^{0.80}),O(M^{0.98}),O(M^{0.93})$. A repeated label in $V^2$ costs at most $(\max_q\beta_q)\rho\le\rho/25$.
 
-На позиции с $U>1$ точное разложение куба даёт
+At a position with $U>1$, the exact cubic expansion gives
 $$
 6\sum_{p<p'<p'',\,pp'p''\mid b}u_pu_{p'}u_{p''}
  =U^3-3U\sum_{p\mid b}u_p^2+2\sum_{p\mid b}u_p^3
  \ge U^3-(3/10)U^2\ge U^2/2.
 $$
-По Коши получаем
+By Cauchy–Schwarz,
 $$
  \langle UV1_{U>1}\rangle
  \le\sqrt{2s^3(\rho^2+\rho/25)}+o_D(1)
  \le s\rho/2+o_D(1).
 $$
-Последняя численная оценка следует из
+The last numerical bound follows from
 $2s(\rho+1/25)/\rho\le4(1+1/62500)(1/625+1/25)<1/4$.
 
-На каждой позиции вероятность быть выбранной есть $1-\prod_{p\mid b}(1-u_p)\ge U/(1+U)$, так как $1-u\le(1+u)^{-1}$ и $\prod(1+u_p)\ge1+U$. При $U\le1$ она не меньше $U/2$. Пусть $N_q$ — число всех кратных $q$ в целевом классе. Равномерно $m_q/N_q=\beta_q+O_D(q/M)$, так как $N_q=H/q+O(1)$ и $q\le M^{0.49}$. В частности, $m_q\le N_q$ при больших $M$. Поэтому $\min(m_q,C_q)\ge(m_q/N_q)C_q$. Суммарная ошибка замены коэффициентов здесь $O_D(|Q|)=o_D(M)$, поскольку $C_q\le N_q=O(H/q)$. Получаем
+Each position is selected with probability $1-\prod_{p\mid b}(1-u_p)\ge U/(1+U)$ since $1-u\le(1+u)^{-1}$ and $\prod(1+u_p)\ge1+U$. For $U\le1$ this is at least $U/2$. Let $N_q$ count all multiples of $q$ in the target class. Uniformly $m_q/N_q=\beta_q+O_D(q/M)$ because $N_q=H/q+O(1)$ and $q\le M^{0.49}$. In particular $m_q\le N_q$ for large $M$. Thus $\min(m_q,C_q)\ge(m_q/N_q)C_q$. The coefficient replacement costs $O_D(|Q|)=o_D(M)$ in total since $C_q\le N_q=O(H/q)$, giving
 $$
  \frac{1}{H}\mathbb E\sum_q\min(m_q,C_q)
  \ge \frac12\langle UV1_{U\le1}\rangle-o_D(1)
  \ge s\rho/4-o_D(1)\ge \rho^2/4-o_D(1).
 $$
 
-## 3. Исправление уровней и насыщенные графы
+## 3. Repair of levels and saturated edge sets
 
-В целевом классе для каждого уровня $d$ имеется не меньше кратных, чем на каноническом отрезке в данном классе, с возможным дефицитом одной позиции. Поэтому оставшийся дефицит каждого уровня можно закрыть в классе, за исключением максимум одной единицы. Стоимость закрытия не превышает суммы оставшихся дефицитов. После построения наборов во всех классах объединяем их и закрываем остаток по всем уровням в полном $I$, который содержит не меньше кратных каждого уровня, чем полный канонический отрезок. Расход этого последнего действия $o_D(M)$, поскольку число уровней с положительным спросом здесь не превосходит $|P|+|Q|+M^{0.22}$, а число классов фиксировано.
+For each level $d$ the target class contains at least the canonical class count of multiples except for a possible deficit of one. Thus each residual demand can be met within its class except for at most one unit. The additional cost is at most the sum of the residual deficits. Combine the selections across all classes and fill remaining level demands in the full $I$, where every level has at least as many multiples as on the full canonical interval. This last repair costs $o_D(M)$ since the number of levels with positive demand is at most $|P|+|Q|+M^{0.22}$ and the number of classes is fixed.
 
-Суммарные средние затраты по классу не превосходят
+The expected total cost in the class is at most
 $$
  2n_c- (1/4-1/100)\rho_c^2H+(s^3/6)H+
  \sum_{d:m_{d,c}>0}(m_{d,c}-tH/d^*)_++o_D(M).
 $$
-Здесь используется оценка стоимости $B_0$ из §1, дополнение по $q$ не дороже $n_c-\sum_q\min(m_q,C_q)$ и ремонт остальных уровней. Оценки $s^3/6\le (201/100)^3\rho_c^3/6$ и $\rho_c\le1/625$ дают коэффициент экономии не меньше $1/5$. По методу средних фиксируем выбор, достигающий (1).
+This uses the cost of $B_0$ from Section 1, a supplement for $q$ of at most $n_c-\sum_q\min(m_q,C_q)$ and the repair of the remaining levels. The bounds $s^3/6\le (201/100)^3\rho_c^3/6$ and $\rho_c\le1/625$ give a saving with coefficient at least $1/5$. Some choice attains (1) by averaging.
 
-Если $A_c$ — насыщенный граф $E_c$, положим $\rho_{E_c}=\sum_{(p,q)\in E_c}1/(pq)$. Тогда $|\rho_c-\rho_{E_c}|=O_D(M^{-0.20})$. Для каждого остаточного уровня с положительным спросом
+If $A_c$ is saturated for the graph $E_c$, put $\rho_{E_c}=\sum_{(p,q)\in E_c}1/(pq)$. Then $|\rho_c-\rho_{E_c}|=O_D(M^{-0.20})$. For each residual level of positive demand,
 $$
  m_{d,c}\le \rho_{E_c}H/d^*+
  O\bigl(\#\{(p,q)\in E_c:dpq\le M\}\bigr).
 $$
-Вклад первого отклонения $\rho_{E_c}-\rho_c$ при суммировании всего положительного дефекта не более $O_D(M^{0.80}\log M)=o_D(M)$, по $t\ge\rho_c$ и $d^*\ge d/D$. Для второго сначала фиксируем ребро $pq$. Число простых степеней до $M/(pq)$ есть $O((M/(pq))/\log M)$, так как $M/(pq)\ge M^{0.20}$ и $\pi(T)=O(T/\log T)$. Сумма по рёбрам равна $O(M/\log M)=o(M)$. Поэтому весь дефект в (1) равен $o_D(M)$. По Коши $\sum_c\rho_c^2 H\ge |A|^2/M$, что даёт (2).
+The contribution of the first error $\rho_{E_c}-\rho_c$ to the total positive deficit is at most $O_D(M^{0.80}\log M)=o_D(M)$ by $t\ge\rho_c$ and $d^*\ge d/D$. For the second, fix an edge $pq$. The number of prime powers up to $M/(pq)$ is $O((M/(pq))/\log M)$ since $M/(pq)\ge M^{0.20}$ and $\pi(T)=O(T/\log T)$. The sum over edges is $O(M/\log M)=o(M)$. Thus the entire deficit in (1) is $o_D(M)$. By Cauchy–Schwarz $\sum_c\rho_c^2 H\ge |A|^2/M$, which gives (2).
 
-## 4. Линейный дефект при любом фиксированном модуле
+## 4. Linear deficit for every fixed modulus
 
-Возьмём $P,Q$ равными полным наборам простых в указанных диапазонах и пусть $R$ состоит из простых в $[M^{0.08},M^{0.09}]$. Пусть $A$ состоит из всех $a\le M$, делящихся на $pqr$ для некоторых $p\in P,q\in Q,r\in R$. Пишем $z=\sum_{r\in R}1/r=\log(9/8)+o(1)<0.12$. Пары $(p,q)$ по-прежнему однозначны. По двум членам Бонферрони по $r$ и подсчёту кратных
+Take $P,Q$ to be the full sets of primes in the indicated bands and let $R$ consist of the primes in $[M^{0.08},M^{0.09}]$. Let $A$ consist of all $a\le M$ divisible by $pqr$ for some $p\in P,q\in Q,r\in R$. Write $z=\sum_{r\in R}1/r=\log(9/8)+o(1)<0.12$. The pairs $(p,q)$ are still unique. Two Bonferroni terms over $r$ and counting multiples give
 $$
  |A|\ge xy(z-z^2/2)M-o(M).
 $$
-Суммарные ошибки округлений по тройкам и четвёркам не превышают $O(M^{0.89})$ и $O(M^{0.98})$. В частности $|A|\asymp M$ по теореме Мертенса. При любом фиксированном $D$ и достаточно большом $M$ все $r\in R$ взаимно просты с $D$. В каждом классе $\sum_{r\in R}m_{r,c}\ge n_c$. Уже эти уровни дают в (1) дефект не меньше
+The total floor errors on triples and quadruples are at most $O(M^{0.89})$ and $O(M^{0.98})$. In particular $|A|\asymp M$ by Mertens' theorem. For each fixed $D$ and large enough $M$ all $r\in R$ are coprime to $D$. In each class $\sum_{r\in R}m_{r,c}\ge n_c$. These levels alone contribute a deficit in (1) of at least
 $$
  \sum_c\bigl[n_c-(\rho_c+\rho_c^2/100)H z\bigr]
  \ge 0.87|A|.
 $$
-Следовательно, фиксированный профиль не гарантирует малый дефект для произвольных густых подмножеств. Пример касается дефекта метода и не даёт нижней оценки на $\tau(A,I)$.
+Thus a fixed profile need not give a small deficit for arbitrary dense subsets. The example measures the deficit of the construction and leaves the lower bound on $\tau(A,I)$ open.
 
-В `WeightedGraph.lean` проверены тождества для симметрических сумм, исключение диагоналей на хвосте, оценка вероятности объединения пометок и рациональные константы. Эти полиномиальные неравенства переходят от рациональных весов к вещественным по непрерывности. Подсчёт кратных, вероятностное построение и оценка дефекта доказаны выше.
+The symmetric-sum identities, removal of tail diagonals, lower bound for the probability of a union of marks and rational constants are verified in `WeightedGraph.lean`. Continuity extends the polynomial inequalities from rational weights to real weights. The counts of multiples, probabilistic selection and deficit estimate are proved above.

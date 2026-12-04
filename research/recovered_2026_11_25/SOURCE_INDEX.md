@@ -1,6 +1,6 @@
 # Browseable original research source files
 
-These 67 files are byte-preserving copies from the recovered original ZIP packages. Large generated tables, PDF and ZIP binaries, and original non-English overview files remain in the complete split archive and are restored by restore_archives.py. The selected source files may refer to those other archive members; use the restored original package for a full replay. Original historical claims retain their original hypotheses and status, and are not independently certified merely by their inclusion.
+These 67 selected proof, code, data and log files are browsable counterparts of the recovered packages. The verifier sources and numerical payloads retain their original bytes. The checksums for packages with translated companion notes authenticate the English edition. The complete split archive includes the larger tables, PDF and ZIP binaries, and accompanying proof notes. Restore that package before running its full replay. Historical claims retain their stated hypotheses and verification limits. See [the archive index](README.md) for the byte-exact historical revision.
 
 The newly written English research summary and audit take precedence for project-wide status. No third-party external repository has been redistributed.
 

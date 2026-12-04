@@ -20,4 +20,4 @@ Python uses the standard library. The Lean toolchain is specified in [dual/lean-
 
 The arithmetic and analytic proofs are supplied in the reports. Running these checks does not discharge the analytic hypotheses of the final Lean reduction or resolve the open asymptotic. The earlier $g(7)$, $g(8)$, and upper-13 $g(9)$ programs remain in their separate [finite-claim packages](../../STATUS.md#finite-claims).
 
-The historical checksums are recorded separately in [the repository manifest](../../MANIFEST_SHA256.txt). [Claim ledger](CLAIMS.md) · [Release index](README.md).
+The [repository manifest](../../MANIFEST_SHA256.txt) covers the current English edition. The [2 December checksums](https://github.com/DenisUkranian/erdos-708-research/blob/520ee3ce44b47c2dc05aceb359ad73c8fed6eaae/research/asymptotic_2026_12_02/SHA256SUMS) identify the original release. [Claim ledger](CLAIMS.md) · [Release index](README.md).

@@ -1,21 +1,23 @@
-# Задача Эрдёша–Шурани №708 в Lean 4.30.0
+# The Erdős–Surányi problem in Lean 4.30.0
 
-`Erdos708.lean` формулирует исходную асимптотику для различных чисел и произвольного целочисленного интервала. В исходном утверждении выбирается подмножество мощности не более `(2 + 1/k)n` для каждого положительного целого `k` и достаточно большого `n`. Формализованы отсутствие повторов при перечислении интервала, его точные границы и эквивалентность делимости для целочисленных произведений и произведений модулей.
+`Erdos708.lean` states the asymptotic conjecture for distinct positive source integers and an arbitrary interval of consecutive integers. For every positive integer `k` and sufficiently large `n`, it asks for a subset of size at most `(2 + 1/k)n`. The formalization proves that enumerating an interval produces no repetitions, gives the exact endpoints, and relates divisibility for signed integer products to divisibility of their absolute values.
 
-Открытое арифметическое утверждение обозначено `Erdos708.DenseHinge`. Оно сравнивает сумму положительных частей нагрузки выше 2 на `[1,M]` с суммой выше 1 в сдвинутом окне. Погрешность `M/k` равномерна по сдвигу и рациональным ценам из `[0,1]`. Лучшее значение конечной линейной программы с рациональными коэффициентами можно брать на рациональных ценах.
+The open arithmetic input is `Erdos708.DenseHinge`. It compares the positive part of the load above 2 on `[1,M]` with the positive part above 1 on a translated interval. The error `M/k` is uniform in the shift and in rational prices from `[0,1]`. A rational linear program of this form admits rational optimal prices.
 
-`signed_asymptotic_of_sequential_and_hinge` доказывает переход к `SignedAsymptotic708` при четырёх явных предпосылках.
+`signed_asymptotic_of_sequential_and_hinge` derives `SignedAsymptotic708` from four hypotheses.
 
-- `SparseSequential` — оценка вдоль последовательностей с исчезающей плотностью. Lean проверяет переход от неё к единому порогу плотности. Математическое доказательство этой предпосылки опирается на прежнюю цепочку работ. [Отчёт с зависимостями](https://github.com/redlydi/Erdos708-Research/blob/4b319c69ebd69ca2d947dbf3b53961bcb9877975/reports/erdos708-slow-density-and-fixed-gap.md)
-- `DenseHinge` — открытое равномерное сравнение.
-- `VertexRounding` — двойственность, ограничение цен и округление оптимальной вершины. Эта предпосылка передана явно. В `ReciprocalMass.md` приведено её математическое обоснование для положительного интервала.
-- `SublinearPrimeCount` — стандартная оценка `π(M)=o(M)`, также передана явно.
+- `SparseSequential` supplies the vanishing-density bound along sequences. Lean derives a common density threshold from this sequential statement. The arithmetic proof uses the earlier [sparse estimates](https://github.com/redlydi/Erdos708-Research/blob/4b319c69ebd69ca2d947dbf3b53961bcb9877975/reports/erdos708-slow-density-and-fixed-gap.md).
+- `DenseHinge` is the open uniform comparison.
+- `VertexRounding` supplies duality, truncation of prices and rounding at a vertex. The argument for positive intervals appears in [ReciprocalMass.md](../ReciprocalMass.md).
+- `SublinearPrimeCount` supplies the prime-counting bound π(M) = o(M).
 
-`DeletionObstruction.lean` проверяет конечный контрпример к более сильному сравнению после удаления метки наибольшей стоимости. Все допустимые моменты двух законов совпадают, а предложенное сравнение нарушено на `231/25715`. Обычное сравнение шарниров для тех же законов выполнено. Двухточечный момент этого примера не факторизуется, что также проверено в Lean.
+`DeletionObstruction.lean` checks a finite counterexample to a stronger inequality after deleting the label of greatest cost. The two laws have the same admissible moments. The proposed inequality fails by `231/25715`, while the ordinary hinge comparison holds. Lean also verifies that the two-point moment does not factor.
 
-`MacroMargin.md` содержит аналитическое продвижение в исходном неравенстве. При фиксированном нижнем пороге ненулевых внешних цен можно превысить допустимую обратную массу 1 на явно указанную постоянную. Локальная версия ограничивает только простые, совместимые с минимальным набором, при фиксированной верхней границе полной внешней массы.
+[MacroMargin.md](../MacroMargin.md) permits a fixed positive increase over reciprocal mass one when the nonzero exterior prices have a fixed positive lower bound. A localized version bounds only the primes compatible with a minimal set, assuming a fixed upper bound on the total exterior mass.
 
-## Воспроизведение
+## Replay
+
+Run from the parent directory with the Lean 4.30.0 standard library.
 
 ```sh
 lean --version
@@ -23,4 +25,4 @@ lean Erdos708.lean
 lean DeletionObstruction.lean
 ```
 
-Достаточно стандартной библиотеки Lean 4.30.0. В конце файлов команды `#print axioms` показывают зависимости проверенных теорем. Открытое утверждение фигурирует как аргумент условных теорем.
+The final `#print axioms` commands list the dependencies. The open comparison is an explicit hypothesis of the conditional theorems.

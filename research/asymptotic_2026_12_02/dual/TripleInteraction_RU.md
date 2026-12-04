@@ -1,43 +1,43 @@
-# Задача Эрдёша–Шурани 708. Смешанные внешние цены и допустимые тройки
+# Erdős–Surányi problem 708. Mixed exterior prices and compatible triples
 
-Пусть \(a=121/200\), \(y\to\infty\), \(y=M^{o(1)}\), \(0\le t_0\le1\), \(0\le w_p\le1\) и \(X(n)=\sum_{p\le M}w_p v_p(n)\). При \(p>y\) положительные цены делятся на лёгкие \(0<w_\ell\le1/2\) и тяжёлые \(a\le w_h\le1\), с носителями \(L,H\). Положим
+Let \(a=121/200\), \(y\to\infty\), \(y=M^{o(1)}\), \(0\le t_0\le1\), \(0\le w_p\le1\) and \(X(n)=\sum_{p\le M}w_p v_p(n)\). For \(p>y\) split the positive prices into light prices \(0<w_\ell\le1/2\) and heavy prices \(a\le w_h\le1\) with respective supports \(L,H\). Put
 \[
 \eta=\min\left(1,\sum_{\substack{h\in H\\h\le M^{1/3}}}\frac{w_h}{h}\right),\qquad
 P=\sum_{\substack{h\in H,\ \ell\in L\\h\ell\le M}}\frac{w_hw_\ell}{h\ell}.
 \]
-Пусть \(T_{i,j}\) — сумма \(\prod_{p\in E}(w_p/p)\) по всем наборам \(E\) из \(i\) различных тяжёлых и \(j\) различных лёгких простых с \(\prod_{p\in E}p\le M\). Положим
+Let \(T_{i,j}\) be the sum of \(\prod_{p\in E}(w_p/p)\) over all sets \(E\) of \(i\) distinct heavy primes and \(j\) distinct light primes with \(\prod_{p\in E}p\le M\). Put
 \[
 T=T_{2,1}+\min(T_{1,2},4T_{1,3}).
 \]
 
-**Теорема.** При произвольных ценах на простых до \(y\) достаточно условия
+**Theorem.** With arbitrary prices at primes up to \(y\), the following condition suffices:
 \[
 T+(1-a\eta/2)P\le a\eta^3/4000+o(1).
 \]
-Тогда для каждого интервала \(I\) из \(M\) последовательных положительных целых равномерно по ценам и сдвигу
+Then for each interval \(I\) of \(M\) consecutive positive integers, uniformly in the prices and the shift,
 \[
 \sum_{n=1}^M(t_0+X(n)-2)_+
 \le
 \sum_{n\in I}(t_0+X(n)-1)_++o(M).
 \]
-Если \(t_0=0\) и цены на простых до \(y\) равны нулю, достаточно более слабого условия \(T\le\eta^2/2000+o(1)\). Оно учитывает совместимые тройки, а вклад троек с двумя лёгкими простыми можно заменить совместимыми четвёрками. При фиксированном \(t_0\) и нулевых ценах до \(y\) промежуточное достаточное условие равно \(T+t_0P\le(1-t_0)\eta^2/2000+o(1)\).
+If \(t_0=0\) and prices up to \(y\) vanish, the weaker condition \(T\le\eta^2/2000+o(1)\) suffices. It counts compatible triples. The contribution of triples with two light primes may instead be bounded using compatible quadruples. At fixed \(t_0\) and zero prices up to \(y\), an intermediate sufficient condition is \(T+t_0P\le(1-t_0)\eta^2/2000+o(1)\).
 
-## Точечная цена взаимодействия
+## Pointwise interaction cost
 
-Для неотрицательных нагрузок \(h,\ell\) положим
+For nonnegative loads \(h,\ell\), put
 \[
 D_c(h,\ell)=(h+\ell-c)_+-(h-c)_+-(\ell-c)_+.
 \]
-Для \(0\le d\le1\) имеет место
+For \(0\le d\le1\) we have
 \[
 D_{1+d}(h,\ell)\le
 (1-d)h\ell+\ell(h-1)_++h(\ell-1)_+.
 \tag{1}
 \]
-Правая сторона неотрицательна. Если \(h,\ell\le1\), её разность с \(h+\ell-1-d\) равна
-\((1-h)(1-\ell)+d(1-h\ell)\ge0\). Если \(h,\ell\ge1\), та же разность равна \((1-d)(h+\ell-2)+(3-d)(h-1)(\ell-1)\ge0\). Пусть \(h\ge1\), \(0\le\ell\le1\). При \(h\ge1+d\) имеем \(D_{1+d}\le\ell\), а правая сторона не меньше \(\ell\) по \((2-d)h\ge(2-d)(1+d)\ge2\). При \(h\le1+d\) разность с \(h+\ell-1-d\) аффинна по \(\ell\), с концевыми значениями \(1+d-h\) и \((1-d)(h-1)\), оба неотрицательны. Случай \(\ell\ge1\), \(h\le1\) симметричен.
+The right-hand side is nonnegative. If \(h,\ell\le1\), its difference from \(h+\ell-1-d\) is
+\((1-h)(1-\ell)+d(1-h\ell)\ge0\). If \(h,\ell\ge1\), the same difference is \((1-d)(h+\ell-2)+(3-d)(h-1)(\ell-1)\ge0\). Suppose \(h\ge1\), \(0\le\ell\le1\). When \(h\ge1+d\) we have \(D_{1+d}\le\ell\), and the right-hand side is at least \(\ell\) by \((2-d)h\ge(2-d)(1+d)\ge2\). When \(h\le1+d\) the difference from \(h+\ell-1-d\) is affine in \(\ell\), with nonnegative endpoint values \(1+d-h\) and \((1-d)(h-1)\). The case \(\ell\ge1\), \(h\le1\) follows by symmetry.
 
-Для нагрузок \(h,\ell\), являющихся суммами цен присутствующих меток, из двухчленного Бонферрони следует \((h-1)_+\le\sum_{i<j\text{ тяжёлые}}w_iw_j\) и соответствующая оценка для \(\ell\). Действительно, при независимом выборе присутствующих меток с вероятностями их цен сумма вероятностей минус попарные произведения не превосходит вероятности объединения, которая не выше единицы. Поэтому (1) даёт мажоранту на канонической маске:
+For loads \(h,\ell\) obtained by summing the prices of present labels, the two-term Bonferroni bound gives \((h-1)_+\le\sum_{i<j\text{ heavy}}w_iw_j\) and the corresponding bound for \(\ell\). Indeed, select the present labels independently with probabilities equal to their prices. The sum of the probabilities minus their pairwise products is at most the union probability, which is at most one. Thus (1) gives the following canonical majorant:
 \[
  D_{1+d}(h,\ell)
  \le (1-d)\sum_{\substack{i\in H,\ j\in L\\ij\le M}} w_iw_j y_{ij}
@@ -45,45 +45,45 @@ D_{1+d}(h,\ell)\le
            \left(\prod_{p\in E} w_p\right)y_E.
 \tag{2}
 \]
-Здесь \(y_E\) — индикатор делимости на произведение \(E\). Есть и другая мажоранта. При независимом выборе присутствующих лёгких меток с вероятностями \(2w_p\) число выбранных меток \(K\) имеет среднее \(2\ell\). По выпуклости и \((K-2)_+\le\binom K3\) для целых \(K\) получаем
+Here \(y_E\) indicates divisibility by the product \(E\). Another majorant results from independently retaining each present light label with probability \(2w_p\). The number \(K\) retained has mean \(2\ell\). Convexity and \((K-2)_+\le\binom K3\) for integers \(K\) give
 \[
 (\ell-1)_+\le \tfrac12\mathbb E(K-2)_+
-\le 4\!\sum_{i<j<k\text{ лёгкие}} w_iw_jw_k y_{ijk}.
+\le 4\!\sum_{i<j<k\text{ light}} w_iw_jw_k y_{ijk}.
 \]
-Поэтому в (2) можно заменить тройки с одной тяжёлой и двумя лёгкими метками на четвёрки с одной тяжёлой и тремя лёгкими, с коэффициентом \(4\). То, какая из двух мажорант используется, определяем по меньшему обратному моменту. При \(d=1\) эта замена учитывает, что ровно одна тяжёлая и две лёгкие метки не могут дать суммарную цену больше \(2\). Не вошедшие в многочлены наборы на канонической строке отсутствуют. На цели всегда \(D_d(h,\ell)\ge0\).
+Thus in (2) one may replace triples with one heavy and two light labels by quadruples with one heavy and three light labels, with coefficient \(4\). Use whichever majorant has the smaller reciprocal moment. At \(d=1\), this replacement reflects the fact that one heavy and two light labels together have price at most \(2\). Omitted sets cannot occur on a canonical row. On the target we always have \(D_d(h,\ell)\ge0\).
 
-## Запас тяжёлой части
+## Margin from the heavy prices
 
-Положим \(u=3-\sqrt3\). Если полная взвешенная внешняя масса не меньше \(u\), квадратичное мажорирование канонического шарнира закрывает задачу сразу, как в [доказательстве для внешних цен от 121/200](SplitTriangle_RU.md). Далее масса меньше \(u\). В частности, невзвешенная обратная масса тяжёлого носителя не превосходит \(u/a\).
+Put \(u=3-\sqrt3\). If total weighted exterior mass is at least \(u\), a quadratic majorant for the canonical hinge already proves the result, as in the [proof for exterior prices from 121/200](SplitTriangle_RU.md). Henceforth the mass is below \(u\), so the unweighted reciprocal mass of the heavy support is at most \(u/a\).
 
-Внешние показатели временно заменим индикаторами первого вхождения, а малые показатели усечём. Если \(y\to\infty\), каноническая внешняя потеря \(o(M)\). Обозначим нагрузку усечённого малого профиля вместе с \(t_0\) через \(S\), положим \(d=1-\min(S,1)\). Слагаемое \((S-1)_+\) переносится независимо, как в [лемме переноса](ReciprocalMass.md#совместная-оценка-и-снятие-усечения). На оставшемся профиле пороги равны \(1+d\) и \(d\). В формулах ниже \(s\) — нормированная ранняя тяжёлая масса, то есть обратная масса цен \(\min(w_h/d,1)\) до \(M^{1/3}\), когда \(d>0\).
+Temporarily replace exterior valuations by first-occurrence indicators and truncate small-prime valuations. If \(y\to\infty\), the canonical exterior loss is \(o(M)\). Denote the truncated small-profile load, including \(t_0\), by \(S\) and put \(d=1-\min(S,1)\). The term \((S-1)_+\) transfers separately by the [transfer lemma](ReciprocalMass.md). On the remaining profile the thresholds are \(1+d\) and \(d\). Below, \(s\) denotes the normalized early heavy mass, the reciprocal mass of prices \(\min(w_h/d,1)\) up to \(M^{1/3}\) when \(d>0\).
 
-Если \(d\le a\eta/2\), можно использовать всю нагрузку линейно и оплатить целевую шапку \(d\) одной ранней тяжёлой меткой. Берём раннее подмножество с невзвешенной обратной массой \(\eta+o(1)\); оно существует, поскольку суммарная невзвешенная масса не меньше \(\eta\), а максимальный шаг \(1/h=o(1)\). По Бонферрони \(\mathcal R\) нижнего многочлена для присутствия хотя бы одной метки, состоящего из одиночек минус пары, не меньше \(\eta-\eta^2/2-o(1)\ge\eta/2-o(1)\). На источнике шапка всей нагрузки не меньше \(a\) в присутствии такой тяжёлой метки. Умножение на \(a\) оплачивает \(d\) в обратном среднем. Целевая шапка всегда не выше \(d\).
+If \(d\le a\eta/2\), use the full load linearly and pay for the target cap \(d\) by the presence of an early heavy label. Choose an early subset of unweighted reciprocal mass \(\eta+o(1)\). It exists since the full unweighted mass is at least \(\eta\) and the largest step is \(1/h=o(1)\). By Bonferroni, \(\mathcal R\) of the polynomial lower bound for the presence of a label (singletons minus pairs) is at least \(\eta-\eta^2/2-o(1)\ge\eta/2-o(1)\). In the presence of such a label the canonical cap of the full load is at least \(a\). Multiplication by \(a\) covers \(d\) in reciprocal mean. The target cap is always at most \(d\).
 
-Аналогично, если \(d>0\) и полная обратная масса нормированных тяжёлых цен не меньше \(u\), то каноническая шапка всей нагрузки не меньше \(d\) раз шапки нормированной тяжёлой нагрузки при пороге \(2\): исходные тяжёлые цены превосходят \(d\min(w_h/d,1)\) и \(1+d\ge2d\). Квадратичная оценка нормированной шапки даёт обратное среднее \(\ge d-o(1)\). В обоих случаях остальные цены участвуют лишь в линейном члене.
+Likewise, if \(d>0\) and the total reciprocal mass of the normalized heavy prices is at least \(u\), the canonical cap of the full load is at least \(d\) times the cap of the normalized heavy load at threshold \(2\). Indeed, the original heavy prices are at least \(d\min(w_h/d,1)\) and \(1+d\ge2d\). The quadratic estimate for the normalized cap gives reciprocal mean \(\ge d-o(1)\). In both cases the remaining prices enter only the linear term.
 
-На прочих профилях применяем [сертификат для нормированных тяжёлых цен](SplitTriangle_RU.md). Он даёт запас не меньше \(\min(s,1)^2/2000-o(1)\). Для \(s\ge31/100\) запас \(1/2000-o(1)\) следует из всех сеточных сравнений в доказательстве. Для \(s\le31/100\) поздние вклады неположительны, а ранний резерв
+On other profiles apply the [normalized heavy-price certificate](SplitTriangle_RU.md). Its margin is at least \(\min(s,1)^2/2000-o(1)\). For \(s\ge31/100\), all grid comparisons in the proof give margin \(1/2000-o(1)\). For \(s\le31/100\) the late contributions are nonpositive, and the early reserve satisfies
 \[
 g(s^2/2-C_0s^3/3)\ge s^2/2000
 \]
-по точному сравнению коэффициентов. Поскольку \(s\) не меньше исходной ранней тяжёлой массы, запас после масштабирования обратно составляет \(d\eta^2/2000-o(1)\). Масштабирование добавляет одинаковый линейный полином к обоим шарнирам и увеличивает относительный исходный порог, как в том же доказательстве. Для положительного \(d\) на прочих профилях \(d>a\eta/2\), значит запас \(\ge a\eta^3/4000-o(1)\).
+by exact coefficient comparison. Since \(s\) is at least the original early heavy mass, rescaling gives margin \(d\eta^2/2000-o(1)\). The rescaling adds the same linear polynomial to both hinges and increases the relative source threshold, as in the same proof. For positive \(d\) on the remaining profiles, \(d>a\eta/2\), hence the margin is \(\ge a\eta^3/4000-o(1)\).
 
-Предыдущий сертификат записан с необязательным выбором внешней границы \(\max(y,\log M)\), чтобы максимальный шаг обратной массы стремился к нулю. В отношении тяжёлого сертификата достаточно любого внешнего \(y\to\infty\): именно это даёт равномерные суммы Римана и пренебрежимость квадратов. Поэтому нет необходимости изменять \(y\) при уже заданном \(y\to\infty\).
+The earlier certificate permits the exterior cutoff \(\max(y,\log M)\) so that the largest increment of reciprocal mass tends to zero. For the heavy-price certificate any exterior cutoff \(y\to\infty\) suffices, giving uniform Riemann sums and negligible contributions from squares. Thus the original cutoff \(y\) can be kept when \(y\to\infty\).
 
-## Сложение по одному профилю и восстановление степеней
+## Combining the comparisons on each profile and restoring valuations
 
-Рассматриваем \(y\to\infty\). На первых двух типах профилей шапка всей нагрузки оплачена сразу. На оставшихся профилях пользуемся сравнением лёгкой части с произвольным фильтром малого профиля из [метода двух запасных простых](MixedPairCredit_RU.md#лёгкий-класс-с-фильтром-малого-профиля). Её цены не превышают \(1/2\), поскольку нормировка применялась только внутри доказательства тяжёлого запаса. На цели складываем лёгкий и тяжёлый шарниры. На источнике добавляем (2).
+Consider \(y\to\infty\). On the first two types of profile the cap of the full load is already covered. On the other profiles use the light comparison with an arbitrary small-profile filter from the [two-spare-prime argument](MixedPairCredit_RU.md). Its prices are at most \(1/2\) because normalization was confined to the proof of the heavy margin. Add the light and heavy hinges on the target and add (2) on the source.
 
-Условные обратные моменты двух слагаемых в (2) без множителя \(1-d\) равны \(P,T\). Их перенос с любым ограниченным множителем малого профиля следует из [леммы переноса полиномов](ReciprocalMass.md#перенос-полиномов-зависящих-от-малой-цены), в её взвешенной форме. Сумма абсолютных обратных коэффициентов ограничена полной взвешенной массой в степени от двух до четырёх. В граничной полосе произведений \((M^{1-\delta},M]\) фиксируем все простые, кроме максимального. Стоимость максимального лежит в полосе ширины \(\delta\) и не ниже \((1-\delta)/4\). По Мертенсу его обратная масса \(O(\delta)+o_\delta(1)\), а остальные простые суммируются с ограниченной взвешенной массой. Вне граничной полосы действует закон малого профиля на длинном интервале частных. Суммирование с фильтром оставшихся профилей сохраняет как их запас, так и их расход.
+The conditional reciprocal moments of the two terms in (2) without the factor \(1-d\) are \(P,T\). Their transfer with a bounded small-profile multiplier follows from the weighted [polynomial transfer lemma](ReciprocalMass.md). The sum of absolute reciprocal coefficients is bounded by the corresponding power of the total weighted mass, of degree two to four. For products \((M^{1-\delta},M]\) in the boundary band, fix all primes except the largest. The largest logarithmic exponent is in a band of width \(\delta\) and is at least \((1-\delta)/4\). Mertens' estimate bounds its reciprocal mass by \(O(\delta)+o_\delta(1)\), and the other primes have bounded total weighted mass. Off the boundary band, apply the small-profile law on the long quotient interval. Summation with the filter for the remaining profiles preserves both their margin and their cost.
 
-Итак, общий расход на остающихся профилях не больше \(T+(1-a\eta/2)P+o(1)\). При отсутствии малой нагрузки и \(t_0=0\) имеем \(d=1\) и расход \(T+o(1)\). При фиксированном \(t_0\) с той же нулевой малой нагрузкой расход равен \(T+t_0P+o(1)\). Во всех случаях заявленный запас оплачивает взаимодействие. Наконец, снимаем усечение малых показателей и восстанавливаем внешние показатели, как в лемме переноса.
+Thus on the remaining profiles the total cost is at most \(T+(1-a\eta/2)P+o(1)\). If the small-prime load vanishes and \(t_0=0\), then \(d=1\) and the cost is \(T+o(1)\). For fixed \(t_0\) with the same zero small-prime load, the cost is \(T+t_0P+o(1)\). In each case the stated margin pays for the interaction. Finally remove the small-valuation truncation and restore the exterior valuations as in the transfer lemma.
 
-## Локальный барьер для другого подхода
+## A local obstruction to a fixed-prime comparison
 
-Универсальное сравнение по одному фиксирующему простому не следует только из факторизованных моментов допустимых мономов, даже при суммарной массе меньше \(3-\sqrt3\). В конечной модели возьмём 574 дешёвых метки стоимости \(1/3000\) и 693 дорогие метки стоимости \(3/4\), все с массой \(r=1/1000\). Дешёвые метки на обеих сторонах независимы и независимы от дорогих. На источнике дорогие метки попарно исключают друг друга и каждая появляется с вероятностью \(r\); на цели все дорогие метки появляются одновременно с вероятностью \(r\). Допустимы любые дешёвые метки вместе с не более чем одной дорогой, поэтому обе стороны имеют требуемые факторизованные моменты.
+A uniform comparison at a single fixed prime does not follow solely from factorization of the moments of compatible monomials, even when total mass is below \(3-\sqrt3\). Take a finite model with 574 cheap labels of cost \(1/3000\) and 693 expensive labels of cost \(3/4\), each of mass \(r=1/1000\). On both sides the cheap labels are independent of one another and of the expensive labels. On the source the expensive labels are mutually exclusive and each is present with probability \(r\). On the target all expensive labels are present together with probability \(r\). Any set of cheap labels together with at most one expensive label is compatible. Both sides therefore have the required factored moments.
 
-Если \(N\) — число присутствующих меток, локальное сравнение \(\mathbb E_{\mathrm{ист}}(N-1)_+\le\Pr_{\mathrm{цель}}(N>0)\) потребовало бы, чтобы сумма вероятностей \(\Pr(N>0)\) на обеих сторонах была не меньше \(1267r\). В действительности
+If \(N\) counts the labels present, the local comparison \(\mathbb E_{\mathrm{source}}(N-1)_+\le\Pr_{\mathrm{target}}(N>0)\) would require the two sides' probabilities of \(\Pr(N>0)\) to sum to at least \(1267r\). In fact,
 \[
  [1-(1-693r)(1-r)^{574}]+[1-(1-r)^{575}]<1267r<3-\sqrt3.
 \]
-Пример устанавливает ограничение метода в конечной модели моментов. Арифметический вопрос остаётся открытым. Точный расчёт, неравенство (1), его списочные версии для троек и четвёрок и константа резерва проверены в [Lean](TripleInteraction.lean).
+This example establishes an obstruction within the finite moment model. The arithmetic question remains open. The exact computation, inequality (1), its finite-list forms for triples and quadruples, and the reserve constant are checked in [Lean](TripleInteraction.lean).

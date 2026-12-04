@@ -12,7 +12,7 @@
 - `certificates/`: 57,515 demands, 57,487 universal slot witnesses, 28 CRT exceptional demands.
 - `logs/`: original replay output.
 - `verify_all.py`: deterministic regeneration and cross-check.
-- `README_RU.md`: original accompanying Russian-language note (retained for provenance).
+- `README_RU.md`: companion proof and verification notes in English (legacy filename).
 
 The preceding g(7) proof is already in `../g7_exact/`. A redundant nested ZIP copy that appeared in the stand-alone g(8) package has been omitted from this repository import.
 

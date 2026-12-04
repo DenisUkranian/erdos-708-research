@@ -1,25 +1,24 @@
-# Задача Эрдёша–Шурани 708 · 2 декабря 2026 г.
+# Erdős–Surányi problem 708: foundations and finite computations
 
-Обозначим через τ наименьшее число различных позиций интервала, произведение которых кратно произведению исходных чисел. Все оценки относятся к этому соглашению «не более». Главные доказательства аналитические. Два отдельных конечных вывода опираются на воспроизводимые вычисления.
+Write $\tau(A,I)$ for the minimum number of distinct positions in $I$ whose product is a multiple of the product of $A$. The bounds below all use the “at most” convention.
 
-| Материал | Вывод | Условия |
+| Source | Bound | Hypotheses or verification |
 |---|---|---|
-| quadratic/ | τ ≤ 2n − 0.001 n^(1/4); при M ≥ 4n² также τ ≤ 2n − 0.010 n^(1/3) | В первом неравенстве M ≥ (n − 0.0001 n^(1/4))². В обоих n достаточно велико. Сдвиг произвольный |
-| density/ | Покрытие за n + o(n), в том числе одновременно по всем уровням простых степеней | Положительная плотность и сдвиг в указанной окрестности кратного НОК, либо o(M) компонент у источника и любой сдвиг |
-| density/sharp-shift.md | Для любого C > 1 и любой фиксированной плотности между 0 и 1 имеются примеры с x + M ≤ M^C и τ ≥ (1 + ε)n | ε зависит от C и плотности. Это пример к оценке с коэффициентом 1 |
-| families/ | τ ≤ (1 + o(1))n | Число различных простых делителей всего источника есть o(log n); положение интервала произвольно |
-| duality/ | Совместный сертификат при сумме обратных простых ≤ 1 | Усиливает прежний порог 1/2 для условного среза; полная теорема и путь к целому покрытию приведены в записке |
-| finite-bound/ | g(n) ≤ floor(119n/20) + π(12n) | Явная формула для каждого n по модификации доказательства Триподо, с рациональным сертификатом 1581 ячейки. В ранних материалах проекта имеется более сильная по старшему члену оценка (3 + o(1))n |
-| g9/ | Исключены 26 044 729 оставшихся пар групп | В нормализованном контрпримере с ровно двумя простыми ≥13 нельзя иметь оба простых >√M. Прочие случаи g(9) остаются |
-| semiprimes/ | Независимый короткий вывод 2n − √(6n) + O(1) для экстремума по полупростым | Включает квадраты. Ранее в проекте разобрана точная формула G₂ |
+| [Quadratic regime](quadratic/proof.md) | $\tau\le2n-0.001 n^{1/4}$, or $\tau\le2n-0.010n^{1/3}$ when $M\ge4n^2$ | The first bound assumes $M\ge(n-0.0001n^{1/4})^2$. Both hold for sufficiently large $n$, uniformly in the shift. |
+| [Shifts](density/shifts.md) and [few components](density/runs.md) | $n+o(n)$, including simultaneous prime-power level demand | Positive density and a shift near a multiple of the source lcm, or positive density and $o(M)$ interval components for any shift. |
+| [Sharpness of the shift condition](density/sharp-shift.md) | For any $C>1$ and fixed density strictly between 0 and 1 there are examples with $x+M\le M^C$ and $\tau\ge(1+\epsilon)n$ | Here $\epsilon>0$ depends on $C$ and the density. |
+| [Prime support](families/prime-support.md) | $\tau\le(1+o(1))n$ | The whole source involves $o(\log n)$ distinct primes, with unrestricted shift. |
+| [Reciprocal-mass certificate](duality/reciprocal-mass.md) | Joint certificate when the sum of reciprocal primes is at most one | Improves the earlier half threshold for the conditional slice. The note gives the full hypotheses and the deduction for integral covers. |
+| [Explicit finite bound](finite-bound/proof.md) | $g(n)\le\lfloor119n/20\rfloor+\pi(12n)$ | Every $n$, by modifying Tripodo's proof and verifying a rational certificate on 1,581 cells. The separate asymptotic coefficient three is stronger at leading order. |
+| [Nine-source frontier](g9/README.md) | Excludes 26,044,729 candidate group pairs | A normalized obstruction with exactly two primes at least 13 cannot have both above $\sqrt M$. Other cases remain open. |
+| [Semiprimes](semiprimes/second-order.md) | $2n-\sqrt{6n}+O(1)$ for the extremum over semiprime sources | Includes squares. The project had previously studied the exact $G_2$ formula. |
 
-**Исходные материалы.** [Двойственная задача, 1 декабря](https://github.com/redlydi/Erdos708-Research/blob/4b319c69ebd69ca2d947dbf3b53961bcb9877975/reports/erdos708-stage4-joint-threshold-duality.md), [предшествующее доказательство коэффициента 3](https://github.com/DenisUkranian/erdos-708-research/blob/ba57dc6cbd75a8bae687a4ba697a2a3554574a5d/research/uniform_three_2026_11_26/README.md), [Ху, квадратичный порог](https://aixiv.science/abs/aixiv.261127.000002), [Триподо, явная конечная оценка](https://hexagonmath.org/2611.01306v1).
+For the explicit bound run `python3 finite-bound/verify_708_h595.py`. For the nine-source branch run `python3 g9/replay.py` with a C++17 compiler. A separate script, `duality/check.py`, illustrates the finite combinatorial identities. The unrestricted asymptotic and the exact universal coefficient two remain open.
 
-**Воспроизведение.** Для конечной константы запустите `python3 finite-bound/verify_708_h595.py`. Для конечной ветви девяти чисел — `python3 g9/replay.py` (потребуется g++ с C++17). Файл `duality/check.py` иллюстрирует конечные тождества отдельной комбинаторной леммы. Общая асимптотика g(n) ≤ (2 + o(1))n и общий точный порог 2n остаются открытыми.
+## Papers and dependencies
 
-## Печатные материалы и сведение асимптотики
-
-- [Квадратичный режим, PDF](Erdos708_quadratic_proof_RU.pdf) и [исходник TeX](quadratic/proof.tex).
-- [Специальные семейства и плотность, PDF](Erdos708_special_families_RU.pdf) и [исходник TeX](density-and-families.tex).
-- [Необходимое условие для нарушения коэффициента два](Erdos708_asymptotic_reduction_RU.md). Записка исключает подсемейства двойственных цен с ограниченной обратной массой внешней поддержки, при явно указанных условиях. Равномерное сравнение для всех цен остаётся открытым.
-- [Двойственные оценки и формализация в Lean](../dual/README.md).
+- [Quadratic regime, PDF](quadratic/proof.pdf) and [TeX source](quadratic/proof.tex).
+- [Density and special families, PDF](density-and-families.pdf) and [TeX source](density-and-families.tex).
+- [Necessary condition for a violation of coefficient two](Erdos708_asymptotic_reduction_RU.md). This excludes classes with bounded reciprocal mass of the external support under the stated hypotheses.
+- [Dual comparisons and Lean checks](../dual/README.md).
+- [1 December dual formulation](https://github.com/redlydi/Erdos708-Research/blob/4b319c69ebd69ca2d947dbf3b53961bcb9877975/reports/erdos708-stage4-joint-threshold-duality.md), [uniform coefficient three](../../uniform_three_2026_11_26/README.md), [Hu's quadratic threshold](https://aixiv.science/abs/aixiv.261127.000002), [Tripodo's explicit finite bound](https://hexagonmath.org/2611.01306v1).

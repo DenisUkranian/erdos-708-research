@@ -1,53 +1,53 @@
-# Второй член для источников из различных полупростых чисел
+# The second term for distinct semiprime sources
 
-Пусть \(g_{\mathrm{sp}}(n)\) — супремум \(\tau(A,I)\) по всем множествам из \(n\) различных произведений двух простых, с разрешённым равенством простых множителей. Длина окна равна \(M=\max A\).
+Let \(g_{\mathrm{sp}}(n)\) be the supremum of \(\tau(A,I)\) over sets of \(n\) distinct products of two primes, allowing squares. The interval has length \(M=\max A\).
 
-**Теорема.** Для всех достаточно больших \(n\)
+**Theorem.** For all sufficiently large \(n\),
 \[
  2n-\sqrt{6n}-O(1)\ \le\ g_{\mathrm{sp}}(n)\ \le\ 2n-\sqrt{6n}+18 .
 \]
-Обе абсолютные константы независимы от размеров простых и положения окна. Работа даёт самостоятельный вывод второго члена. Более ранний [отчёт проекта, §5](https://github.com/redlydi/Erdos708-Research/blob/main/reports/REPORT.md) уже описывает архивный точный результат для класса \(G_2\). Приоритет числовой асимптотики здесь не заявляется.
+The absolute constants are uniform in the primes and the shift. This is an independent derivation of the second term. An [earlier project report, Section 5](https://github.com/redlydi/Erdos708-Research/blob/main/reports/REPORT.md) already records the exact result for class \(G_2\). No priority claim is made for the numerical asymptotic.
 
-## Верхняя оценка
+## Upper bound
 
-Пусть окно положительно. Окно из отрицательных чисел отражается, а при наличии нуля достаточно одной позиции. В полном окне показатель каждого простого не меньше соответствующего показателя в \(\prod A\), поскольку для любой степени \(p^j\) в окне имеется не менее \(\lfloor M/p^j\rfloor\) кратных. Поэтому после частичного покрытия каждую недостающую единицу показателя можно оплатить добавлением одной позиции.
+Take a positive interval, reflecting a negative one or choosing zero when available. The full interval contains at least the valuation of each prime in \(\prod A\), since every prime power \(p^j\) has at least \(\lfloor M/p^j\rfloor\) multiples. A missing valuation unit after a partial cover can therefore be supplied by one more position.
 
-Изобразим каждое число \(pq\in A\) ребром между метками \(p,q\). Квадрату соответствует петля. Между различными метками не более одного ребра, а на каждой метке не более одной петли. Для каждого ребра выберем произвольное кратное \(pq\) из окна. Сгруппируем рёбра по совпадающим выбранным позициям. Пусть \(v_i\) — число различных меток в группе \(i\), а
+Represent each \(pq\in A\) by an edge between the labels \(p,q\), using loops for squares. There is at most one edge per unordered pair and at most one loop per label. For each edge choose a multiple of \(pq\) in the interval. Group edges that chose the same position, let \(v_i\) denote the number of labels in group \(i\), and put
 \[
  S=\sum_i(v_i-1).
 \]
-В позиции группы засчитываем по одной единице показателя каждой метки и дополнительно по единице для каждой петли, принадлежащей группе. Эти единицы действительно имеются и не превосходят суммарного спроса группы. При числе петель \(h\) общая экономия против оплаты каждой из \(2n\) единиц спроса отдельной точкой составляет \(S+h\). Пусть \(r_p\) — оставшийся спрос по \(p\) после указанного зачёта. Если \(r_p>0\), фактический излишек в уже выбранных позициях пока можно использовать дополнительно.
+At that position count one valuation unit per incident label and one extra for each loop in the group. The position provides all these units and the credit never exceeds the group's demand. With \(h\) loops this saves \(S+h\) positions relative to paying individually for the \(2n\) demand units. Let \(r_p\) denote the residual demand for \(p\). If \(r_p>0\), unused valuation at selected positions can still be counted.
 
-Назовём малым простой \(p\le\sqrt M\). В множество \(\mathcal T\) включим все простые с петлёй и те малые простые без петли, для которых \(r_p\ge2\). Пишем \(T=|\mathcal T|\). Для каждого включённого простого без петли выберем позицию, кратную \(p^2\). Если она уже выбрана какой-либо группой, для этого простого в ней был засчитан максимум один показатель, так что получаем минимум одну бесплатную единицу. Если она новая, то одной новой позицией покрываются две единицы оставшегося спроса, что также экономит одну позицию. Если новые позиции для нескольких простых совпали, два показателя для каждого из соответствующих простых доступны в одном числе. Подсчёт экономии от этого лишь улучшается. Оплачивая оставшийся спрос по единице, получаем
+Call a prime \(p\le\sqrt M\) small. Let \(\mathcal T\) contain all primes having a loop and all loopless small primes with \(r_p\ge2\). Write \(T=|\mathcal T|\). For each included loopless prime select a multiple of \(p^2\). If already chosen we had credited at most one valuation unit for this prime there, so one extra is free. A fresh position supplies two remaining units and again saves a position. Coincidences between newly chosen positions for distinct primes can only improve the saving. Pay the remaining demand unit by unit. Then
 \[
  \tau(A,I)\le2n-S-T. \tag{1}
 \]
 
-Оценим \(u=S+T\) снизу. В каждой группе степень малого простого вне \(\mathcal T\) по непетлевым рёбрам не превосходит двух. В противном случае эта группа оставила бы для него не менее двух незачтённых единиц, поскольку петли нет. Таким образом, во всех группах общее число рёбер, касающихся малых простых вне \(\mathcal T\), не больше \(2\sum_{i:v_i\ge2}v_i\le4S\). Число петель не превосходит \(T\). Каждое из остающихся рёбер касается \(\mathcal T\), поскольку произведение двух простых, оба из которых больше \(\sqrt M\), превосходит \(M\).
+Bound \(u=S+T\) from below. In each group a small prime outside \(\mathcal T\) has at most two incident nonloop edges, since otherwise at least two units would remain uncredited there. Across all groups at most \(2\sum_{i:v_i\ge2}v_i\le4S\) edges touch small primes outside \(\mathcal T\). There are at most \(T\) loops. Every remaining edge meets \(\mathcal T\) because two primes above \(\sqrt M\) would have product above \(M\).
 
-В группе с \(v\) вершинами непетлевых рёбер, инцидентных хотя бы одной из \(T\) выделенных меток, не более
+In a group on \(v\) vertices, the number of nonloop edges meeting at least one of the \(T\) designated labels is at most
 \[
  f(v,T)=\begin{cases}v^2/2,&v\le T,\\Tv-T^2/2,&v\ge T.\end{cases}
 \]
-Действительно, при \(v\ge T\) точный комбинаторный максимум равен \(\binom v2-\binom{v-T}2\). При \(v\le T\) он не больше \(\binom v2\). Функция \(x\mapsto f(x,T)\) неотрицательна, выпукла и равна нулю в нуле, поэтому \(\sum f(x_i,T)\le f(\sum x_i,T)\) для \(x_i\ge0\). Её производная равна \(\min(x,T)\); в частности \(f(v,T)\le f(v-1,T)+v\). Учитываем только группы с \(v_i\ge2\). Итого
+For \(v\ge T\) the exact combinatorial maximum is \(\binom v2-\binom{v-T}2\), and for \(v\le T\) it is at most \(\binom v2\). The function \(x\mapsto f(x,T)\) is nonnegative, convex and zero at zero, so \(\sum f(x_i,T)\le f(\sum x_i,T)\) for \(x_i\ge0\). Its derivative is \(\min(x,T)\), giving \(f(v,T)\le f(v-1,T)+v\). Only groups with \(v_i\ge2\) need be counted. Hence
 \[
  n\le 4S+T+2S+ f(S,T)\le6u+f(S,T).
 \]
-При \(S\le T\) имеем \(f(S,T)=S^2/2\le u^2/8\). При \(S\ge T\)
+If \(S\le T\) then \(f(S,T)=S^2/2\le u^2/8\). If \(S\ge T\),
 \[
  f(S,T)=uT-\tfrac32T^2\le u^2/6.
 \]
-Таким образом \(n\le 6u+u^2/6\), откуда \(u\ge\sqrt{6n+324}-18\). Подстановка в (1) завершает верхнюю оценку.
+Thus \(n\le 6u+u^2/6\) and hence \(u\ge\sqrt{6n+324}-18\). Substitution in (1) proves the upper bound.
 
-## Достигающая конструкция с точностью до абсолютной постоянной
+## Lower construction up to an absolute constant
 
-Положим \(l=\lceil(1+\sqrt{1+24n})/6\rceil\), то есть \(l\) — наименьшее целое с \(\binom l2+l^2\ge n\). Возьмём \(l\) различных простых из \([X,1.01X]\) и \(l\) различных простых из \([1.10X,1.11X]\). Такие простые существуют при достаточно большом \(X\) по теореме о распределении простых чисел. Составим \(A\) из любых \(n\) различных попарных произведений двух различных простых первой группы либо по одному из каждой группы, включив хотя бы одно произведение второго вида. Получаем \(M\le1.1211X^2\), все \(2n\) исходных показателей относятся к выбранным простым.
+Set \(l=\lceil(1+\sqrt{1+24n})/6\rceil\), so \(l\) is the least integer with \(\binom l2+l^2\ge n\). Choose \(l\) distinct primes from \([X,1.01X]\) and \(l\) distinct primes from \([1.10X,1.11X]\). The prime number theorem guarantees these for large \(X\). Form \(A\) from any \(n\) distinct pairwise products of two distinct first-group primes or one from each group, including a cross-group product. Then \(M\le1.1211X^2\) and all \(2n\) demanded valuation units come from the selected primes.
 
-Китайская теорема об остатках позволяет выбрать большое положительное \(Q\), удовлетворяющее одновременно условиям
+Choose a large positive \(Q\) by the Chinese remainder theorem such that
 \[
- Q\equiv p^2\pmod{p^3}\quad(p\text{ первой группы}),\qquad
- Q\equiv p\lfloor p/2\rfloor\pmod{p^2}\quad(p\text{ второй группы}).
+ Q\equiv p^2\pmod{p^3}\quad(p\text{ in the first group}),\qquad
+ Q\equiv p\lfloor p/2\rfloor\pmod{p^2}\quad(p\text{ in the second group}).
 \]
-Берём окно из \(M\) целых, центрированное в \(Q\), то есть \(I=\{Q-\lfloor (M-1)/2\rfloor,\ldots,Q+\lfloor M/2\rfloor\}\). В центре суммарно ровно \(3l\) единиц показателей выбранных простых. Если при \(0<|j|\le M/2\) число \(Q+j\) делилось бы на два разных выбранных простых, то их произведение делило бы \(j\), хотя оно не меньше \(X^2>M/2\). Квадрат простого первой группы в ненулевом смещении невозможен по той же причине, поскольку \(p^2\mid Q\). Для простого второй группы расстояние от \(Q\) до ближайшего кратного \(p^2\) равно \((p^2-p)/2>M/2\) при большом \(X\), поскольку \(p\ge1.10X\). Значит, в каждой нецентральной позиции имеется не более одной единицы показателя выбранных простых.
+Take the interval of \(M\) integers centered at \(Q\), namely \(I=\{Q-\lfloor (M-1)/2\rfloor,\ldots,Q+\lfloor M/2\rfloor\}\). The center supplies exactly \(3l\) valuation units. If for \(0<|j|\le M/2\), \(Q+j\) had two different selected prime divisors, their product would divide \(j\) even though it is at least \(X^2>M/2\). A nonzero offset cannot be divisible by the square of a first-group prime, by the same reasoning using \(p^2\mid Q\). For each second-group prime, the distance from \(Q\) to the nearest multiple of \(p^2\) equals \((p^2-p)/2>M/2\) for large \(X\) since \(p\ge1.10X\). Thus an off-center position supplies at most one selected valuation unit.
 
-Любое покрытие размера \(b\) предоставляет суммарно максимум \(3l+b-1\) таких единиц. Следовательно \(b\ge 2n-3l+1\). Так как \(3l\le(1+\sqrt{1+24n})/2+3=\sqrt{6n}+O(1)\), нижняя оценка доказана. Конструкция уже состоит из квадратсвободных полупростых.
+A cover of size \(b\) supplies at most \(3l+b-1\) units. Therefore \(b\ge 2n-3l+1\). Since \(3l\le(1+\sqrt{1+24n})/2+3=\sqrt{6n}+O(1)\) the lower bound follows. All constructed sources are squarefree semiprimes.

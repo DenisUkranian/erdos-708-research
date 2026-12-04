@@ -1,54 +1,54 @@
-# Смешанные цены 1/3 и от 5/6 до единицы
+# Mixed prices at one third and between five sixths and one
 
-**Теорема.** Пусть \(y=y(M)\to\infty\), \(P\subseteq[y,M]\) — множество простых и для каждого \(p\in P\) цена \(w_p\) равна \(1/3\) или принадлежит \([5/6,1]\). Положим \(X(v)=\sum_{p\in P}w_pv_p(v)\). Тогда для любого интервала \(I\) из \(M\) последовательных положительных целых равномерно
+**Theorem.** Let \(y=y(M)\to\infty\), let \(P\subseteq[y,M]\) be a set of primes, and suppose for each \(p\in P\) its price \(w_p\) is either \(1/3\) or belongs to \([5/6,1]\). Put \(X(v)=\sum_{p\in P}w_pv_p(v)\). Then on every interval \(I\) of \(M\) consecutive positive integers, uniformly,
 \[
  \sum_{v=1}^M(X(v)-2)_+\le\sum_{v\in I}(X(v)-1)_++o(M).
  \tag{1}
 \]
-В частности, этот диапазон смешанных двойственных цен не может обосновать нарушение коэффициента два при \(|A|\asymp M\). Тяжёлые цены могут независимо принимать любые значения из указанного отрезка.
+These mixed dual prices cannot witness failure of coefficient two for \(|A|\asymp M\). The heavy prices may vary independently in the stated interval.
 
-На источнике замена показателей внешних простых на индикаторы стоит \(o(M)\), поскольку потеря не больше \(M\sum_{p\ge y}1/[p(p-1)]\). На цели восстановление валюаций увеличивает шарнир. Поэтому далее считаем различные метки. Обозначим \(m=\sum_{p\in P}w_p/p\). При \(m\ge1263/1000\) применяется [оценка канонической шапки по большой массе](MassThreshold_RU.md), которая даёт \(\mathbb E_{[1,M]}\min(X,2)\ge1+1/4000-o(1)\) уже для индикаторов. Линейные суммы различимых меток на двух окнах отличаются на \(o(M)\), а целевая шапка при единице не больше единицы, откуда (1). Далее \(m<1263/1000\); положим \(L=3789/1000\), тогда \(\sum_{p\in P}1/p<L\).
+Replacing exterior valuations by indicators costs the source \(o(M)\) because the loss is at most \(M\sum_{p\ge y}1/[p(p-1)]\). Restoring target valuations increases its hinge, so count distinct labels. Write \(m=\sum_{p\in P}w_p/p\). If \(m\ge1263/1000\) the [canonical cap bound for large mass](MassThreshold_RU.md) gives \(\mathbb E_{[1,M]}\min(X,2)\ge1+1/4000-o(1)\) already for indicators. Their linear sums differ by \(o(M)\) between windows and the target cap at one is at most one, proving (1). Otherwise \(m<1263/1000\). Put \(L=3789/1000\), so \(\sum_{p\in P}1/p<L\).
 
-## Трёхкратная шкала и базовый перенос
+## Tripled prices and base transfer
 
-Назовём дорогими метки с ценами \(w_q\ge5/6\), для каждой такой метки положим \(e_q=3w_q-1\in[3/2,2]\). Трёхкратная цена различимой строки равна \(N+\sum_{q\mid v,\ q\text{ дорог}}e_q\), где \(N\) — число присутствующих меток. Базовые шарниры \((N-6)_+\) на источнике и \((N-3)_+\) на цели сравниваются методом [запасных простых](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md).
+Call labels of prices \(w_q\ge5/6\) expensive and set \(e_q=3w_q-1\in[3/2,2]\) for each. Three times the load of a row of distinct labels is \(N+\sum_{q\mid v,\ q\text{ expensive}}e_q\), where \(N\) counts the labels present. The [spare-prime method](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md) compares the base hinges \((N-6)_+\) on the source and \((N-3)_+\) on the target.
 
-Для явной формы, действующей при произвольном \(y\to\infty\), упорядочим метки численно. При фиксирующем \(q\), который присутствует на строке, базовая исходная строка требует шесть более ранних простых, целевая — три. Выделяем на источнике три наименьшие ранние метки \(p_1<p_2<p_3\), ставим \(r=p_3\), \(d=qp_1p_2p_3\). Из частного по \(d\) выделяем полную \(r\)-гладкую часть \(v\), оставляя составное число из простых \(>r\). Для фиксированного \(d,v\) сравниваем число таких составных до \(H'=M/(dv)\) с числом всех \(r\)-грубых целых в целевом окне частных длины \(H'\). Ошибка \(o(H'/\log r)\) равномерна по \(H'\ge r^2\) и \(r\to\infty\), как в [сравнении смешанных цен 1/2 и 1](RootedMixedFull_RU.md): для ограниченного \(\log H'/\log r\) нижнее линейное решето и функция Бухштаба, для неограниченного — фундаментальная лемма. Целевые классы для фиксированного \(q\) не пересекаются, поскольку на целевой строке восстанавливаются первые три ранние метки и гладкая часть. Полная сумма \(1/v\) по гладким частям \(\ll\log r\) по Мертенсу, сумма \(1/d\) по четвёркам \(\le L^4/24\), так что совокупная ошибка \(o(M)\).
+For an explicit form valid for arbitrary \(y\to\infty\), order labels by prime size. At an anchor \(q\) on the row, the source base term requires six earlier primes and the target three. Choose the three smallest earlier source labels \(p_1<p_2<p_3\) and put \(r=p_3\) and \(d=qp_1p_2p_3\). From the quotient by \(d\) remove its full \(r\)-smooth part \(v\), leaving a composite with prime factors \(>r\). For fixed \(d,v\) compare such composites up to \(H'=M/(dv)\) with all \(r\)-rough integers on the target quotient window of length \(H'\). The error \(o(H'/\log r)\) is uniform in \(H'\ge r^2\) and \(r\to\infty\), as in the [half- and unit-price comparison](RootedMixedFull_RU.md): for bounded \(\log H'/\log r\) use Buchstab and the lower linear sieve, and otherwise the fundamental lemma. For fixed \(q\) target classes are disjoint by recovery of the first three labels and the smooth part. The full sum of \(1/v\) over smooth parts is \(\ll\log r\) by Mertens, while the sum of \(1/d\) over quadruples is \(\le L^4/24\). The total error is \(o(M)\).
 
-## Распределение добавочной части
+## The additional contribution
 
-Обозначим число дорогих меток строки через \(K\), их дополнительный вес через \(E=\sum e_q\). Свежая целевая добавка \((N+E-3)_+-(N-3)_+\) не меньше суммы по дорогим \(q\) функций
+Write \(K\) for the number of expensive labels on the row and \(E=\sum e_q\) for the extra weight. The additional target term \((N+E-3)_+-(N-3)_+\) is at least the sum over expensive \(q\) of
 \[
  g_{e_q}(N-1),\qquad g_e(0)=0,\qquad g_e(1)=e-1,\qquad g_e(j)=e\  (j\ge2).
  \tag{2}
 \]
-При \(N\ge3\) целевая добавка равна \(E\). При \(N=2\) и \(K\ge1\) она равна \((E-1)_+\ge E-K\); при \(N\le1\) требуемая сумма нулевая.
+For \(N\ge3\) the target increment is \(E\). For \(N=2\) and \(K\ge1\) it is \((E-1)_+\ge E-K\). For \(N\le1\) the required sum vanishes.
 
-Для исходной добавки \((N+E-6)_+-(N-6)_+\) получаем верхнее распределение по дорогим \(q\):
+The following upper bound allocates the additional source contribution \((N+E-6)_+-(N-6)_+\) among expensive \(q\):
 \[
  f_{e_q}(N,K)=\left(e_q-\frac{(6-N)_+}{K}\right)_+.
  \tag{3}
 \]
-Действительно, при \(K=0\) добавка нулевая. Если \(K\ge1\), то добавка равна \((E-(6-N)_+)_+\), а положительная часть суммы не превосходит суммы положительных частей.
+The increment vanishes for \(K=0\). For \(K\ge1\) it is \((E-(6-N)_+)_+\), and the positive part of a sum is at most the sum of its positive parts.
 
-Фиксируем дорогую метку \(q\) и делим её кратные на \(q\), получая окна длины \(H=M/q\). Пусть \(Z\) — число прочих простых меток до \(\sqrt H\), \(s\) — их обратная масса, и \(J\) — число дорогих среди них. На канонике пусть \(Y\in\{0,1\}\) — число прочих меток выше \(\sqrt H\), а \(V\le Y\) — число дорогих среди них. Тогда в (3) \(N=Z+Y+1\), \(K=1+J+V\). Пишем \(C=Y+\frac32(J+V)\). Если исходная добавка от \(q\) ненулевая, то требуется по меньшей мере две прочих метки, откуда \(H\ge y^2\). В противном случае сравнение данной метки следует из неотрицательности цели. На обоих окнах
+Fix an expensive label \(q\), divide its multiples by \(q\) and obtain windows of length \(H=M/q\). Let \(Z\) count other labels up to \(\sqrt H\), let \(s\) be their reciprocal mass and let \(J\) count expensive ones among the labels present in this group. On the canonical window let \(Y\in\{0,1\}\) count other labels above \(\sqrt H\) and \(V\le Y\) the expensive ones among those present. Then (3) has \(N=Z+Y+1\) and \(K=1+J+V\). Write \(C=Y+\frac32(J+V)\). A positive source contribution of \(q\) requires at least two other labels, hence \(H\ge y^2\). Otherwise nonnegativity of the target suffices. On both windows,
 \[
  \mathbb E Z=s+o(1),\qquad \mathbb E\binom Z2=s^2/2+o(1)
  \tag{4}
 \]
-равномерно: все малые парные продукты не превышают \(H\), ошибка \(O(\pi(\sqrt H)^2/H)\) исчезает, а диагональная масса \(\sum_{p\ge y}p^{-2}=o(1)\). На исходном окне \(\mathbb E\binom Z3\le s^3/6\) по кратным. Положим \(B=6932/10000\). Если \(b_Y=\sum_{\sqrt H<p\le H,\ p\in P\setminus\{q\}}1/p\), то \(\mathbb E Y=b_Y+o(1)\), поскольку исходный остаток содержит не более одной такой метки и обычные целые части дают ошибку \(O(\pi(H)/H)\). По Мертенсу \(b_Y\le\log 2+o(1)\le B+o(1)\). Кроме того,
+uniformly, because small pair products are at most \(H\), the error \(O(\pi(\sqrt H)^2/H)\) vanishes, and the diagonal mass is \(\sum_{p\ge y}p^{-2}=o(1)\). On the source, \(\mathbb E\binom Z3\le s^3/6\) by counting multiples. Set \(B=6932/10000\). For \(b_Y=\sum_{\sqrt H<p\le H,\ p\in P\setminus\{q\}}1/p\) we have \(\mathbb E Y=b_Y+o(1)\) since a canonical quotient can contain at most one such label and floor errors total \(O(\pi(H)/H)\). Mertens gives \(b_Y\le\log 2+o(1)\le B+o(1)\). Also,
 \[
  \mathbb E C\le L-s+o(1),\qquad
  \mathbb E(ZY)\le s\min(B,L-s)+o(1).
  \tag{5}
 \]
-Первое следует из \(\mathbb E(Z+C)\le3m\) по цене каждой метки, так как каждая дорогая цена на трёхкратной шкале не меньше \(1+3/2\). Отсюда \(b_Y=\mathbb E Y+o(1)\le L-s+o(1)\). Для второго по подсчёту кратных пар используем \(\mathbb E(ZY)\le s b_Y\), включая несовместимые пары в верхнюю оценку.
+The first estimate follows from \(\mathbb E(Z+C)\le3m\) by summing prices, since each expensive price on the tripled scale is at least \(1+3/2\). Consequently \(b_Y=\mathbb E Y+o(1)\le L-s+o(1)\). For the second use \(\mathbb E(ZY)\le s b_Y\) in the pair count, allowing incompatible pairs in the upper bound.
 
-## Концы отрезка дорогих цен
+## Endpoints of the expensive-price interval
 
-Для фиксированных \(N,K\) функция \(e\mapsto f_e(N,K)\) выпукла, для фиксированного \(j\) функция \(e\mapsto g_e(j)\) аффинна на всём \([3/2,2]\). Достаточно доказать сравнение средних для \(e=3/2\) и \(e=2\) на тех же двух окнах. При этом множество дорогих меток и ограничение \(C\) определяются фактическими ценами и не меняются при сравнении концов.
+At fixed \(N,K\), \(e\mapsto f_e(N,K)\) is convex. For fixed \(j\), \(e\mapsto g_e(j)\) is affine throughout \([3/2,2]\). It suffices to compare means at \(e=3/2\) and \(e=2\) on the same two windows. The expensive label set and the constraint \(C\) still depend on the actual prices.
 
-Пусть \(z=Z,\ n=z+Y+1,\ k=1+J+V\), \(B_j=\binom zj\). Локальные мажоранты \(f_{3/2}(n,k)\) следующие:
+Let \(z=Z,\ n=z+Y+1,\ k=1+J+V\) and \(B_j=\binom zj\). The local majorants for \(f_{3/2}(n,k)\) are
 \[
  \frac{B_2+zY}{2},\quad
  \frac{z+B_3+zY}{4},\quad
@@ -57,14 +57,14 @@
  \frac{3B_2}{20}+\frac{23C}{180}+\frac{17zY}{144}.
  \tag{6}
 \]
-Для \(f_2(n,k)\) используем
+For \(f_2(n,k)\) use
 \[
  z-\frac{B_2}2+\frac{3B_3}{10},
  \qquad
  \frac{B_2}5+\frac{4C}{15}+\frac{2zY}{15}.
  \tag{7}
 \]
-Целевые миноранты имеют вид
+The target minorants are
 \[
 \begin{split}
  g_{3/2}(z)&\ge \max\{z/2-B_2/10,\ -1/6+2z/3-B_2/6\},\\
@@ -73,15 +73,15 @@
 \tag{8}
 \]
 
-Lean проверяет все случаи \(0\le z\le7\), \(Y\in\{0,1\}\), \(0\le J\le z\), \(0\le V\le Y\). За пределами таблицы правые части в (6) не меньше \(3/2\) уже за счёт члена с \(z\), \(B_2\) или \(B_3\), а второй многочлен в (7) не меньше 2 за счёт \(B_2/5\). Первый многочлен в (7) при \(z\ge7\) не меньше 2 и возрастает по приращению \(1-z/2+3\binom z2/10>0\). Все четыре правые квадратичные функции в (8) убывают за \(z\ge7\), а левые там постоянны.
+Lean checks all cases \(0\le z\le7\), \(Y\in\{0,1\}\), \(0\le J\le z\) and \(0\le V\le Y\). Outside the table the right sides in (6) are at least \(3/2\) by the term with \(z\), \(B_2\) or \(B_3\), and the second polynomial in (7) is at least two by \(B_2/5\). The first polynomial in (7) is at least two at \(z\ge7\) and increases by \(1-z/2+3\binom z2/10>0\). In (8) all four quadratic right sides decrease past \(z\ge7\) while their left sides are constant there.
 
-При \(e=3/2\) и \(s\le2/5\) используем первый мажорант (6) и первый минорант (8). С учётом (4) и (5) нормированное целевое преимущество не меньше
+For \(e=3/2\) and \(s\le2/5\) use the first majorant in (6) and first minorant in (8). By (4) and (5) the normalized target margin is at least
 \[
  s\big((1-B)/2-3s/10\big)-o(1)\ge-o(1).
 \]
-При \(e=2\) и \(s\le8/5\) аналогично из первых многочленов (7), (8) преимущество не меньше \(s^2(1/12-s/20)-o(1)\ge-o(1)\).
+Similarly, for \(e=2\) and \(s\le8/5\) the first polynomials in (7) and (8) give margin at least \(s^2(1/12-s/20)-o(1)\ge-o(1)\).
 
-Для остальных \(s\) подставляем в (6)–(8) средние \(z=s,\ B_2=s^2/2\) с погрешностью \(o(1)\), и верхние границы \(B_3\le s^3/6\), \(C\le L-s\), \(zY\le s\min(B,L-s)\) для средних. Берём четыре последних мажоранта (6) и второй (7), все коэффициенты там неотрицательны. Таким образом, если \(Q(s)=s\min(B,L-s)\), проверяем
+For the other \(s\) substitute means \(z=s,\ B_2=s^2/2\) up to \(o(1)\) in (6)–(8) and the upper bounds \(B_3\le s^3/6\), \(C\le L-s\), \(zY\le s\min(B,L-s)\) on the corresponding means. Use the last four majorants in (6) and the second in (7), whose coefficients are nonnegative. Thus for \(Q(s)=s\min(B,L-s)\) the required check is
 \[
 \begin{split}
  \max\{s/2-s^2/20,\ -1/6+2s/3-s^2/12\}
@@ -96,29 +96,29 @@ Lean проверяет все случаи \(0\le z\le7\), \(Y\in\{0,1\}\), \(0
 \end{split}
 \tag{9}
 \]
-Файл MixedThirdFiveSixths.lean удостоверяет (9) конечной рациональной сеткой. Для ячейки \([a,b]\) в целевых линейных членах берём \(a\), для всех степеней \(s^2,s^3\) берём \(b\), для \(L-s\) берём \(L-a\), а для \(Q\) верхнюю оценку \(b\min(B,L-a)\). Для первого неравенства минимальный запас после этих замен не меньше \(1/5000\), для второго не меньше \(1/20\). Независимый пересчёт точными дробями даёт минимальный запас первого неравенства \(124379/500000000\), второго \(28553/375000\).
+MixedThirdFiveSixths.lean certifies (9) on a finite rational grid. On each cell \([a,b]\) use \(a\) in the linear target terms, use \(b\) for the powers \(s^2,s^3\), use \(L-a\) for \(L-s\) and the upper bound \(b\min(B,L-a)\) for \(Q\). The minimum margins after these substitutions are at least \(1/5000\) and \(1/20\). An independent rational calculation gives the respective minima \(124379/500000000\) and \(28553/375000\).
 
-Итак, каждая добавочная метка сравнивается с ошибкой \(o(H)\) в окне частных. Взвешенная сумма ошибок по меткам есть \(o(M)\), так как \(H\ge y^2\) для любых ненулевых исходных добавок и \(\sum_{q\in P}1/q<L\). По (2), (3) и базовому переносу получаем (1).
+Each additional label thus satisfies the comparison with error \(o(H)\) on its quotient window. The weighted sum of errors is \(o(M)\) since \(H\ge y^2\) for nonzero source contributions and \(\sum_{q\in P}1/q<L\). Equations (2), (3) and the base transfer give (1).
 
-Файл MixedThirdFiveSixths.lean проверяет конечные случаи локальных неравенств, все сеточные строки, две малые области массы и строгий логарифмический предел \(B>\log 2\) полиномом экспоненты. Аналитическое доказательство использует кратные, теорему Мертенса и равномерное нижнее линейное решето письменно. Для произвольных весов из \((0,1/2)\) и \((1/2,1)\) одновременно общий вопрос остаётся открытым.
+MixedThirdFiveSixths.lean checks the finite local inequalities, each grid row, the two small-mass regions and the strict logarithmic bound \(B>\log 2\) using an exponential polynomial. Counting multiples, Mertens' theorem and the uniform lower linear sieve are used in the written argument. The general question for simultaneous arbitrary weights in \((0,1/2)\) and \((1/2,1)\) remains open here.
 
-## Устойчивость к произвольным лёгким ценам в малой полосе
+## Stability for light prices in a narrow band
 
-То же сравнение (1) верно для произвольных лёгких цен из
+The same comparison (1) holds for arbitrary light prices in
 \[
  [1/3,1/3+1/75000]
 \]
-вместе с тяжёлыми из \([5/6,1]\). Положим \(\varepsilon=1/25000\). На трёхкратной шкале оставим фактические лёгкие цены в базовом весе \(B_0(v)\), а базовую часть тяжёлой цены сделаем равной 1. Тогда
+together with heavy prices in \([5/6,1]\). Set \(\varepsilon=1/25000\). On the tripled scale retain the actual light prices in the base load \(B_0(v)\) and set the heavy base price equal to one. Then
 \[
  N\le B_0(v)\le N+\varepsilon(N-K).
 \]
-Для целевой добавки по-прежнему годится (2): при фиксированном \(E\ge0\) функция \(x\mapsto(x+E)_+-x_+\) не убывает, и \(B_0\ge N\). В исходном (3) заменяем \((6-N)_+\) на \((6-B_0)_+\). Разность новых и старых мажорант не больше \(4\varepsilon\): при \(N\ge6\) они совпадают, иначе \(N\le5\), \(N-K\le4\), а положительная часть 1-липшицева. Сравнение по двум концам \(e\in[3/2,2]\) сохраняется, так как эта правая часть всё так же выпукла по \(e\), а целевые нижние границы аффинны.
+The target still satisfies (2): for fixed \(E\ge0\) the function \(x\mapsto(x+E)_+-x_+\) is nondecreasing and \(B_0\ge N\). In the source (3) replace \((6-N)_+\) by \((6-B_0)_+\). The new majorants exceed the old by at most \(4\varepsilon\). They agree at \(N\ge6\) and otherwise \(N\le5\) and \(N-K\le4\) while the positive part is 1-Lipschitz. The endpoint argument for \(e\in[3/2,2]\) still works because the right side remains convex in \(e\) and the lower target bounds are affine.
 
-Моменты (4), (5) сохраняются: фактические лёгкие цены по-прежнему не меньше \(1/3\), а тяжёлые не меньше \(5/6\). На областях сеточного сравнения достаточно вычесть \(4\varepsilon<1/5000\) из запаса (9). Для малой массы усиливаем отдельно два используемых поточечных неравенства. При \(z=0,1\) их исходные правые части остаются верхними границами после возмущения, что проверено точным перебором \(Y,J,V\) и двух концов \(e\) в MixedThirdBand.lean. При \(z\ge2\) добавляем к исходным правым частям \(4\varepsilon\binom z2\), поскольку \(\binom z2\ge1\). Оба маломассовых запаса уменьшаются не больше чем на \(2\varepsilon s^2+o(1)\). Их неотрицательность после этой замены следует из
+Moments (4) and (5) persist since actual light prices are at least \(1/3\) and heavy prices at least \(5/6\). On the grid ranges subtract \(4\varepsilon<1/5000\) from the margin (9). For small mass, refine the two pointwise inequalities separately. At \(z=0,1\) their original right sides remain upper bounds after perturbation, as verified in MixedThirdBand.lean by exact enumeration of \(Y,J,V\) and both endpoints \(e\). At \(z\ge2\) add \(4\varepsilon\binom z2\) to the original upper bounds since \(\binom z2\ge1\). Both small-mass margins decrease by at most \(2\varepsilon s^2+o(1)\). They remain nonnegative because
 \[
  (3/10+2\varepsilon)(2/5)<(1-B)/2,\qquad
  (8/5)/20+2\varepsilon<1/12.
 \]
-Эти сравнения также проверены в Lean.
+Lean also checks these comparisons.
 
-Для базового переноса все базовые цены на исходной шкале не больше \((1+\varepsilon)/3<1/2\), а ненулевые не меньше \(1/3\). В телескопическом сравнении по численному порядку меток приращение цены метки \(q\) является интегралом индикатора превышения предыдущим весом порога \(1-z\) на цели или \(2-z\) на источнике, где \(0<z<w_q^{\text{база}}\). Из считанной исходной строки удаляем две численно наибольшие предыдущие метки. Их суммарная цена не превосходит единицы, поэтому более ранний префикс всё ещё пересекает \(1-z\). Кратчайший такой префикс оставляет две метки после своего наибольшего простого и содержит не больше трёх меток, так как \(1-z<1\) и каждая цена не меньше \(1/3\). Дальнейшее разложение на гладкую часть и грубый составной множитель идёт как выше. Теперь \(d\) содержит \(q\) и не более трёх предыдущих меток, так что полная обратная сумма по \(d\) остаётся ограниченной. Оценки равномерны по \(z\), и его интеграл длины не больше единицы сохраняет \(o(M)\). Это доказывает королларий.
+In the base transfer all original base prices are at most \((1+\varepsilon)/3<1/2\) and positive ones are at least \(1/3\). In telescoping over increasing labels the increment for \(q\) integrates the indicator that preceding load exceeds \(1-z\) on the target or \(2-z\) on the source, where \(0<z<w_q^{\text{base}}\). Delete the two largest preceding labels from a source row. They cost at most one in total, so an earlier prefix still crosses \(1-z\). Its shortest crossing prefix leaves two labels after its largest prime and contains at most three labels, since \(1-z<1\) and each costs at least \(1/3\). Split the quotient into its smooth part and rough composite as before. Now \(d\) contains \(q\) and at most three preceding labels, keeping the full reciprocal sum over \(d\) bounded. The estimates are uniform in \(z\) and its integration range of length at most one preserves \(o(M)\). This proves the corollary.

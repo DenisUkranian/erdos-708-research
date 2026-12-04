@@ -1,73 +1,73 @@
-# Число различных простых делителей всего источника и граница с коэффициентом один
+# Coefficient one for a source supported on few distinct primes
 
-Пусть `s` — число простых, делящих хотя бы одно число из множества A. Различные простые могут расти вместе с M. Кратности простых множителей внутри отдельных чисел произвольны. Ниже все логарифмы натуральные.
+Let `s` be the number of distinct primes dividing at least one element of A. The primes may grow with M, and their multiplicities are unrestricted. All logarithms are natural.
 
-**Теорема.** Существует абсолютная константа C такая, что при 0<δ≤1/4 для каждого допустимого A и каждого окна I длины M
+**Theorem.** There is an absolute C such that for every admissible A and every window I of length M, and every $0<\delta\le1/4$,
 \[
  \tau(A,I)\le \frac{n}{1-2\delta}
        +\left(\frac{C}{\delta}\log\frac{2}{\delta}\right)^{s+1}.
 \]
-В частности, при s=o(log n) равномерно по положению окна и значениям простых выполняется τ≤(1+o(1))n. Для фиксированного s можно записать τ≤n+O_s(n^{1−1/(s+2)} log(2n)).
+In particular, for $s=o(\log n)$ we have $\tau\le(1+o(1))n$ uniformly in the shift and the primes. For fixed $s$ the bound is $\tau\le n+O_s(n^{1-1/(s+2)}\log(2n))$.
 
-**Доказательство.** Если окно содержит нуль, достаточно одного элемента. Окно из отрицательных чисел отражаем, поэтому далее оно положительно. Для любого p и любой степени p^j в окне имеется не менее ⌊M/p^j⌋ кратных. Числа A различны и лежат в [1,M], откуда ν_p(I)≥ν_p(A). Если текущее множество покрывает лишь часть спроса, каждый недостающий показатель можно оплатить одним новым кратным соответствующего простого. Это требует не более суммы недостающих показателей.
+**Proof.** If the interval contains zero choose it; reflect negative intervals. Each prime power $p^j$ has at least $\lfloor M/p^j\rfloor$ multiples in the interval. Since the sources are distinct and lie in $[1,M]$, we have $\nu_p(I)\ge\nu_p(A)$. For each missing valuation unit add an unused multiple of that prime. The number of additions is at most the sum of the deficits.
 
-В узле дерева фиксируются точные показатели e_q для уже разобранных простых q из множества E. Положим d=∏_{q∈E}q^{e_q}, H=M/d. Числа исходных строк данного узла имеют вид d u, где u≤H, а u взаимно просто со всеми q∈E. Начинаем с пустого E. Если имеется ещё не разобранный простой p>H^δ, выбираем один такой p по постоянному правилу и делим строки по e_p. Поскольку p^{e_p}≤H, возможны лишь показатели от 0 до ⌊1/δ⌋. Для H=1 возможен только 0. Пустые узлы удаляем. На глубине i не больше D^i узлов, где D=1+⌊1/δ⌋, и глубина не превосходит s. При остановке все оставшиеся простые не превосходят H^δ. Целевые банки листьев состоят из тех b=dv∈I, для которых gcd(v,∏_{q∈E}q)=1. Любые два банка не пересекаются, поскольку в узле первого расхождения задаются различные точные показатели одного простого.
+At a tree node fix exact exponents $e_q$ for the primes $q$ already processed, whose set is $E$. Put $d=\prod_{q\in E}q^{e_q}$ and $H=M/d$. The source rows at the node are $du$ with $u\le H$ coprime to all primes in $E$. Start with $E$ empty. If any unprocessed $p>H^\delta$ remains, choose one by a fixed rule and branch on $e_p$. Since $p^{e_p}\le H$, there are at most $D=1+\lfloor1/\delta\rfloor$ possibilities, including zero alone when $H=1$. Drop empty nodes. Depth is at most $s$ and level $i$ has at most $D^i$ nodes. At each leaf the remaining primes are at most $H^\delta$. Its target set consists of $b=dv\in I$ with $v$ coprime to every prime in $E$. Different leaves have disjoint sets: their first branching prime has unequal exact exponents.
 
-Пусть в листе N строк, а r=s−|E|. Их различные остаточные множители u кодируются r показателями с общей суммой ≤log H/log 2, отсюда
+Write $N$ for the number of rows at a leaf and $r=s-|E|$. Distinct residual factors $u$ have distinct exponent vectors of length $r$ and sum at most $\log H/\log2$. Hence
 \[
  N\le\binom{r+\lfloor\log H/\log 2\rfloor}{r}.
 \]
-В частности при t=(log H)/s верно log N≤s log(e(1+t/log 2)). Положим
+In particular with $t=(\log H)/s$ we have $\log N\le s\log(e(1+t/\log2))$. Put
 \[
  K=1000\,\delta^{-1}\log(2/\delta),\qquad T=2^{2s+4}(N+1).
 \]
-Если t≥K, то log T ≤δ log H. В самом деле, log T≤s[7 log 2+1+log(1+t/log 2)] ≤ s[7+log(1+t)] при s≥1. Для проверки последнего неравенства достаточно 7log 2 +1+log(1/log 2)<7. При t≥K имеем 7+log(1+t)≤δt: функция слева минус δt убывает при t≥K, а при t=K, записав ℓ=log(2/δ)≥log 8, получаем 7+log(1+K)≤7+log(2000)+log(1/δ)+log ℓ≤15+2ℓ<1000ℓ.
+If $t\ge K$ then $\log T\le\delta\log H$. Indeed, for $s\ge1$ we have $\log T\le s[7\log2+1+\log(1+t/\log2)]\le s[7+\log(1+t)]$, using $7\log2+1+\log(1/\log2)<7$. For $t\ge K$ the difference $7+\log(1+t)-\delta t$ decreases. At $t=K$, putting $\ell=\log(2/\delta)\ge\log8$ gives $7+\log(1+K)\le7+\log(2000)+\log(1/\delta)+\log\ell\le15+2\ell<1000\ell$.
 
-Рассмотрим такой лист. Для каждого оставшегося простого p положим h_p=⌊log(H/T)/log p⌋. Тогда
+At such a leaf put $h_p=\lfloor\log(H/T)/\log p\rfloor$ for each remaining prime $p$. Then
 \[
  h_p\log p \ge \log H-\log T-\log p\ge(1-2\delta)\log H>0.
 \]
-В его банке имеется по меньшей мере 2^{-|E|}H/p^{h_p}−2^{|E|} ≥2^{-s}T−2^s кратных dp^{h_p}. Действительно, после деления на dp^{h_p} получается интервал вещественной длины H/p^{h_p}. Подсчёт целых, взаимно простых с ∏E, по включению-исключению имеет главный член, равный длине, умноженной на ∏_{q∈E}(1−1/q)≥2^{-|E|}, и абсолютную ошибку не более 2^{|E|}. То же доказательство с показателем 0 даёт не меньше N точек для всего банка, в том числе при r=0.
+There are at least $2^{-|E|}H/p^{h_p}-2^{|E|}\ge2^{-s}T-2^s$ multiples of $dp^{h_p}$ in this target set. After division by $dp^{h_p}$ its window has length $H/p^{h_p}$. Inclusion–exclusion for coprimality to $\prod_{q\in E}q$ gives the main term as the length times $\prod_{q\in E}(1-1/q)\ge2^{-|E|}$ with absolute error at most $2^{|E|}$. Taking exponent zero gives at least $N$ points in the whole set, including when $r=0$.
 
-Пусть D_p=∑_u ν_p(u), где суммирование идёт по N строкам листа. Для p с D_p>0 выбираем в банке ⌈D_p/h_p⌉ различных кратных dp^{h_p}. Их хватает: D_p/h_p ≤N/(1−2δ)≤2N, а 2^{-s}T−2^s>2N+1. Выборы для разных p можно объединять: каждый простой имеет свой самостоятельный набор из нужного числа различных точек, который содержится в объединении. При необходимости дополняем объединение до N произвольными точками того же банка, чтобы оплатить часть d во всех строках. Размер итогового множества не превосходит
+Let $D_p=\sum_u\nu_p(u)$ over the $N$ rows. For each $p$ with $D_p>0$ select $\lceil D_p/h_p\rceil$ distinct multiples of $dp^{h_p}$. There are enough because $D_p/h_p\le N/(1-2\delta)\le2N$ and $2^{-s}T-2^s>2N+1$. Unite the selections for different primes and, if necessary, extend the union to size $N$ within the same set to pay for all copies of $d$. The number of chosen positions is at most
 \[
  \max\{N,\textstyle\sum_{p:D_p>0}\lceil D_p/h_p\rceil\}
  \le N/(1-2\delta)+r,
 \]
-поскольку ∑D_p log p=∑log u≤N log H. Каждый p вне E получает весь свой спрос от u, а каждый q∈E получает как минимум Ne_q от d. Банки разных листьев попарно не пересекаются, поэтому покрытия таких листьев можно сложить.
+since $\sum D_p\log p=\sum\log u\le N\log H$. Each $p\notin E$ receives all demand from the $u$'s, and each $q\in E$ receives at least $Ne_q$. Selections at separate leaves are disjoint.
 
-Остаются листья с log H<Ks. На глубине i=|E| число их строк в одном листе не превосходит
+It remains to handle leaves with $\log H<Ks$. At depth $i=|E|$, their number of rows per leaf is at most
 \[
  \binom{r+\lfloor Ks/\log 2\rfloor}{r}
  \le e^s (5K)^r,\qquad r=s-i .
 \]
-Для r≥1 это следует из стандартной оценки (e(r+Ks/log 2)/r)^r и (s/r)^r≤exp(s/e). Первый множитель e(1/log 2+1/K)<5 при данном K. При r=0 строка одна. Каждая строка содержит не более i/δ+Ks/log 2≤3Ks простых множителей с кратностью. Действительно, разобранные показатели не превосходят 1/δ, а остаток u≤H. После покрытия предыдущих листьев общая сумма недостающих показателей не больше суммы Ω(a) по оставшимся строкам. Описанным в начале дополнением оплачиваем их за
+For $r\ge1$ use the binomial bound $(e(r+Ks/\log2)/r)^r$ and $(s/r)^r\le\exp(s/e)$. Here $e(1/\log2+1/K)<5$. For $r=0$ there is one row. Each row contains at most $i/\delta+Ks/\log2\le3Ks$ prime factors with multiplicity, since processed exponents are at most $1/\delta$ and $u\le H$. The total remaining valuation deficit is at most the sum of $\Omega(a)$ over these remaining rows. The repair described above uses at most
 \[
  3Ks\sum_{i=0}^{s}D^i e^s(5K)^{s-i}
  \le 3Ks(s+1)e^s(5K)^s
 \]
-точек, где D≤5K. Потеря на округлениях в уже покрытых листьях не больше s∑_{i=0}^s D^i≤s(s+1)D^s. При s≥1 сумма обеих ошибок ограничена (C_0 K)^{s+1} с абсолютным C_0, что даёт теорему.
+positions since $D\le5K$. At the other leaves, rounding costs at most $s\sum_{i=0}^s D^i\le s(s+1)D^s$. For $s\ge1$ the sum of the two errors is at most $(C_0 K)^{s+1}$ for an absolute $C_0$. This proves the theorem.
 
-Если s=o(log n), то при любом фиксированном δ добавка есть n^{o(1)}. Сначала берём верхний предел по n и затем δ↓0. При фиксированном s берём δ=n^{-1/(s+2)}log(2n) для достаточно больших n. Получаем заявленную степенную ошибку. Коэффициент 1 оптимален даже для единственного простого: A={2^{m-n+1},…,2^m}, m=n², I=[1,2^m]. Каждая точка даёт показатель ≤m, а целевой показатель равен nm−n(n−1)/2>(n−1)m; следовательно, τ=n.
+If $s=o(\log n)$, for fixed $\delta$ the additive term is $n^{o(1)}$. Take the limit superior in $n$ and then let $\delta\downarrow0$. For fixed $s$ choose $\delta=n^{-1/(s+2)}\log(2n)$ once $n$ is large. The constant one is optimal already for a single prime. Take $A=\{2^{m-n+1},\ldots,2^m\}$, $m=n^2$, $I=[1,2^m]$. Each position has exponent at most $m$ whereas the demand is $nm-n(n-1)/2>(n-1)m$. Thus $\tau=n$.
 
-**Нижний пример с тремя или более фиксированными простыми.** Для каждого фиксированного k≥3 и фиксированного набора S={2,p₂,…,p_k} существует последовательность источников, поддерживаемых на S, для которой
+**Lower example for at least three fixed primes.** For each fixed $k\ge3$ and fixed $S=\{2,p_2,\ldots,p_k\}$, there is a sequence with support in $S$ such that
 \[
  \tau(A,I)\ge n+c_S n^{1-1/(k-1)}.
 \]
-В (X,2X] есть Θ_S((log X)^{k−1}) чисел, все простые делители которых лежат в S. Для нижней оценки независимо берём показатели p₂,…,p_k между 0 и ⌊c_S log X⌋, выбирая c_S так, чтобы их произведение было ≤X. Умножение на единственную подходящую степень двойки даёт число в указанном полуинтервале. Обратная оценка следует из ограничения каждого из k−1 показателей и единственности показателя двойки. Из двух полуинтервалов (X,√2 X], (√2 X,2X] выберем более населённый и возьмём все его S-гладкие числа в A. Тогда n≍_S(log X)^{k−1}, M=max A и a≥M/√2 для всех a∈A.
+There are $\Theta_S((\log X)^{k-1})$ integers in $(X,2X]$ supported on $S$. Choose the exponents of $p_2,\ldots,p_k$ independently between zero and $\lfloor c_S\log X\rfloor$ with $c_S$ small enough that their product is at most $X$. A unique power of two places it in the interval. Bounding the $k-1$ exponents proves the reverse inequality. Take all $S$-smooth numbers from the more populated of $(X,\sqrt2 X]$ and $(\sqrt2 X,2X]$ as $A$. Then $n\asymp_S(\log X)^{k-1}$ and $a\ge M/\sqrt2$ for every source.
 
-Пусть x=∏_{p∈S}p^{1+⌊log_p M⌋}. Берём ровно M последовательных целых, центрированных в x (при чётном M лишнюю точку оставляем с одной стороны). Для каждого ненулевого смещения |j|≤M/2 и каждого p∈S имеем ν_p(x)>ν_p(j), откуда ν_p(x+j)=ν_p(j). Гладкая часть x+j не превосходит |j|≤M/2; центр x≤M^k∏_{p∈S}p. Для любого покрытия из b≥1 точек получаем
+Set $x=\prod_{p\in S}p^{1+\lfloor\log_p M\rfloor}$ and choose a centered interval of $M$ integers, putting the extra point on one side for even $M$. For $0<|j|\le M/2$ and $p\in S$, $\nu_p(x)>\nu_p(j)$, so $\nu_p(x+j)=\nu_p(j)$. The $S$-smooth part of $x+j$ is at most $|j|\le M/2$ and $x\le M^k\prod_{p\in S}p$. For a cover of size $b\ge1$ it follows that
 \[
  (M/\sqrt2)^n\le x(M/2)^{b-1}.
 \]
-Следовательно, b≥n+(n log√2−O_S(log M))/log(M/2), и заявленная добавка следует из k≥3 и n≍_S(log M)^{k−1}. В частности на поддержке {2,3,5} даже ошибка O(1) невозможна.
+Thus $b\ge n+(n\log\sqrt2-O_S(\log M))/\log(M/2)$, giving the claimed excess since $k\ge3$ and $n\asymp_S(\log M)^{k-1}$. Even for $S=\{2,3,5\}$, a bounded additive error is impossible.
 
-**Более точная верхняя оценка для фиксированного набора простых.** При фиксированном S, k=|S|≥2, P=max S, выполняется
+**Sharper upper bound for a fixed support.** For fixed $S$ with $k=|S|\ge2$ and $P=\max S$ we have
 \[
  \tau(A,I)\le n+O_S\!\left(n^{1-1/(k-1)}(\log(2n))^{1+1/(k-1)}\right).
 \]
-Положим L=log M, T=log(3nP). Число исходных строк не больше (1+log₂ M)^k, поэтому T=o(L) при M→∞. Для каждого p∈S положим h_p=⌊log(M/(3n))/log p⌋; h_p log p≥L−T. В I не менее 3n кратных p^{h_p}; требуемое число ⌈ν_p(A)/h_p⌉≤2n+1 при L≥2T. Объединяя выборы для всех p, получаем
+Set $L=\log M$, $T=\log(3nP)$. There are at most $(1+\log_2 M)^k$ rows, so $T=o(L)$. For $p\in S$ put $h_p=\lfloor\log(M/(3n))/\log p\rfloor$; then $h_p\log p\ge L-T$. The interval has at least $3n$ multiples of $p^{h_p}$ and $\lceil\nu_p(A)/h_p\rceil\le2n+1$ when $L\ge2T$. Unite the chosen multiples for all primes to obtain
 \[
  \tau\le k+\frac{nL-\sum_{a\in A}\log(M/a)}{L-T}.
 \]
-В слое (M exp(−u),M] при u≥1 не больше C_k(1+u)(1+L)^{k−1} чисел с простыми из S: фиксируем k−1 показателей, оставшийся лежит в интервале длины не более u/log 2. Если n≥2C_k(1+2T)(1+L)^{k−1}, хотя бы n/2 строк имеют log(M/a)≥2T, так что τ≤n+k. Иначе L≫_S(n/log(2n))^{1/(k−1)} для достаточно больших n. Подставляя в предыдущую оценку и используя T=O_S(log(2n)), получаем требуемое. При k=3 верхняя добавка O_S(√n log^{3/2}(2n)) отличается от приведённой нижней добавки лишь логарифмическим множителем.
+For $u\ge1$ the interval $(M e^{-u},M]$ has at most $C_k(1+u)(1+L)^{k-1}$ integers supported on $S$: fix $k-1$ exponents, leaving one in an interval of length at most $u/\log2$. If $n\ge2C_k(1+2T)(1+L)^{k-1}$, at least half the rows satisfy $\log(M/a)\ge2T$, whence $\tau\le n+k$. Otherwise $L\gg_S(n/\log(2n))^{1/(k-1)}$ for sufficiently large $n$. Substitute in the previous inequality and use $T=O_S(\log(2n))$. For $k=3$ the resulting $O_S(\sqrt n\log^{3/2}(2n))$ upper error agrees with the lower example up to a logarithmic factor.

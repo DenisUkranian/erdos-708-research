@@ -1,26 +1,9 @@
-МАТЕРІАЛИ ЗАДАЧІ ЕРДЕША №708 — 24 ЛИСТОПАДА 2026
+ERDŐS PROBLEM 708 — 24 NOVEMBER 2026
 
-Почніть із CURRENT_STATUS.txt та reports/erdos708_proof_ladders.pdf.
-У READING_ORDER.csv є покажчик усіх 11 головних звітів (разом 141 сторінка).
-У CORRECTIONS_LEDGER.csv — 22 виправлення й обмеження ранніх аргументів.
+Start with CURRENT_STATUS.txt and reports/erdos708_proof_ladders.pdf. The reading order covers eleven reports and 141 pages. CORRECTIONS_LEDGER.csv lists 22 corrections and limitations of earlier arguments.
 
-Збережено звіти, вихідні тексти доказів, код перевірок, точні сертифікати,
-результати попередніх обчислень, робочі нотатки, контрприклади до допоміжних
-тверджень і використані знімки джерел. Різні версії не підмінено одна одною.
+This collection includes proofs, verification programs, exact certificates, computation logs, working notes, counterexamples to intermediate claims and source snapshots. The universal asymptotic g(n) ≤ (2 + o(1))n and exact universal bound 2n were open in this collection. The remaining step is identified separately.
 
-Загальна асимптотика g(n) ≤ (2+o(1))n та точна загальна межа 2n у цих
-матеріалах залишаються недоведеними. Поточний незакритий крок описано окремо.
+Identical files are stored once. catalog/PATH_ALIASES.json maps earlier paths to those files. Run python3 restore_project_layout.py to reconstruct the original directories for scripts. This copies existing data. The contents of earlier ZIPs appear as individual files. Build caches and layout screenshots were omitted. Run python3 verify_archive.py to check the current archive manifests.
 
-Дублікати однакових файлів збережено один раз. Відповідність усіх старих
-шляхів записано в catalog/PATH_ALIASES.json. Щоб відновити початкові папки
-для запуску скриптів, виконайте python3 restore_project_layout.py.
-Ця команда лише копіює вже наявні дані й не запускає нових обчислень.
-
-Старі ZIP не вкладено всередину: весь їхній вміст уже представлено окремими
-файлами. Прибрано технічні кеші та зображення перевірки верстки. Контрольні
-суми перевіряються командою python3 verify_archive.py.
-
-history/ містить огляд доступної історії й походження тверджень із dot.
-Це не повний експорт усіх чатів: пошук повернув відомі повідомлення та
-підсумки, але не надав окремого оригінального транскрипту dot. Цю межу
-доступності зафіксовано прямо; недоступні розмови не оголошено прочитаними.
+The history/ directory describes provenance and the available chat records. A separate original dot transcript was unavailable. The coverage report lists the actual messages and summaries that were available.

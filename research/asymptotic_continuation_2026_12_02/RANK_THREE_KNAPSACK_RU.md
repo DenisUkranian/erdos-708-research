@@ -1,50 +1,50 @@
-# Два шарнира на аддитивной геометрии ранга не выше трёх
+# Two hinge functions on additive cost sets of rank at most three
 
-Пусть $V$ — конечный набор меток со стоимостями $0<c_i\le1$ и ценами $0\le w_i\le1$. Допустимы маски $D$ со стоимостью $c(D)=\sum_{i\in D}c_i\le1$. Предположим, что любая такая маска имеет не более трёх меток. Для каждого $d\in[0,1]$ существует многочлен $G$, поддержанный на допустимых мономах, с ограниченными универсальной константой коэффициентами, удовлетворяющий
+Let $V$ be a finite set of labels with costs $0<c_i\le1$ and prices $0\le w_i\le1$. A mask $D$ is feasible when its cost satisfies $c(D)=\sum_{i\in D}c_i\le1$. Suppose every feasible mask contains at most three labels. For each $d\in[0,1]$ there is a polynomial $G$ supported on feasible monomials, with universally bounded coefficients, satisfying
 $$
-(W(B)-1-d)_+\le G(B)\quad\text{на допустимых масках},\qquad
-G(B)\le(W(B)-d)_+\quad\text{на всех масках},
+(W(B)-1-d)_+\le G(B)\quad\text{on feasible masks},\qquad
+G(B)\le(W(B)-d)_+\quad\text{on all masks},
 $$
-где $W(B)=\sum_{i\in B}w_i$. В частности, для любых двух положительных мер $\mu,\nu$ с одинаковыми допустимыми включающими моментами, когда $\mu$ сосредоточена на допустимых масках, сравнение шарниров верно без факторизации.
+where $W(B)=\sum_{i\in B}w_i$. Thus the hinge comparison holds for any two positive measures $\mu,\nu$ with equal feasible inclusion moments when $\mu$ is supported on feasible masks. No independence hypothesis is needed.
 
-## Сведение к ценам до $d$
+## Reduction to prices at most $d$
 
-Пишем $g_i=(w_i-d)_+$, $u_i=\min(w_i,d)$ и $U(B)=\sum_{i\in B}u_i$. На любой маске
+Write $g_i=(w_i-d)_+$, $u_i=\min(w_i,d)$ and $U(B)=\sum_{i\in B}u_i$. For every mask,
 $$
  (W-d)_+=\sum_{i\in B}g_i+(U-d)_+,qquad
  (W-1-d)_+\le\sum_{i\in B}g_i+(U-1-d)_+.
 $$
-Для равенства достаточно заметить, что при каком-либо положительном $g_i$ мы имеем $U\ge d$. Второе неравенство следует из монотонности и липшицевости шарнира. Одноточечный многочлен $\sum_i g_i y_i$ переносится точно. Далее необходимо доказать утверждение для $u_i\le d$. В частности, исходный шарнир нулевой на парах, так как $2d\le1+d$.
+For the equality, any positive $g_i$ implies $U\ge d$. The second inequality follows by monotonicity and the Lipschitz bound for the hinge. The singleton polynomial $\sum_i g_i y_i$ transfers exactly. It suffices to work with $u_i\le d$. At rank at most two the source hinge is zero, since $2d\le1+d$.
 
-## Рёбра и тройки
+## Edges and triples
 
-Упорядочим метки по возрастающему $c_i$. Пишем $i<j$ в этом порядке. Добавим в граф $E$ ребро $(i,j)$, когда $c_i+2c_j\le1$ и $e_{ij}:=(u_i+u_j-d)_+>0$. Ребро допустимо. Два ребра с общей вершиной объединяются в допустимую тройку. В самом деле, если стоимости в объединении равны $a\le b\le c$, то либо используется ребро $(b,c)$ с $b+2c\le1$, либо используются рёбра $(a,b),(a,c)$ с $a+2c\le1$.
+Order the labels by increasing $c_i$ and write $i<j$ in this order. Include in the graph $E$ the edge $(i,j)$ if $c_i+2c_j\le1$ and $e_{ij}:=(u_i+u_j-d)_+>0$. This edge is feasible. Two edges sharing an endpoint form a feasible triple. Indeed, for ordered costs $a\le b\le c$, either the edge $(b,c)$ satisfies $b+2c\le1$, or the edges $(a,b),(a,c)$ satisfy $a+2c\le1$.
 
-Для допустимой тройки $D$ имеем $L_D=(U(D)-1-d)_+\le e_{ij}$ для каждого ребра $(i,j)\subset D$, по $u_k\le1$ для оставшейся метки. Если $L_D>0$, пара двух наименьших по стоимости меток является ребром: её стоимость удовлетворяет условию $c_i+2c_j\le c(D)$, а цена пары превышает $d$ после удаления третьей цены не выше единицы. Поэтому
+For a feasible triple $D$ we have $L_D=(U(D)-1-d)_+\le e_{ij}$ for each edge $(i,j)\subset D$, since the remaining label satisfies $u_k\le1$. When $L_D>0$, the pair of cheapest labels is an edge: its cost meets $c_i+2c_j\le c(D)$ and removing the third price, at most one, leaves pair price above $d$. Hence
 $$
  a_D=\sum_{e\in E,\,e\subset D}e_{e}-L_D\ge0.
 $$
-Определим
+Define
 $$
- G_u=\sum_{e\in E}e_{e}y_e-\sum_{D\ \text{допустимая тройка}}a_D y_D.
+ G_u=\sum_{e\in E}e_{e}y_e-\sum_{D\ \text{a feasible triple}}a_D y_D.
 $$
-На допустимых тройках это ровно $L_D$. На масках ранга не выше двух $G_u$ неотрицателен, как и требуется. Коэффициенты ограничены 3.
+On feasible triples this equals $L_D$. On masks of rank at most two, $G_u$ is nonnegative as required. All coefficients have absolute value at most three.
 
-## Общий целевой бюджет
+## Target budget
 
-На произвольной маске $B$ рассматриваем граф пересечений её рёбер из $E$. Два узла-рёбра смежны, если у них общая исходная вершина. Любое соседство содержится в клике рёбер одной допустимой тройки $D$. В каждой такой клике с хотя бы двумя узлами проводим звезду, центр которой — ребро наименьшего веса. Каждую связь между узлами оцениваем максимумом их весов. Сумма оценок звезды равна сумме весов её узлов за вычетом минимального, и не превосходит $a_D$ по $L_D\le\min e_e$.
+On an arbitrary mask $B$ form the intersection graph of its edges from $E$. Two nodes are adjacent if the original edges meet. Each adjacent pair belongs to the clique of edges of a feasible triple $D$. Replace each clique of at least two nodes by a star centered at a node of minimum weight. Weight each star edge by the larger of its endpoint weights. Its total is the sum of node weights minus their minimum, bounded by $a_D$ using $L_D\le\min e_e$.
 
-Объединение звёзд сохраняет компоненты графа пересечений, поскольку заменяет каждую клику связной звездой. В каждой компоненте выбираем остовное дерево и ориентируем его от узла максимального веса. Каждая связь дерева оплачивает по крайней мере вес её дочернего узла. Поэтому все тройные вычеты оплачивают всю сумму весов рёбер за вычетом одного максимального веса на каждую компоненту. Разные компоненты используют непересекающиеся исходные вершины. Если имеется $k\ge1$ компонент с максимальными рёбрами $e_1,\dots,e_k$, то
+These stars preserve the connected components. Root a spanning tree in each component at a node of maximum weight. Each tree edge pays at least its child's weight. All triple deductions therefore cover the total edge weight less one maximum per component. Distinct components use disjoint original vertices. With $k\ge1$ components and maximum edges $e_1,\dots,e_k$,
 $$
  G_u(B)\le\sum_{j=1}^k e_{e_j}
  =\sum_{j=1}^k\sum_{i\in e_j}u_i-kd
  \le U(B)-d.
 $$
-При отсутствии рёбер $G_u=0$. В итоге $G_u\le(U-d)_+$, и прибавление линейного многочлена для $g_i$ завершает доказательство.
+When there are no edges, $G_u=0$. Thus $G_u\le(U-d)_+$, and adding the linear polynomial for $g_i$ proves the claim.
 
-## Возможное продолжение
+## Higher ranks
 
-Если $B$ произвольного допустимого ранга и $W(B)>1+d$, разбиваем метки на два блока жадным балансированием стоимостей, от большей стоимости к меньшей, каждый раз добавляя новую метку в более лёгкий блок. Для каждого блока $C$ выполнено $2c(C)-\min_{i\in C}c_i\le c(B)$: непосредственно перед последним добавлением сумма другого блока не меньше $c(C)-\min_{i\in C}c_i$. Один из блоков имеет цену больше $d$. Минимальный по включению такой подраздел тоже удовлетворяет указанному балансу. Любые два сбалансированных подраздела с общей меткой имеют допустимое объединение. Это даёт кандидатное семейство корней для большего ранга. Однако покрытие остатка ценой лишь одного максимального корня на компоненту уже недостаточно. Нужен новый способ совместно оплачивать несколько непересекающихся корней, сохраняя допустимую полиномиальную поддержку. Например, при четырёх допустимых метках стоимости $0.24$ и цены $0.8$, $d=1$, сбалансированные выигрышные корни
-— пары. Они дают одну компоненту с максимальным корневым избытком $0.6$, а исходный избыток равен $1.2$.
+For a mask $B$ of arbitrary feasible rank satisfying $W(B)>1+d$, greedily split its labels into two blocks by decreasing cost, putting each next label into the lighter block. Each block $C$ satisfies $2c(C)-\min_{i\in C}c_i\le c(B)$: just before its last addition, the other block has cost at least $c(C)-\min_{i\in C}c_i$. Some block has price above $d$. An inclusion-minimal such subblock still satisfies this balance condition. Two balanced subblocks sharing a label have feasible union, giving candidate roots at higher rank. Retaining only one maximum root per component does not cover the residual. Several disjoint roots would have to be paid together while keeping the polynomial support feasible. For example, with four feasible labels of cost $0.24$ and price $0.8$, and $d=1$, the balanced winning roots
+are pairs. They form one component of maximum root excess $0.6$, whereas the source excess is $1.2$.
 
-Локальные неравенства и конечная сетка проверены в `RankThreeKnapsack.lean`.
+The local inequalities and a finite grid are checked in `RankThreeKnapsack.lean`.

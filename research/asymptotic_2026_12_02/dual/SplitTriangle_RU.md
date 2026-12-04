@@ -1,25 +1,25 @@
-# Задача Эрдёша–Шурани 708. Внешние цены от 121/200
+# Erdős–Surányi problem 708: exterior prices from 121/200
 
-**Теорема.** Положим \(a=121/200\). Пусть \(y=M^{o(1)}\), \(0\le w_p\le1\) для простых \(p\le M\), а при \(p>y\) положительные \(w_p\) принадлежат \([a,1]\). Для \(X(b)=\sum_{p\le M}w_p v_p(b)\), любого интервала \(I\) из \(M\) последовательных положительных целых и \(0\le t_0\le1\) имеем
+**Theorem.** Put \(a=121/200\). Let \(y=M^{o(1)}\) and take \(0\le w_p\le1\) on primes \(p\le M\). For \(p>y\) let positive \(w_p\) lie in \([a,1]\). For \(X(b)=\sum_{p\le M}w_p v_p(b)\), any interval \(I\) of \(M\) consecutive positive integers, and \(0\le t_0\le1\),
 \[
 \sum_{b=1}^{M}(t_0+X(b)-2)_+
  \le \sum_{b\in I}(t_0+X(b)-1)_+ + o(M).
 \]
-Погрешность равномерна по ценам, сдвигу и \(t_0\). При \(t_0=0\) это оценивает двойственную цель через \(2|A|+o(M)\) в указанной полосе цен. Прежняя нижняя граница этой полосы была \(16/25\).
+uniformly over prices, shifts and \(t_0\). At \(t_0=0\) this bounds the dual objective by \(2|A|+o(M)\) in the stated price band. The previous lower endpoint of that band was \(16/25\).
 
-Пользуемся допустимыми мономами и леммой переноса из [предыдущего доказательства](ProductHinge_RU.md). Положим \(x_p=\log p/\log M\), \(r_p=1/p\), \(\mathcal R(y_E)=\prod_{p\in E}r_p\) для \(\sum_{p\in E}x_p\le1\). Для внешних цен пишем \(W(B)=\sum_{p\in B}w_p\) и \(m=\sum_p w_pr_p\), опуская метки с ценой ноль. Пока докажем сравнение без малого ядра. Если \(m\ge3-\sqrt3\), применяем прежний квадратичный аргумент. Поэтому можно считать \(m<3-\sqrt3<U=317/250\). Внешнюю границу увеличиваем до \(\max(y,\log M)\).
+Use the admissible monomials and the transfer lemma from the [previous proof](ProductHinge_RU.md). Put \(x_p=\log p/\log M\), \(r_p=1/p\) and \(\mathcal R(y_E)=\prod_{p\in E}r_p\) for \(\sum_{p\in E}x_p\le1\). For exterior prices write \(W(B)=\sum_{p\in B}w_p\) and \(m=\sum_p w_pr_p\), omitting zero-price labels. First prove the core-free comparison. For \(m\ge3-\sqrt3\) the earlier quadratic argument applies. Thus assume \(m<3-\sqrt3<U=317/250\) and increase the exterior cutoff to \(\max(y,\log M)\).
 
-## Коэффициенты для двух типов пар
+## Coefficients for the two types of pairs
 
-Пусть \(q\) — очередная метка в порядке возрастания простых, \(w=w_q\), и рассматриваются предшественники \(p<q\), совместимые с \(q\). Разделим их на \(C=\{p:2x_p+x_q\le1\}\) и оставшихся \(D\). Допустимая маска с \(q\) содержит не более одного элемента \(D\). Положим
+Let \(q\) be the next label in increasing prime order, put \(w=w_q\) and consider its predecessors \(p<q\) compatible with \(q\). Split them into \(C=\{p:2x_p+x_q\le1\}\) and the remainder \(D\). An admissible mask containing \(q\) has at most one member of \(D\). Define
 \[
 u_p=1-\frac{1-w_p}{w},\qquad
 v=2-\frac1a,\qquad g=\frac va,\qquad
 \alpha=\frac{57}{50},\qquad \beta=\frac{1387}{1000}.
 \]
-Тогда \(v\le u_p\le w_p\) и \(u_p\ge g w_p\). Эти неравенства следуют из \(w,w_p\in[a,1]\) и монотонности \(1-(1-w_p)/w\) по \(w\), а \(u_p/w_p\ge (1/a)+(1-1/a)/w_p\ge g\).
+Then \(v\le u_p\le w_p\) and \(u_p\ge g w_p\), by \(w,w_p\in[a,1]\) and monotonicity of \(1-(1-w_p)/w\) in \(w\), together with \(u_p/w_p\ge (1/a)+(1-1/a)/w_p\ge g\).
 
-Для допустимой пары предшественников вместе с \(q\) назначим коэффициент
+For a predecessor pair admissible with \(q\) assign the coefficient
 \[
 K_{pj} =
 \begin{cases}
@@ -27,14 +27,14 @@ K_{pj} =
 \beta u_p w_j, & p\in C,\ j\in D.
 \end{cases}
 \]
-Вторая формула симметрична по перестановке пары с явным указанием дешёвой метки. Приращение шарнира \((W-2)_+\) на источнике мажорируется \(V_q=w\sum K_{pj} y_{qpj}\). При нуле или одном предшественнике приращение нулевое. При двух оно не больше \(w(u_p+u_j-1)_+\le w u_pu_j\le wK_{pj}\). При четырёх и более существует шесть пар, каждая с \(K_{pj}\ge\alpha av\), и \(6\alpha av\ge1\).
+In the second formula the cheap label is specified explicitly, so permuting the pair gives the same coefficient. The source hinge increment \((W-2)_+\) is majorized by \(V_q=w\sum K_{pj} y_{qpj}\). With at most one predecessor it vanishes. With two it is at most \(w(u_p+u_j-1)_+\le w u_pu_j\le wK_{pj}\). With at least four there are six pairs with coefficients \(K_{pj}\ge\alpha av\) and \(6\alpha av\ge1\).
 
-Осталось ровно три предшественника цен \(x,y,z\), \(S=x+y+z\). Истинное приращение равно \(\min(w,(S+w-2)_+)\). Если один предшественник дорогой, назначим ему цену \(z\). Тогда сумма \(wK\) равна
+It remains to treat exactly three predecessors of prices \(x,y,z\), \(S=x+y+z\). The true increment is \(\min(w,(S+w-2)_+)\). If one predecessor is expensive, denote its price by \(z\). Then \(wK\) sums to
 \[
  N=\alpha\left(xy-\frac{(1-w)(x+y)}2\right)
     +\beta\left((x+y)z-2(1-w)z\right).
 \]
-Разложим \(x=a+r_x,y=a+r_y,z=a+r_z\), \(r_i\ge0\), и отбросим неотрицательные произведения \(r_i r_j\). Получаем
+Expand \(x=a+r_x,y=a+r_y,z=a+r_z\) and \(r_i\ge0\) and discard nonnegative products \(r_i r_j\) to get
 \[
 N\ge b+\ell_1(r_x+r_y)+\ell_2r_z,
 \quad
@@ -42,65 +42,65 @@ N\ge b+\ell_1(r_x+r_y)+\ell_2r_z,
  \ell_1=\alpha(a-(1-w)/2)+\beta a,\
  \ell_2=2\beta(a+w-1).
 \]
-Для случая трёх дешёвых предшественников сумма \(wK\) равна \(\alpha[xy+xz+yz-(1-w)S]\). Таким же разложением она ограничена снизу \(b+\ell(S-3a)\), где \(b=3\alpha a(a+w-1)\) и \(\ell=\alpha(2a+w-1)\).
+For three cheap predecessors the sum of \(wK\) is \(\alpha[xy+xz+yz-(1-w)S]\). The same expansion bounds it below by \(b+\ell(S-3a)\) with \(b=3\alpha a(a+w-1)\) and \(\ell=\alpha(2a+w-1)\).
 
-В обоих случаях достаточно проверить для каждой из соответствующих пар \((b,\ell)\), что \(b,\ell\ge0\), \(b\ge3a+w-2\) и \(b+\ell(2-3a)\ge w\). Они аффинны по \(w\), поэтому достаточно концов \(a,1\), проверенных в Lean. Для \(S\le2\) линейная интерполяция между \(S=3a\) и \(S=2\) даёт \(b+\ell(S-3a)\ge S+w-2\), а неотрицательность отдельно даёт нулевой порог. Для \(S\ge2\) нижняя оценка не меньше \(w\) по монотонности. В смешанном случае берём минимум двух наклонов. Это завершает точечное мажорирование источника.
+For each resulting pair \((b,\ell)\) it suffices to check \(b,\ell\ge0\), \(b\ge3a+w-2\) and \(b+\ell(2-3a)\ge w\). They are affine in \(w\), so the endpoints \(a,1\), checked in Lean, suffice. For \(S\le2\) linear interpolation between \(S=3a\) and \(S=2\) gives \(b+\ell(S-3a)\ge S+w-2\), and nonnegativity covers the zero threshold. For \(S\ge2\) the lower bound is at least \(w\) by monotonicity. Use the smaller of the two slopes in the mixed case. This proves the source majorization pointwise.
 
-На цели сохраняем прежний минорант
+On the target retain the previous minorant
 \[
 H_q=w y_q\left(\sum_{p\in C}u_p y_p-\sum_{\substack{p<j\\p,j\in C}}u_pu_j y_{pj}\right).
 \]
-При нуле или одном присутствующем предшественнике из \(C\) помогает монотонность приращения. При двух и более приращение с порогом \(1\) равно \(w\), а скобка не больше \(1\) по неравенству Бонферрони для объединения независимых событий с вероятностями \(u_p\).
+When at most one predecessor in \(C\) occurs, use monotonicity of the increment. With at least two, the threshold-\(1\) increment is \(w\) and the bracket is at most \(1\) by Bonferroni for the union of independent events of probabilities \(u_p\).
 
-## Интегрирование обратных моментов
+## Integration of the reciprocal moments
 
-Обозначим
+Write
 \[
  B_q=\sum_C u_pr_p,\quad P_q=\sum_C w_pr_p,\quad
  T_q=\sum_{C\cup D}w_pr_p,\quad z_q=\sum_{p<q}w_pr_p,\quad
  C_0=\frac{\alpha+1}{2},\quad d=\beta-C_0>0.
 \]
-После добавления диагоналей и применения \(u_pu_j\le(u_pw_j+u_jw_p)/2\) получаем
+Adding the diagonals and using \(u_pu_j\le(u_pw_j+u_jw_p)/2\) gives
 \[
  \frac{\mathcal R(V_q-H_q)}{w r_q}
  \le B_q[C_0P_q+\beta(T_q-P_q)-1].
  \tag{1}
 \]
-Для \(q\le M^{1/3}\), \(T_q=P_q=z_q\), \(g z_q\le B_q\le z_q\). Пусть \(s=\sum_{q\le M^{1/3}}w_qr_q\). Закрывая отрицательный и положительный участки в (1) отдельно, вклад ранних \(q\) не превосходит \(-R(s)+o(1)\), где
+For \(q\le M^{1/3}\) we have \(T_q=P_q=z_q\) and \(g z_q\le B_q\le z_q\). Put \(s=\sum_{q\le M^{1/3}}w_qr_q\). Bounding the positive and negative parts in (1) separately gives total early \(q\) contribution at most \(-R(s)+o(1)\), where
 \[
  z_0=\min(s,1/C_0),\quad
  R(s)=g(z_0^2/2-C_0z_0^3/3)
        -C_0(s^3-z_0^3)/3+(s^2-z_0^2)/2.
 \]
-Функция \(R\) возрастает до \(1/C_0\) и затем убывает. На любом отрезке её минимум достигается на одном из концов.
+The function \(R\) increases up to \(1/C_0\) and then decreases. Its minimum on an interval is attained at an endpoint.
 
-Для \(q>M^{1/3}\) дешёвые предшественники имеют стоимость до \(1/3\), так что \(B_q\le P_q\le s\). Все совместимые предшественники имеют стоимость до \(1/2\). Сумма над промежуточными простыми не больше \(\ell=811/2000\) при достаточно больших \(M\) по теореме Мертенса и строгому \(\log(3/2)<\ell\). Поэтому
+At \(q>M^{1/3}\) cheap predecessors cost at most \(1/3\), giving \(B_q\le P_q\le s\). All compatible predecessors cost at most \(1/2\). By Mertens and the strict bound \(\log(3/2)<\ell\) the sum over intermediate primes is at most \(\ell=811/2000\) for sufficiently large \(M\). Hence
 \[
  T_q\le\min(z_q,s+\ell),\qquad
  \frac{\mathcal R(V_q-H_q)}{w r_q}
  \le B_q(\beta\min(z_q,s+\ell)-1)-dB_q^2.
  \tag{2}
 \]
-Если \(s\le31/100\), то \(\beta(s+\ell)<1\). Поздние вклады неположительны по (2), как и ранние вклады по (1). Пусть теперь \(s\ge31/100\). Для \(b\ge0\) определим
+If \(s\le31/100\) then \(\beta(s+\ell)<1\). Late contributions are nonpositive by (2), and early contributions by (1). Now assume \(s\ge31/100\). For \(b\ge0\) define
 \[
  F_b(z)=\max_{0\le u\le b}\{u(\beta z-1)-du^2\}
        =\frac{(\beta z-1)_+^2-(\beta z-1-2db)_+^2}{4d}.
 \]
-Функция \(F_b(z)\) не убывает по \(b\) и \(z\). Её первообразная
+The function \(F_b(z)\) is nondecreasing in \(b\) and \(z\). Its antiderivative is
 \[
  J_b(z)=\frac{(\beta z-1)_+^3-(\beta z-1-2db)_+^3}{12d\beta}.
 \]
-Разобьём \([31/100,U]\) на \(100\) одинаковых отрезков. Если \(s\in[L,H]\) для одного отрезка, то, положив \(t=\min(U,H+\ell)\), верхняя оценка для положительного позднего вклада равна
+Divide \([31/100,U]\) into \(100\) equal intervals. For \(s\in[L,H]\) in one such interval put \(t=\min(U,H+\ell)\). The positive late contribution is at most
 \[
  \int_L^{U} F_H(\min(z,t))\,dz+o(1)
  =J_H(t)-J_H(L)+(U-t)F_H(t)+o(1).
 \]
-Интегрирование допустимо равномерно: узлы \(z_q\) образуют на \([0,m]\) разбиение с шагами \(w_qr_q=o(1)\), а функции на фиксированном ограниченном прямоугольнике имеют общую липшицеву оценку. Во всех ста случаях эта явная рациональная оценка меньше \(\min(R(L),R(H))-1/2000\). В [Lean-проверке](SplitTriangle.lean) это теорема interval_margin. Следовательно, \(\mathcal R(V-H)\le o(1)\), как требовалось.
+Integration is uniform: the nodes \(z_q\) partition \([0,m]\) with steps \(w_qr_q=o(1)\), and the functions are uniformly Lipschitz on the fixed bounded rectangle. In all one hundred cases this explicit rational upper bound is below \(\min(R(L),R(H))-1/2000\), by theorem interval_margin in the [Lean check](SplitTriangle.lean). Consequently \(\mathcal R(V-H)\le o(1)\) as required.
 
-## Малые простые и сдвиг
+## Small primes and the shift
 
-Финальный перенос повторяет [доказательство с прежней полосой цен](ProductHinge_RU.md). При \(m<U\) внешняя обратная масса не превосходит \(U/a\). Достаточно допустимых мономов степени не выше трёх с равномерно ограниченными коэффициентами. Указанная там лемма переноса применима после усечения показателей малого ядра и замены внешних показателей индикаторами. Для профиля малого ядра \(\sigma=\min(S,1)<1\) нормируем \(w'_p=\min(w_p/(1-\sigma),1)\), оставляя нули. Положительная цена \(w'_p\) опять не меньше \(a\). Добавочный линейный член одинаков на обеих сторонах сравнения в обратных моментах, а исходный порог после нормирования на источнике не меньше \(2\). Если \(\sigma=1\), линейный полином уже даёт обе оценки. Снятие усечения даёт утверждение теоремы.
+The final transfer follows the [proof for the previous band](ProductHinge_RU.md). For \(m<U\) the exterior reciprocal mass is at most \(U/a\). Only admissible monomials of degree at most three and bounded coefficients are needed. Apply the cited transfer lemma after truncating small-core valuations and replacing exterior valuations by indicators. On small-core profile \(\sigma=\min(S,1)<1\) normalize \(w'_p=\min(w_p/(1-\sigma),1)\) and retain zero prices. Positive \(w'_p\) are again at least \(a\). The additive linear term has the same reciprocal mean on both sides and the normalized source threshold is at least \(2\). At \(\sigma=1\) a linear polynomial already gives both bounds. Remove the truncation to prove the theorem.
 
-Lean 4.30.0 проверяет две треугольные оценки, граничные значения и рациональное сравнение на каждом из \(100\) отрезков. Аналитическая часть использует теорему Мертенса, равномерное интегрирование и указанную лемму переноса.
+Lean 4.30.0 checks the two triangle inequalities, the endpoint values and the rational comparison on each of \(100\) intervals. The analytic proof uses Mertens' theorem, uniform integration and the cited transfer lemma.
 
-**Следствие из выпуклости.** При \(t_0=0\) ненулевые цены из \([A,B]\subseteq[1/2,1]\) также покрываются, если \(A\ge(79+42B)/200\). Как и ранее, разлагаем цены с общим носителем между системой постоянной цены \(1/2\) и системой в \([121/200,1]\) с коэффициентом \(2B-1\), применяем выпуклость на источнике и аффинность целевой положительной части на каждой маске. Например, так покрывается полоса \([0.553,0.75]\).
+**Convexity corollary.** For \(t_0=0\) the same conclusion holds for positive prices in \([A,B]\subseteq[1/2,1]\) if \(A\ge(79+42B)/200\). With common support interpolate between a constant price \(1/2\) and prices in \([121/200,1]\) with coefficient \(2B-1\). Apply source convexity and target affinity on each mask. For example, this covers \([0.553,0.75]\).

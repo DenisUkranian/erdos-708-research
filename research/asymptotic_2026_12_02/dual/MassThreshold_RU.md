@@ -1,97 +1,97 @@
-# Задача Эрдёша 708. Исключение большой взвешенной обратной массы
+# Erdős problem 708: exclusion of large weighted reciprocal mass
 
-Пусть $J=[1,M]\cap\mathbb Z$, $I$ — положительный интервал из $M$ целых, $A\subset J\setminus\{1\}$, $n=|A|$. Для простых $p\le M$ фиксируем цены $w_p\in[0,1]$ и пишем
+Let $J=[1,M]\cap\mathbb Z$, let $I$ be an interval of $M$ positive integers, and let $A\subset J\setminus\{1\}$ and $n=|A|$. For primes $p\le M$ fix prices $w_p\in[0,1]$ and write
 $$
  X(v)=\sum_{p\le M}w_pv_p(v),\qquad
  \Phi_A(w)=\sum_{a\in A}X(a)-\sum_{b\in I}(X(b)-1)_+,
  \qquad m=\sum_{p\le M}\frac{w_p}{p}.
 $$
-Здесь $v_p(v)$ — показатель степени простого $p$ в $v$, а $(x)_+=\max(x,0)$.
+Here $v_p(v)$ is the exponent of $p$ in $v$ and $(x)_+=\max(x,0)$.
 
-**Теорема.** Если $m\ge1263/1000$, то равномерно по ценам, множеству $A$ и сдвигу интервала
+**Theorem.** If $m\ge1263/1000$ then, uniformly in prices, $A$ and the shift,
 $$
  \Phi_A(w)\le 2n-\frac{M}{4000}+o(M).
  \tag{1}
 $$
-Следовательно, если $n\ge cM$ при фиксированном $c>0$, любой контрпример к верхней оценке $(2+o(1))n$ должен иметь оптимальные двойственные цены с $m<1263/1000$ при достаточно большом $M$. В прежнем исключении по двум моментам стоял порог $3-\sqrt3=1.267949\ldots$ без положительного запаса при равенстве.
+Consequently, when $n\ge cM$ for fixed $c>0$, a counterexample to $(2+o(1))n$ must have optimal dual prices satisfying $m<1263/1000$ for sufficiently large $M$. The previous two-moment exclusion used $3-\sqrt3=1.267949\ldots$ with zero margin at equality.
 
-## 1. Строки с двумя сохранёнными простыми
+## 1. Rows with exactly two retained primes
 
-Положим $D(s)=\rho(e^s)$, где $\rho$ — функция Дикмана. Используем [теорему 1.2 в работе Теренса Тао *Sieving by coprime numbers*](https://terrytao.wordpress.com/wp-content/uploads/2026/02/erdos783-2.pdf), приписываемую там Хильдебранду. Если $\mathcal P$ — множество простых с $\sum_{r\in\mathcal P}1/r\le L$ и $H$ — положительное целое, то доля чисел в $[1,H]$, не делящихся ни на один из них, не меньше
+Set $D(s)=\rho(e^s)$, where $\rho$ is the Dickman function. We use [Theorem 1.2 of Terence Tao's *Sieving by coprime numbers*](https://terrytao.wordpress.com/wp-content/uploads/2026/02/erdos783-2.pdf), attributed there to Hildebrand. If $\mathcal P$ is a set of primes with $\sum_{r\in\mathcal P}1/r\le L$ and $H$ is a positive integer, the fraction of integers in $[1,H]$ divisible by none of them is at least
 $$
  D\left(\sum_{r\in\mathcal P}1/r\right)-o_L(1)
 $$
-при $H\to\infty$, равномерно по $\mathcal P$. Функция $D$ убывает, стремится к нулю и выпукла. Действительно, для $s>0$ из уравнения Дикмана получаем $D'(s)=-\rho(e^s-1)$, а правая часть не убывает.
+as $H\to\infty$, uniformly in $\mathcal P$. The function $D$ decreases to zero and is convex. Indeed, for $s>0$ the Dickman equation gives $D'(s)=-\rho(e^s-1)$, whose right-hand side is nondecreasing.
 
-Зафиксируем произвольные цены $u_p\in[0,1]$ с ограниченной массой $t=\sum u_p/p$. Независимо для всех простых один раз сохраним $p$ с вероятностью $u_p$. Для равномерно выбранного $v\in J$ обозначим через $K$ число сохранившихся различных простых делителей $v$. Положим
+Fix arbitrary prices $u_p\in[0,1]$ of bounded mass $t=\sum u_p/p$. Independently retain each $p$ with probability $u_p$, once for all the primes. For a uniform $v\in J$ let $K$ count the distinct retained prime divisors of $v$. Write
 $$
  A_2=\mathbb E\binom K2=\sum_{p<q}\frac{u_pu_q}{M}\left\lfloor\frac{M}{pq}\right\rfloor .
 $$
-Докажем
+We claim that
 $$
  \Pr(K=2)\ge D(t) A_2-o(1).
  \tag{2}
 $$
-Для $p<q$ с $pq\le M/\log M$ рассмотрим событие, что $v$ кратно $pq$, простые $p,q$ сохранились, а прочие сохранившиеся простые $v$ не делят. Условно на $pq\mid v$ число $v/(pq)$ равномерно в $[1,H]\cap\mathbb Z$ с $H=\lfloor M/(pq)\rfloor$. Для $r\ne p,q$ выполнено $r\mid v$ тогда и только тогда, когда $r\mid v/(pq)$.
+For $p<q$ with $pq\le M/\log M$, consider the event that $v$ is divisible by $pq$, that $p,q$ are retained, and that no other retained prime divides $v$. Given $pq\mid v$, the quotient $v/(pq)$ is uniform in $[1,H]\cap\mathbb Z$ with $H=\lfloor M/(pq)\rfloor$. For $r\ne p,q$, $r\mid v$ holds exactly when $r\mid v/(pq)$.
 
-Пусть $S$ — случайная масса сохранившихся простых $r\le H$, $r\ne p,q$. Независимость даёт $\mathbb E S\le t$ и позволяет применить оценку Хильдебранда независимо от меток $p,q$. Для любого фиксированного $L>0$ средняя доля частных, избегающих этих простых, не меньше
+Let $S$ denote the random reciprocal mass of the retained primes $r\le H$, $r\ne p,q$. Independence gives $\mathbb E S\le t$ and permits the use of Hildebrand's estimate independently of the labels $p,q$. For fixed $L>0$ the expected fraction of quotients avoiding these primes is at least
 $$
  \mathbb E\bigl[D(S)\mathbf 1_{S\le L}\bigr]-o_L(1)
  \ge D(t)-D(L)-o_L(1).
 $$
-Последний переход использует неравенство Йенсена и убывание $D$. Здесь $H\ge\lfloor\log M\rfloor$, поэтому ошибка стремится к нулю равномерно во всех рассматриваемых парах. При $L\to\infty$ получаем равномерную нижнюю долю $D(t)-o(1)$.
+The last bound uses Jensen's inequality and monotonicity of $D$. Here $H\ge\lfloor\log M\rfloor$, so the error tends to zero uniformly in all pairs considered. Sending $L\to\infty$ gives the uniform lower proportion $D(t)-o(1)$.
 
-События для разных пар попарно несовместимы. Отброшенные пары $M/\log M<pq\le M$ дают $o(1)$ в $A_2$. В самом деле, для каждого меньшего $p$ возможные $q$ лежат между $\max\{\sqrt{M/\log M},M/(p\log M)\}$ и $M/p$. Если окно непусто, его нижняя граница не меньше $M^{0.4}$ при больших $M$, а отношение концов не больше $\log M$. Теорема Мертенса даёт для простых в каждом таком окне равномерную обратную массу $o(1)$. После суммирования по $p$ с весом $u_p/p$ ошибка равна $o(1)$, поскольку $t$ ограничено. Это доказывает (2).
+The events for distinct pairs are disjoint. Discarded pairs $M/\log M<pq\le M$ contribute $o(1)$ to $A_2$. For fixed smaller $p$ the possible $q$ lie between $\max\{\sqrt{M/\log M},M/(p\log M)\}$ and $M/p$. In a nonempty window the lower endpoint is at least $M^{0.4}$ for large $M$ and the endpoint ratio is at most $\log M$. Mertens' theorem gives uniform reciprocal mass $o(1)$ for each window. Summing in $p$ with weight $u_p/p$ costs $o(1)$ since $t$ is bounded. This proves (2).
 
-## 2. Усечение в двойственной задаче
+## 2. Capping the dual objective
 
-Для любого целого $k\ge0$
+For every integer $k\ge0$,
 $$
  \min(k,2)\ge k-\frac13\binom{k}{2}+\frac13\mathbf 1_{k=2}.
  \tag{3}
 $$
-При $k\le4$ проверяем пять значений. При $k\ge5$ разность без индикатора равна $(k-3)(k-4)/6\ge0$. В качестве $u_p$ уменьшим исходные веса $w_p$ до общей массы $t=1263/1000$, что возможно при $m\ge t$. Для каждого $v$ условное среднее $K$ не превышает $X(v)$, откуда по вогнутости $\min(X(v),2)\ge\mathbb E[\min(K,2)\mid v]$. Кроме того,
+For $k\le4$ inspect the five values. At $k\ge5$ the difference without the indicator is $(k-3)(k-4)/6\ge0$. Obtain $u_p$ by lowering the original weights $w_p$ to total mass $t=1263/1000$, possible under $m\ge t$. At each $v$ the conditional mean of $K$ is at most $X(v)$. Concavity gives $\min(X(v),2)\ge\mathbb E[\min(K,2)\mid v]$. Moreover,
 $$
  \mathbb E K=t+O(\pi(M)/M),\qquad A_2\le t^2/2.
 $$
-Суммируя (3), применяя (2) и используя $D(t)\le1$, получаем
+Sum (3), apply (2) and use $D(t)\le1$ to obtain
 $$
  \frac1M\sum_{v\in J}\min(X(v),2)
  \ge t-\frac{1-D(t)}{6}t^2-o(1).
  \tag{4}
 $$
 
-Для любой простой степени $p^j$, кратных ей в $I$ не меньше, чем на $J$. Отсюда $\sum_{b\in I} X(b)\ge\sum_{v\in J}X(v)$ и, с учётом $\min(X,1)\le1$,
+For every prime power $p^j$ there are at least as many multiples in $I$ as in $J$. Hence $\sum_{b\in I} X(b)\ge\sum_{v\in J}X(v)$ and, since $\min(X,1)\le1$,
 $$
  \sum_{b\in I}(X(b)-1)_+ - \sum_{v\in J}(X(v)-2)_+
  \ge \sum_{v\in J}\min(X(v),2)-M.
 $$
-Каждая строка $a\in A$ удовлетворяет $X(a)\le2+(X(a)-2)_+$. Таким образом, (4) даёт
+Every row $a\in A$ satisfies $X(a)\le2+(X(a)-2)_+$. Equation (4) therefore gives
 $$
  \Phi_A(w)\le 2n-M\left(t-\frac{1-D(t)}{6}t^2-1\right)+o(M).
  \tag{5}
 $$
-Формула (5) действует для любого фиксированного порога $t\le m$.
+Formula (5) holds for any fixed threshold $t\le m$.
 
-## 3. Рациональная проверка порога
+## 3. Rational check of the threshold
 
-При $x>1$ выполнено $x\rho(x)=\int_{x-1}^x\rho(v)\,dv$. Это следует из дифференциального уравнения и равенства при $x=1$. Для $x=k/20$ нижняя интегральная сумма по правым концам и перенос последнего слагаемого дают
+For $x>1$ we have $x\rho(x)=\int_{x-1}^x\rho(v)\,dv$ by the differential equation and equality at $x=1$. For $x=k/20$ the lower Riemann sum at the right endpoints followed by moving the final term gives
 $$
  (k-1)\rho(k/20)\ge \sum_{j=k-19}^{k-1}\rho(j/20).
 $$
-Возьмём $L_j=10^9$ для $0\le j\le20$, а далее
+Set $L_j=10^9$ for $0\le j\le20$ and subsequently define
 $$
  L_k=\left\lfloor\frac{\sum_{j=k-19}^{k-1} L_j}{k-1}\right\rfloor.
 $$
-Индукцией $\rho(k/20)\ge L_k/10^9$. Получаем $L_{71}=12403154$, поэтому $\rho(71/20)\ge3/250$. Из ряда экспоненты и геометрической оценки остатка после 12-го члена
+Induction gives $\rho(k/20)\ge L_k/10^9$. We obtain $L_{71}=12403154$, hence $\rho(71/20)\ge3/250$. The exponential series and a geometric bound on the tail after the twelfth term give
 $$
  e^t\le \sum_{j=0}^{12}\frac{t^j}{j!}
        + \frac{t^{13}/13!}{1-t/14}<71/20.
 $$
-Значит $D(t)\ge3/250$, а
+Consequently $D(t)\ge3/250$, and
 $$
  t-\frac{1-3/250}{6}t^2>1+\frac1{4000}.
 $$
-Три конечные проверки и (3) проверены ядром Lean в `MassThreshold.lean`. Аналитические шаги, включая применение решета и теоремы Мертенса, приведены в тексте.
+The Lean kernel checks the three finite computations and (3) in `MassThreshold.lean`. The written proof supplies the sieve estimate, Mertens' theorem and the asymptotic arguments.
 
-Для следствия о контрпримерах обозначим через $z_b\in[0,1]$ дробный выбор целевой позиции. Ограничения требуют $\sum_b z_b v_p(b)\ge\sum_{a\in A}v_p(a)$ для всех $p\le M$. Вектор всех единиц допустим по подсчёту кратных. Двойственный максимум равен $\max\Phi_A(w)$ по $w_p\ge0$. Если $w_p>1$, замена его на 1 не уменьшает цель, поскольку на целевых кратных $p$ шарнир линеен на всём отрезке изменения и полная целевая $p$-адическая сумма не меньше исходной. В оптимальной вершине дробной задачи не более $\pi(M)$ строго дробных переменных. Их округление вверх прибавляет к стоимости не более $\pi(M)=o(n)$ при $n\ge cM$.
+For the counterexample corollary let $z_b\in[0,1]$ denote fractional selection of a target position. Feasibility requires $\sum_b z_b v_p(b)\ge\sum_{a\in A}v_p(a)$ for all $p\le M$. The all-ones vector is feasible by counting multiples. The dual maximum equals $\max\Phi_A(w)$ over $w_p\ge0$. When $w_p>1$, clipping this price to one cannot decrease the objective: on target multiples of $p$ the hinge is linear throughout the segment, and the available total $p$-adic valuation dominates demand. At most $\pi(M)$ variables are strictly fractional in an optimal vertex. Rounding them upward adds at most $\pi(M)=o(n)$ when $n\ge cM$.

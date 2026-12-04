@@ -28,3 +28,7 @@ The unrestricted coefficient two remains open. This index records the default-br
 Recovered g(9) replay: see g9-replay.txt. The separate upper-12 program remains partial. The previously discussed near-maximal reciprocal-mass criterion lacks a recovered standalone proof with all parameters defined; do not cite it as an unconditional result. Earlier claims and failed transfers are recorded in the [claim ledger](../asymptotic_2026_11_25/CLAIM_LEDGER.md).
 
 Additional references: [Formal Conjectures statement PR 4388](https://github.com/google-deepmind/formal-conjectures/pull/4388) and [independent Chen build, corrected hinge obstruction and all-size lower construction](https://www.erdosproblemaday.com/day/708-chen-12n-refereed-and-a-k2t-window-at-every-size). The latter reports a lower bound floor(3n/2)−1 for n ≥ 4. A statement formalization and an endpoint proof have different scopes.
+
+## Historical finite-case evidence
+
+The [English finite-case audit archive](finite_historical_sources.zip) includes the original numerical sources, records, corrections and two English papers. Its README records which optional inputs were not distributed in that archive and links the complete earlier edition.

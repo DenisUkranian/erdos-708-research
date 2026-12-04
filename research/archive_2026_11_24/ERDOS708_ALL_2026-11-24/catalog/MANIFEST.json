@@ -38,8 +38,8 @@
     },
     {
       "path": "README_UA.txt",
-      "size_bytes": 2434,
-      "sha256": "d63547f69d362aed25633952b7a7f8d0a76811da369a44895148a612e3d3ea02"
+      "size_bytes": 1169,
+      "sha256": "17277788c1abe7c99cb7b239baa071afe89e721f9880a8d7075341a70b899f8b"
     },
     {
       "path": "START_HERE.txt",
@@ -107,19 +107,9 @@
       "sha256": "0da37742af777c5bd95a1afc3d61d9674aff83aded4167cb702922bb6ec970ce"
     },
     {
-      "path": "materials/ep708_20261122/analytic/chen-main.tex",
-      "size_bytes": 102516,
-      "sha256": "8911c57df1eac25303750aea41d0523619d6729bce5a2eba5c3db0b63530b853"
-    },
-    {
       "path": "materials/ep708_20261122/analytic/erdos708-smooth-hinge.tex",
       "size_bytes": 23843,
       "sha256": "fa60b76d808a86109574be5d76eafd25f55ec9290deb95da000d86b1916ea7d4"
-    },
-    {
-      "path": "materials/ep708_20261122/analytic/five-prime.tex",
-      "size_bytes": 7043,
-      "sha256": "2bc3189d196d4f5395aad03caec75e9bf4d81b056e3bc7464bd005213afbef51"
     },
     {
       "path": "materials/ep708_20261122/analytic/gap_report.md",
@@ -132,11 +122,6 @@
       "sha256": "bde5a5a3c420a86ff566d241c0bcf82821690eb36cda09531906dec7a45c1d19"
     },
     {
-      "path": "materials/ep708_20261122/analytic/raw-transfer.tex",
-      "size_bytes": 5065,
-      "sha256": "4cd72cd20ffccfbc6142e66a0e46159927c1f46e664a4de49ec0260384965cf1"
-    },
-    {
       "path": "materials/ep708_20261122/analytic/smooth_hinge_analysis.md",
       "size_bytes": 21165,
       "sha256": "30741011eedd4e95cda68f5ce0a6e3c45c6a9edaa6a9e53e54b437ea2ea70aa0"
@@ -145,11 +130,6 @@
       "path": "materials/ep708_20261122/analytic/test_peeling.py",
       "size_bytes": 2441,
       "sha256": "39a0606e365473cf4efc1e561c8f14fd0b97c36b108b15bda06fa4eaf32959bf"
-    },
-    {
-      "path": "materials/ep708_20261122/analytic/wang-main.tex",
-      "size_bytes": 21268,
-      "sha256": "0b553bc74c67f2259801346312f119c8dfa26fa7858b9a8dc63b4c4bd7603476"
     },
     {
       "path": "materials/ep708_20261122/combinatorial/NOTES.md",
@@ -658,8 +638,8 @@
     },
     {
       "path": "materials/ep708_dot_20261123/sources/wang_README.md",
-      "size_bytes": 4650,
-      "sha256": "c397629333046065e080d4710431ea248a56e66bb1b243f943f4f72df9277295"
+      "size_bytes": 5943,
+      "sha256": "76ea7ecec835ab24f07cdc2cfdead3cacde127148a78927cb8b6f2dec0a017d2"
     },
     {
       "path": "materials/ep708_dot_20261123/sources/wang_raw_transfer.tex",
@@ -1475,6 +1455,28 @@
       "path": "verify_archive.py",
       "size_bytes": 896,
       "sha256": "6690dc6dde6d290d48e1f6dc7946c7eff2fd1dbfb7ad2951f084a822aa295701"
+    }
+  ],
+  "excluded_third_party_originals": [
+    {
+      "path": "materials/ep708_20261122/analytic/chen-main.tex",
+      "size_bytes": 102516,
+      "sha256": "8911c57df1eac25303750aea41d0523619d6729bce5a2eba5c3db0b63530b853"
+    },
+    {
+      "path": "materials/ep708_20261122/analytic/five-prime.tex",
+      "size_bytes": 7043,
+      "sha256": "2bc3189d196d4f5395aad03caec75e9bf4d81b056e3bc7464bd005213afbef51"
+    },
+    {
+      "path": "materials/ep708_20261122/analytic/raw-transfer.tex",
+      "size_bytes": 5065,
+      "sha256": "4cd72cd20ffccfbc6142e66a0e46159927c1f46e664a4de49ec0260384965cf1"
+    },
+    {
+      "path": "materials/ep708_20261122/analytic/wang-main.tex",
+      "size_bytes": 21268,
+      "sha256": "0b553bc74c67f2259801346312f119c8dfa26fa7858b9a8dc63b4c4bd7603476"
     }
   ]
 }

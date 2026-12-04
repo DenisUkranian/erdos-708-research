@@ -1,54 +1,54 @@
-# Смешанные цены от половины до единицы и макроскопические простые
+# Mixed prices between one half and one on macroscopic primes
 
-**Теорема.** Пусть $P\subseteq[M^{1/6},M]$ — множество простых, цены $1/2\le w_p\le1$ индивидуально произвольны, $X(m)=\sum_{p\in P}w_pv_p(m)$, а $I$ — любой интервал из $M$ положительных целых. Равномерно по этим данным
+**Theorem.** Let $P\subseteq[M^{1/6},M]$ be a set of primes, with arbitrary individual prices $1/2\le w_p\le1$. Put $X(m)=\sum_{p\in P}w_pv_p(m)$. Uniformly for every interval $I$ of $M$ consecutive positive integers,
 $$
  \sum_{a\le M}(X(a)-2)_+\le\sum_{b\in I}(X(b)-1)_+ +o(M).
 $$
-В утверждении можно заменить $1/6$ на любую фиксированную $\alpha>1/(1+2\exp(24/25))$. Для семейств положительной плотности эта оценка исключает оптимальные двойственные свидетели с указанными ценами и поддержкой. Из неё не следует оценка для произвольной поддержки или цен ниже $1/2$.
+The exponent $1/6$ may be replaced by any fixed $\alpha>1/(1+2\exp(24/25))$. At positive source density the bound excludes a dual violation by a witness with these prices and this support. The restriction on the witness is essential to this argument.
 
-**Лемма о кратных в интервале.** Пусть $H\to\infty$, $J$ — окно вещественной длины $H$ с одним включённым концом, $R$ — произвольное множество простых. Обозначим через $N(m)$ число различных делителей из $R$, а через $Z(m)$ число таких делителей не выше $\sqrt H$. Предположим, что $\min R\to\infty$ и
+**Interval lemma.** Let $H\to\infty$, let $J$ be a half-open interval of real length $H$, and let $R$ be any set of primes. For each integer $m$, let $N(m)$ count its distinct prime divisors in $R$, and let $Z(m)$ count those at most $\sqrt H$. Assume $\min R\to\infty$ and
 $$
  s=\sum_{\substack{p\in R\\p\le\sqrt H}}\frac1p\le 24/25+o(1).
 $$
-Тогда
+Then
 $$
  \frac1H\#\{b\in J:N(b)\ge1\}
  \ \ge\ \frac1H\sum_{a\le H}
  \left({\bf1}_{N(a)\ge3}+\tfrac23{\bf1}_{N(a)=2}\right)-o(1).
 $$
 
-Действительно, на исходном отрезке $N(a)\le Z(a)+1$. Поэтому достаточно мажорировать $f(Z)$, где $f(0)=0$, $f(1)=2/3$, а $f(k)=1$ при $k\ge2$. По неравенству Бонферрони доля целевых позиций с $Z>0$ не меньше $s-s^2/2-o(1)$. Все пары различных простых не выше $\sqrt H$ имеют произведение не больше $H$, а число ошибок от целых частей ограничено $\pi(\sqrt H)^2=o(H)$.
+On the source interval $N(a)\le Z(a)+1$. The summand on the right is therefore at most $f(Z(a))$, where $f(0)=0$, $f(1)=2/3$, and $f(k)=1$ for $k\ge2$. Bonferroni gives target density at least $s-s^2/2-o(1)$ for $Z>0$. Each pair of distinct primes at most $\sqrt H$ has product at most $H$, and the floor errors total $O(\pi(\sqrt H)^2)=o(H)$.
 
-На каждом целом $k\ge0$ имеем
+For every integer $k\ge0$,
 $$
  3 f(k)+\binom{k}{2}\ \le\ 2k+\binom{k}{4}.
 $$
-При $k=0,1,2,3,4$ равенство проверяется подстановкой. Для $k\ge4$ разность правой и левой частей при переходе к $k+1$ возрастает на $2-k+\binom{k}{3}\ge0$. На исходном отрезке среднее $\binom Z2$ равно $s^2/2+o(1)$, так как $\sum_{p\in R}p^{-2}=o(1)$. Среднее $\binom Z4$ не выше $s^4/24$, поскольку количество кратных каждого произведения четырёх различных простых не выше $H$ делённого на это произведение. Получаем
+There is equality for $k=0,1,2,3,4$. For $k\ge4$ the right side minus the left increases by $2-k+\binom{k}{3}\ge0$ when $k$ increases by one. The mean of $\binom Z2$ on the source is $s^2/2+o(1)$ because $\sum_{p\in R}p^{-2}=o(1)$. The mean of $\binom Z4$ is at most $s^4/24$, since the number of source multiples of each four-prime product is at most $H$ divided by that product. Thus
 $$
  H^{-1}\sum_{a\le H} f(Z(a))\ \le\ \tfrac23s-\tfrac16s^2+\tfrac1{72}s^4+o(1).
 $$
-Разность между нижней целевой и верхней исходной границами без погрешности равна $s(1-s-s^3/24)/3$, и $(24/25)+(24/25)^3/24<1$. Все погрешности зависят только от $H$ и нижней границы $\min R$.
+Ignoring the vanishing errors, the lower target bound exceeds the upper source bound by $s(1-s-s^3/24)/3$. We have $(24/25)+(24/25)^3/24<1$. The error bounds are uniform in the shift and the choice of $R$, given $H$ and the lower bound on $\min R$.
 
-**Две цены.** Вначале допустим цены $1/2$ и $1$. Пусть $N$ и $h$ обозначают соответственно число различных активных и число различных единично оценённых простых. Их различимый вклад в $2X$ равен $N+h$. На целевой позиции верно тождество
+**The two endpoint prices.** First suppose that each price is $1/2$ or $1$. Write $N$ for the number of distinct active divisors and $h$ for the number with unit price. Their contribution to twice the load is $N+h$. On the target,
 $$
  (N+h-2)_+=(N-2)_+ +h{\bf1}_{N\ge2}.
 $$
-На исходной позиции
+On the source,
 $$
  (N+h-4)_+\le(N-4)_+ +h{\bf1}_{N\ge4}
                               +\tfrac23h{\bf1}_{N=3}.
 $$
-В последней формуле при $N=3$ достаточно $(h-1)_+\le2h/3$, поскольку $h\le3$.
+For $N=3$ the second inequality follows from $(h-1)_+\le2h/3$, since $h\le3$.
 
-Для любого простого $q\in P$ с ценой $1$ рассмотрим целевые посылки, делящиеся на $q$. После деления они образуют окно длины $H=M/q$. Число прочих активных оснований в частном считаем по $R=P\setminus\{q\}$, не учитывая дополнительные копии $q$. На исходном отрезке частные пробегают $1,\ldots,\lfloor H\rfloor$. По лемме целевой вклад метки $q$ в добавочное слагаемое $h{\bf1}_{N\ge2}$ покрывает её исходный вклад в два добавочных слагаемых с погрешностью $o(H)$. Действительно,
+For each unit-price prime $q$, divide its target multiples by $q$ to obtain a quotient interval of length $H=M/q$. Count the other distinct primes in the quotient with $R=P\setminus\{q\}$, ignoring further copies of $q$. Source quotients range from $1$ to $\lfloor H\rfloor$. The lemma shows that the $q$ contribution to $h\mathbf1_{N\ge2}$ on the target pays for the two additional source terms up to $o(H)$, since
 $$
  s\le\sum_{M^{1/6}\le p\le\sqrt{M/q}}\frac1p
        \le \log(5/2)+o(1)<24/25.
 $$
-При произвольном указанном $\alpha$ последняя логарифмическая граница заменяется на $\max(0,\log((1-\alpha)/(2\alpha)))$. Если исходный вклад по $q$ положителен, у частного есть как минимум два других активных простых, так что $H\ge M^{2\alpha}$. Остальные $q$ можно опустить. Суммарная погрешность по $q$ равна $o(M)$ ввиду $\sum_{q\in P}1/q=O_\alpha(1)$.
+For general $\alpha$ as in the theorem, replace the logarithmic bound by $\max(0,\log((1-\alpha)/(2\alpha)))$. A positive additional source contribution requires at least two other active prime divisors of the quotient, so $H\ge M^{2\alpha}$. All other $q$ may be omitted from this comparison. Since $\sum_{q\in P}1/q=O_\alpha(1)$, the total error is $o(M)$.
 
-Остаётся однородное сравнение $\sum_{a\le M}(N(a)-4)_+\le\sum_{b\in I}(N(b)-2)_++o(M)$. Это сравнение для равных цен $1/2$ с двумя запасными простыми. Для данного приложения можно непосредственно использовать его доказательство на индикаторах различных простых из отчёта о [сравнении с двумя запасными простыми](https://github.com/DenisUkranian/erdos-708-research/blob/main/research/uniform_three_2026_11_26/TWO_SPARES.md). Там обе шапки считаются по различным большим простым, а линейные средние этих индикаторов на двух интервалах отличаются на $O(\pi(M))=o(M)$. Это даёт требуемое сравнение двух цен для различных вхождений.
+It remains to compare $\sum_{a\le M}(N(a)-4)_+$ with $\sum_{b\in I}(N(b)-2)_++o(M)$. The [two-spare-prime proof](../../uniform_three_2026_11_26/TWO_SPARES.md) gives this homogeneous comparison at price $1/2$ for the indicators of distinct large primes. The linear sums of these indicators on the two intervals differ by $O(\pi(M))=o(M)$. This proves the endpoint result for distinct occurrences.
 
-**Произвольные цены из отрезка.** Независимо округлим каждое $w_p$ до $1$ с вероятностью $2w_p-1$ и до $1/2$ с дополнительной вероятностью. Рассмотрим одну позицию с фиксированным набором различных активных простых. При наличии не менее двух меток любая округлённая сумма цен не меньше единицы и целевой шарнир равен сумме цен минус единица. При наличии не более одной метки целевой шарнир равен нулю. Поэтому исходное значение целевого шарнира в точности совпадает со средним значением округлённого. Для исходного шарнира нужное верхнее сравнение следует из выпуклости. Равномерность оценки двух цен допускает усреднение. Наконец, на исходном отрезке суммарная стоимость вхождений макроскопических простых сверх первой не превосходит $M\sum_{p\ge M^\alpha}1/(p(p-1))=o(M)$, а восстановление кратностей на цели может только увеличить её шарнир.
+**Arbitrary prices in the interval.** Independently round $w_p$ to $1$ with probability $2w_p-1$ and to $1/2$ otherwise. On a row with at least two distinct active divisors every rounded load is at least one, so the target hinge is affine in the prices. On a row with at most one such divisor the hinge is zero. The expected rounded target hinge therefore equals the original one. Convexity bounds the source hinge above by its rounded expectation. Average the uniform endpoint result. The total source cost of restoring occurrences after the first is at most $M\sum_{p\ge M^\alpha}1/[p(p-1)]=o(M)$, and restoring target multiplicities can only increase the target hinge.
 
-Файл Lean проверяет целочисленные поточечные неравенства, коэффициент $2/3$, квартальный мажорант и рациональные константы. Асимптотика Мертенса и ранее доказанное однородное сравнение использованы в аналитическом доказательстве.
+[MixedHalfOverlap.lean](MixedHalfOverlap.lean) checks the integer inequalities, the coefficient $2/3$, the quartic majorant, and the rational constants. Mertens' theorem and the homogeneous comparison are the analytic inputs.

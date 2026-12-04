@@ -1,39 +1,39 @@
-## Теорема о множествах с малым числом компонент
+## Sources with few interval components
 
-Пусть $A\subseteq[2,M]$ — объединение $K=o(M)$ непересекающихся целочисленных интервалов, $M=\max A$, $|A|=n\ge\rho_0 M$, где $\rho_0>0$ фиксировано. Тогда для всякого интервала $I$ из $M$ последовательных целых чисел равномерно
+Let $A\subseteq[2,M]$ be the union of $K=o(M)$ disjoint integer intervals with $M=\max A$ and $|A|=n\ge\rho_0 M$, where $\rho_0>0$ is fixed. Uniformly for every interval $I$ of $M$ consecutive integers,
 \[
 \tau(A,I)\le n+o(n).
 \]
-Коэффициент $1$ точен уже при $K=1$ для любой предельной плотности (верхний отрезок $A=[M-n+1,M]$, $I=[1,M]$).
+The constant $1$ is sharp even for $K=1$ at every limiting density, by taking the upper interval $A=[M-n+1,M]$ and $I=[1,M]$.
 
-**Доказательство.** Используем двойственную программу и ограничение весов из раздела о сдвигах. Случаи $0\in I$ или $n/M\to1$ тривиальны. Переходя к подпоследовательности, достаточно предполагать $n/M\le1-\epsilon$, $\Phi\ge0$, $\mu=\sum_{p\mid L} z_p/(p-1)\ll_\epsilon1$. Имеем $X(v)=\sum_{p\mid L}z_pv_p(v)$, $z_p\in[0,1]$ и $M^{-1}\sum_{[1,M]}X(v)^2\ll_\epsilon 1$.
+**Proof.** Use the dual program and price bound from the shift theorem. The cases $0\in I$ or $n/M\to1$ are immediate. Passing to a subsequence, we may assume $n/M\le1-\epsilon$, $\Phi\ge0$ and $\mu=\sum_{p\mid L} z_p/(p-1)\ll_\epsilon1$. We have $X(v)=\sum_{p\mid L}z_pv_p(v)$, $z_p\in[0,1]$ and $M^{-1}\sum_{[1,M]}X(v)^2\ll_\epsilon 1$.
 
-Докажем
+We claim that
 \[
 \sum_{a\in A}X(a)=\mu n+o(M). \tag{2}
 \]
-Для всякого фиксированного $c>0$ и любых целочисленных $D$ с $cM\le D\le M$ среднее $X$ на $[D,2D)$ равно $\mu+o_c(1)$ равномерно по весам. Это следует подсчётом кратных с ошибкой $O(1/D)$ на каждую простую степень $\le2D$, оценкой $\pi(2D)=o(D)$ и хвостом степеней $p^j>2D$. В хвосте простые $2D<p\le M$ дают $o_c(1)$, так как $\sum_{2D<p\le M}1/(p-1)\le\pi(M)/(2D-1)=o_c(1)$; степени с $j\ge2$ дают $O_c(M^{-1/2})$ тем же подсчётом, что в первом доказательстве. Второй момент на блоке ограничен равномерно: на префиксе $[1,2D]$ сравнение с независимыми геометрическими переменными даёт $\mathbb EX^2\le\mu^2+2\mu$, при переходе к блоку достаточно множителя $2$.
+For fixed $c>0$ and all integers $D$ satisfying $cM\le D\le M$, the mean of $X$ on $[D,2D)$ equals $\mu+o_c(1)$ uniformly in the weights. Count multiples with error $O(1/D)$ per prime power $\le2D$, use $\pi(2D)=o(D)$, and estimate the tail $p^j>2D$. In the tail, primes $2D<p\le M$ contribute $o_c(1)$ because $\sum_{2D<p\le M}1/(p-1)\le\pi(M)/(2D-1)=o_c(1)$. Higher powers with $j\ge2$ contribute $O_c(M^{-1/2})$ by the same count as in the shift theorem. The block second moment is uniformly bounded. Comparison with independent geometric valuations on $[1,2D]$ gives $\mathbb EX^2\le\mu^2+2\mu$, and restricting to the block costs a factor $2$.
 
-Фиксируем $u>0$ и положим $f(v)=e^{-uX(v)}$. Это вполне мультипликативная функция на положительных целых со значениями в $[0,1]$; веса могут зависеть от $M$. Теорема 1 работы K. Matomäki и M. Radziwiłł, *Multiplicative functions in short intervals*, Ann. of Math. 183 (2016), 1015–1056 (https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf), даёт равномерно по таким $f$, при $H\to\infty$, $H=o(D)$,
+Fix $u>0$ and put $f(v)=e^{-uX(v)}$. This is a completely multiplicative function on the positive integers with values in $[0,1]$. The weights may depend on $M$. Theorem 1 of K. Matomäki and M. Radziwiłł, *Multiplicative functions in short intervals*, Ann. of Math. 183 (2016), 1015–1056 (https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf), implies uniformly over such $f$, for $H\to\infty$ and $H=o(D)$,
 \[
 \frac1D\sum_{D\le v<2D}\left|\frac1H\sum_{h=1}^Hf(v+h)-\frac1D\sum_{D\le v<2D}f(v)\right|=o(1). \tag{3}
 \]
-В теореме можно сначала фиксировать порог ошибки, перейти к пределу по $H,D$, затем устремить порог к нулю; ограниченность $|f|\le1$ даёт $L^1$-версию. Переход между вещественными и целыми началами при целых $D,H$ меняет долгий средний на $O(1/D)$; короткие суммы постоянны на полуинтервалах длины единица.
+First fix the error threshold, take the limit in $H,D$ and then send the threshold to zero. Boundedness $|f|\le1$ gives the $L^1$ version. For integral $D,H$, replacing real starting points by integers changes the long average by $O(1/D)$, and the short sums are constant on half-open unit intervals.
 
-Выбираем целое $H\to\infty$ так, что $(K+1)H=o(M)$, например $H=\lfloor (M/(K+1))^{1/2}\rfloor$. Для $S=A\cap[D,2D)$ и $1\le h\le H$ симметрическая разность $S$ и $S+h$ имеет размер $\le 2Kh$. Поэтому среднее из сдвинутых сумм $\sum_{v\in S} f(v+h)$ отличается от $\sum_{v\in S}f(v)$ на $o(M)$. Из (3) получаем, для каждого $D\asymp M$,
+Choose an integer $H\to\infty$ with $(K+1)H=o(M)$, for example $H=\lfloor (M/(K+1))^{1/2}\rfloor$. For $S=A\cap[D,2D)$ and $1\le h\le H$ the symmetric difference between $S$ and $S+h$ has size $\le 2Kh$. Thus the mean of the translated sums of $\sum_{v\in S} f(v+h)$ differs from $\sum_{v\in S}f(v)$ by $o(M)$. By (3), for every $D\asymp M$,
 \[
 \sum_{v\in S} f(v)=\frac{|S|}{D}\sum_{D\le v<2D}f(v)+o(M).
 \]
-Неравенство $0\le t-(1-e^{-ut})/u\le ut^2/2$ для $t\ge0$ и ограниченность вторых моментов показывают, что после замены $f$ на $X$ в последней формуле ошибка не превосходит $O_\epsilon(uD)+o_{u}(M)$ (постоянная в последнем остатке может зависеть от $D/M$). Подстановка среднего $X$ по блоку даёт $\sum_S X=\mu |S|+O_\epsilon(uD)+o_u(M)$.
+Using $0\le t-(1-e^{-ut})/u\le ut^2/2$ for $t\ge0$ and the bounded second moments, the error on replacing $f$ with $X$ in the last formula is at most $O_\epsilon(uD)+o_{u}(M)$, where the last implied constant may depend on $D/M$. Substituting the block mean of $X$ gives $\sum_S X=\mu |S|+O_\epsilon(uD)+o_u(M)$.
 
-Разобьём $[1,M]$ на конечное число таких блоков, отбросив начальный отрезок длины $O(2^{-j}M)$ для фиксированного $j$ (целочисленные округления концов могут изменить $O(j)$ значений, каждое $O(\log M)$). Вклад отброшенного отрезка $O_\epsilon(2^{-j/2}M)$ по Коши. Сначала $M\to\infty$, затем $u\downarrow0$ и $j\to\infty$. Это доказывает (2).
+Divide $[1,M]$ into finitely many such blocks, omitting an initial interval of length $O(2^{-j}M)$ for fixed $j$. Rounding the endpoints changes $O(j)$ terms, each $O(\log M)$. The omitted interval contributes $O_\epsilon(2^{-j/2}M)$ by Cauchy–Schwarz. Take $M\to\infty$ first, then $u\downarrow0$ and $j\to\infty$. This proves (2).
 
-Для $\rho=n/M$ и любого $s\ge0$ верно $(s-1)_+\ge\rho(s-1)$. Кроме того $\sum_I X\ge\sum_{[1,M]}X=M(\mu-o(1))$. Подставляя (2), имеем
+For $\rho=n/M$ and any $s\ge0$ we have $(s-1)_+\ge\rho(s-1)$. Also $\sum_I X\ge\sum_{[1,M]}X=M(\mu-o(1))$. Substituting (2) gives
 \[
 \Phi(z)\le\mu n+o(M)-\rho(\mu M-M-o(M))=n+o(M).
 \]
-Округление стоит $\pi(M)=o(n)$, что завершает доказательство.
+Rounding costs $\pi(M)=o(n)$, as required.
 
-**Обратное следствие.** Для всяких $\rho_0,\eta>0$ найдутся $c>0$ и $M_0$, для которых из $n\ge\rho_0M$, $M\ge M_0$, $\tau(A,I)>(1+\eta)n$ следует $K\ge cM$. Это непосредственно получается выбором последовательности контрпримеров с $K/M\to0$. Например, любое нарушение $\tau(A,I)>2n$ при фиксированной положительной плотности влечёт линейно много компонент.
+**Converse.** For every $\rho_0,\eta>0$ there are $c>0$ and $M_0$ such that $n\ge\rho_0M$, $M\ge M_0$ and $\tau(A,I)>(1+\eta)n$ imply $K\ge cM$. Otherwise take a sequence of counterexamples with $K/M\to0$. In particular, a violation of $\tau(A,I)>2n$ at fixed positive density requires linearly many components.
 
-**Усиление до всех уровней делимости.** Та же оценка $n+o(n)$ при $K=o(M)$ верна для величины $H$, одновременно требующей нужное число кратных каждой простой степени. Используем последнюю часть доказательства о сдвигах: при $\Phi\ge0$ и $n/M\le1-\epsilon$ имеем $X(v)=\sum_{p,j}w_{p,j}1_{p^j\mid v}$, $w_{p,j}\ge0$, $\sum_j w_{p,j}\le1$, $\mu=\sum w_{p,j}/p^j=O_\epsilon(1)$ и $\mathbb E_JX^2\le\mu^2+\mu$. На положительных $v$ функция $e^{-uX(v)}$ мультипликативна по взаимно простым аргументам и принимает значения в $[0,1]$. Именно обычная мультипликативность является гипотезой теоремы Матомяки–Радзивилла. На каждом блоке $[D,2D)$ с $D\asymp M$ среднее $X=\mu+o(1)$ по ошибке $1/D$ на уровень, а второй момент ограничен тем же сравнением с независимыми переменными на префиксе $[1,2D]$. Поэтому (2) и сравнение двойственной функции переносятся без изменения. Если $0\in I$, считаем его кратным каждой простой степени. Число дробных координат для округления равно $o(M)$, как указано в разделе о сдвигах.
+**All divisibility levels.** The bound $n+o(n)$ for $K=o(M)$ also holds for $H$, which requires enough multiples of each prime power simultaneously. By the last part of the shift theorem, under $\Phi\ge0$ and $n/M\le1-\epsilon$ we have $X(v)=\sum_{p,j}w_{p,j}1_{p^j\mid v}$, $w_{p,j}\ge0$, $\sum_j w_{p,j}\le1$, $\mu=\sum w_{p,j}/p^j=O_\epsilon(1)$ and $\mathbb E_JX^2\le\mu^2+\mu$. On positive $v$ the function $e^{-uX(v)}$ is multiplicative on coprime arguments and takes values in $[0,1]$, as required by the Matomäki–Radziwiłł theorem. On each block $[D,2D)$ with $D\asymp M$ its load has mean $X=\mu+o(1)$, from the error $1/D$ per level. Its second moment is bounded by comparison with independent variables on the prefix $[1,2D]$. Thus (2) and the dual comparison hold as before. If $0\in I$, count zero as a multiple of each prime power. The number of fractional coordinates to round is $o(M)$ as in the shift theorem.

@@ -1,54 +1,54 @@
-# Задача №708. Что оптимальный двойственный вектор выигрывает у бинарного
+# Gain of an optimal dual price vector over a binary vector
 
-Пусть $A\subseteq[1,M]$, $n=|A|$, $I$ — интервал из $M$ положительных целых, и
+Let $A\subseteq[1,M]$, $n=|A|$, and let $I$ be an interval of $M$ positive integers. Define
 \[
  \Phi(w)=\sum_{a\in A}X_w(a)-\sum_{b\in I}(X_w(b)-1)_+,
  \qquad X_w(v)=\sum_{p\le M}w_pv_p(v),\qquad 0\le w_p\le1.
 \]
-Пусть $w$ максимизирует $\Phi$ на этом кубе. Разделим положительные цены на $H=\{p:w_p>1/2\}$ и $L=\{p:0<w_p\le1/2\}$. Обозначим $N_H(b)=\sum_{p\in H}v_p(b)$, $L(b)=\sum_{p\in L}w_pv_p(b)$. Пишем $\mathbf 1_H$ для вектора единичных цен на $H$ и нулевых вне $H$.
+Let $w$ maximize $\Phi$ on this cube. Split the positive prices into $H=\{p:w_p>1/2\}$ and $L=\{p:0<w_p\le1/2\}$. Set $N_H(b)=\sum_{p\in H}v_p(b)$ and $L(b)=\sum_{p\in L}w_pv_p(b)$. Write $\mathbf 1_H$ for unit prices on $H$ and zeros outside $H$.
 
-**Теорема 1.** При любых $M,A,I$ верны точные неравенства
+**Theorem 1.** For all $M,A,I$ we have the exact inequalities
 \[
  \#\{b\in I:N_H(b)=0,\ L(b)>1\}
  \le\Phi(w)-\Phi(\mathbf 1_H)
  \le\#\{b\in I:N_H(b)=0,\ L(b)\ge1\}.
  \tag{1}
 \]
-Тяжёлые цены могут быть любыми числами из $(1/2,1]$. Неравенства (1) требуют оптимальности вектора. Для произвольных цен без оптимальности они вообще не следуют из поточечного сравнения шарниров.
+Heavy prices may be arbitrary elements of $(1/2,1]$. Inequalities (1) require optimality and do not generally follow from pointwise hinge comparison for arbitrary prices.
 
-**Теорема 2.** Пусть все активные простые стремятся к бесконечности, а лёгкие простые не превосходят $M^{1/2}$. Обозначим $m_L=\sum_{p\in L}w_p/p$, $s_H=\sum_{p\in H,\ p\le M^{1/3}}1/p$. Если
+**Theorem 2.** Suppose every active prime tends to infinity and light primes are at most $M^{1/2}$. Write $m_L=\sum_{p\in L}w_p/p$ and $s_H=\sum_{p\in H,\ p\le M^{1/3}}1/p$. If
 \[
  m_L\le \frac{\min(s_H,1)}{\sqrt{120}}+o(1),
  \tag{2}
 \]
-то $\Phi(w)\le2n+o(M)$. При дополнительном $\sum_{p\in H}1/p\le1+o(1)$ в (2) можно заменить правую часть на $s_H/\sqrt{12}+o(1)$.
+then $\Phi(w)\le2n+o(M)$. With the additional condition $\sum_{p\in H}1/p\le1+o(1)$ the right-hand side of (2) may be replaced by $s_H/\sqrt{12}+o(1)$.
 
-Без условия (2), если $\max_{p\in L}w_p=o(1)$ и $m_L\le1-\eta$ для некоторого фиксированного $\eta>0$, то также $\Phi(w)\le2n+o(M)$, без нижней границы на $s_H$. Последнее утверждение допускает произвольную полную обратную массу лёгкой поддержки.
+Independently of (2), if $\max_{p\in L}w_p=o(1)$ and $m_L\le1-\eta$ for some fixed $\eta>0$ then $\Phi(w)\le2n+o(M)$, without a lower bound on $s_H$. The total reciprocal mass of the light support may be arbitrary in this last case.
 
-**Теорема 3.** Если
+**Theorem 3.** If
 \[
  Q_L=\sum_{p\in L}w_p^2/p=o(1),
  \tag{3}
 \]
-то $\Phi(w)\le2n+o(M)$ без ограничений на расположение активных простых, обе обратные массы или величины любых тяжёлых цен. В частности, достаточно $\max_{p\in L}w_p=o(1)$ при ограниченной $m_L$. Для произвольной $m_L$ последнее условие тоже достаточно, как видно из доказательства ниже.
+then $\Phi(w)\le2n+o(M)$ irrespective of the primes' locations, the two reciprocal masses or the sizes of the heavy prices. In particular, $\max_{p\in L}w_p=o(1)$ suffices for bounded $m_L$. The same condition also suffices for arbitrary $m_L$ by the proof below.
 
-## Односторонние наклоны
+## One-sided slopes
 
-Рассмотрим путь $w_h(t)=1-t(1-w_h)$ при $h\in H$ и $w_\ell(t)=tw_\ell$ при $\ell\in L$, оставляя нулевые цены нулевыми. При $t=0$ получается $\mathbf 1_H$, при $t=1$ исходный оптимум. Путь допустим на $[0,1+\varepsilon]$ для некоторого $\varepsilon>0$, поскольку $H$ использует строгое неравенство, а лёгкие цены не превосходят $1/2$. При необходимости уменьшаем $\varepsilon$, чтобы все тяжёлые цены остались не меньше $1/2$. Это конечный точный аргумент, поэтому $\varepsilon$ может зависеть от экземпляра.
+Take the path $w_h(t)=1-t(1-w_h)$ on $h\in H$ and $w_\ell(t)=tw_\ell$ on $\ell\in L$, keeping all zero prices zero. At $t=0$ this gives $\mathbf 1_H$ and at $t=1$ the original optimum. The path is feasible on $[0,1+\varepsilon]$ for some $\varepsilon>0$ since $H$ is strict and light prices are at most $1/2$. Shrink $\varepsilon$ if necessary to keep every heavy price at least $1/2$. This is a finite, exact argument, so $\varepsilon$ may depend on the instance.
 
-На каждой целевой строке с не менее чем двумя тяжёлыми вхождениями с кратностью нагрузка остаётся не меньше единицы, шарнир аффинен. При одном тяжёлом вхождении простого $h$ шарнир равен $t(L(b)-(1-w_h))_+$, снова аффинен при $t\ge0$. При отсутствии тяжёлого вхождения остаётся $(tL(b)-1)_+$. Источник линейный, поэтому для некоторого $D$ имеем
+On each target row with at least two heavy occurrences counted with multiplicity the load stays at least one, giving an affine hinge. With a single heavy occurrence of $h$ the hinge equals $t(L(b)-(1-w_h))_+$, again affine for $t\ge0$. Without a heavy occurrence it is $(tL(b)-1)_+$. The source is linear, so for some $D$,
 \[
  \Phi(w(t))=\Phi(\mathbf 1_H)+Dt-\sum_{b\in I:\,N_H(b)=0}(tL(b)-1)_+.
 \]
-Левый и правый наклоны в оптимуме $t=1$ дают
+The left and right slopes at the optimum $t=1$ give
 \[
  \sum_{N_H=0,L>1} L(b)\le D\le\sum_{N_H=0,L\ge1} L(b).
 \]
-Вычитая $\sum_{N_H=0}(L(b)-1)_+$, получаем (1).
+Subtracting $\sum_{N_H=0}(L(b)-1)_+$ proves (1).
 
-## Малый профиль и произвольный бинарный переход
+## Small-prime profiles and a general binary starting point
 
-Более общая точная форма допускает фиксированную неотрицательную цену ядра $C(b)$ и оптимизацию только внешних цен. Положим $c=C(b)+N_H(b)-1$, $z=L(b)-\sum_{h\in H}(1-w_h)v_h(b)$ и $g(t)=(c+tz)_+$. Для каждой строки
+The exact formula allows a fixed nonnegative core load $C(b)$ and optimization of exterior prices alone. Set $c=C(b)+N_H(b)-1$, $z=L(b)-\sum_{h\in H}(1-w_h)v_h(b)$ and $g(t)=(c+tz)_+$. On every row,
 \[
  g'_+(1)-g(1)+g(0)=
  \begin{cases}
@@ -57,55 +57,55 @@
  c_+,&c+z<0.
  \end{cases}
 \]
-Для $g'_-(1)$ формула та же, кроме нуля при $c+z=0$. Это проверяет `OptimalPath.lean`. Из оптимальности верхняя и нижняя оценки на выигрыш над базовым вектором получаются суммированием этих формул по целевым строкам. В частности, верхний расход при наличии ядра ограничен
+The same formula holds for $g'_-(1)$ except that it gives zero at $c+z=0$. See `OptimalPath.lean`. Summing the formulas over target rows and using optimality gives upper and lower bounds for the gain over the base vector. With a core the upper cost is bounded by
 \[
  \sum_{N_H=0,\ C<1,\ C+L\ge1}(1-C)
  +\sum_{N_H=1,\ C+X_w\le1} C,
 \]
-где в последней сумме $X_w$ понимается как внешняя нагрузка. При двух и более тяжёлых вхождениях переходов через порог нет.
+where $X_w$ denotes the exterior load in the final sum. With two or more heavy occurrences there is no crossing of the threshold.
 
-Та же формула применима к любому бинарному базовому вектору $v$, совпадающему с $w$ на координатах, где $w_p$ равно 0 или 1. Для пути $v+t(w-v)$ условие на координаты гарантирует допустимость чуть правее 1. При отсутствующем ядре $c=X_v(b)-1$, $c+z=X_w(b)-1$. Тем самым выигрыш над $v$ ограничен сверху суммой начальных расстояний $|X_v(b)-1|$ по строкам, которые пересекли порог или попали ровно в него. По строкам, начинающимся с нагрузки ровно 1, этот расход равен нулю.
+This applies to any binary base vector $v$ agreeing with $w$ at coordinates where $w_p$ equals zero or one. This condition ensures that the path $v+t(w-v)$ is feasible slightly past one. Without a core $c=X_v(b)-1$ and $c+z=X_w(b)-1$. The gain over $v$ is bounded by the sum of initial distances $|X_v(b)-1|$ on rows reaching or crossing the threshold. Rows starting at exactly one cost zero.
 
-## Оплата целевых строк без тяжёлой метки
+## Target rows without a heavy label
 
-Доля целевых позиций с $p^2\mid b$ хотя бы для одного активного простого равна $o(1)$ при $\min\operatorname{supp}(w)\to\infty$. Действительно, она не больше $\sum_{p\in\operatorname{supp}(w)}p^{-2}+\pi(M)/M$. Поэтому в счётчике справа (1) можно заменить все степени первыми вхождениями с ошибкой $o(M)$. Пусть $L_1(b)=\sum_{p\in L}w_p1_{p\mid b}$. При $L_1(b)\ge1$,
+The fraction of target positions with $p^2\mid b$ for at least one active prime is $o(1)$ when $\min\operatorname{supp}(w)\to\infty$: it is bounded by $\sum_{p\in\operatorname{supp}(w)}p^{-2}+\pi(M)/M$. Thus in the count in (1) we may retain only first occurrences at cost $o(M)$. Put $L_1(b)=\sum_{p\in L}w_p1_{p\mid b}$. When $L_1(b)\ge1$,
 \[
  \sum_{p<q,\ p,q\in L}w_pw_q1_{pq\mid b}
  =\tfrac12\left(L_1(b)^2-\sum_{p\in L}w_p^21_{p\mid b}\right)
  \ge\tfrac14,
 \]
-поскольку $w_p\le1/2$. Если $p,q\le M^{1/2}$, число допустимых пар $O(\pi(M^{1/2})^2)=o(M)$, и их средние можно заменить обратными произведениями с общей ошибкой $o(1)$. Поэтому доля насыщенных лёгких строк не больше $2m_L^2+o(1)$.
+since $w_p\le1/2$. When $p,q\le M^{1/2}$ the number of admissible pairs is $O(\pi(M^{1/2})^2)=o(M)$ and their means may be replaced by reciprocal products at total cost $o(1)$. The saturated light rows therefore have fraction at most $2m_L^2+o(1)$.
 
-Вторая оценка использует дисперсию. При $m_L\le1-\eta$ среднее $L_1$ равно $m_L+o(1)$, а
+A second estimate uses variance. When $m_L\le1-\eta$ the mean of $L_1$ is $m_L+o(1)$ and
 \[
  \operatorname{Var}_I L_1\le\sum_{p\in L}w_p^2/p+o(1)
  \le m_L\max_{p\in L}w_p+o(1)
 \]
-по тому же подсчёту пар. Неравенство Чебышёва даёт долю $L_1\ge1$, стремящуюся к нулю при $\max_{p\in L}w_p=o(1)$. При фиксированном отступе от 1 можно также брать минимум этой оценки $\operatorname{Var}_I(L_1)/(1-m_L)^2+o(1)$ и $2m_L^2+o(1)$.
+by the same pair count. Chebyshev bounds the fraction $L_1\ge1$ by a quantity tending to zero for $\max_{p\in L}w_p=o(1)$. With a fixed gap below one we may also use the smaller of $\operatorname{Var}_I(L_1)/(1-m_L)^2+o(1)$ and $2m_L^2+o(1)$.
 
-Для бинарного вектора $\mathbf 1_H$ [сравнение с запасом](CoupledPrices_RU.md#оплата-стоимости-округления) даёт
+For the binary vector $\mathbf 1_H$ the [comparison with a margin](CoupledPrices_RU.md#paying-the-rounding-cost) gives
 \[
  \Phi(\mathbf 1_H)\le2n-\frac{\min(s_H,1)^2}{60}M+o(M).
 \]
-Если полная масса $H$ не превосходит $1+o(1)$, в доказательстве этого сравнения все остатки (3) из [единичного бюджета](UnitAnchorBudget_RU.md) неположительны с суммарной ошибкой $o(1)$, поскольку $T_q\le1+o(1)$. Тогда ранний резерв $s_H^2/2-s_H^3/3\ge s_H^2/6-o(1)$ можно использовать без расхода поздней части. Обе версии (2) следуют из (1) и оценки лёгкого счётчика. Случай исчезающей лёгкой цены следует из дисперсионной оценки и бинарного сравнения.
+When the full mass $H$ is at most $1+o(1)$ all remainders (3) in the [unit budget](UnitAnchorBudget_RU.md) are nonpositive up to total error $o(1)$, since $T_q\le1+o(1)$. The early margin $s_H^2/2-s_H^3/3\ge s_H^2/6-o(1)$ is thus available in full. Both versions of (2) follow from (1) and the light-row count. Vanishing light price follows from the variance bound and the binary comparison.
 
-## Исчезающий квадратичный вес лёгких цен
+## Vanishing quadratic mass of light prices
 
-Положим $Y(v)=\sum_{p\in L,\ p\le\sqrt M}w_p1_{p\mid v}$ и $m_Y=\sum_{p\in L,\ p\le\sqrt M}w_p/p$. По Коши–Буняковскому и Мертенсу
+Put $Y(v)=\sum_{p\in L,\ p\le\sqrt M}w_p1_{p\mid v}$ and $m_Y=\sum_{p\in L,\ p\le\sqrt M}w_p/p$. Cauchy–Schwarz and Mertens give
 \[
  m_L-m_Y\le Q_L^{1/2}\left(\sum_{\sqrt M<p\le M}1/p\right)^{1/2}=o(1).
 \]
-Для каждого светлого простого исключим целевую позицию, если она кратна первой степени $p^e>M$. Таких позиций не более $\pi(M)=o(M)$, поскольку на интервале длины $M$ одно это условие отмечает не более одной позиции. На остальных строках учитываются только степени до $M$. Их суммарная средняя цена сверх первого вхождения не больше
+For each light prime exclude the target position, if present, divisible by its first power $p^e>M$. There are at most $\pi(M)=o(M)$ such positions since each such condition marks at most one row in an interval of length $M$. Remaining rows only contain prime powers up to $M$. Their total mean price beyond first occurrences is at most
 \[
  \sum_{p\in L}\frac{w_p}{p(p-1)}+o(1)\le
  Q_L^{1/2}\left(\sum_p\frac1{p(p-1)^2}\right)^{1/2}+o(1)=o(1).
 \]
-Ошибка подсчёта степеней не больше $O((\pi(M)+\sqrt M\log M)/M)=o(1)$. Аналогично из линейного подсчёта первых вхождений следует, что нагрузка по светлым $p>\sqrt M$ стремится к нулю по мере на любом целевом интервале. Таким образом, $L(v)-Y(v)$ стремится к нулю по мере равномерно по сдвигу.
+The power-count error is at most $O((\pi(M)+\sqrt M\log M)/M)=o(1)$. The linear first-occurrence count also shows that the load from light $p>\sqrt M$ converges to zero in measure on any target interval. Thus $L(v)-Y(v)$ tends to zero in measure uniformly in the shift.
 
-При $m_L\le1-\eta$ для фиксированного $\eta>0$ полный подсчёт пар $p,q\le\sqrt M$ даёт $\operatorname{Var}_I(Y)\le Q_L+o(1)$ и $\mathbb E_IY=m_Y+o(1)$. По Чебышёву доля $L(v)\ge1$ стремится к нулю. Формула (1) сводит задачу к бинарному сравнительному результату с произвольными малыми простыми из [ProductHinge_RU.md](ProductHinge_RU.md).
+If $m_L\le1-\eta$ for fixed $\eta>0$, pair counts for $p,q\le\sqrt M$ give $\operatorname{Var}_I(Y)\le Q_L+o(1)$ and $\mathbb E_IY=m_Y+o(1)$. Chebyshev shows the fraction $L(v)\ge1$ vanishes. Equation (1) reduces the claim to the binary comparison with arbitrary small primes from [ProductHinge_RU.md](ProductHinge_RU.md).
 
-При $m_L\ge1-o(1)$ выбираем из простых в $Y$ подмножество обратной массы $1+o(1)$, так как каждый скачок $w_p/p$ не превосходит $Q_L^{1/2}$. Его нагрузка на канонике стремится к 1 в среднем по модулю по той же дисперсионной оценке. Значит, средняя каноническая шапка $\min(X_w,2)$ не меньше $1-o(1)$. Целевая шапка при пороге 1 не превосходит единицы, а полные линейные суммы валюаций больше на целевом интервале по подсчёту кратных. Следовательно, $\Phi(w)\le2n+o(M)$ и здесь. Дихотомия по подпоследовательностям охватывает все $m_L$.
+If $m_L\ge1-o(1)$, choose primes from $Y$ of weighted reciprocal mass $1+o(1)$, possible since each increment $w_p/p$ is at most $Q_L^{1/2}$. By the same variance estimate their canonical load converges to one in mean absolute deviation. Hence the canonical cap $\min(X_w,2)$ has mean at least $1-o(1)$. The target cap at one is at most one and its total linear valuation dominates the canonical total by counting multiples. Consequently $\Phi(w)\le2n+o(M)$. Passing to subsequences covers every $m_L$.
 
-Если $\max_{p\in L}w_p=o(1)$ без ограничения на $m_L$, то в первом случае $m_L$ ограничена и $Q_L=o(1)$. Во втором случае можно выбрать каноническое подмножество сырых светлых цен до $\sqrt M$ массы $1+o(1)$ с квадратичной массой $o(1)$. Действительно, вес выше $\sqrt M$ не больше $\max_{p\in L} w_p\, (\log 2+o(1))=o(1)$. Тот же аргумент шапки доказывает утверждение.
+For $\max_{p\in L}w_p=o(1)$ without restriction on $m_L$, in the first case $m_L$ is bounded and $Q_L=o(1)$. In the second choose a canonical subset of the original light prices up to $\sqrt M$ of mass $1+o(1)$ and quadratic mass $o(1)$, since the weight above $\sqrt M$ is at most $\max_{p\in L} w_p\, (\log 2+o(1))=o(1)$. The same cap argument applies.
 
-При $n\ge cM$ с фиксированным $c>0$ ошибка $o(M)$ равна $o(n)$. Это исключает фиксированный относительный разрыв у указанных классов оптимумов. В общем случае точный счётчик в (1) может иметь положительную плотность; его универсальная компенсация здесь не установлена.
+For $n\ge cM$ with fixed $c>0$, the error $o(M)$ is $o(n)$. This excludes a fixed relative excess for the stated optima. The exact count in (1) may have positive density in general. A universal bound paying for it remains open here.
