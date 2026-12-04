@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erdős Problem 708 – product covers in intervals | Denis Paliy</title>
+  <meta name="description" content="The Erdős–Surányi interval product problem. Read the asymptotic proof, see what is known about the exact bound, and reproduce the Lean checks.">
+  <meta name="author" content="Denis Paliy">
+  <link rel="canonical" href="https://denisukranian.github.io/erdos-708-research/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="byline">Denis Paliy</p>
+      <a href="https://github.com/DenisUkranian/erdos-708-research">GitHub repository</a>
+    </header>
+    <article>
+      <h1>Erdős Problem 708<br>How many integers are needed to cover a product?</h1>
+      <p class="lead">Choose a set <var>A</var> of <var>n</var> distinct integers at least 2 and let <var>M</var> be its largest element. From any interval of <var>M</var> consecutive integers, select as few distinct entries as possible so that their product is divisible by the product of <var>A</var>. The worst-case number of entries is <var>g</var>(<var>n</var>).</p>
+      <p>The asymptotic is <strong class="formula"><var>g</var>(<var>n</var>) = (2 + <var>o</var>(1))<var>n</var></strong>. Begcdn’s Lean proof gives the upper bound for positive intervals, and the companion Lean reduction extends it to all integer intervals. The classical Erdős–Surányi lower bound supplies the other direction. The exact upper bound <span class="formula"><var>g</var>(<var>n</var>) ≤ 2<var>n</var></span> for every <var>n</var> remains open.</p>
+      <a class="entry" href="https://github.com/DenisUkranian/erdos-708-research/blob/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/research/external_asymptotic_2026_12_04/README.md">Read the asymptotic proof and attribution</a>
+
+      <h2>A product cover with two entries</h2>
+      <p>Take <var>A</var> = {4, 6}. Its product is 24, and the target interval below has length 6. The entries 8 and 9 multiply to 72. No entry in the interval is divisible by 24, so this cover is minimal.</p>
+      <figure>
+        <ul class="interval" aria-label="Target entries in order">
+          <li>7</li>
+          <li><strong>8<span class="visually-hidden"> selected</span></strong></li>
+          <li><strong>9<span class="visually-hidden"> selected</span></strong></li>
+          <li>10</li>
+          <li>11</li>
+          <li>12</li>
+        </ul>
+        <figcaption>The highlighted entries form a minimum cover of the source product.</figcaption>
+      </figure>
+
+      <h2>Read and verify</h2>
+      <ul>
+        <li><a href="https://github.com/begcdn/erdos-708/blob/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f/PrizeStatement.lean">Begcdn’s Lean theorem for the upper asymptotic</a></li>
+        <li><a href="https://github.com/DenisUkranian/erdos-708-research/blob/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/research/formalization_2026_12_04/README.md">Replay the Lean checks for exact special cases and supporting lemmas</a></li>
+        <li><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/STATUS.md">Current results, hypotheses and open steps</a></li>
+        <li><a href="https://www.erdosproblems.com/708">Original problem statement</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer>
+    <p><a href="https://github.com/DenisUkranian/erdos-708-research/issues">Research discussion</a> · <a href="https://github.com/DenisUkranian/erdos-708-research/tree/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/research/archive_2026_11_24">Research history</a></p>
+    <p>Related projects by Denis Paliy · <a href="https://denisukranian.github.io/erdos-506-circles/">Erdős Problem 506</a> · <a href="https://denisukranian.github.io/erdos-634-tilings/">Erdős Problem 634</a></p>
+  </footer>
+</body>
+</html>
