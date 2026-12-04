@@ -87,6 +87,42 @@ theorem cover_from_small_prime_fractional {A : Finset ℕ} {s M : ℕ} (δ : ℝ
   exact ⟨B,bI,by nlinarith only [bCostR,sCost,yCost,roundBudget,part,
     mul_le_mul_of_nonneg_left gLe hδ],bPay⟩
 
+/-- Uniform sparse fractional input on a specified range of source sizes and lengths. -/
+def SmallPrimeSparseFractionalOn (region : ℕ → ℕ → Prop) : Prop :=
+  ∀ δ > (0:ℝ), ∃ ρ > (0:ℝ), ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),
+    A ⊆ Ioc 0 M → N ≤ A.card → (A.card:ℝ) ≤ ρ*M → region A.card M →
+    let P := primesTo (4*A.card)
+    let G := A.filter (fun a => a.primeFactors ⊆ P)
+    let I := Ioc s (s+M)
+    ∃ y : I → ℝ, (∀ b, 0 ≤ y b ∧ y b ≤ 1) ∧
+      (∀ p ∈ P, (∑ a ∈ G, (a.factorization p:ℝ)) ≤ ∑ b : I, y b * ((b:ℕ).factorization p:ℝ)) ∧
+      ∑ b : I, y b ≤ (2+δ)*G.card
+
+/-- The sparse integer upper bound on the range of the fractional estimate. -/
+theorem sparse_upper_from_fractional_on {region : ℕ → ℕ → Prop}
+    (fractional : SmallPrimeSparseFractionalOn region) :
+    ∀ ε > (0:ℝ), ∃ ρ > (0:ℝ), ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),
+      A ⊆ Ioc 0 M → N ≤ A.card → (A.card:ℝ) ≤ ρ*M → region A.card M →
+      ∃ B ⊆ Ioc s (s+M), (B.card:ℝ) ≤ (2+ε)*A.card ∧ (∏ a ∈ A,a) ∣ ∏ b ∈ B,b := by
+  intro ε ep
+  let δ := min (1/2) (ε/2)
+  have dp : 0 < δ := lt_min (by norm_num) (by positivity)
+  obtain ⟨ρ,rp,N,frac⟩ := fractional δ dp
+  obtain ⟨N',primes⟩ := small_prime_rows (δ/2) (by positivity)
+  refine ⟨ρ,rp,max (max N N') ⌈2/δ⌉₊,?_⟩
+  intro A M s hA hN hdense inRegion
+  have n1 : N ≤ A.card := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
+  have n2 : N' ≤ A.card := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
+  have n3 : ⌈2/δ⌉₊ ≤ A.card := (le_max_right _ _).trans hN
+  have rpCount := primes A.card n2
+  have ceilN : 2/δ ≤ (A.card:ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast n3)
+  have rounded : ((primesTo (4*A.card)).card:ℝ) + 1 ≤ δ*A.card := by
+    linarith only [(div_le_iff₀ dp).mp ceilN,rpCount]
+  obtain ⟨B,bI,bCost,bPay⟩ := cover_from_small_prime_fractional δ hA dp.le
+    (min_le_left _ _) rounded (frac A M s hA n1 hdense inRegion)
+  have t : 2+2*δ ≤ 2+ε := by linarith only [(min_le_right (1/2:ℝ) (ε/2))]
+  exact ⟨B,bI,bCost.trans (mul_le_mul_of_nonneg_right t (Nat.cast_nonneg _)),bPay⟩
+
 /-- Sparse fractional input to be supplied by a separate uniform comparison. -/
 def SmallPrimeSparseFractional : Prop :=
   ∀ δ > (0:ℝ), ∃ ρ > (0:ℝ), ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),
@@ -98,31 +134,21 @@ def SmallPrimeSparseFractional : Prop :=
       (∀ p ∈ P, (∑ a ∈ G, (a.factorization p:ℝ)) ≤ ∑ b : I, y b * ((b:ℕ).factorization p:ℝ)) ∧
       ∑ b : I, y b ≤ (2+δ)*G.card
 
-/-- The sparse upper bound once the restricted fractional estimate is supplied. -/
+/-- The sparse bound with no restriction on source sizes and lengths. -/
 theorem sparse_upper_from_fractional (fractional : SmallPrimeSparseFractional) :
     ∀ ε > (0:ℝ), ∃ ρ > (0:ℝ), ∃ N : ℕ, ∀ (A : Finset ℕ) (M s : ℕ),
       A ⊆ Ioc 0 M → N ≤ A.card → (A.card:ℝ) ≤ ρ*M →
       ∃ B ⊆ Ioc s (s+M), (B.card:ℝ) ≤ (2+ε)*A.card ∧ (∏ a ∈ A,a) ∣ ∏ b ∈ B,b := by
-  intro ε ep
-  let δ := min (1/2) (ε/2)
-  have dp : 0 < δ := lt_min (by norm_num) (by positivity)
-  obtain ⟨ρ,rp,N,frac⟩ := fractional δ dp
-  obtain ⟨N',primes⟩ := small_prime_rows (δ/2) (by positivity)
-  refine ⟨ρ,rp,max (max N N') ⌈2/δ⌉₊,?_⟩
-  intro A M s hA hN hdense
-  have n1 : N ≤ A.card := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hN
-  have n2 : N' ≤ A.card := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hN
-  have n3 : ⌈2/δ⌉₊ ≤ A.card := (le_max_right _ _).trans hN
-  have rpCount := primes A.card n2
-  have ceilN : 2/δ ≤ (A.card:ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast n3)
-  have rounded : ((primesTo (4*A.card)).card:ℝ) + 1 ≤ δ*A.card := by
-    linarith only [(div_le_iff₀ dp).mp ceilN,rpCount]
-  obtain ⟨B,bI,bCost,bPay⟩ := cover_from_small_prime_fractional δ hA dp.le
-    (min_le_left _ _) rounded (frac A M s hA n1 hdense)
-  have t : 2+2*δ ≤ 2+ε := by linarith only [(min_le_right (1/2:ℝ) (ε/2))]
-  exact ⟨B,bI,bCost.trans (mul_le_mul_of_nonneg_right t (Nat.cast_nonneg _)),bPay⟩
+  have unrestricted : SmallPrimeSparseFractionalOn (fun _ _ => True) := by
+    intro δ hd
+    obtain ⟨ρ, hr, N, h⟩ := fractional δ hd
+    exact ⟨ρ, hr, N, fun A M s hA hN hρ _ => h A M s hA hN hρ⟩
+  intro ε hε
+  obtain ⟨ρ, hr, N, h⟩ := sparse_upper_from_fractional_on unrestricted ε hε
+  exact ⟨ρ, hr, N, fun A M s hA hN hρ => h A M s hA hN hρ trivial⟩
 
 #print axioms round_core
 #print axioms cover_from_small_prime_fractional
+#print axioms sparse_upper_from_fractional_on
 #print axioms sparse_upper_from_fractional
 end Erdos708.IndependentUpperBridge

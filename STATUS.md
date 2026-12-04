@@ -1,6 +1,6 @@
 # Proof status
 
-Updated 4 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. The unrestricted exact inequality $g(n)\le 2n$ remains open. [Problem and notation](README.md#problem).
+Updated 5 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. The unrestricted exact inequality $g(n)\le 2n$ remains open. [Problem and notation](README.md#problem).
 
 <a id="what-remains-to-the-asymptotic"></a>
 <a id="how-the-asymptotic-is-completed"></a>
@@ -16,7 +16,7 @@ Updated 4 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. The unrestri
 
 The external proof compares weighted prime-valuation excess across intervals and rounds a fractional cover. The [proof outline](research/external_asymptotic_2026_12_04/) explains the positive- and vanishing-density cases. The rounding estimate supplies an asymptotic error, so the unrestricted exact bound still requires a separate integral argument.
 
-The [local sparse integral bridge](research/article_2026_12_04/independent-sparse-bridge.md) checks rounding and restoration under a fractional hypothesis on the small-prime core. The [alternative upper-route audit](research/article_2026_12_04/upper-route-audit.md) records the remaining Lean inputs for an unrestricted proof along the written occupancy route.
+The [local sparse integral bridge](research/article_2026_12_04/independent-sparse-bridge.md) checks rounding and restoration under a fractional hypothesis on the small-prime core. The [local upper reduction](research/article_2026_12_04/UpperReduction.lean) requires both analytic comparisons only for $2n<M<2n^3$. The [alternative upper-route audit](research/article_2026_12_04/upper-route-audit.md) records the remaining Lean inputs for an unrestricted proof along the written occupancy route.
 
 <a id="established-in-the-written-arguments"></a>
 
@@ -25,6 +25,7 @@ The [local sparse integral bridge](research/article_2026_12_04/independent-spars
 | When $\tau(A,I)\le 2n$ | Evidence |
 | --- | --- |
 | $M\le 2n$ | Lean theorem `dense_exact`. [Source](research/formalization_2026_12_04/SignedAndFinite.lean). |
+| $M\ge 2n^3$ | Lean theorem `cover_wide_interval`. [Proof](research/article_2026_12_04/wide-interval-upper.md) · [Lean](research/article_2026_12_04/WideIntervalUpper.lean). |
 | $\sum_{a\in A}\omega(a)\le 2n$, where $\omega(a)$ counts distinct prime factors | Lean theorem `average_rank_two_signed`. This includes every source with at most two prime factors per row, with arbitrary exponents. [Source](research/formalization_2026_12_04/SignedAndFinite.lean). |
 | $\omega(a)\le4$ for every $a\in A$, for sufficiently large $M$ | Written proof, uniform in the shift. Lean checks the conditional Hall-to-cover step. [Proof](research/alternative_routes_2026_12_04/three-prime-factors.md). |
 | $n/M\ge3/8$, for sufficiently large $M$ | Written proof and exact-arithmetic density certificate. [Certificate](research/density_2026_12_04/). |

@@ -13,6 +13,8 @@ The article presents the asymptotic proof as analytic inequalities. Its new dens
 | [BinomialSparse.lean](BinomialSparse.lean) | Elementary dyadic prime estimates and sublinear prime counts through $4n$. It imports only Mathlib. |
 | [BoxRounding.lean](BoxRounding.lean) and [IndependentUpperBridge.lean](IndependentUpperBridge.lean) | Round the small-prime fractional cover by maximizing a quadratic function on its moment fiber, then restore the peeled rows. This proves the sparse integer estimate from the stated small-prime fractional hypothesis using Mathlib and local modules. |
 | [OneSpareScalar.lean](OneSpareScalar.lean) | Complete reserve inequality for one-spare scalar comparison, including every real $0\le s\le\lambda$. It imports only Mathlib. |
+| [WideIntervalUpper.lean](WideIntervalUpper.lean) | For $M\ge2n^3$, exact $2n$ covers in every positive interval. [Short proof](wide-interval-upper.md). |
+| [UpperReduction.lean](UpperReduction.lean) | The full limit from two middle-length comparisons. Both hypotheses are restricted to $2n<M<2n^3$. |
 | [FullLimit.lean](FullLimit.lean) | The project's definition of the uniform budget and the limit theorem from a supplied upper asymptotic. This module and its lower proof can build with Mathlib and local definitions alone. |
 | [FullAsymptotic.lean](FullAsymptotic.lean) | Proof that the least uniform budget satisfies $g(n)/n\to2$. It joins the independent lower proof with Begcdn's upper theorem at the pinned revision. |
 
@@ -22,7 +24,7 @@ The [one-spare comparison](one-spare.md) uses the existing arithmetic bounds and
 
 ## Reproduce the Lean checks
 
-Use Lean 4.33.1 and the Mathlib revision of [Begcdn's pinned source](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f). The checks through `FullLimit` require only that Mathlib revision and the listed local sources. For the last check, build the pinned upper proof with `lake build`. Run the commands from that checkout after setting `repo` to this project's path.
+Use Lean 4.33.1 and the Mathlib revision of [Begcdn's pinned source](https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f). The local checks through `UpperReduction` require only [Mathlib at `0df444a`](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and the listed local sources. For the last check, build the pinned upper proof with `lake build`. Run the commands from that checkout after setting `repo` to this project's path.
 
 ```sh
 repo=/absolute/path/to/erdos-708-research
@@ -42,6 +44,8 @@ lean -R "$article" -o "$out/BoxRounding.olean" "$article/BoxRounding.lean"
 lean -R "$article" -o "$out/IndependentUpperBridge.olean" "$article/IndependentUpperBridge.lean"
 lean -R "$article" -o "$out/OneSpareScalar.olean" "$article/OneSpareScalar.lean"
 lean -R "$article" -o "$out/FullLimit.olean" "$article/FullLimit.lean"
+lean -R "$article" -o "$out/WideIntervalUpper.olean" "$article/WideIntervalUpper.lean"
+lean -R "$article" -o "$out/UpperReduction.olean" "$article/UpperReduction.lean"
 lean -R "$article" -o "$out/FullAsymptotic.olean" "$article/FullAsymptotic.lean"
 ```
 

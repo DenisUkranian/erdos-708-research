@@ -22,7 +22,7 @@ Then $g(n)=\sup_{A,I}\tau(A,I)$. The formalization also handles signed intervals
 | --- | --- |
 | Unrestricted asymptotic | The independently rebuilt [external Lean proof](research/external_asymptotic_2026_12_04/#verification-and-attribution) establishes the upper bound. The lower bound is classical. |
 | Separate asymptotic proof chain | The [occupancy route](research/alternative_routes_2026_12_04/occupancy-route.md) combines Chen Zhisui's dense comparison with the project's sparse argument. Its estimates use written and computational proofs. |
-| Exact covers | Lean verifies $\tau(A,I)\le2n$ when $M\le2n$ or the average number of distinct prime factors is at most two. A [written argument](research/alternative_routes_2026_12_04/three-prime-factors.md) also proves the bound for sufficiently large $M$ when each source integer has at most four distinct prime factors. |
+| Exact covers | Lean verifies $\tau(A,I)\le2n$ when $M\le2n$, when [$M\ge 2n^3$](research/article_2026_12_04/wide-interval-upper.md), or when the average number of distinct prime factors is at most two. A [written argument](research/alternative_routes_2026_12_04/three-prime-factors.md) also proves the bound for sufficiently large $M$ when each source integer has at most four distinct prime factors. |
 | Small sizes | Lean proves $g(1)=1$ and $g(2)=2$. The [finite-case ledger](STATUS.md#finite-claims) records the later bounds and their dependencies. |
 
 The [Lean replay](research/formalization_2026_12_04/#reproduce-the-lean-checks) builds the in-repository modules against the pinned external proof. The [verification table](research/formalization_2026_12_04/#checked-statements) records the scope of each module. The [file manifest](MANIFEST_SHA256.txt) identifies the current materials.
