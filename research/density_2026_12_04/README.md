@@ -1,5 +1,7 @@
 # Coefficient two at density at least 3/8
 
+**Status update.** This directory records the earlier partial results. The [external Lean proof and its analysis](../external_asymptotic_2026_12_04/) now give the unrestricted asymptotic.
+
 Let $A$ be a set of $n$ distinct integers in $[2,M]$ with $M=\max A$. Put $\rho=n/M$. For an interval $I$ of $M$ consecutive integers, let $\tau(A,I)$ be the minimum number of elements whose product is divisible by $\prod_{a\in A}a$.
 
 **Theorem.** For all sufficiently large $M$, uniformly over $A$ and $I$, if $\rho\ge3/8$ then $\tau(A,I)\le 2n$. On $[0.3750,0.3920]$ the fractional covering optimum is at most $2n-5\cdot10^{-10}M$, and the integral cover is at most $2n-2.5\cdot10^{-10}M$. No effective initial $M$ is asserted.

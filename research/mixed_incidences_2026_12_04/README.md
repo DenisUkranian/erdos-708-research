@@ -1,5 +1,7 @@
 # Mixed prime divisors required for a dual value above twice the source size
 
+**Status update.** This directory records the earlier partial results. The [external Lean proof and its analysis](../external_asymptotic_2026_12_04/) now give the unrestricted asymptotic.
+
 Let $A\subseteq\{2,\ldots,M\}$, $n=|A|$, $J=\{1,\ldots,M\}$, and let $I$ consist of $M$ consecutive positive integers. Put $\rho=n/M$. For $0\le w_p\le1$, write $X_w(b)=\sum_{p\le M}w_pv_p(b)$ and
 
 $$
@@ -216,7 +218,7 @@ From this directory run each file with Lean, for example:
     lean TieredLayer.lean
     lean DoubleSavings.lean
 
-The sharp real constant in (5), analytic transfer, and asymptotic deductions have written proofs above. The unrestricted positive-density result still requires ruling out an optimum with a positive excess that simultaneously satisfies the necessary conditions from (1), (4) and (7). The values $0.300$ and $0.330$ in the table impose the accompanying bounds on $\mu$.
+The sharp real constant in (5), analytic transfer, and asymptotic deductions have written proofs above. The earlier mixed-incidence estimates led to the simultaneous necessary conditions (1), (4), and (7). The external proof establishes the unrestricted result by constructing a single comparison polynomial. The values $0.300$ and $0.330$ in the table impose the accompanying bounds on $\mu$.
 
 ## Stronger bound using the reserved primes
 

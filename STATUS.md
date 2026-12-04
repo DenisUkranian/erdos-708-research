@@ -1,6 +1,8 @@
-# Proof status and the remaining asymptotic step
+# Proof status
 
-Updated 4 December 2026. This is the claim ledger summary for this repository. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md). [Continuation and the finite certificate route](research/asymptotic_continuation_2026_12_02/).
+Updated 4 December 2026. The asymptotic $g(n)=(2+o(1))n$ follows from the external Lean proof by @begcdn and the classical lower bound. The Lean check uses the corrected universal statement with at-most cardinality. The exact all-$n$ inequality remains open. [Asymptotic, proof dependencies and verification](research/external_asymptotic_2026_12_04/).
+
+Earlier project results are recorded below. [December results, dependencies, and replay](research/asymptotic_2026_12_02/README.md). [Continuation and the finite certificate route](research/asymptotic_continuation_2026_12_02/).
 
 ## Established in the written arguments
 
@@ -16,7 +18,9 @@ Updated 4 December 2026. This is the claim ledger summary for this repository. [
 
 [The December ledger](research/asymptotic_2026_12_02/CLAIMS.md) lists the other support, shift, and price regimes and their verification scope.
 
-## What remains to the asymptotic
+<a id="what-remains-to-the-asymptotic"></a>
+
+## How the asymptotic is completed
 
 ### Positive density
 
@@ -30,16 +34,16 @@ $$
 \sup_{0\le w_p\le1}\Phi_A(w)\le 2n+o(M)
 \quad(n\ge\rho M)
 $$
-uniformly in $A$ and the shift of $I$. A fixed-gap obstruction has limiting density strictly below $3/8$. For a sequence approaching $3/8$ from below, enlarge each source to at least $3M/8$ by adding $o(M)$ elements and apply the density theorem. The [certificate margin](research/density_2026_12_04/strict-margin.md) also gives a small explicit extension by padding. A sufficient route is the uniform two-threshold comparison
+uniformly in $A$ and the shift of $I$. Under the earlier results alone, a fixed-gap obstruction would have limiting density strictly below $3/8$. For a sequence approaching $3/8$ from below, enlarge each source to at least $3M/8$ by adding $o(M)$ elements and apply the density theorem. The [certificate margin](research/density_2026_12_04/strict-margin.md) also gives a small explicit extension by padding. A sufficient route is the uniform two-threshold comparison
 $$
 \sum_{v\in J}(X_w(v)-2)_+
 \le\sum_{v\in I}(X_w(v)-1)_+ +o(M).
 $$
 Indeed, $\sum_{a\in A}X_w(a)\le 2n+\sum_{v\in J}(X_w(v)-2)_+$. The left and right terms have different thresholds. A pointwise or averaged estimate for the canonical interval alone does not supply this shift-uniform comparison.
 
-The [4 December mixed-price estimates](research/mixed_incidences_2026_12_04/) require a positive source contribution from specific mixed triples or quadruples and an overlap on the same light primes at any optimum. The [three-price sharpening](research/mixed_incidences_2026_12_04/rank-three-cap.md) adds a joint pair/triple test and restricts the positive mixed excess to source rows with small-prime load below one half. The [price-level theorem](research/mixed_incidences_2026_12_04/price-levels.md) gives coefficient two throughout $\mu\le4\rho$ for $0<\rho\le11/100$ using the [two arithmetic savings](research/mixed_incidences_2026_12_04/eleven-percent.md). A [positive-density example](research/mixed_incidences_2026_12_04/optimal-overlap-example.md) has two positive overlap terms at an exact optimum of value $n$. The universal fixed-positive-density estimate is still open.
+The [4 December mixed-price estimates](research/mixed_incidences_2026_12_04/) require a positive source contribution from specific mixed triples or quadruples and an overlap on the same light primes at any optimum. The [three-price sharpening](research/mixed_incidences_2026_12_04/rank-three-cap.md) adds a joint pair/triple test and restricts the positive mixed excess to source rows with small-prime load below one half. The [price-level theorem](research/mixed_incidences_2026_12_04/price-levels.md) gives coefficient two throughout $\mu\le4\rho$ for $0<\rho\le11/100$ using the [two arithmetic savings](research/mixed_incidences_2026_12_04/eleven-percent.md). A [positive-density example](research/mixed_incidences_2026_12_04/optimal-overlap-example.md) has two positive overlap terms at an exact optimum of value $n$. The external Lean comparison now gives the universal fixed-positive-density estimate.
 
-A putative fixed-gap sequence with $n/M\ge\rho$ and $\tau(A,I)\ge(2+\delta)n$ is constrained as follows.
+The earlier necessary conditions for a putative fixed-gap sequence with $n/M\ge\rho$ and $\tau(A,I)\ge(2+\delta)n$ were as follows.
 
 - At large $M$, its optimal price vectors have weighted reciprocal mass $\sum_p w_p/p<1.263$, by the [large-mass theorem](research/asymptotic_2026_12_02/dual/MassThreshold_RU.md).
 - For every sequence of optimal vectors the [one-third theorem](research/asymptotic_2026_12_02/dual/OptimalThird_RU.md) imposes
@@ -62,13 +66,13 @@ The [two-attachment theorem](research/asymptotic_continuation_2026_12_02/HalfStr
 
 A [factorized moment obstruction](research/asymptotic_continuation_2026_12_02/OneDeletionMomentObstruction.md) excludes deriving a rowwise one-deletion matching from compatible moments alone. It has vanishing individual marginals and a deficit tending to $1/24$.
 
-The outstanding task is to control that remaining mixed-price contribution, or to supply another proof of the same uniform dual bound with a single budget for all target positions. An exact gluing theorem for arbitrary complementary sources would be another route. Existing single-family $2n$ covers do not automatically glue, and the [marginal-cost construction](research/sparse_threshold_2026_11_26/MARGINAL_COST.md) explains the obstruction.
+The new completion uses a polynomial supported on feasible divisibility products. It simultaneously majorizes the source hinge at two and minorizes the target hinge at one. The proof retains one budget for all target positions, overcoming the obstruction to combining independently constructed single-family covers. [Finite certificate and transfer](research/external_asymptotic_2026_12_04/dense-certificate.md) · [Earlier marginal-cost construction](research/sparse_threshold_2026_11_26/MARGINAL_COST.md).
 
 ### Vanishing density
 
 The [vanishing-density audit](research/asymptotic_continuation_2026_12_02/VanishingDensityAudit.md) checks the slow-deficit and capped-atom inputs and uses FIVE_QUARTERS for the remaining polynomially sparse range. Together these written proofs give $\tau(A,I)\le(2+o(1))n$ on every sequence with $n/M\to0$. The audit links both companion inputs at a fixed revision. Lean checks the finite cap and assembly steps. The analytic inputs retain their written proofs.
 
-A fixed-gap counterexample sequence now has a subsequence of positive limiting density. The [finite-certificate route](research/asymptotic_continuation_2026_12_02/MomentRoute.md) gives a sufficient simultaneous polynomial inequality and controls its transfer error. The unrestricted certificate remains open, as does the universal exact $2n$ bound.
+Together with the external positive-density comparison, the vanishing-density theorem rules out a fixed-gap sequence at every possible limiting density. The external [final theorem](https://github.com/begcdn/erdos-708/blob/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f/PrizeStatement.lean) also uses its own Lean-verified sparse argument. The universal exact $2n$ bound remains open.
 
 ## Finite claims
 
@@ -78,4 +82,4 @@ A fixed-gap counterexample sequence now has a subsequence of positive limiting d
 
 ## Verification scope
 
-The [Lean model](research/asymptotic_2026_12_02/dual/Erdos708.lean) includes conditional reductions with explicit sparse, dense, and rounding hypotheses. Separate files check local algebra, rational constants, and exact finite grids. The analytic sieve, prime estimates, and asymptotic passages are supplied in written proofs. [Replay instructions](research/asymptotic_2026_12_02/VERIFY.md) list what this release checks.
+The external Lean proof is described in the [verification record](research/external_asymptotic_2026_12_04/#verification-and-attribution). The earlier [Lean model](research/asymptotic_2026_12_02/dual/Erdos708.lean) includes conditional reductions with explicit sparse, dense, and rounding hypotheses. Separate files check local algebra, rational constants, and exact finite grids. The analytic sieve, prime estimates, and asymptotic passages are supplied in written proofs. [Replay instructions](research/asymptotic_2026_12_02/VERIFY.md) list what this release checks.

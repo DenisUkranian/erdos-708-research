@@ -1,6 +1,6 @@
 # 2 December 2026 research release
 
-This release consolidates the December proof reports and certificates for Erdős Problem 708. The uniform coefficient-two asymptotic remains open. [Proof status and the remaining step](../../STATUS.md) · [Claim ledger and dependencies](CLAIMS.md) · [Replay instructions](VERIFY.md)
+This release consolidates the December proof reports and certificates for Erdős Problem 708. These are the results of the 2 December release. The [subsequent review of the external Lean proof](../external_asymptotic_2026_12_04/) records the full coefficient-two asymptotic. [Proof status and the remaining step](../../STATUS.md) · [Claim ledger and dependencies](CLAIMS.md) · [Replay instructions](VERIFY.md)
 
 ## Read the proofs
 

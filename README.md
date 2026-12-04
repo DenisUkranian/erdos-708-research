@@ -1,8 +1,8 @@
 # Erdős–Surányi Problem 708
 
-**Status on 4 December 2026.** The universal bound $g(n)\le (2+o(1))n$ is open in this project. The universal exact bound $g(n)\le 2n$ is also open. The archive contains written proofs for restricted regimes, exact computational certificates, Lean checks of specified steps, and counterexamples to several intermediate approaches.
+**Status on 4 December 2026.** The external Lean proof by **@begcdn**, with OpenAI Codex assistance, establishes $g(n)=(2+o(1))n$ when combined with the classical lower bound. It supplies the uniform hinge comparison missing from the earlier approach in this repository. The exact all-$n$ bound $g(n)\le 2n$ remains open. The catalogue submission against its corrected statement is pending.
 
-[What is proved and what remains](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Eleven-percent theorem for the low-mass family](research/mixed_incidences_2026_12_04/eleven-percent.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
+[Full asymptotic and verification](research/external_asymptotic_2026_12_04/) · [Proof status](STATUS.md) · [Density certificate](research/density_2026_12_04/) · [Mixed prime divisors](research/mixed_incidences_2026_12_04/) · [Eleven-percent theorem for the low-mass family](research/mixed_incidences_2026_12_04/eleven-percent.md) · [2 December results and verification](research/asymptotic_2026_12_02/README.md) · [Erdős Problem 708](https://www.erdosproblems.com/708)
 
 ## Problem
 
@@ -14,7 +14,9 @@ Then $g(n)=\sup_{A,I}\tau(A,I)$. Erdős and Surányi proved the lower bound $g(n
 
 A level cover requires at least as many multiples of each prime power in $B$ as in $A$. Its minimum size is denoted $H(A,I)$, with $\tau(A,I)\le H(A,I)$.
 
-## Proved regimes and bounds
+<a id="proved-regimes-and-bounds"></a>
+
+## Earlier results in this repository
 
 | Range or hypothesis | Result | Proof |
 | --- | --- | --- |
@@ -54,7 +56,7 @@ For prices $0\le w_p\le1$, set $X_w(v)=\sum_{p\le M}w_p v_p(v)$ and
 $$
 \Phi_A(w)=\sum_{a\in A}X_w(a)-\sum_{b\in I}(X_w(b)-1)_+.
 $$
-At fixed positive density the maximum of $\Phi_A$ is the fractional product-cover cost, and rounding a vertex adds at most $\pi(M)=o(n)$. The outstanding dense step is a uniform $2n+o(M)$ bound for this maximum on the remaining configurations. The [status](STATUS.md#what-remains-to-the-asymptotic) explains the surviving cases and the separate vanishing-density proof chain.
+At fixed positive density the maximum of $\Phi_A$ is the fractional product-cover cost, and rounding a vertex adds at most $\pi(M)=o(n)$. The external two-threshold comparison gives the uniform $2n+o(M)$ bound for this maximum. The [proof overview](research/external_asymptotic_2026_12_04/) explains how the finite divisor certificate supplies that step, and how to join it with the separate vanishing-density proof chain.
 
 ## Earlier research and reproducibility
 

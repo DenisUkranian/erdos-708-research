@@ -1,5 +1,7 @@
 # Continuing the coefficient-two proof
 
+**Status update.** This directory records the earlier partial results. The [external Lean proof and its analysis](../external_asymptotic_2026_12_04/) now give the unrestricted asymptotic.
+
 The [vanishing-density audit](VanishingDensityAudit.md) gives a shorter, independently checked assembly of the available written estimates for all sequences with $n/M\to0$. The general positive-density comparison and the asymptotic $g(n)=(2+o(1))n$ remain open. The new work concentrates on one sufficient problem whose solution would complete the comparison at every fixed positive density.
 
 ## The remaining one-budget certificate
@@ -76,4 +78,4 @@ The exact Python replays use the standard library:
     python3 replay_pair_only.py
     sha256sum -c SHA256SUMS
 
-The Lean files verify the indicated finite constants, examples, and local inequalities. The $23/123$, arbitrary rank-six, and the one-third-floor and mixed sixth-grid rank-seven checks use Lean’s `native_decide`. The analytic sieve estimates are proved in the written notes. A certificate for unrestricted additive-cost masks, with arbitrary prices and a common target budget, remains open.
+The Lean files verify the indicated finite constants, examples, and local inequalities. The $23/123$, arbitrary rank-six, and the one-third-floor and mixed sixth-grid rank-seven checks use Lean’s `native_decide`. The analytic sieve estimates are proved in the written notes. The external signed divisor construction now supplies the unrestricted additive-cost certificate.

@@ -1,5 +1,7 @@
 # From one finite certificate to the full asymptotic
 
+**4 December update.** The construction in the external Lean proof by @begcdn supplies the finite certificate below. The original reduction and its arithmetic assumptions are recorded here. [How the missing certificate is proved](../external_asymptotic_2026_12_04/dense-certificate.md).
+
 Fix finite labels P with costs 0<x_p≤1 and prices 0≤w_p≤1. A mask is feasible when its total cost is at most one. Write W(B)=Σ_{p∈B}w_p and y_D(B)=1_{D⊆B}. The missing finite statement is:
 
 > For every such list and every d∈[0,1], a polynomial G with nonempty feasible monomial support satisfies G(B)≤(W(B)−d)_+ on every mask and G(B)≥(W(B)−d−1)_+ on every feasible mask.
@@ -44,4 +46,4 @@ For any desired positive error, first take b sufficiently small and the mesh suf
 
 The [three-range vanishing-density audit](VanishingDensityAudit.md) covers sequences with n/M→0 separately. With the finite certificate, any fixed-gap sequence would then lead to a contradiction after passing to a subsequence on which n/M converges, regardless of whether its limit is zero. Together with the Erdős–Surányi lower bound this would give g(n)=(2+o(1))n.
 
-The finite certificate is proved in several restricted classes in this directory. No general construction is established here. The local Lean checks verify the baseline decomposition and the source hinge absorption. The analytic moment transfers use the stated standard sieve inputs.
+The finite certificate is proved in several restricted classes in this directory. The general construction is supplied by the external Lean proof linked above. The local Lean checks verify the baseline decomposition and the source hinge absorption. The analytic moment transfers use the stated standard sieve inputs.
