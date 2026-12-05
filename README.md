@@ -2,7 +2,7 @@
 
 **Asymptotic.** $g(n)=(2+o(1))n$ follows from the Lean-verified upper bound by **@begcdn**, with OpenAI Codex assistance, and the classical Erdős–Surányi lower bound. The corrected catalogue submission was pending when checked on 4 December 2026.
 
-**Exact problem.** The unrestricted inequality $g(n)\le2n$ remains open. The [strict covering results](research/exact_2026_12_05/) establish $g(n)<2n$ for every $1\le n\le100$, for arbitrary interval length and shift, and whenever $M\le2n$ for any $n$. They also give strict bounds for sufficiently large intervals under explicit hypotheses on the source, including a refinement of Chen Zhisui's ultra-sparse construction.
+**Exact problem.** The unrestricted inequality $g(n)\le2n$ remains open. The [strict covering results](research/exact_2026_12_05/) establish $g(n)<2n$ for every $1\le n\le100$, for arbitrary interval length and shift, and whenever $M\le2n$ for any $n$. The [density comparison](research/strict_support_2026_12_05/) gives $2n-2$ whenever $n/M\ge0.1473$ and $M$ is sufficiently large. The same research notes give exact covers under explicit restrictions on the source prime factors.
 
 [Project site](https://denisukranian.github.io/erdos-708-research/) · [Short article](research/article_2026_12_04/) · [Proof in plain language](research/plain_language_2026_12_04/) · [Proof status](STATUS.md) · [Lean and replay](research/formalization_2026_12_04/) · [Research index](research/) · [Problem record](https://www.erdosproblems.com/708)
 

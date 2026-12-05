@@ -24,6 +24,8 @@ The [local sparse integral bridge](research/article_2026_12_04/independent-spars
 
 | When $\tau(A,I)\le 2n$ | Evidence |
 | --- | --- |
+| $n/M\ge0.1473$ and sufficiently large $M$ | $2n-2$ with a fixed positive proportional saving below $2n$. The written proof refines begcdn's half-sampling comparison. [Density theorem](research/strict_support_2026_12_05/density-threshold.md). |
+| Sources with very large prime factors, or with separated ranges of full prime powers | $2n-2$ for $n\ge2$ and sufficiently large $M$ under the stated source hypotheses. The written Hall proofs build on Chen Zhisui's primary and backup placement. [Precise hypotheses](research/strict_support_2026_12_05/). |
 | $M\le2400$ or $n\le100$, for $n\ge2$ and all shifts | $2n-2$ by finite Hall certificates and an elementary large-length proof. The same bound holds for arbitrary $n$ if at most 100 rows have more than two distinct prime factors. [Proof and replay](research/exact_2026_12_05/finite-cofactor-hall.md) · [Extension to a larger source](research/exact_2026_12_05/extending-a-core.md). |
 | $2\le n\le M/(\log M)^C$, for a sufficiently large absolute $C$ and sufficiently large $M$ | $2n-2$ by reserving two positions in Chen Zhisui's construction. This uses the written ticket estimates in his Section 2. [Proof and upstream sources](research/exact_2026_12_05/chen-sparse.md). |
 | Every row has at most $(\log\log M)/3$ distinct prime divisors, for sufficiently large $M$ | $2n-2$ for $n\ge2$ by a written Hall argument. The balanced partition and two reserved rows have Lean proofs. [Proof](research/exact_2026_12_05/rank-bounds.md). |

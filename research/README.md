@@ -4,6 +4,7 @@ For the current conclusions and verification scope, start with [proof status](..
 
 ## Main proofs and verification
 
+- [Strict density threshold, prime support results, and the two-choice Hall margin](strict_support_2026_12_05/).
 - [Strict integral bounds, two implementations of finite lifting, and the hypotheses still open](exact_2026_12_05/).
 - [Short analytic article with the assembled Lean asymptotic](article_2026_12_04/).
 - [Proof in plain language and a map of the Lean modules](plain_language_2026_12_04/).
