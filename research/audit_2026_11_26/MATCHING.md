@@ -28,6 +28,33 @@ Indeed a matched source costs at most two positions in the accounting above, sav
 
 **Finite test.** The accompanying program computes one matching simultaneously for *every* source up to the indicated M with three or more distinct prime factors. At M = 512, 2,048, 8,192 and 32,768, all 122, 728, 3,688 and 17,073 rows respectively matched for each of three shifts: x=M, x=10^24+271, and a window centered near the product of the primes below 150. The script checks each edge by integer division and all selected offsets for distinctness. Each of those 12 windows therefore admits at most 2|A| positions for every source subset with that maximum, because rank-one and rank-two sources can be repaired separately. These are finite checks at fixed shifts. The missing estimate is uniform over every shift and over input sizes, including n/M tending to zero. A macroscopic deficiency would refute this particular sufficient condition; the weighted matching and shared-position constructions could still succeed.
 
+## A strict budget from a maximum-deficiency cut
+
+Let $n=|A|ge1$ and let $A_3={ain A:r(a)ge3}$. For $Ssubseteq A_3$ let $N(S)$ be the union of the banks obtained by deleting any one full prime power from each row of $S$. Choose $S$ maximizing $d=|S|-|N(S)|$ and write $T=N(S)$. For a set $E$ of positive integers put $E(p^j)={xin E:p^jmid x}$, and define
+$$
+ Delta(S,T)=sum_pmaxleft(0,max_{jge1}left[|S(p^j)|-|T(p^j)|
+ight]
+ight).
+$$
+All relevant primes and powers are bounded by $M$.
+
+**Lemma.** If $d>0$, then
+$$
+ H(A,I)le |T|+Delta(S,T)+2|A_3setminus S|+sum_{ain Asetminus A_3}r(a)
+       le 2n-|S|-d+Delta(S,T).
+$$
+In particular, $Delta(S,T)le |S|+d-1$ for any maximizing $S$ suffices for $H(A,I)le2n-1$. If $d=0$, the strict bound follows directly from the matching.
+
+For the first assertion, every $Usubseteq A_3setminus S$ satisfies
+$$
+ |N(U)setminus T|=|N(Scup U)|-|N(S)|ge |U|,
+$$
+by maximality of $d$. Match $A_3setminus S$ into $Isetminus T$ and select its distinct representatives together with the whole of $T$. For each matched row at most one full prime power remains unpaid. For the other rows outside $S$, count their full prime powers as unpaid. At a level $p^j$, the remaining demand is at most the positive deficit of $T$ against $S$ on that level plus the number of unpaid powers based at $p$. Adding that many positions of greatest remaining $p$-valuation up to the maximum over levels repairs every layer simultaneously. The whole interval supplies each source level, and the union of these additions uses at most $Delta(S,T)$ positions plus one per unpaid power. This gives the displayed bound.
+
+If $d=0$ and $A_3$ is nonempty, start with a matching of $A_3$. Choose a full multiple of each of its rows. If any chosen multiple is free, move its row there. Otherwise each row points to the row occupying its chosen multiple. Reassign the rows of any directed cycle to their chosen multiples. The assignment remains injective and at least one row is now paid in full. In either event the unpaid budget drops by one. If $A_3$ is empty, select one full multiple of any source row and repair the at most two powers per remaining row.
+
+This is a written reduction for all lengths and shifts. The arithmetic estimate $Delta(S,N(S))le |S|+d-1$ for a maximizing cut of positive deficiency remains to be proved. It would suffice even in instances where full cofactor matching fails.
+
 ## Compressing the obstruction to one price function
 
 For a target set T write C_j(T) for the number of rows a in A_j whose **entire** cofactor neighborhood is contained in T. Hall deficiency is equivalently max_T (C_j(T)−|T|): take T=N(S) in one direction and all rows trapped in T in the other. There are maximizing sets nested as T_3 ⊇ T_4 ⊇ ... . Indeed the indicator of N(a) ⊆ T is supermodular in T, and contributions from extra rows at the lower rank are increasing. Hence for i<j the sum of the objectives at T,S is at most the sum at T∪S,T∩S respectively. Taking T to be the largest maximizing set at level i forces S ⊆ T for any maximizer at level j. Largest maximizers exist by the same union argument at a single level.
