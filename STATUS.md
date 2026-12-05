@@ -24,7 +24,13 @@ The [local sparse integral bridge](research/article_2026_12_04/independent-spars
 
 | When $\tau(A,I)\le 2n$ | Evidence |
 | --- | --- |
-| $M\le 2n$ | Lean theorem `dense_exact`. [Source](research/formalization_2026_12_04/SignedAndFinite.lean). |
+| $M\le2400$ or $n\le100$, for $n\ge2$ and all shifts | $2n-2$ by finite Hall certificates and an elementary large-length proof. The same bound holds for arbitrary $n$ if at most 100 rows have more than two distinct prime factors. [Proof and replay](research/exact_2026_12_05/finite-cofactor-hall.md) · [Extension to a larger source](research/exact_2026_12_05/extending-a-core.md). |
+| $2\le n\le M/(\log M)^C$, for a sufficiently large absolute $C$ and sufficiently large $M$ | $2n-2$ by reserving two positions in Chen Zhisui's construction. This uses the written ticket estimates in his Section 2. [Proof and upstream sources](research/exact_2026_12_05/chen-sparse.md). |
+| Every row has at most $(\log\log M)/3$ distinct prime divisors, for sufficiently large $M$ | $2n-2$ for $n\ge2$ by a written Hall argument. The balanced partition and two reserved rows have Lean proofs. [Proof](research/exact_2026_12_05/rank-bounds.md). |
+| Two rows can be removed leaving average distinct-prime count at most two | $2n-2$, for $n\ge2$ and every $M$, by a two-row layerwise cover and prime-wise completion. [Signed-interval Lean theorem](research/exact_2026_12_05/TwoAnchorSigned.lean). |
+| $\lfloor\sqrt M\rfloor\ge4n/5+3$, for sufficiently large $n$ | $2n-1$ for arbitrary numbers of composite first factors, by a written simultaneous matching argument. [Proof](research/exact_2026_12_05/quadratic-matching.md). |
+| $M\le(2+\kappa)n$, for an absolute $\kappa>0$, $n\ge2$ and sufficiently large $M$ | $2n-2$ via written moment estimates and simultaneous deletion. The proof gives no numerical starting threshold. [Proof](research/exact_2026_12_05/dense-polynomial-window.md). |
+| $M\le2n$ | $2n-1$ for all $n\ge1$. At equality a direct finite variance inequality gives a removable site. [Written proof](research/exact_2026_12_05/dense-endpoint.md). The earlier non-strict bound is the Lean theorem `dense_exact`. [Source](research/formalization_2026_12_04/SignedAndFinite.lean). |
 | $M\ge(199/200)n^2$, for sufficiently large $n$ | Written proof of $2n-1$ with Lean checks of weighted matching and the quantitative lemmas. [Proof](research/article_2026_12_04/subquadratic-exact.md) · [Lean](research/article_2026_12_04/SubquadraticExact.lean). |
 | $\lfloor\sqrt M\rfloor\ge4n/5+3$ and fewer than $n/20$ composite first-factor rows, for sufficiently large $n$ | The same $2n-1$ bound. [Decomposition and proof](research/article_2026_12_04/subquadratic-exact.md#5-a-farther-range-with-few-composite-first-factors). |
 | $M\ge n(n-1)$, for sufficiently large $n$ | Written proof of $2n-1$ with Lean-verified multiple-union estimates, row reservations and tight-factor calculations. [Proof](research/article_2026_12_04/quadratic-exact.md) · [Lean](research/article_2026_12_04/QuadraticExact.lean). |
@@ -46,7 +52,9 @@ The support-budget proof is short. For each prime $p$, let $s_p$ count the membe
 | $6,7$ | $g(6)=8$ and $g(7)=9$ in the computer-assisted packages, with their stated upstream finite bounds. The formalization release did not rerun the complete seven-row verifier. [Six-row package](research/finite_bounds_g6_g9/) · [Seven-row package](research/g7_exact/). |
 | $8$ | $g(8)=11$. The lower witness is unconditional and the replayed upper bound uses $g(5)\le6$, $g(6)\le8$, and $g(7)\le9$. [Eight-row package](research/g8_exact/). |
 | $9$ | $12\le g(9)\le13$. The lower witness is unconditional. The upper certificate uses $g(8)\le11$ and its dependencies. [Nine-row package](research/g9_12_or_13/). |
-| $10,11,12,13,14$ | Upper bounds $16,19,22,25,28$, respectively, from $g(9)\le13$. Lean checks the finite screens and component lemmas. The full lifting argument is written. [Proof and replay scope](research/formalization_2026_12_04/exact-finite-screen.md). |
+| $2\le n\le43$ | $g(n)\le2n-2$ by finite two-site lifting starting with the elementary $g(2)=2$. [Proof, independent implementations and records](research/exact_2026_12_05/finite-lifting.md). |
+| $9\le n\le53$ | $g(n)\le2n-5$ by the same test starting from the earlier computer-assisted $g(9)\le13$ and its dependencies. C++ reached 53; Python and C++ records agree through 47. [Finite lifting](research/exact_2026_12_05/finite-lifting.md). |
+| $10,11,12,13,14$ (earlier certificate) | Upper bounds $16,19,22,25,28$, respectively, from $g(9)\le13$. Lean checks the finite screens and component lemmas. The full lifting argument is written. [Proof and replay scope](research/formalization_2026_12_04/exact-finite-screen.md). |
 
 ## Verification scope
 
