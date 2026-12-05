@@ -53,6 +53,23 @@ If $d=0$ and $A_3$ is nonempty, start with a matching of $A_3$. Choose a full mu
 
 This is a written reduction for all lengths and shifts. The arithmetic estimate $\Delta(S,N(S))\le |S|+d-1$ for a maximizing cut of positive deficiency remains to be proved. It would suffice even in instances where full cofactor matching fails.
 
+### The largest maximizing cut suffices
+
+The function $S\mapsto |S|-|N(S)|$ is supermodular. Indeed,
+$N(S_1\cup S_2)=N(S_1)\cup N(S_2)$ and
+$N(S_1\cap S_2)\subseteq N(S_1)\cap N(S_2)$. Two sets attaining the same maximum $d$ have a union and an intersection attaining $d$. Thus there is a unique largest maximizer $S_*$.
+
+Suppose $S\subseteq S'$ are both maximizers, with $T=N(S)$ and $T'=N(S')$. Write $k=|S'\setminus S|=|T'\setminus T|$. The matching outside $T$ described above maps all $k$ new rows to distinct sites in $T'\setminus T$. Let $e_p$ count the new rows whose assigned site omits their full power at $p$. At every level $p^j$, adding the new rows and sites increases the deficit by at most $e_p$. The maximum positive deficit for that prime therefore also increases by at most $e_p$. Since $\sum_p e_p\le k$,
+$$
+ \Delta(S',T')\le\Delta(S,T)+k,\qquad
+ |T'|+\Delta(S',T')-2|S'|\le |T|+\Delta(S,T)-2|S|.
+$$
+Thus the existence of a maximizing $S$ satisfying the strict budget is equivalent to checking that budget on $S_*$ alone.
+
+The set $S_*$ is available from any maximum matching. Direct an edge from each row to each of its neighbors and from each matched site to its owner. Let $S_*$ consist of the rows with no path to an unmatched site. All unmatched rows belong to this set, since a path from an unmatched row to an unmatched site would augment the matching. All neighbors of the set are matched within it, so its deficiency is exactly $d$. Conversely, any maximizing set has to contain all unmatched rows and has no neighbors other than the matched sites of its own rows. Those rows have no path to an unmatched site, proving the characterization.
+
+The selection lemma is exact and uniform. The estimate on the sum of prime-power deficits for $S_*$ is still an arithmetic requirement.
+
 ## Compressing the obstruction to one price function
 
 For a target set T write C_j(T) for the number of rows a in A_j whose **entire** cofactor neighborhood is contained in T. Hall deficiency is equivalently max_T (C_j(T)−|T|): take T=N(S) in one direction and all rows trapped in T in the other. There are maximizing sets nested as T_3 ⊇ T_4 ⊇ ... . Indeed the indicator of N(a) ⊆ T is supermodular in T, and contributions from extra rows at the lower rank are increasing. Hence for i<j the sum of the objectives at T,S is at most the sum at T∪S,T∩S respectively. Taking T to be the largest maximizing set at level i forces S ⊆ T for any maximizer at level j. Largest maximizers exist by the same union argument at a single level.

@@ -45,7 +45,7 @@ The [local sparse integral bridge](research/article_2026_12_04/independent-spars
 
 The support-budget proof is short. For each prime $p$, let $s_p$ count the members of $A$ divisible by $p$. Choose the $s_p$ positions of greatest $p$-valuation in $I$ and take their union over primes. For every $j\ge1$, the chosen positions for $p$ contain $\min(s_p,\#\{b\in I:p^j\mid b\})$ multiples of $p^j$. This is at least the number of source multiples of $p^j$, because every interval of length $M$ contains at least $\lfloor M/p^j\rfloor$ of them. Summing in $j$ proves product divisibility, and the union costs at most $\sum_p s_p=\sum_{a\in A}\omega(a)$. Reflection handles a negative interval. If zero is available, the singleton $\{0\}$ suffices for every nonempty source. [Lean layer budget](research/formalization_2026_12_04/IntervalLevelCover.lean).
 
-For an unrestricted instance, the [maximum-deficiency cut bound](research/audit_2026_11_26/MATCHING.md#a-strict-budget-from-a-maximum-deficiency-cut) isolates an exact sufficient inequality even when cofactor matching fails. The reduction is proved in writing. The required estimate on the sum of prime-power deficits remains open.
+For an unrestricted instance, the [maximum-deficiency cut bound](research/audit_2026_11_26/MATCHING.md#a-strict-budget-from-a-maximum-deficiency-cut) isolates an exact sufficient inequality even when cofactor matching fails. The largest maximum-deficiency set is optimal for the budget and can be found from any maximum matching. The reduction is proved in writing. The required estimate on the sum of prime-power deficits remains open.
 
 ## Finite claims
 
