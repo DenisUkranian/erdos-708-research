@@ -30,30 +30,28 @@ Indeed a matched source costs at most two positions in the accounting above, sav
 
 ## A strict budget from a maximum-deficiency cut
 
-Let $n=|A|ge1$ and let $A_3={ain A:r(a)ge3}$. For $Ssubseteq A_3$ let $N(S)$ be the union of the banks obtained by deleting any one full prime power from each row of $S$. Choose $S$ maximizing $d=|S|-|N(S)|$ and write $T=N(S)$. For a set $E$ of positive integers put $E(p^j)={xin E:p^jmid x}$, and define
+Let $n=|A|\ge1$ and let $A_3=\{a\in A:r(a)\ge3\}$. For $S\subseteq A_3$ let $N(S)$ be the union of the banks obtained by deleting any one full prime power from each row of $S$. Choose $S$ maximizing $d=|S|-|N(S)|$ and write $T=N(S)$. For a set $E$ of positive integers put $E(p^j)=\{x\in E:p^j\mid x\}$, and define
 $$
- Delta(S,T)=sum_pmaxleft(0,max_{jge1}left[|S(p^j)|-|T(p^j)|
-ight]
-ight).
+ \Delta(S,T)=\sum_p\max\left(0,\max_{j\ge1}\left[|S(p^j)|-|T(p^j)|\right]\right).
 $$
 All relevant primes and powers are bounded by $M$.
 
 **Lemma.** If $d>0$, then
 $$
- H(A,I)le |T|+Delta(S,T)+2|A_3setminus S|+sum_{ain Asetminus A_3}r(a)
-       le 2n-|S|-d+Delta(S,T).
+ H(A,I)\le |T|+\Delta(S,T)+2|A_3\setminus S|+\sum_{a\in A\setminus A_3}r(a)
+       \le 2n-|S|-d+\Delta(S,T).
 $$
-In particular, $Delta(S,T)le |S|+d-1$ for any maximizing $S$ suffices for $H(A,I)le2n-1$. If $d=0$, the strict bound follows directly from the matching.
+In particular, $\Delta(S,T)\le |S|+d-1$ for any maximizing $S$ suffices for $H(A,I)\le2n-1$. If $d=0$, the strict bound follows directly from the matching.
 
-For the first assertion, every $Usubseteq A_3setminus S$ satisfies
+For the first assertion, every $U\subseteq A_3\setminus S$ satisfies
 $$
- |N(U)setminus T|=|N(Scup U)|-|N(S)|ge |U|,
+ |N(U)\setminus T|=|N(S\cup U)|-|N(S)|\ge |U|,
 $$
-by maximality of $d$. Match $A_3setminus S$ into $Isetminus T$ and select its distinct representatives together with the whole of $T$. For each matched row at most one full prime power remains unpaid. For the other rows outside $S$, count their full prime powers as unpaid. At a level $p^j$, the remaining demand is at most the positive deficit of $T$ against $S$ on that level plus the number of unpaid powers based at $p$. Adding that many positions of greatest remaining $p$-valuation up to the maximum over levels repairs every layer simultaneously. The whole interval supplies each source level, and the union of these additions uses at most $Delta(S,T)$ positions plus one per unpaid power. This gives the displayed bound.
+by maximality of $d$. Match $A_3\setminus S$ into $I\setminus T$ and select its distinct representatives together with the whole of $T$. For each matched row at most one full prime power remains unpaid. For the other rows outside $S$, count their full prime powers as unpaid. At a level $p^j$, the remaining demand is at most the positive deficit of $T$ against $S$ on that level plus the number of unpaid powers based at $p$. For each prime take the unused positions of greatest valuation up to the largest remaining deficit at any level of that prime. The full interval supplies each source level, so this addition covers every level of the prime simultaneously. The union uses at most $\Delta(S,T)$ positions plus one per unpaid power. This gives the displayed bound.
 
 If $d=0$ and $A_3$ is nonempty, start with a matching of $A_3$. Choose a full multiple of each of its rows. If any chosen multiple is free, move its row there. Otherwise each row points to the row occupying its chosen multiple. Reassign the rows of any directed cycle to their chosen multiples. The assignment remains injective and at least one row is now paid in full. In either event the unpaid budget drops by one. If $A_3$ is empty, select one full multiple of any source row and repair the at most two powers per remaining row.
 
-This is a written reduction for all lengths and shifts. The arithmetic estimate $Delta(S,N(S))le |S|+d-1$ for a maximizing cut of positive deficiency remains to be proved. It would suffice even in instances where full cofactor matching fails.
+This is a written reduction for all lengths and shifts. The arithmetic estimate $\Delta(S,N(S))\le |S|+d-1$ for a maximizing cut of positive deficiency remains to be proved. It would suffice even in instances where full cofactor matching fails.
 
 ## Compressing the obstruction to one price function
 
