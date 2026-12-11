@@ -1,6 +1,14 @@
 # Proof status
 
-Updated 5 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. The unrestricted exact inequality $g(n)\le 2n$ remains open. [Problem and notation](README.md#problem).
+Updated 12 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. A proposed proof of the unrestricted exact bound is available for review. [Problem and notation](README.md#problem).
+
+## Candidate proof of the integral bound
+
+The [12 December manuscript](research/integral_bound_2026_12_12/EP708_Integral_Bound.pdf) claims that for $n\ge1$ distinct integers $A\subseteq\{2,\ldots,M\}$ and every interval $I$ of $M$ consecutive integers, some $B\subseteq I$ satisfies $|B|\le 2n-1$ and $\prod_{a\in A} a\mid\prod_{b\in B}b$. This would imply $g(n)\le2n-1$.
+
+- **Written argument.** A minimal failing divisor forces lower bounds on prime multiplicities. Lemmas 5 and 7–9 compare the cost of rounding with the slack in the valuation program, accounting for overlapping sets of multiples. The sampling argument builds on @begcdn's work. Appendix A uses explicit estimates of Rosser and Schoenfeld.
+- **Replayed computations.** Two implementations checked the scalar inequality for every $9\le N\le2{,}000{,}000$. The smallest margin was $1/4$, first attained at $N=13$. The [bounded-length Hall calculation](research/exact_2026_12_05/finite-cofactor-hall.md) passed for $2\le M\le2400$. A separate script checks the numerical constants by rational arithmetic.
+- **Verification scope.** This AI-assisted research draft awaits independent mathematical review. The general proof has not been formalized in Lean. See the [source, programs and reproduction instructions](research/integral_bound_2026_12_12/) and [replay logs](research/integral_bound_2026_12_12/logs/).
 
 <a id="what-remains-to-the-asymptotic"></a>
 <a id="how-the-asymptotic-is-completed"></a>

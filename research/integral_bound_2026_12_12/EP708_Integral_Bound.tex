@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{173955}
+\definecolor{accent}{HTML}{05685D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={An integral bound for Erdos Problem 708}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{ink}{ERD\H OS 708 \quad / \quad RESEARCH NOTE}}\rhead{\small\textcolor{ink}{12 December 2026}}
+\lfoot{\small\textcolor{accent}{Candidate proof \enspace $\cdot$ \enspace For mathematical review}}\rfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\T}{T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Bk}{\mathcal B}
+\newcommand{\reference}[2]{\href{#1}{#2}}
+\linespread{1.075}
+\allowdisplaybreaks
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+\raggedbottom
+{\LARGE\bfseries\color{ink} An integral bound for Erd\H os Problem 708\par}
+\vspace{6pt}
+{\color{accent}The Erd\H os--Sur\'anyi interval product problem \enspace $\cdot$ \enspace Research draft\par}
+\medskip
+
+For a positive integer $D$ and a finite set $I$ of integers, write $\tau_I(D)$ for the minimum of $|B|$ over subsets $B\subseteq I$ with $D\mid\prod_{b\in B} b$, taking the minimum to be infinite if necessary. Write $[M]=\{1,\ldots,M\}$ and $v_p(x)$ for the exponent of a prime $p$ in a positive integer $x$.
+
+\begin{theorem}\label{main}
+Let $A\subseteq[M]\setminus\{1\}$ have size $n\ge1$, and let $I$ consist of $M$ consecutive integers. Then
+\[
+ \boxed{\displaystyle \tau_I\left(\prod_{a\in A}a\right)\le 2n-1.}
+\]
+\end{theorem}
+This gives $g(n)\le 2n-1$ in the at-most formulation of~\cite{problem}, by taking $M=\max A$. It implies both upper bounds asked for in the problem.
+
+\textbf{Outline.} A divisor $D$ minimal among failures forces large multiplicities at small primes. At an optimal vertex of a linear program, rounding up costs at most $\sum_{p\mid D}(1-z_p)$ for suitable dual prices $z_p$. Under the failure assumption we show that the difference between $2n$ and the fractional optimum must strictly exceed this sum. The argument uses three estimates.
+
+\begin{enumerate}
+\item An exact comparison between the shifted interval and $[M]$ leaves two explicit nonnegative sums. The proof uses independent fair sampling as in~\cite{beg}, keeping all powers of the current prime together.
+\item To control overlaps, we count the sites above each threshold of one of these sums. A separate estimate for a prime with $z_p>2\log_M p$ gives strictness.
+\item We divide each outstanding cost equally among the occurrences of its prime in a factorization of $D$. A bound for each original row follows from the multiplicities forced by minimality.
+\end{enumerate}
+Sections~\ref{minimal}--\ref{rows} give the main argument. Appendix~\ref{scalar} proves the scalar estimate used in the comparison. Appendix~\ref{base} gives the elementary and finite starting ranges from~\cite{finite}. The two finite calculations use integer arithmetic. The checking programs accompany this draft. The general proof awaits external review and formal verification.
+
+\textbf{Why the convention matters.} If one insists on the same exact size $|B|=g(n)$ for every input, no such function exists. For $n=10$, the set $\{2,\ldots,11\}$ forces $g(10)\le11$. Now take all ten products $pq$ with $p\le q$ in $\{29,31,37,41\}$, including squares. Center $1681$ consecutive integers at $x=(29\cdot31\cdot37\cdot41)^2$. Any other site supplies at most one of these prime factors with multiplicity, since any pair would divide a nonzero offset of magnitude at most $840<29^2$. The center supplies eight and the demand is twenty, so at least thirteen sites are needed.
+
+\newpage
+\section{A minimal failing divisor}\label{minimal}
+
+If $0\in I$, take that site. Reflection handles a wholly negative interval. Henceforth $I$ is positive. If $n=1$, take a multiple of the single entry. By Appendix~\ref{base} we can assume $M\ge2401$ and $n\ge11$. Write
+\[
+       R=\sqrt M\ge49,\qquad m=2n-1\ge21 .
+\]
+Suppose Theorem~\ref{main} fails. Choose a divisor $D$ of $\prod_{a\in A}a$ minimal under divisibility with $\tau_I(D)>m$. Set $\mathcal P=\{p:p\mid D\}$, where $p$ always denotes a prime. For $p\in\mathcal P$ define
+\[
+    E_p=v_p(D),\qquad k_p=\lfloor\log_p M\rfloor,\qquad
+    \ell_p=\log_R p=\frac{2\log p}{\log M}>\frac{2}{k_p+1}.
+\]
+The total supply of every valuation in $I$ suffices, since for each $p^j$ the interval contains at least $\lfloor M/p^j\rfloor$ multiples, as many as in $[M]$.
+
+\begin{lemma}\label{mult}
+If $p\in\mathcal P$ and $p\le R$, then $E_p>(R/p)^{19/20}$. In particular $E_p\ge2$.
+\end{lemma}
+\begin{proof}
+By minimality, $D/p$ can be covered with at most $m$ sites. Such a cover can be extended to cover $D$ with at most one additional site by total supply. Thus it needs exactly $m$ sites, and the sum of their $p$-valuations is exactly $E_p-1$.
+
+Allocate the prime factors of $D/p$ to these $m$ sites, respecting the valuations at each site. The allocated factors divide their respective sites and have product $D/p$. Let $d$ be the smallest allocated factor. The site carrying $d$ cannot be divisible by $pd$, since every selected $p$-factor was allocated. Every multiple of $pd$ in $I$ must already be selected. Otherwise replacing the site carrying $d$ by that multiple covers $D$ at cost $m$. Consequently
+\[
+ E_p-1\ge\left\lfloor\frac M{pd}\right\rfloor,\qquad
+ d\le (D/p)^{1/m}\le (M^n/p)^{1/m}.
+\]
+Since $2n=m+1$, these inequalities give
+\[
+ E_p>\frac{M}{pd}\ge (R/p)^{1-1/m}\ge(R/p)^{19/20}.\qedhere
+\]
+\end{proof}
+
+We use several elementary consequences of this estimate. For $u$ supported on $\mathcal P$ put $\mu(u)=\sum_{p\mid u}v_p(u)/E_p$, including $\mu(1)=0$.
+
+\newpage
+\begin{lemma}\label{size}
+For $p\in\mathcal P$ with $p\le R$ we have
+\[
+ E_p=2\ \Longrightarrow\ p>R/2.08,\qquad
+ E_p\ge3\ \Longrightarrow\ E_p\log p>2\log R .
+\]
+If $u\le 2.08R$ is supported on primes $p\in\mathcal P$ with $p\le R$ and $E_p\ge3$, then $\mu(u)\le 1/2$.
+\end{lemma}
+\begin{proof}
+Let $\alpha=19/20$. Use
+\[
+ 2.08^\alpha>2,\qquad 3.19^\alpha>3,\qquad 4.31^\alpha>4.
+\]
+The first implication follows immediately. For the second, if $p>R/3.19$ then $3\log p>2\log R$ since $R>3.19^3$. For smaller $p$, and also for use below, the function $(R/x)^\alpha\log x$ takes its minimum on $[2,R/c]$ at an endpoint, by differentiation. At $x=R/c$ its value exceeds
+\[
+ \begin{cases}
+ 3\log(R/3.19)>2\log R& (c=3.19),\\
+ 4\log(R/4.31)>2\log(2.08R)& (c=4.31).
+ \end{cases}
+\]
+At $x=2$ it exceeds $2\log(2.08R)$, since $(49/2)^\alpha>20$, $2^{20}>(2.08\cdot49)^2$ and $\log(2.08R)/R^\alpha$ decreases for $R\ge49$. This proves the second implication by Lemma~\ref{mult}.
+
+If every prime of $u$ is at most $R/4.31$, the second endpoint estimate gives $E_p\log p>2\log(2.08R)$ for each. Summing with the multiplicities in $u$ yields $\mu(u)\le1/2$. Otherwise remove one prime $p>R/4.31$. The remaining integer is at most $8$ since $2.08\cdot4.31<9$. When present, the primes $2,3,5,7$ have respectively
+\[
+                  E_2\ge21,\quad E_3\ge15,\quad E_5\ge9,\quad E_7\ge7
+\]
+by Lemma~\ref{mult} at $R=49$. Thus $\mu(u/p)\le\max(3/21,1/21+1/15,1/9,1/7)\le1/6$. The removed occurrence contributes at most $1/3$.
+\end{proof}
+
+In particular, for $p\le R$ with $2\le E_p\le k_p$ we have
+\begin{equation}\label{logcheap}
+ \ell_p\ge \frac1{E_p}+\frac{1-1/E_p}{k_p}.
+\end{equation}
+For $E_p\ge3$ the right side is at most $2/E_p$. For $E_p=2$ it is at most $3/4$, while $p>R/2.08>R^{3/4}$.
+
+\newpage
+\section{The cost of rounding}\label{lp}
+Minimize $\sum_{x\in I}X_x$ under
+\[
+    0\le X_x\le1,\qquad
+    \sum_{x\in I} v_p(x)X_x\ge E_p\quad(p\in\mathcal P).
+\]
+Take an optimal vertex and optimal dual prices $z_p\ge0$, setting $z_p=0$ off $\mathcal P$. Write $t_+=\max(t,0)$ and put
+\[
+ W(x)=\sum_p z_pv_p(x),\quad J=\sum_{x\in I}(W(x)-1)_+,\quad
+ L=2n-\sum_{p\in\mathcal P} E_pz_p+J.
+\]
+The fractional optimum is $2n-L$ by linear programming duality. Indeed minimizing $(1-W(x))X_x$ on $[0,1]$ gives $-(W(x)-1)_+$. We may take $z_p\le1$, since lowering a price above one to one decreases $J$ by the price difference times the entire available valuation, at least the corresponding loss in $\sum E_pz_p$.
+
+\begin{lemma}\label{round}
+In the assumed counterexample,
+\begin{equation}\label{upper}
+             L\le\sum_{p\in\mathcal P}(1-z_p).
+\end{equation}
+Moreover there is a $P\in\mathcal P$ with $z_P>\ell_P$.
+\end{lemma}
+\begin{proof}
+Let $F$ be the set of strictly fractional sites, $d=|F|$ and $s=\sum_{x\in F}X_x$. Each such site has $W(x)=1$ by complementary slackness. At a vertex the tight valuation rows restricted to $F$ have rank $d$, since a nonzero null direction would allow two opposite small perturbations. Choose $d$ independent tight rows $\mathcal B$. On each such row the contribution from $F$ is a positive integer, the residual after the sites with $X_x=1$. Indeed the row is nonzero on $F$, and each $X_x$ there is positive. Hence
+\[
+ s=\sum_{x\in F}W(x)X_x\ge\sum_{p\in\mathcal B}z_p.
+\]
+Rounding every positive variable up to one gives a cover of cardinality $2n-L+d-s$, which by hypothesis is at least $2n$. Thus $L\le d-s\le\sum_{p\in\mathcal B}(1-z_p)$, proving~\eqref{upper}.
+
+Distinctness gives $D<M^n$, so $\sum_{p\in\mathcal P}E_p\ell_p<2n$. The hinge $(t-1)_+$ is superadditive for nonnegative inputs, and $I$ contains a multiple of every $p^{k_p}$. Consequently
+\begin{equation}\label{high}
+      L>\sum_{p\in\mathcal P}\left[E_p(\ell_p-z_p)+(k_p z_p-1)_+\right].
+\end{equation}
+
+\newpage
+If $z_p\le\ell_p$, the bracket in~\eqref{high} is at least $1-z_p$. For $p>R$ this follows from $\ell_p>1$. For $p\le R$ suppress subscripts and consider
+\[
+                E(\ell-z)+(kz-1)_++z,\qquad 0\le z\le\ell.
+\]
+Its minimum is attained at $1/k$ or $\ell$ because $E\ge2$ and $\ell>2/(k+1)>1/k$. At $\ell$ its value exceeds one. At $1/k$ use~\eqref{logcheap} when $E\le k$. When $E\ge k+1$, the value there is at least $(k+1)\ell-1>1$. Thus if all prices satisfy $z_p\le\ell_p$, \eqref{high} contradicts~\eqref{upper}.
+\end{proof}
+
+\section{A comparison with an explicit remainder}\label{comparison}
+For the rest of the proof we use the functions and capped contributions
+\[
+ f(t)=(t-1)_+,\qquad g_0(t)=\min(1,f(t)),\qquad
+ V_p(x)=\min(1,z_pv_p(x)),\quad V(x)=\sum_p V_p(x).
+\]
+Define $U=W-V$ and $H=g_0(W)-g_0(V)$, both pointwise nonnegative. Then
+\[
+ f(W)-f(V)=U,\qquad H=\min\{U,(2-V)_+\},
+\]
+since $U>0$ implies $V\ge1$. Write
+\[
+ \Gamma=J-\sum_{a=1}^M(W(a)-2)_+ .
+\]
+\begin{lemma}\label{gap}
+For every price vector in $[0,1]$ supported on the primes at most $M$,
+\begin{equation}\label{gapineq}
+ \Gamma\ \ge\ \tfrac12\sum_{x\in I}g_0(V(x))+\sum_{a=1}^M H(a).
+\end{equation}
+\end{lemma}
+
+We prove this comparison using the following sampling estimate. At each positive integer $x$, toss independent fair coins indexed by the layers $(q,j)$ with $q$ prime and $1\le j\le v_q(x)$. A success retains the layer. Include all coins, even those with zero price. Write $\mathcal S_{<r}(x)$ for the retained layers at primes strictly less than $r$, and let $P^+(y)$ denote the largest prime factor, with $P^+(1)=1$.
+
+\newpage
+\begin{lemma}\label{distribution}
+For a prime $r$, an interval $J'$ of $N$ consecutive positive integers and any nonnegative function $\varphi$ of a finite set of layers,
+\[
+ \sum_{x\in J'}\E\varphi(\mathcal S_{<r}(x))
+ \ \ge\sum_{\substack{y\le N\\P^+(y)\ge r}}\E\varphi(\mathcal S_{<r}(y)).
+\]
+\end{lemma}
+\begin{proof}
+Fix an exact outcome $F$ on bases below $r$. Let $d$ be the least common multiple of the prime powers in $F$, with $d=1$ for the empty set. Write $w_{<r}(u)=2^{-\sum_{p<r}v_p(u)}$. The probability of $F$ is zero unless $d\mid x$, in which case it equals $w_{<r}(d)w_{<r}(x/d)$. If $d>N$, the right side for $F$ is zero. Otherwise keep $\lfloor N/d\rfloor$ consecutive quotients of multiples of $d$ in $J'$. Lemma~\ref{transfer} in Appendix~\ref{scalar} applied to these quotients gives the comparison for $F$, since division by $d$ preserves the presence of a prime $\ge r$. Multiply by $\varphi(F)$ and sum.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{gap}]
+Assign layer $(p,i)$ the weight
+\[
+ \lambda_{p,i}=\min(1,iz_p)-\min(1,(i-1)z_p).
+\]
+These weights sum to $V_p(x)$ at $p$ for the layers present at $x$. Denote the total retained weight below $p$ by $S_{<p}(x)$ and set $\Delta_c f(t)=f(t+c)-f(t)$. Use the full current contribution and the sampled preceding contributions to define
+\[
+ C(x)=\sum_{p\le M}\E\Delta_{V_p(x)} f(S_{<p}(x)).
+\]
+We will prove both estimates
+\begin{equation}\label{twoestimates}
+ \sum_{x\in I}C(x)\ge\sum_{a\le M}(V(a)-2)_+,\qquad
+ f(V(x))-C(x)\ge \tfrac12 g_0(V(x)).
+\end{equation}
+
+\textbf{Comparison of the sums.} On any initial segment of the primes the corresponding partial sum of $C$ is at least twice the expected $f$ of the retained total there. Indeed, if $Y$ is the retained weight at one prime with full contribution $v$, then $0\le Y\le v$ and $\E Y=v/2$. By the convex chord bound $2\E\Delta_Y f(t)\le\Delta_v f(t)$ for every preceding total $t$. Condition on the earlier coins and telescope.
+
+\newpage
+Write $u_{p,i}=\sum_{h<i}\lambda_{p,h}$ and let $Y_{r,<j}$ be the retained weight of the first $j-1$ layers at $r$. Split each full $p$-increment into its individual increments with preceding weight $u_{p,i}$. For each of these increments, telescope the earlier random total by adding coins in increasing order of base and then height. The result is the sum of $\sum_p f(V_p(x))$ and the terms
+\begin{equation}\label{cross}
+ \frac12\E\!\left[\Delta_{\lambda_{r,j}}\Delta_{\lambda_{p,i}} f
+ (u_{p,i}+Y_{r,<j}+S_{<r}(x))\right],
+ \quad p>r,\quad p^ir^j\mid x,\quad i,j\ge1 .
+\end{equation}
+The coefficient $1/2$ is the probability of retaining $(r,j)$. Every term is nonnegative by convexity. The single-prime terms vanish here because $V_p\le1$.
+
+For each fixed pair $p^i,r^j$ in~\eqref{cross}, divide the multiples in $I$ by $p^ir^j$ and keep $\lfloor M/(p^ir^j)\rfloor$ consecutive quotients. If this is zero there is no term to compare in $[M]$. Otherwise the division preserves all valuations below $r$, and $Y_{r,<j}$ has the same law at all these multiples, independent of the lower bases. Lemma~\ref{distribution} therefore bounds the sum of~\eqref{cross} in $I$ from below by the corresponding sum over $a\in[M]$ divisible by $p^ir^j$ with $P^+(a/(p^ir^j))\ge r$.
+
+If this last test fails, $p,r$ must be the two largest distinct prime factors of $a$. Delete \emph{all} terms between those two bases in the expansion of $C(a)$, obtaining $C_*(a)$. For fewer than two distinct bases leave $C(a)$ unchanged. We have proved $\sum_I C\ge\sum_{a\le M}C_*(a)$. For $a$ with largest bases $p>r$ write $S=S_{<r}(a)$. The part below $r$ contributes at least $2\E f(S)$ by the convex chord bound. The last two increments after deletion are precisely $\E\Delta_{V_p(a)}f(S)$ and $\E\Delta_{V_r(a)}f(S)$, since every increment involving a coin at $r$ in the $p$-term has been removed. Hence
+\[
+ C_*(a)\ge \E[f(S+V_p(a))+f(S+V_r(a))]
+          \ge (V(a)-2)_+.
+\]
+Here $2\E S=V(a)-V_p(a)-V_r(a)$. With fewer than two distinct bases the right side is zero. This proves the first part of~\eqref{twoestimates}.
+
+\textbf{The pointwise remainder.} Fix a prime in the sum for $C(x)$, and write $t$ for the full earlier weight, $S$ for its sample and $v\le1$ for the current full contribution. Put $h=\Delta_v f$. The variables $S$ and $t-S$ have the same law. We claim
+\[
+ h(t)-\E h(S)\ \ge\ \tfrac12\big(g_0(t+v)-g_0(t)\big).
+\]
+
+\newpage
+For $0\le t\le1$, $h$ is convex on $[0,t]$ with $h(0)=0$, so $\E h(S)\le h(t)/2$ and $g_0(t+v)-g_0(t)=h(t)$. For $1\le t\le2$ we have
+\[
+ h(t)-h(S)=\min(v,(1-S)_+).
+\]
+Adding this expression for $S$ and $t-S$ gives at least $\min(v,2-t)$, the required increment of $g_0$. For $t\ge2$ the right side of the claim vanishes and $h$ is nondecreasing. Summing proves the second estimate in~\eqref{twoestimates}.
+
+Finally $U(x)=\sum_p(z_pv_p(x)-1)_+$ has nonnegative increments in each separate exponent. Counting multiples at every layer gives $\sum_I U\ge\sum_{a\le M}U(a)$. Since $(s-2)_+=f(s)-g_0(s)$ we get
+\[
+ \Gamma=\sum_I f(V)-\sum_{a\le M}(V(a)-2)_+
+      +\sum_I U-\sum_{a\le M}U(a)+\sum_{a\le M}H(a).
+\]
+Together with~\eqref{twoestimates} this is~\eqref{gapineq}.
+\end{proof}
+
+\section{Simultaneous bounds for all primes}\label{simultaneous}
+Return to the prices of Lemma~\ref{round}. For each $q\in\mathcal P$ define
+\begin{align*}
+ h_q&=\sum_{i=2}^{k_q} H(q^i)+
+       \sum_{\substack{p\in\mathcal P,\ p\ne q,\ j\ge2\\ p^j q\le M}} H(p^j q),
+ &\delta_q&=\max_{1\le d\le M/q}g_0(V(d)),\\
+ w_q&=\min\{\delta_q,(1-z_q-h_q)_+\},
+ &c_q&=(1-z_q-h_q-\delta_q)_+ .
+\end{align*}
+The maximum is over positive integers. These $h_q$ use disjoint integers, since the mixed terms have exactly one base of exponent one and one of exponent at least two. Explicitly, for $p\ne q$,
+\[
+ H(p^j)=\min(1,(jz_p-1)_+),\qquad
+ H(p^jq)=\min(1-z_q,(jz_p-1)_+).
+\]
+The decomposition to be used is
+\begin{equation}\label{split}
+    1-z_q=\min(1-z_q,h_q)+w_q+c_q .
+\end{equation}
+The first two terms will be bounded together using Lemma~\ref{gap}. The last will be distributed over the factors of $D$.
+
+\newpage
+\begin{lemma}\label{residual}
+For every $q\in\mathcal P$,
+\begin{align}
+ c_q&\le 1-z_q,\qquad
+ c_q\le (2-z_q-W(d))_+\quad(1\le d\le M/q), \label{testing}\\
+ c_q>0&\ \Longrightarrow\quad z_q<2/(k_q+1)\quad\text{and}\quad c_q\le 2-(k_q+1)z_q. \label{cap}
+\end{align}
+The price restriction $z_q<2/(k_q+1)$ also holds if $w_q>0$.
+\end{lemma}
+\begin{proof}
+Whenever $c_q+w_q>0$ we have $h_q<1-z_q$. For $k_q\ge2$ the top term $H(q^{k_q})$ then gives $h_q\ge k_q z_q-1$. For $k_q=1$ the same inequality is automatic. This yields~\eqref{cap} and the assertion about $w_q$.
+
+It remains to prove the second inequality of~\eqref{testing} when $c_q>0$. For each $p^j\Vert d$ with $p\ne q$ and $jz_p>1$, the term $H(p^jq)$ occurs in $h_q$, since $j\ge2$. It equals $jz_p-1$, since otherwise $h_q\ge1-z_q$. If $q^j\Vert d$ with $jz_q>1$, the term $H(q^{j+1})$ similarly contributes at least $jz_q-1$. Thus $h_q\ge U(d)$. Also $\delta_q<1$ implies $V(d)<2$ and $\delta_q\ge(V(d)-1)_+$. We obtain
+\[
+ c_q=1-z_q-h_q-\delta_q\le 1-z_q-U(d)-(V(d)-1)_+
+     \le 2-z_q-W(d).
+\]
+\end{proof}
+
+\begin{lemma}\label{strict}
+With the prime $P$ given by Lemma~\ref{round},
+\begin{equation}\label{paid}
+      \Gamma>\sum_{q\in\mathcal P}\big(\min(1-z_q,h_q)+w_q\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $w_q=0$ for absent primes. If $w_q\ge t>0$, take a maximizing $d$ for $\delta_q$. At least $\lfloor M/d\rfloor\ge q$ sites in $I$ are multiples of $d$. At each, $g_0(V(x))\ge t$ by monotonicity under divisibility. If $N_t$ is the number of sites reaching $t$, every such prime $q$ is at most $N_t$. Counting $2$ and the odd integers starting at $3$ gives
+\[
+ \#\{q:w_q\ge t\}\le \tfrac12 N_t+\tfrac12\mathbf1_{\{t\le\min(w_2,w_3)\}} .
+\]
+Indeed, if either prime is missing, the count is at most $N_t/2$ (also for $N_t\le2$).
+
+\newpage
+Integration in $t$ from $0$ to $1$ yields
+\begin{equation}\label{layercake}
+      \sum_q w_q\le \tfrac12\sum_{x\in I}g_0(V(x))
+                         +\tfrac12\min(w_2,w_3).
+\end{equation}
+This argument allows arbitrary overlap among the sets of multiples.
+
+It suffices by~\eqref{gapineq} to show that
+\[
+ \mathcal E=\sum_{a\le M}H(a)-\sum_{q\in\mathcal P}\min(1-z_q,h_q)
+              >\tfrac12\min(w_2,w_3).
+\]
+Write $k=k_P$, $z=z_P$, $K=\min(kz,2)$ and $X=M/P^k$. Since $1\ge z>\ell_P>2/(k+1)$, we have $k\ge2$ and $K>4/3$. Also
+\[
+       H(P^k)=K-1>1-z .
+\]
+Thus $\mathcal E>0$, which settles the case $\min(w_2,w_3)=0$. Otherwise $P\ge5$ and $z_2<1/6$ by Lemma~\ref{residual} since $k_2\ge11$.
+
+If $X\ge2$, the presence of $H(2P^k)$ in $h_2$ implies
+\begin{equation}\label{wtwo}
+ w_2\le 2-K.
+\end{equation}
+Indeed $w_2>0$ forces $H(2P^k)<1-z_2$, hence it equals $K-1$. For $X\ge4$ the integer $4P^k$ belongs to none of the lists in the $h_q$, as both exponents exceed one. Therefore
+\[
+ \mathcal E\ge H(4P^k)=\min(1-2z_2,K-1)>1/3>w_2/2.
+\]
+
+For $X<4$ we can instead use two pure powers. Since $H(P^{k-1})\ge K-1-z$ (also when $k=2$, with $H(P)=0$),
+\[
+ \mathcal E\ge H(P^k)+H(P^{k-1})-(1-z)\ge 2K-3.
+\]
+Now $kz>2-2\log_M X$. If $1\le X<2$, then $K>1.82$ since $M\ge2401$, giving $\mathcal E>0.64$. If $2\le X<4$, then $K>1.64$, giving $\mathcal E>0.28$ while $w_2/2<0.18$ by~\eqref{wtwo}. This proves strictness in every case.
+\end{proof}
+
+\newpage
+\section{Distributing the residual costs}\label{rows}
+For any positive integer $b\le M$ supported on $\mathcal P$ define
+\[
+          T(b)=\sum_{p\mid b}\frac{v_p(b)}{E_p}\,c_p,\qquad
+          B(b)=(2-W(b))_+ .
+\]
+\begin{lemma}\label{row}
+For every such $b$ one has $T(b)\le B(b)$.
+\end{lemma}
+\begin{proof}
+For each $p\mid b$, test~\eqref{testing} at $d=b/p$ to get $c_p\le B(b)$. Thus it suffices that the sum of $v_p(b)/E_p$ over $p$ with $c_p>0$ be at most one. We will use the following additional bounds whenever the corresponding cost is positive,
+\begin{equation}\label{small}
+       c_2/E_2\le 1/6-z_2,\qquad c_3/E_3\le 1/4-z_3 .
+\end{equation}
+Indeed $k_2\ge11,k_3\ge7$, and $E_2\ge21,E_3\ge15$ whenever present. Apply~\eqref{cap} with $k_p+1$ bounded below by $12,8$ respectively and divide the positive upper bound by $12,8$ respectively.
+
+\textbf{Case 1. All primes of $b$ are at most $R$.}
+If every $E_p\ge3$ on $b$, Lemma~\ref{size} gives $\mu(b)\le\log b/(2\log R)\le1$. If there is just one occurrence of a prime $p$ with $E_p=2$, remove it. The remainder is less than $2.08R$ and has $\mu\le1/2$ by Lemma~\ref{size}, so again $\mu(b)\le1$.
+
+Otherwise $b=pq s$ with $E_p=E_q=2$, allowing $p=q$. Both primes exceed $R/2.08$, so $s<2.08^2<5$. If $s=1$ or any of the prime costs present is zero, the sum of the positive-cost multiplicity fractions is at most one. Indeed $s\in\{1,2,3,4\}$ contributes at most $2/21$.
+
+It remains to take $s=r^h\in\{2,3,4\}$ and all three costs positive. Put $t_2=6$ and $t_3=4$. By~\eqref{cap} both $z_p$ and $z_q$ are less than $2/3$. Using~\eqref{small} and $c_p\le1-z_p$, $c_q\le1-z_q$ we obtain
+\[
+ 2-W(b)-T(b)\ge 1-\frac{z_p+z_q}{2}-\frac{h}{t_r}\ge0 ,
+\]
+since $h/t_r\le1/3$.
+
+\newpage
+\textbf{Case 2. A prime $q>R$ divides $b$.}
+Write $b=qd$ with $d<R$. For every $p\mid d$ the integer $d^2/p$ is at most $M/p$. Testing~\eqref{testing} there gives the stronger bound
+\begin{equation}\label{square}
+             c_p\le 2(1-W(d))_+ .
+\end{equation}
+If $W(d)\ge1$, all costs from $d$ vanish and $c_q/E_q\le c_q\le B(b)$. Otherwise, since $c_q/E_q\le1-z_q$, it suffices to show $T(d)\le1-W(d)$.
+
+This follows from~\eqref{square} whenever the positive-cost multiplicity fractions of $d$ sum to at most $1/2$. Without a prime of exponent $E_p=2$ this is Lemma~\ref{size}. If there is one, $d/p<2.08$ so $d=p$ or $2p$. Only $d=2p$ with both costs positive remains. In this situation~\eqref{small} and $z_p<2/3$ give
+\[
+         T(d)\le \frac{1-z_p}{2}+\frac16-z_2
+                        \le 1-z_p-z_2=1-W(d).
+\]
+This completes the proof.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Distribute the prime factors of $D$ among the original rows, writing $D=\prod_{a\in A}b_a$ with $b_a\mid a$. This is possible separately at each prime. Some $b_a$ may equal one or be repeated. Nevertheless, since $W(b_a)\le W(a)$ and the original rows $a$ are distinct,
+\begin{align*}
+ L&=J+\sum_{a\in A}\big(2-W(b_a)\big)\\
+  &=J-\sum_{a\in A}(W(b_a)-2)_+ +\sum_{a\in A} B(b_a)\\
+  &\ge\Gamma+\sum_{a\in A} B(b_a)
+   \ \ge\ \Gamma+\sum_{a\in A} T(b_a)
+   \ =\ \Gamma+\sum_{p\in\mathcal P}c_p .
+\end{align*}
+The second inequality is Lemma~\ref{row}, and the last equality uses $\sum_{a\in A}v_p(b_a)=E_p$. Lemma~\ref{strict} and~\eqref{split} now give
+\[
+             \boxed{\displaystyle L>\sum_{p\in\mathcal P}(1-z_p).}
+\]
+This contradicts~\eqref{upper}. No failing divisor exists.
+\end{proof}
+
+\appendix
+\newpage
+\section{A comparison of shifted weights}\label{scalar}
+This appendix supplies the estimate used in Lemma~\ref{distribution}. In this appendix $R,L,H$ are local notation. For $z\ge1$ let $w_z(x)=2^{-\sum_{p\le z}v_p(x)}$. Sums over $p$ are over primes. Put
+\[
+ A_z(N)=\sum_{x\le N}w_z(x),\qquad
+ B_z(N)=\sum_{\substack{x\le N\\P^+(x)\le z}}w_z(x),
+\]
+where $P^+$ denotes the largest prime factor and $P^+(1)=1$. Use the subscript $<p$ for the primes strictly below $p$. All sums over integers start at one.
+\begin{lemma}\label{transfer}
+For any interval $J$ of $N\ge1$ consecutive positive integers,
+\[
+                 \sum_{x\in J}w_z(x)\ge A_z(N)-B_z(N).
+\]
+\end{lemma}
+\textbf{Two simultaneous inequalities.}
+For intervals of lengths $N$ and $N+1$, define respectively
+\[
+ F_z(N)=B_z(N)-A_z(N)+\inf_{|J|=N}\sum_{x\in J} w_z(x),\qquad
+ G_z(N)=B_z(N)+A_z(N)-\sup_{|J|=N+1}\sum_{x\in J}w_z(x).
+\]
+We prove $F,G\ge0$ by induction on $N$ for every cutoff at once. With no primes, $F=1,G=0$. Write $h_p=\lfloor\log_p N\rfloor$, $t_{pj}=\lfloor N/p^j\rfloor$, and let $\sum'$ run over $p\le z$ and $1\le j\le h_p$. Then
+\begin{align*}
+ G_z(N)&\ge \sum'2^{-j} F_{<p}(t_{pj}),\\
+ F_z(N)&\ge 1+\sum'2^{-j} G_{<p}(t_{pj})-\sum_{p\le z}2^{-h_p}. \tag{A.1}
+\end{align*}
+Indeed $w_z(x)=1-\sum_{p\le z}\sum_{p^j\mid x,\ j\ge1}2^{-j}w_{<p}(x)$ by telescoping over increasing primes. Consequently $A_z=N-\sum'2^{-j}A_{<p}(t_{pj})$, while factoring out the full power of the largest prime factor gives $B_z=1+\sum'2^{-j}B_{<p}(t_{pj})$. In $N+1$ consecutive integers each quotient interval at $p^j$ contains at least $t_{pj}$ terms. In $N$ integers it has at most $t_{pj}+1$. For $j>h_p$ the latter contributes at most one before weighting, giving the tail in (A.1). This proves both recurrences. In particular $G\ge0$ follows from the induction hypothesis. For $F$ we can assume $z$ is below the largest prime $\le N$, if there is one, since otherwise $A_z=B_z$.
+
+\textbf{Paying the tails.} If $p\ge5$ and $t=\lfloor N/p\rfloor\ge3$, the $j=1$ term suffices to pay $2^{-h_p}$. Indeed $G_{<p}(t)\ge1/2$ from $q=2$ in (A.1), enough if $h_p\ge2$. Otherwise $t<p$. For $t\ge6$ the powers $2,4$ give $3/4$ and $q=3$ gives at least $1/4$, since $F_{<3}(m)\ge1-2^{-\lfloor\log_2m\rfloor}\ge1/2$ for $m\ge2$.
+
+\newpage
+For $t=3,4,5$ with $t<p$, $A_{<p}(t)=B_{<p}(t)$ equals $2,9/4,11/4$, respectively. In four consecutive sites two evens, including a multiple of four, lose at least $5/4$ relative to unit weights. In five sites the loss is at least $7/4$. Indeed three evens suffice, and if there are only two evens, the first, third and fifth sites are odd with one divisible by three. In six sites the three evens suffice again. These bounds give $G_{<p}(t)\ge1$ as required.
+
+For $N\le8$ it remains only to pay $p=2,3,5$, since a cutoff including $7$ is trivial. The first two cost at most one in total if present. When $5$ occurs in a nontrivial case $N\ge7$, they cost at most $3/4$ and $G_{<5}(1)\ge1/2$ from the even member of two consecutive sites. This pays the remainder. For $N\ge9$ the first two tails together cost at most $3/8$. Thus even one further prime above $N/3$ is affordable. We may now assume
+\[
+                 N\ge9,\qquad b=\pi(z)\ge b_0=\pi(N/3)+2 .
+\]
+
+\textbf{Larger cutoffs.} Remove from $J$ a site of maximum $p$-valuation for each prime $p\le z$, then remove arbitrary additional sites until exactly $R=N-b$ remain. For every $p\le z$ and $j\ge1$, at most $\lfloor(N-1)/p^j\rfloor$ multiples remain. Indeed if any such multiple existed at least one was removed, from at most $\lceil N/p^j\rceil$ originally. The sum of the exponents at bases $\le z$ on the remaining sites is at most
+\[
+ T=\sum_{p\le z}\sum_{j\ge1}\left\lfloor (N-1)/p^j\right\rfloor .
+\]
+Convexity gives the lower bound $R\,2^{-T/R}$. Also, for each integer $k\ge1$, the line through the values of $2^{-u}$ at $u=k,k+1$ minorizes it at every integer. Hence another lower bound is $((k+2)R-T)/2^{k+1}$. As $z>N/3$, the required right side is exactly
+\[
+ H(b)=\pi(N)-b+\tfrac12\big(\pi(\lfloor N/2\rfloor)-b\big)_+ .
+\]
+Indeed every nonsmooth number here is a prime above $z$ or twice such a prime.
+
+For $9\le N\le 2\,000\,000$ the attached integer certificate checks
+\begin{equation}
+ \max_{1\le k\le5}\{((k+2)R-T)/2^{k+1}\}\ge H(b)
+ \quad\text{at } b=b_0.                                             \tag{A.2}
+\end{equation}
+As $b$ increases by one, $R$ decreases by one and $T$ increases by at most two, or at most one for a new prime above $N/2$. Each line drops by at most $(k+4)/2^{k+1}\le5/4$ or $(k+3)/2^{k+1}\le1$, respectively. A new prime exceeds $N/3$ and its square exceeds $N$, so there are no further increments in $T$. The corresponding drops in $H$ are $3/2$ and $1$. Thus (A.2) suffices. The smallest margin, multiplied by $64$, is $16$ at $N=13$. To compute $T$ the program starts with $\sum_{m<N}\Omega(m)$, counting prime factors with multiplicity. It subtracts one for each excluded prime below $N$ and once more if its double is below $N$. It involves no sampling of shifts.
+
+\newpage
+\textbf{The unbounded range.} Write $L=\log N>14$ for $N>2\,000\,000$. We use the Rosser--Schoenfeld bounds~\cite{rs} (3.2), (3.5), (3.18),
+\[
+ \frac{x}{\log x}<\pi(x)<\frac{x}{\log x}\left(1+\frac{1.5}{\log x}\right),
+ \qquad
+ \sum_{p\le x}\frac1p<\log\log x+0.262+\frac{1}{2\log^2 x}
+\]
+for $x\ge286$. By summing through $100$ and bounding the remaining sum by $1/100$, $\sum_p1/(p(p-1))<0.79$. Therefore $T/N\le\log L+1.06$. We have $\pi(N)L/N<1.108$ and $\pi(N/2)L/N<0.586$. For $z\le N/2$, $R/N\ge0.957$ and $H(b)L/N<1.108+0.293-0.5=0.901$. For $z>N/2$, $R/N\ge0.92$ and $H(b)L/N<0.608$. To see these estimates, note that $T/N\le\sum_{p\le N}(1/p+1/(p(p-1)))$. Also $b\ge\pi(N/3)>N/(3L)$. For $z\le N/2$ the formula for $H$ subtracts $3b/2$, and $b\le\pi(N/2)$. For $z>N/2$ we use $b\ge\pi(N/2)>N/(2L)$ and $b\le\pi(N)$. The estimate at $N/2$ follows by substituting $\log(N/2)=L-\log 2$ into the upper bound and using $L>14$.
+
+For the two corresponding constants $\rho=0.957,0.92$, respectively,
+\[
+ \frac{L}{N}R\,2^{-T/R}
+ \ \ge\ \rho L\,2^{-(\log L+1.06)/\rho}
+ \ >\ \begin{cases}0.919&(\rho=0.957),\\0.793&(\rho=0.92).\end{cases}
+\]
+The displayed lower bounds follow by evaluation at $L=14$. The expression increases with $L$ since $\rho>\log 2$. These lower bounds exceed $0.901$ and $0.608$ respectively. This proves $F_z(N)\ge0$ and completes the induction. \hfill$\square$
+
+\newpage
+\section{Starting ranges and finite verification}\label{base}
+Here we give the starting argument of the project~\cite{finite}, including the finite Hall test. For $n\ge2$ it gives the stronger bound $2n-2$ when $M\le2400$ or $M\ge2n^3$. For $2\le n\le10$ they cover all lengths since $2n^3\le2000$.
+
+\textbf{Reserving two sites.} For two distinct rows $a,b$ choose a multiple of each in $I$. If the sites coincide, keep the common multiple and add a different multiple of $\gcd(a,b)$. There are at least two such multiples since $2\gcd(a,b)\le M$. For each $p^j$, the number of reserved multiples is at least the number of the two rows divisible by $p^j$.
+
+\textbf{Assigning factors.} Split each other row into blocks that are products of full prime powers $p^{v_p(a)}$ on disjoint bases. Assign some blocks to distinct unreserved sites divisible by them, and defer the rest as individual full prime powers. The constructions below need at most two blocks per row, including deferred ones.
+
+For each $p$, let $u_p$ count the deferred powers of $p$. At each $p^j$ the shortage of sites divisible by $p^j$ is at most $u_p$, and at most the total number of still unused multiples of $p^j$, by the supply bound. Choose up to $u_p$ unused sites of highest $p$-valuation, taking all if fewer are available. Their nested layer counts meet every such shortage. Make these choices independently for all $p$ from the same unused pool and take their union. This yields the required divisibility by summing the layer counts, using at most $2+2(n-2)$ sites.
+
+\textbf{Wide intervals.} Suppose $M\ge2n^3$. If a row has a full prime power at least $n$, defer that power and assign its cofactor, which is at most $M/n$. For a row below $n$ assign the whole row. Otherwise all its full prime powers are below $n$. Multiply them until the product $e$ first reaches $n$. This gives
+\[
+            e<n^2\le M/(2n-1),\qquad a/e\le M/n.
+\]
+Assign all first blocks (the cofactors or whole rows) before the second blocks $e$, omitting units. There are at least $n$ candidates for each first block, and the two reserved sites and first blocks together need at most $n$ sites. Second blocks have at least $2n-1$ candidates and the total needed is at most $2n-2$. Thus greedy assignment works.
+
+\newpage
+\textbf{Bounded lengths.} For $2\le M\le2400$ defer all full powers of a row with at most two distinct bases. For each other unreserved row defer its largest full power $Q$ and assign $d=a/Q$. For each block of lengths $L_0\le M\le U_0$ count all requests of type $d$ arising from distinct integers $2\le a\le U_0$ having at least three prime bases. Denote these counts by $t_d$. Work in any $L_0$ consecutive sites of $I$ and let $C_d$ be the multiples of $d$ therein. For every nonempty set $S$ of represented types we verify
+\[
+             \left|\bigcup_{d\in S} C_d\right|\ge 2+\sum_{d\in S}t_d.
+\]
+Deleting the two reserved sites then leaves Hall's condition for any actual subfamily of requests, so all the assignments exist.
+
+Here are details of the calculation in \texttt{verify\_cofactor\_hall.py}. For each $d$, $|C_d|\ge m_d=\lfloor L_0/d\rfloor$. Pairwise intersections have size at most $\lceil L_0/\operatorname{lcm}(d,e)\rceil$. To lower bound the increase when inserting $d$ after a family of earlier types $e$, take $m_d$ consecutive quotients of multiples of $d$. Those avoiding the moduli $e/\gcd(d,e)$ give new sites. Discard moduli divisible by another retained modulus. For a subcollection whose least common multiple is at most $3000$, compute the minimum number avoiding it by cycling over all starting residues. Subtract $\lceil m_d/q\rceil$ for every remaining modulus $q$ outside this subcollection and truncate below at zero. This gives a lower bound for every shift.
+
+The verifier enumerates subsets by inclusion and exclusion. It carries forward a lower bound on union size using the preceding estimates, including the pairwise inclusion--exclusion lower bound. Let $h_i$ bound the new sites of type $i$ from below against \emph{all} preceding types. In any continuation the demand minus union size can increase by at most $\sum_i(t_i-h_i)_+$ over future indices. This justifies pruning whenever the current union lower bound already exceeds or equals the current demand plus two plus this sum. Empty sets at the leaves require no check. The successful run covers $[2,2400]$ in 93 consecutive blocks with $2\,241\,629$ visited nodes.
+
+\textbf{Reproduction.} Run \texttt{python3 verify\_cofactor\_hall.py 2400} for this appendix. In Appendix~\ref{scalar}, \texttt{python3 verify\_scalar.py} checks (A.2) for all $1\,999\,992$ lengths in its range. The included \texttt{verify\_constants.py} checks numerical inequalities in the proof using rational arithmetic.
+
+\begin{thebibliography}{9}\small
+\bibitem{problem} T. Bloom, \href{https://www.erdosproblems.com/708}{Erd\H os Problem 708}, interval-product formulation.
+\bibitem{beg} begcdn, \href{https://github.com/begcdn/erdos-708/tree/bb2a4ae9}{An asymptotic upper bound for the Erd\H os--Sur\'anyi function}, in particular the half-sample construction. The present draft adds an exact scalar comparison and a remainder estimate for the sampled sums.
+\bibitem{finite} DenisUkranian, \href{https://github.com/DenisUkranian/erdos-708-research/blob/3e5fc2ac1ea8292b3e6f3b5febb9be28ace84b37/research/exact_2026_12_05/finite-cofactor-hall.md}{Strict integral covers for bounded maxima and bounded cardinalities}, commit \texttt{3e5fc2ac}. The bounded-length verifier is included with this draft.
+\bibitem{rs} J. B. Rosser and L. Schoenfeld, \href{https://doi.org/10.1215/ijm/1255631807}{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94, Theorems 1 and 5.
+\end{thebibliography}
+\end{document}

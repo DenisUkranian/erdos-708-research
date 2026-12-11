@@ -4,6 +4,7 @@ For the current conclusions and verification scope, start with [proof status](..
 
 ## Main proofs and verification
 
+- [Candidate proof of the integral bound $g(n)\le 2n-1$ and finite replay files](integral_bound_2026_12_12/). Independent review pending.
 - [Strict density threshold, prime support results, and the two-choice Hall margin](strict_support_2026_12_05/).
 - [Strict integral bounds, two implementations of finite lifting, and the hypotheses still open](exact_2026_12_05/).
 - [Short analytic article with the assembled Lean asymptotic](article_2026_12_04/).
