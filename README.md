@@ -1,6 +1,6 @@
 # Erdős–Surányi Problem 708
 
-**12 December 2026 · Candidate proof of the exact bound.** The new draft proposes $g(n)\le 2n-1$ for every $n\ge 1$ in the at-most formulation. It covers all shifts and all lengths $M\ge\max A$. The finite checks have been replayed. The general argument awaits independent review and has no Lean verification.
+**12 December 2026 · Candidate proof of the exact bound.** The new draft proposes $g(n)\le 2n-1$ for every $n\ge 1$ in the at-most formulation. It covers all shifts and all lengths $M\ge\max A$. The finite checks have been replayed. The general argument awaits independent review. The [partial Lean verification](research/integral_bound_2026_12_12/LEAN.md) proves some ranges and a conditional reduction. Two obligations remain.
 
 [Read the manuscript](research/integral_bound_2026_12_12/EP708_Integral_Bound.pdf) · [LaTeX](research/integral_bound_2026_12_12/EP708_Integral_Bound.tex) · [Source archive](research/integral_bound_2026_12_12/EP708_Integral_Bound_Source.zip) · [Proof guide and reproducibility checks](research/integral_bound_2026_12_12/)
 

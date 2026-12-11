@@ -4,7 +4,7 @@ Updated 12 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. A proposed 
 
 ## Candidate proof of the integral bound
 
-**Partial Lean check.** [IntegralBoundStart.lean](research/integral_bound_2026_12_12/IntegralBoundStart.lean) checks the complementary pair inequality in Lemma 5, the summation of row bounds and the final conditional contradiction for integer-scaled prices. Run `lean IntegralBoundStart.lean` with Lean 4.19.0. All three declarations depend only on `propext` and `Quot.sound`. The interval estimates, the row bounds themselves, the LP argument and the reduction to these inputs remain to be formalized.
+**Partial Lean check.** The [Lean 4.19.0 development](research/integral_bound_2026_12_12/LEAN.md) checks 36 public statements, including helper lemmas. It proves the strict bound for $M<2n$ and for $n=1$ and verifies the rounding and summation arguments from explicit assumptions. The [final theorem](research/integral_bound_2026_12_12/FinalReduction.lean) requires both `BaseRange` and `Build`. Neither has been discharged. [Clean replay and axiom audit](research/integral_bound_2026_12_12/lean-replay.txt).
 
 The [12 December manuscript](research/integral_bound_2026_12_12/EP708_Integral_Bound.pdf) claims that for $n\ge1$ distinct integers $A\subseteq\{2,\ldots,M\}$ and every interval $I$ of $M$ consecutive integers, some $B\subseteq I$ satisfies $|B|\le 2n-1$ and $\prod_{a\in A} a\mid\prod_{b\in B}b$. This would imply $g(n)\le2n-1$.
 

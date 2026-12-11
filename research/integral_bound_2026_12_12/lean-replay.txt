@@ -1,0 +1,70 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking IntegralBoundStart.lean
+'Erdos708.IntegralBound.complement_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.sum_rows' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.no_failure' depends on axioms: [propext, Quot.sound]
+Checking IntegralLedger.lean
+Checking SamplingGap.lean
+'Erdos708.IntegralBound.prefix_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.paired_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.sampling_gap' depends on axioms: [propext, Quot.sound]
+Checking LayerCount.lean
+'Erdos708.IntegralBound.layer_cake_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.layer_cake' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.prime_layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrictPower.lean
+'Erdos708.IntegralBound.strict_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Surplus.lean
+Checking ProductCover.lean
+Checking IntervalSupply.lean
+Checking FinalReduction.lean
+'Erdos708.IntegralBound.full_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.dense_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.singleton_cover' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.support_product' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.strict_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.cover_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.reduction (base : BaseRange) (build : Build) : IntervalClaim
+def Erdos708.IntegralBound.IntervalClaim : Prop :=
+∀ (A : List Nat) (M start : Nat),
+  A.Nodup →
+    0 < A.length → (∀ (a : Nat), a ∈ A → 2 ≤ a ∧ a ≤ M) → Covered A.length (product A) (List.range' (start + 1) M)
+def Erdos708.IntegralBound.Covered : Nat → Nat → List Nat → Prop :=
+fun n T I => ∃ B, B.Sublist I ∧ B.Nodup ∧ B.length < 2 * n ∧ T ∣ product B
+'Erdos708.IntegralBound.basis_cost' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.complement_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.cover_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.dense_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.factors_add' depends on axioms: [propext]
+'Erdos708.IntegralBound.factors_collect' depends on axioms: [propext]
+'Erdos708.IntegralBound.factors_mono' depends on axioms: [propext]
+'Erdos708.IntegralBound.fee_split' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.full_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.interval_factorial' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.layer_cake' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.layer_cake_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.matrix_bound' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.no_failure' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.paired_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.prefix_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.price_identity' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.prime_layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.product_perm' depends on axioms: [propext]
+'Erdos708.IntegralBound.product_snoc' depends on axioms: [propext]
+'Erdos708.IntegralBound.product_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.residual_test' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.round_coordinate' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.rounded_cost' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.rounding_identity' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.sampling_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.singleton_cover' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.strict_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.strict_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.strict_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.sum_le' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.sum_rows' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.support_product' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.target_gap' depends on axioms: [propext, Quot.sound]
