@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/wide-strict-audit.yml"
       - "research/article_2026_12_04/WideIntervalUpper.lean"
+      - "research/integral_bound_2026_12_12/**"
       - "research/formalization_2026_12_04/IntervalLevelCover.lean"
       - "research/formalization_2026_12_04/PairCoverPipeline.lean"
 
@@ -21,7 +22,7 @@ jobs:
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.30.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Create pinned Mathlib 4.19 workspace
+      - name: Create pinned Mathlib 4.30 workspace
         run: |
           mkdir -p /tmp/ep708wide
           cat > /tmp/ep708wide/lean-toolchain <<'EOF'
@@ -34,16 +35,33 @@ jobs:
           require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.30.0"
           lean_lib PairCoverPipeline
           lean_lib IntervalLevelCover
-          @[default_target] lean_lib WideIntervalUpper
+          lean_lib WideIntervalUpper
+          lean_lib IntegralBoundStart
+          lean_lib IntegralLedger
+          lean_lib SamplingGap
+          lean_lib LayerCount
+          lean_lib StrictPower
+          lean_lib Surplus
+          lean_lib ProductCover
+          lean_lib IntervalSupply
+          lean_lib FinalReduction
+          lean_lib NarrowReduction
+          @[default_target] lean_lib WideRangeBridge
           EOF
           cp research/formalization_2026_12_04/PairCoverPipeline.lean /tmp/ep708wide/PairCoverPipeline.lean
           cp research/formalization_2026_12_04/IntervalLevelCover.lean /tmp/ep708wide/IntervalLevelCover.lean
           cp research/article_2026_12_04/WideIntervalUpper.lean /tmp/ep708wide/WideIntervalUpper.lean
+          for name in IntegralBoundStart IntegralLedger SamplingGap LayerCount StrictPower Surplus ProductCover IntervalSupply FinalReduction NarrowReduction WideRangeBridge; do
+            cp "research/integral_bound_2026_12_12/${name}.lean" "/tmp/ep708wide/${name}.lean"
+          done
       - name: Download Mathlib cache and build wide theorem
         working-directory: /tmp/ep708wide
         run: |
           lake update
           lake exe cache get
           lake build WideIntervalUpper
+          lake build WideRangeBridge
           lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
           ! grep -q sorryAx /tmp/wide-axioms.txt
+          lake env lean WideRangeBridge.lean | tee /tmp/bridge-axioms.txt
+          ! grep -q sorryAx /tmp/bridge-axioms.txt
