@@ -29,7 +29,7 @@ theorem minimal_failure_divisor_of_source {n : Nat} {I : List Nat}
       (∀ u : Nat, u < d → u ∣ d → Covered n u I) :=
   exists_minimal_failing_divisor hfail
 
-theorem minimal_failure_is_nonzero {n d T : Nat} {I : List Nat}
+theorem minimal_failure_is_nonzero {d T : Nat}
     (hT : 0 < T) (hd : d ∣ T) : 0 < d := by
   by_cases hz : d = 0
   · subst d
