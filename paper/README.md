@@ -1,12 +1,17 @@
-# An integral bound for Erdős Problem 708
+# Two preprints on Erdős Problem 708
 
-[Read the paper](EP708_Integral_Bound.pdf) · [TeX source](EP708_Integral_Bound.tex) · [Lean proof](../lean/STRICT.md)
+| Result | Paper | TeX | Lean proof guide |
+| --- | --- | --- | --- |
+| $g(n)\le 2n-1$ for every $n\ge1$ | [An integral bound](EP708_Integral_Bound.pdf) | [Source](EP708_Integral_Bound.tex) | [Strict bound](../lean/STRICT.md) |
+| $2n-g(n)=\Theta(\sqrt n)$ without restrictions | [A square-root deficit](SquareRoot.pdf) | [Source](SquareRoot.tex) | [Square-root law](../lean/SQUARE_ROOT.md) |
 
-The [square-root follow-up](SquareRoot.pdf) is a separate proposal for independent review. The [source](SquareRoot.md) records the status at drafting. See the [updated Lean proof map](../lean/SQUARE_ROOT.md#price-estimates) for later checks and the remaining hypothesis.
+The two papers use the same least uniform budget. The second uses the comparison in Section 3 of the first. Both conclusions are proved in [Lean](../lean/). The [short proof check](SquareRoot.md) shows how the two sieve results supply the hypotheses of the final argument. The saving constant is existential.
 
-This is the original research draft dated 12 December 2026. Its preliminary status line predates the [completed Lean proof of the theorem](../lean/src/StrictResult.lean). The formal proof uses a different large-length estimate. The written argument remains available for independent mathematical review.
+These AI-assisted preprints are available for independent review. The exposition and the formal development differ in a few estimates. Appendix C of the first paper and Section 8 of the second explain the correspondence. See the [attribution record](../PRIORITY.md) for prior work.
 
-## Guide for review
+To typeset either paper, run `pdflatex` twice on its source with a current TeX Live installation including Latin Modern and microtype.
+
+## Reviewing the integral bound
 
 The argument uses a minimal divisor D of the source product that would need at least 2n sites. Write L for 2n minus the fractional optimum.
 
@@ -19,6 +24,7 @@ The argument uses a minimal divisor D of the source product that would need at l
 | Section 5 | The remaining c_p are split over E_p occurrences. Lemma 9 includes the case of one prime above the square root. Summing over the original, distinct source rows proves L > ∑(1 − z_p). |
 | Appendix A | The shifted interval estimate for the sampled layers is uniform in the shift. The finite calculation concerns interval lengths only. |
 | Appendix B | The elementary wide-interval argument and the bounded-length Hall computation cover the starting cases. |
+| Appendix C | The Lean theorem, the separate finite checks and the differences between the paper and the formal proof are documented here. |
 
 ## Reproduction
 
@@ -33,7 +39,7 @@ python3 verify_cofactor_hall.py 2400
 
 The first two programs check (A.2) for the same 1,999,992 lengths using different computations of T. The first minimum is 16/64 at N = 13. The alternate version updates T when N or its prime cutoff increases. The third program verifies numerical constants using integer powers and rational enclosures of logarithms. It takes the cited Rosser–Schoenfeld inequalities as inputs. The fourth checks the finite Hall inequalities on 93 blocks covering 2 through 2400. The output logs are in the same directory. These checks do not establish the infinite argument on their own.
 
-Use a TeX Live installation with pdfLaTeX, Latin Modern and the packages listed in the source. From the paper directory, run this command twice.
+Use a TeX Live installation with pdfLaTeX, Latin Modern and the packages listed in the source. From the paper directory, run the following commands.
 
 ```sh
 pdflatex -interaction=nonstopmode -halt-on-error EP708_Integral_Bound.tex

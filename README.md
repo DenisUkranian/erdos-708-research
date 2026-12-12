@@ -1,6 +1,6 @@
 # Erdős Problem 708
 
-[Manuscript (PDF)](paper/EP708_Integral_Bound.pdf) · [Lean verification](lean/) · [Interactive example](https://denisukranian.github.io/erdos-708-research/) · [Earlier work](PRIORITY.md)
+[Strict bound (PDF)](paper/EP708_Integral_Bound.pdf) · [Square-root law (PDF)](paper/SquareRoot.pdf) · [Lean verification](lean/) · [Interactive example](https://denisukranian.github.io/erdos-708-research/) · [Earlier work](PRIORITY.md)
 
 ## How many integers cover a product?
 
@@ -42,10 +42,10 @@ The inputs require four copies of each prime. The center supplies two of each. E
 
 ## The square-root saving
 
-[Read the seven-page proof draft](paper/SquareRoot.pdf) · [Source](paper/SquareRoot.md) · [Formal proof](lean/SQUARE_ROOT.md#sieve-reduction)
+[Read the 13-page preprint](paper/SquareRoot.pdf) · [TeX source](paper/SquareRoot.tex) · [Check the proof chain](paper/SquareRoot.md) · [Formal proof](lean/SQUARE_ROOT.md#sieve-reduction)
 
-For some absolute integer $C\ge1$, the proof gives $g(n)+\lfloor\sqrt n/C\rfloor\le 2n$ for every $n\ge1$. It uses a count of marked pairs, a uniform sieve in translated intervals and a bound on the number of lists containing each site. The proof gives no specific value such as $C=20\,000\,000$. The linked paper is an earlier draft for independent review. The Lean proof uses its own sieve argument.
+For some absolute integer $C\ge1$, the proof gives $g(n)+\lfloor\sqrt n/C\rfloor\le 2n$ for every $n\ge1$. It uses a count of marked pairs, a uniform sieve in translated intervals and a bound on the number of lists containing each site. The proof gives no specific value such as $C=20\,000\,000$. The preprint includes the elementary sieve and identifies the Lean proofs of both sieve estimates. Independent mathematical review is pending.
 
 [Problem statement](https://www.erdosproblems.com/708) · [Proof history and attribution](PRIORITY.md) · [Research archive](https://github.com/DenisUkranian/erdos-708-research/tree/cfb6bd8a34b9af02a5e75ed0377355175dcb400d/research)
 
-Denis Paliy · AI-assisted research draft · 12 December 2026
+Denis Paliy · AI-assisted preprints · 12 December 2026

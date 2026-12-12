@@ -5,9 +5,11 @@
 \definecolor{ink}{HTML}{173955}
 \definecolor{accent}{HTML}{05685D}
 \usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=accent]{hyperref}
-\hypersetup{pdftitle={An integral bound for Erdos Problem 708}}
+\hypersetup{pdftitle={An integral bound for Erdos Problem 708},
+  pdfauthor={Denis Paliy},pdfsubject={The strict bound for the Erdos-Suranyi interval product problem}}
+\newcommand{\proofref}[2]{\href{https://github.com/DenisUkranian/erdos-708-research/blob/9726e364d0d1a15eb68c1f048c9fec614e08848c/lean/#1}{#2}}
 \pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{ink}{ERD\H OS 708 \quad / \quad RESEARCH NOTE}}\rhead{\small\textcolor{ink}{12 December 2026}}
-\lfoot{\small\textcolor{accent}{Candidate proof \enspace $\cdot$ \enspace For mathematical review}}\rfoot{\small\thepage}
+\lfoot{\small\textcolor{accent}{Denis Paliy \enspace $\cdot$ \enspace Preprint for independent review}}\rfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -28,18 +30,18 @@
 \raggedbottom
 {\LARGE\bfseries\color{ink} An integral bound for Erd\H os Problem 708\par}
 \vspace{6pt}
-{\color{accent}The Erd\H os--Sur\'anyi interval product problem \enspace $\cdot$ \enspace Research draft\par}
+{\color{accent}Denis Paliy \enspace $\cdot$ \enspace The Erd\H os--Sur\'anyi interval product problem\par}
 \medskip
 
 For a positive integer $D$ and a finite set $I$ of integers, write $\tau_I(D)$ for the minimum of $|B|$ over subsets $B\subseteq I$ with $D\mid\prod_{b\in B} b$, taking the minimum to be infinite if necessary. Write $[M]=\{1,\ldots,M\}$ and $v_p(x)$ for the exponent of a prime $p$ in a positive integer $x$.
 
 \begin{theorem}\label{main}
-Let $A\subseteq[M]\setminus\{1\}$ have size $n\ge1$, and let $I$ consist of $M$ consecutive integers. Then
+If $A\subseteq[M]\setminus\{1\}$ has size $n\ge1$ and $I$ consists of $M$ consecutive integers, then
 \[
  \boxed{\displaystyle \tau_I\left(\prod_{a\in A}a\right)\le 2n-1.}
 \]
 \end{theorem}
-This gives $g(n)\le 2n-1$ in the at-most formulation of~\cite{problem}, by taking $M=\max A$. It implies both upper bounds asked for in the problem.
+For $M=\max A$, let $g(n)$ be the least uniform upper bound on the number selected. Theorem~\ref{main} gives $g(n)\le 2n-1$, answering both questions in~\cite{problem} with this convention.
 
 \textbf{Outline.} A divisor $D$ minimal among failures forces large multiplicities at small primes. At an optimal vertex of a linear program, rounding up costs at most $\sum_{p\mid D}(1-z_p)$ for suitable dual prices $z_p$. Under the failure assumption we show that the difference between $2n$ and the fractional optimum must strictly exceed this sum. The argument uses three estimates.
 
@@ -48,7 +50,7 @@ This gives $g(n)\le 2n-1$ in the at-most formulation of~\cite{problem}, by takin
 \item To control overlaps, we count the sites above each threshold of one of these sums. A separate estimate for a prime with $z_p>2\log_M p$ gives strictness.
 \item We divide each outstanding cost equally among the occurrences of its prime in a factorization of $D$. A bound for each original row follows from the multiplicities forced by minimality.
 \end{enumerate}
-Sections~\ref{minimal}--\ref{rows} give the main argument. Appendix~\ref{scalar} proves the scalar estimate used in the comparison. Appendix~\ref{base} gives the elementary and finite starting ranges from~\cite{finite}. The two finite calculations use integer arithmetic. The checking programs accompany this draft. The general proof awaits external review and formal verification.
+Sections~\ref{minimal}--\ref{rows} give the main argument. Appendix~\ref{scalar} proves the scalar estimate and Appendix~\ref{base} covers the starting ranges from~\cite{finite}. Lean verifies Theorem~\ref{main} for all integer shifts. Appendix~\ref{formal} describes the differences between the two proofs and the companion result $2n-g(n)=\Theta(\sqrt n)$.
 
 \textbf{Why the convention matters.} If one insists on the same exact size $|B|=g(n)$ for every input, no such function exists. For $n=10$, the set $\{2,\ldots,11\}$ forces $g(10)\le11$. Now take all ten products $pq$ with $p\le q$ in $\{29,31,37,41\}$, including squares. Center $1681$ consecutive integers at $x=(29\cdot31\cdot37\cdot41)^2$. Any other site supplies at most one of these prime factors with multiplicity, since any pair would divide a nonzero offset of magnitude at most $840<29^2$. The center supplies eight and the demand is twenty, so at least thirteen sites are needed.
 
@@ -501,9 +503,60 @@ The verifier enumerates subsets by inclusion and exclusion. It carries forward a
 
 \textbf{Reproduction.} Run \texttt{python3 verify\_cofactor\_hall.py 2400} for this appendix. In Appendix~\ref{scalar}, \texttt{python3 verify\_scalar.py} checks (A.2) for all $1\,999\,992$ lengths in its range. The included \texttt{verify\_constants.py} checks numerical inequalities in the proof using rational arithmetic.
 
+\newpage
+\section{Scope of the Lean verification}\label{formal}
+The \proofref{src/StrictResult.lean}{formal proof of Theorem~\ref{main}} uses the namespace
+\texttt{Erdos708.IntegralBound}. The theorem \texttt{strict\_cover\_signed} applies to
+$I=\{s+1,\ldots,s+M\}$ for every $s\in\mathbb Z$ and every $M\ge\max A$. It gives
+$|B|<2n$, which is equivalent to $|B|\le2n-1$. For $M=\max A$ the proof also
+establishes that the extremum over positive intervals is attained. Reflection and the
+singleton $\{0\}$ give the same optimal budget for signed intervals.
+
+\textbf{Three inputs.} The proof combines a finite Hall bound, a rational optimal vertex
+with dual prices, and the shifted comparison for capped weights. The
+\proofref{STRICT.md}{proof guide} identifies the modules supplying each input.
+Two parts of the formal argument deserve special attention.
+
+\begin{itemize}
+\item \emph{Shifted weights.} Appendix~\ref{scalar} uses explicit prime estimates
+from~\cite{rs} above $2\,000\,000$. The formal proof checks the scalar bound
+for $9\le N\le100\,000$ in 223 blocks and treats shorter lengths directly.
+For $N\ge100\,000$ it combines a periodic calculation for short quotient
+intervals with a logarithmically weighted Chebyshev estimate over
+$N/301<p\le N$. The latter follows by expanding logarithms of factorial
+ratios into sums over prime powers.
+\item \emph{Starting ranges.} Appendix~\ref{base} reserves two sites for two rows
+to get $2n-2$ in the indicated ranges for $n\ge2$. The formal proof reserves
+one site for one row and proves the $2n-1$ bound needed here. For
+$2\le M\le2400$ the Lean kernel checks weighted Hall certificates using
+141 orders on 26 ranges. The Python calculations for the written appendices
+are separate from the Lean proof.
+\end{itemize}
+
+\textbf{Companion result.} For the unrestricted extremum with $M=\max A$,
+the \proofref{src/RootConclusion.lean}{companion proof} establishes
+$2n-g(n)=\Theta(\sqrt n)$. In particular, there is an integer $C\ge1$ such
+that $g(n)+\lfloor\sqrt n/C\rfloor\le2n$ for every $n\ge1$. The proof gives
+no numerical value for $C$. Theorem~\ref{main} supplies a strict saving even
+when the floor vanishes.
+
+\textbf{Earlier work.} The
+\href{https://github.com/DenisUkranian/erdos-708-research/blob/9726e364d0d1a15eb68c1f048c9fec614e08848c/PRIORITY.md}{project bibliography}
+records Ali Romman's earlier $2n$ bound and limit, the argument of~\cite{beg}
+and Zhisui Chen's work on both density regimes. The focus here is the strict
+bound for every $n$.
+
+\textbf{Reproduction and disclosure.} Run \proofref{check.sh}{\texttt{sh lean/check.sh}}
+at revision \texttt{9726e364} with Lean and Mathlib 4.30.0. The
+\href{https://github.com/DenisUkranian/erdos-708-research/actions/runs/49003445029}{successful build}
+includes an \proofref{audit/strict-replay.txt}{axiom audit}. The final theorem uses only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. OpenAI Codex
+assisted extensively with the arguments, formalization and writing. Independent
+mathematical review is pending.
+
 \begin{thebibliography}{9}\small
 \bibitem{problem} T. Bloom, \href{https://www.erdosproblems.com/708}{Erd\H os Problem 708}, interval-product formulation.
-\bibitem{beg} begcdn, \href{https://github.com/begcdn/erdos-708/tree/bb2a4ae9}{An asymptotic upper bound for the Erd\H os--Sur\'anyi function}, in particular the half-sample construction. The present draft adds an exact scalar comparison and a remainder estimate for the sampled sums.
+\bibitem{beg} begcdn, \href{https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f}{An asymptotic upper bound for the Erd\H os--Sur\'anyi function}, in particular the half-sample construction. This paper adds an exact scalar comparison and a remainder estimate for the sampled sums.
 \bibitem{finite} DenisUkranian, \href{https://github.com/DenisUkranian/erdos-708-research/blob/3e5fc2ac1ea8292b3e6f3b5febb9be28ace84b37/research/exact_2026_12_05/finite-cofactor-hall.md}{Strict integral covers for bounded maxima and bounded cardinalities}, commit \texttt{3e5fc2ac}. The bounded-length verifier is included with this draft.
 \bibitem{rs} J. B. Rosser and L. Schoenfeld, \href{https://doi.org/10.1215/ijm/1255631807}{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94, Theorems 1 and 5.
 \end{thebibliography}

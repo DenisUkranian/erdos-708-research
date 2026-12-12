@@ -1,0 +1,972 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{173955}
+\definecolor{accent}{HTML}{05685D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={A square-root deficit for the Erdos-Suranyi interval product problem},
+pdfauthor={Denis Paliy},pdfsubject={The second-order term in Erdos Problem 708}}
+\newcommand{\repo}{https://github.com/DenisUkranian/erdos-708-research}
+\newcommand{\rev}{9726e364d0d1a15eb68c1f048c9fec614e08848c}
+\newcommand{\leanref}[1]{\href{\repo/blob/\rev/lean/src/#1.lean}{\texttt{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{ink}{ERD\H OS 708 \quad / \quad THE SQUARE-ROOT DEFICIT}}
+\rhead{\small\textcolor{ink}{12 December 2026}}
+\lfoot{\small\textcolor{accent}{Denis Paliy \enspace $\cdot$ \enspace Preprint for independent review}}
+\rfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A square-root deficit for the Erd\H os--Sur\'anyi\\[4pt] interval product problem\par}
+\vspace{9pt}
+{\large Denis Paliy}\par
+\vspace{3pt}
+{\small 12 December 2026 \quad $\cdot$ \quad \href{\repo/tree/\rev}{Proof revision 9726e364}}
+\end{center}
+\begin{abstract}
+Let $g(n)$ be the least number of entries sufficient to cover the product of
+$n$ distinct integers at least two in any interval of consecutive integers
+whose length is their maximum. We prove that $2n-g(n)$ has order $\sqrt n$.
+The proof uses the strict integral bound and its comparison of weighted
+prime powers in translated intervals. If the saving were too small, many
+source integers would be products of two high-priced primes. Differences
+of interval entries bound the exceptional rows. A uniform elementary sieve
+then bounds the number of possible prime pairs. We give a guide to the
+Lean~4 proof and distinguish the existential saving from a numerical estimate.
+\end{abstract}
+
+\section{The problem and the result}
+
+Let $A$ be a set of $n\ge1$ distinct integers at least two, $M=\max A$,
+and let $I$ consist of $M$ consecutive integers. For a positive integer $D$ define
+\[
+ \tau_I(D)=\min\left\{|B|: B\subseteq I,\ D\mid\prod_{x\in B}x\right\},
+ \qquad g(n)=\max_{A,I}\tau_I\left(\prod_{a\in A}a\right).
+\]
+The entire interval suffices. Indeed, in a positive interval the number of
+multiples of any $p^j$ is at least $\lfloor M/p^j\rfloor$, the number in
+$[1,M]$. Summing over $j$ proves the claim. Reflection handles negative
+intervals, and a singleton suffices if $0\in I$. Thus positive intervals
+$I=(s,s+M]\cap\Z$, $s\ge0$, give the same extremum. The uniform bound
+in~\cite{strict} makes the supremum a maximum.
+
+We use an upper bound on the size of the selected set in the problem
+of Erd\H os and Sur\'anyi~\cite{es,erdos}. The distinction matters.
+For $A=\{2,\ldots,n+1\}$ one can select at most $n+1$ entries, while
+other inputs require more than $n+1$ for large $n$. Thus requiring
+the same exact cardinality on every input would give a different question.
+
+\begin{theorem}\label{thm:main}
+There is an absolute $c>0$ such that for every positive integer $n$,
+\[
+       2n-\sqrt{6n}+\tfrac12 < g(n) \le 2n-c\sqrt n .
+\]
+In particular $2n-g(n)=\Theta(\sqrt n)$.
+\end{theorem}
+
+The first inequality follows from the two-band construction~\cite{split,chen}.
+Our concern is the second. The constants are independent of $A$, $M$ and the
+shift. The proof does not give the proposed numerical coefficient
+$1/20\,000\,000$. The earlier question $g(n)<(2+\varepsilon)n$ for all
+sufficiently large $n$ follows already from $g(n)\le 2n$.
+Prior work is discussed in Section~\ref{sec:verification}.
+
+\paragraph{Plan.}
+Write $\Delta(n)=2n-g(n)$. If $\Delta(n)$ is small, the rounding inequality
+forces a small total excess on the translated interval. We retain three
+parts of that inequality, one for the translated interval and two for
+integers up to $M$. This controls the primes whose repeated powers carry
+substantial weight. After excluding exceptional rows, a pair of
+high-priced primes must account for each remaining source integer.
+A large prime can have few multiples, so a direct count of its multiples
+would lose too much. We group products by the complementary factor and
+construct lists of multiples whose overlap is bounded uniformly. This
+recovers the cost of the large primes and makes the number of possible
+pairs too small.
+
+\section{Two reductions and a comparison}
+
+\subsection{The lower construction}\label{subsec:lower}
+
+Suppose $6n\le t(t+1)$ for an integer $t\ge2$. Put
+$\ell=\lceil t/3\rceil$, $r=t-2\ell$. We choose two sets $P_1,P_2$
+of odd primes of sizes $\ell,r$ such that the ratio of the largest to
+the smallest is at most $5/4$, and
+\[
+ p q+q'<(q')^2\quad(p\in P_1,\ q,q'\in P_2).
+\]
+For arbitrarily large $j$, some subinterval of $[2^j,2^{j+1})$ of
+endpoint ratio at most $5/4$ contains more than $\ell+(j+1)r$ primes.
+Otherwise a bounded number of such subintervals per shell would give a
+convergent bound $\sum_j O((1+j)2^{-j})$ on the prime reciprocal sum.
+Take the first $\ell$ primes and let $p_0$ be the largest. Group the other
+primes by the dyadic interval containing their distance from $p_0$, and take
+$r$ from one group. If $r>0$ and $\delta=\min P_2-p_0$, the largest
+distance in the group is at most $2\delta-1$. Since $\delta\ge2$,
+$(p_0+\delta)^2-p_0(p_0+2\delta-1)>p_0+\delta$, as required.
+
+There are $\ell(\ell+1)/2+\ell r=\lfloor t(t+1)/6\rfloor$ different
+products within $P_1$ (allowing squares) or across the two groups.
+The identity follows by considering $t$ modulo three.
+Choose any $n$ products and take their actual maximum $M$.
+By the Chinese remainder theorem choose a large positive centre $b$ with
+\[
+ b\equiv p^2\pmod {p^3}\quad(p\in P_1),\qquad
+ b\equiv q(q-1)/2\pmod {q^2}\quad(q\in P_2).
+\]
+Take $I$ centred at $b$ with $M$ entries. When $r>0$ the largest allowed product is a cross product. Thus for every $q\in P_2$ we have
+$M+q<q^2$, so $I$ avoids multiples of $q^2$. Each prime in the two
+groups divides $b$. An offset from $b$ has absolute value at most
+$M/2$, strictly smaller than the least product of two primes from
+the groups. An off-centre entry therefore carries at most one unit
+of their total valuation, whereas $b$ carries exactly $t=2\ell+r$.
+The source requires $2n$ units. Consequently $g(n)\ge2n+1-t$.
+
+Applying this with $t=\Delta(n)$ if $\Delta(n)(\Delta(n)+1)\ge6n$
+gives a contradiction. Integrality now gives
+$(\Delta(n)+1/2)^2\le6n-3/4$, which proves the lower bound.
+See \leanref{PrimeBands}, \leanref{BandCenter} and \leanref{BandCount}.
+
+\subsection{Large maxima}\label{subsec:wide}
+Put $t=2n$, $h=\lceil\lfloor\sqrt n\rfloor/4\rceil$.
+When $M\ge t^5$ one can save at least $h$ entries from the budget $t$.
+For $h=1$ this follows from the strict bound in~\cite{strict}.
+Here is the argument for $h\ge2$.
+
+A block $d\le M/t$ has at least $t$ multiples in $I$ and can therefore be
+placed at a fresh site whenever fewer than $t$ sites have been used.
+Factors at most $\sqrt{M/t}$ may first be paired to form such blocks.
+A single prime larger than $M/t$ can be deferred until the end. Indeed,
+if the covered product is $W$ and the chosen sites fail to cover $Wp$,
+full supply guarantees an unused multiple of $p$ provided $Wp$ divides
+the source product. Apply this successively to the deferred primes.
+
+Classify a row as a pair row if $a=pqr$ with primes $p,q\ge t$ and
+$r\le\sqrt{M/t}$. Every other row factors as $de$ with
+$d\le\sqrt{M/t}$ and either $e\le M/t$ or $e$ prime.
+First use any divisor in $[t,\sqrt{M/t}]$ as $d$.
+In its absence, a product of prime factors less than $t$ cannot reach $t$,
+since the first partial product to do so is at most $t^2\le\sqrt{M/t}$.
+Any prime factor at least $t$ exceeds $\sqrt{M/t}$, and two of these
+leave a cofactor smaller than $t$, giving a pair row. This proves the
+factorization. Pairing the small factors across the $u$ ordinary rows
+saves $\lfloor u/2\rfloor$ entries. Each pair row can always use two
+blocks $p,qr$.
+
+If $u<2h$, the number of pair rows is greater than $(3h-2)^2$,
+since $n\ge(4h-3)^2\ge(3h-2)^2+2h$. For each choose one
+factorization as above and assign $x=pq\lfloor s/(pq)\rfloor+a\in I$.
+If at least $2h$ distinct sites occur, take $2h$ representatives,
+use their sites for $pq$, and pair their $r$'s. Otherwise one of the two
+maps $a\mapsto(x,p)$ and $a\mapsto(x,q)$ has at least $3h-1$ values,
+since together they recover $a=x-pq\lfloor s/(pq)\rfloor$. Say it is the first. Select one row
+per value. At each of at most $2h-1$ sites all the assigned primes $p$
+are distinct, so their product divides the site. Place the remaining
+$qr$ separately. This again saves at least $h$ entries. Place all
+reserved sites first, then all regular blocks, then the deferred primes.
+This is the construction in \leanref{WideFinal}.
+
+\subsection{The comparison used below}\label{subsec:comparison}
+For $t\ge0$ put $\phi(t)=(t-1)_+$ and $G(t)=\min(1,\phi(t))$, where
+$x_+=\max(x,0)$. Given prices $z_p\in[0,1]$ on primes $p\le M$, extended
+by zero elsewhere, write
+\[
+ W(x)=\sum_p z_p v_p(x),\qquad V(x)=\sum_p\min(1,z_p v_p(x)).
+\]
+We use the following result of the companion paper~\cite[Section 3]{strict},
+whose proof starts from the half-sampling construction of~\cite{beg}.
+For $M\ge2401$ and rational prices,
+\begin{equation}\label{eq:compare}
+ F:=\sum_{x\in I}\phi(V(x))-\sum_{a=1}^M(V(a)-2)_+
+ \ \ge\ \tfrac12 S,\qquad S:=\sum_{x\in I}G(V(x)).
+\end{equation}
+In that proof the two estimates on the sampled sum $C(x)$ are
+$\sum_I C(x)\ge\sum_{a\le M}(V(a)-2)_+$ and
+$\phi(V(x))-C(x)\ge G(V(x))/2$. Thus \eqref{eq:compare} follows
+before transferring any uncapped terms. The Lean proof is
+\leanref{RootGap}, using the integer comparison of \leanref{StrictResult}
+after clearing denominators. We will also apply \eqref{eq:compare} with
+some prices replaced by zero.
+
+\section{An elementary sieve uniform in the shift}\label{sec:sieve}
+
+We need to count integers free of small prime divisors in intervals
+whose starting points may be arbitrarily large compared with their lengths.
+Removing the multiples of a prime gives a shorter interval of quotients.
+The key is to group the primes so that the errors from these shorter
+intervals add up to a fixed fraction of the available bound.
+
+\subsection{Reciprocal sums}
+
+In this section letters $p,q$ in prime sums and products denote primes,
+and all logarithms are natural. Write $\pi(x)$ for the number of primes
+up to $x$. We use the classical Chebyshev estimate, in the form
+\[
+ \pi(x)\le (\log 4+\varepsilon)x/\log x
+ \quad\text{for all sufficiently large }x
+\]
+for each $\varepsilon>0$. This is
+\texttt{Chebyshev.eventually\_primeCounting\_le} in Mathlib.
+Taking $\varepsilon=1.4-\log 4$ and applying it at $x=m+1$ gives
+$\pi(m)\le 1.41m/\log(m+1)$ for all sufficiently large integers $m$.
+
+\begin{lemma}\label{lem:recip}
+For all sufficiently large integers $t$,
+$\sum_{t<p\le t^2}1/p\le 99/100$.
+For all sufficiently large integers $Z$, with $t=\lfloor Z^{9/10}\rfloor$,
+one has $\sum_{t<p\le Z}1/p\le 1/5$.
+\end{lemma}
+
+\begin{proof}
+For integers $m\ge t$ with $t$ sufficiently large, summation by parts gives
+\begin{align*}
+ \sum_{t<p\le m}\frac1p
+ &=\frac{\pi(m)}m-\frac{\pi(t)}t+
+       \sum_{i=t}^{m-1}\frac{\pi(i)}{i(i+1)}\\
+ &\le \frac{\pi(m)}m+1.41\log\frac{\log m}{\log t}.
+\end{align*}
+Indeed $1/((i+1)\log(i+1))\le\log\log(i+1)-\log\log i$
+by monotonicity of the derivative of $\log\log x$ for $x>1$.
+For $m=t^2$ the right side tends to $1.41\log 2<0.99$.
+For $m=Z$ and $t=\lfloor Z^{9/10}\rfloor$ it tends to
+$1.41\log(10/9)<1/5$.
+\end{proof}
+
+\begin{lemma}\label{lem:band}
+For every fixed integer $D\ge 1$ there is an integer $B=B(D)$ such that
+for all integers $Z\ge 1$ and $0\le T<(Z+1)^D$,
+\[
+ \sum_{Z<p\le T}\frac1p\le B.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $b\ge 2$ so that Lemma~\ref{lem:recip} applies for all $t\ge b$.
+Set $u=\max\{b,Z+1\}$. The primes in $(Z,u]$ contribute at most
+$1+\sum_{p\le b}1/p$. Each interval $(u^i,u^{i+1}]$, $1\le i<D$,
+lies in $(u^i,(u^i)^2]$ and hence contributes at most one.
+Together these intervals reach $u^D>T$.
+\end{proof}
+
+\subsection{The count and its error}
+
+For nonnegative integers $Z,s,N$ put
+\[
+ \mathcal V(Z)=\prod_{p\le Z}\left(1-\frac1p\right),\qquad
+ \mathcal S(Z;s,N)=\#\{x\in(s,s+N]\cap\mathbb Z:
+                      p\nmid x\ \text{for every prime }p\le Z\}.
+\]
+Thus $0<\mathcal V(Z)\le1$. For $0\le t\le Z$, expansion one factor at a time gives
+\begin{equation}\label{eq:sieve-volume}
+ \mathcal V(t)-\mathcal V(Z)=\sum_{t<p\le Z}\frac{\mathcal V(p-1)}p
+ \le \mathcal V(t)\sum_{t<p\le Z}\frac1p .
+\end{equation}
+
+\begin{lemma}\label{lem:sieve}
+There is an absolute constant $A\ge1$ such that for all integers
+$Z\ge2$, $k\ge1$, $N\ge Z^k$ and $s\ge0$,
+\[
+ E(Z;s,N):=|\mathcal S(Z;s,N)-N\mathcal V(Z)|\le \frac{A}{k^{10}}N\mathcal V(Z).
+\]
+Consequently there is an absolute integer $L\ge1$ such that for
+$Z\ge1$, $s\ge0$ and $N\ge Z^L$,
+\[
+ \tfrac12 N\mathcal V(Z)\le \mathcal S(Z;s,N)\le 2N\mathcal V(Z).
+\]
+Moreover $\mathcal V(Z)\log Z\le1$ for every integer $Z\ge1$.
+\end{lemma}
+
+\begin{proof}
+Write $s_p=\lfloor s/p\rfloor$ and
+$N_p=\lfloor(s+N)/p\rfloor-s_p$. Then
+$N_p\ge\lfloor N/p\rfloor$ and $|N_p-N/p|\le1$.
+For any prime $p>t$, the multiples of $p$ counted by $\mathcal S(t;s,N)$
+are exactly the products $py$ with $y$ counted by $\mathcal S(t;s_p,N_p)$.
+At $t=p-1$ this gives
+\[
+ \mathcal S(p;s,N)=\mathcal S(p-1;s,N)-\mathcal S(p-1;s_p,N_p).
+\]
+Subtract the corresponding main terms and sum the error bounds
+over the primes to obtain
+\begin{equation}\label{eq:sieve-telescope}
+ E(Z;s,N)\le E(t;s,N)+
+   \sum_{t<p\le Z}\bigl(E(p-1;s_p,N_p)+\mathcal V(p-1)\bigr).
+\end{equation}
+In particular $E(Z;s,N)\le3^Z$ for every $s,N$, by induction starting
+at $Z=0$ and using $2\cdot3^{Z-1}+1\le 3^Z$ at prime steps.
+
+For all sufficiently large $Z$, put $u=\lfloor\sqrt Z\rfloor$ and
+$t=\lfloor Z^{9/10}\rfloor$. We have $2\le u,t<Z$ and
+\begin{equation}\label{eq:sieve-scales}
+ \mathcal V(u)\le200\mathcal V(Z),\qquad
+ \sum_{t<p\le Z}\frac1p\le\frac15,\qquad \mathcal V(Z)\ge\tfrac45 \mathcal V(t).
+\end{equation}
+Indeed, $Z<(u+1)^2$ and Lemma~\ref{lem:recip} bound the reciprocal
+sum on $(u,Z]$ by $1/(u+1)+99/100\le199/200$. Now apply
+\eqref{eq:sieve-volume} at $u$ and $t$.
+
+Fix $Z_0\ge2$ so that \eqref{eq:sieve-scales} holds from $Z_0$ onward.
+Choose $K\ge200$ such that $2^k\ge10k^{10}$ for all $k\ge K$.
+Take
+\[
+ A=\max\{400K^{10},\,K^{10}3^{Z_0}/\mathcal V(Z_0)\}.
+\]
+We prove the error estimate by strong induction on $Z$, simultaneously
+for every admissible $k,s,N$. If $2\le Z<Z_0$, then
+$k^{10}\le K^{10}N$, since $N\ge2^k$ for $k\ge K$ and
+$N\ge1$ otherwise. Hence $AN\mathcal V(Z)/k^{10}\ge3^{Z_0}$, as required.
+
+Suppose $Z\ge Z_0$ and set $a=A/k^{10}$. If $k<K$, then $a\ge400$.
+Apply the induction hypothesis at $u$ with exponent $2k$, since
+$u^{2k}\le Z^k$. This yields
+\[
+ 0\le \mathcal S(Z;s,N)\le \mathcal S(u;s,N)
+ \le 200(1+a/2^{10})N\mathcal V(Z)\le(1+a)N\mathcal V(Z).
+\]
+The lower bound $(1-a)N\mathcal V(Z)$ is automatic.
+
+For $k\ge K$, take $j=k+\lfloor k/10\rfloor+1$.
+Then $j\ge 11k/10$ and $9j\le10k$. In particular $t^j\le Z^k$,
+so induction at $t$ gives
+\[
+ E(t;s,N)\le (10/11)^{10}aN\mathcal V(t)\le\tfrac25 aN\mathcal V(t).
+\]
+For each prime $t<p\le Z$ put $x=N/p$.
+We have $N_p\ge Z^{k-1}\ge(p-1)^{k-1}$ and
+$x\ge 2^{k-1}\ge5k^{10}$. Thus $N_p\le6x/5$ and $ax\ge5$.
+As $k-1\ge 0.99k$, we have $A/(k-1)^{10}\le6a/5$.
+Induction at $p-1$ now gives
+\[
+ E(p-1;s_p,N_p)+\mathcal V(p-1)
+ \le \bigl((6/5)^2ax+1\bigr)\mathcal V(t)
+ \le 2aN\mathcal V(t)/p.
+\]
+By \eqref{eq:sieve-telescope} and \eqref{eq:sieve-scales},
+\[
+ E(Z;s,N)\le\left(\tfrac25+2\cdot\tfrac15\right)aN\mathcal V(t)
+ \le aN\mathcal V(Z).
+\]
+This completes the induction. Choose an integer $L>2A$ and set $k=L$
+to get the two-sided count. For $Z=1$ all $N$ integers survive.
+
+Finally, for $0\le t\le Z$, sum $1/x$ over the integers counted by
+$\mathcal S(t;0,Z)$. At each prime step $p$ the removed multiples are $py$,
+where the possible $y$ form a subset of the integers surviving the
+preceding step. We remove at most $1/p$ of the preceding sum.
+Only $1$ survives at $t=Z$, so
+$1\ge \mathcal V(Z)\sum_{i=1}^Z1/i\ge \mathcal V(Z)\log Z$.
+\end{proof}
+
+\subsection{A short interval of primes}
+
+\begin{lemma}\label{lem:short}
+For every positive integer $K$ and every sufficiently large integer $C$
+depending only on $K$, all integers
+$n>C^2$, $0\le R\le4n$ and $d\ge0$ with $Cd\le\lfloor\sqrt n\rfloor$ satisfy
+\[
+ K\,\#\{p\text{ prime}: R-20d\log(2n)\le p\le R\}
+ \le\lfloor\sqrt n\rfloor .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $L$ be as in Lemma~\ref{lem:sieve}. It suffices to take
+$C\ge\max\{2^{2L},(10K)^2,800KL\}$. Write
+$r=\lfloor\sqrt n\rfloor\ge C$ and choose $Z$ with
+$Z^{2L}\le r<(Z+1)^{2L}$. Thus $Z\ge2$ and
+$n<(r+1)^2\le(Z+1)^{4L}\le Z^{8L}$, whence
+$\log(2n)\le10L\log Z$.
+
+Set $w=20d\log(2n)$, $N=Z^L+\lfloor w\rfloor+1$ and $s=\max\{0,R-N\}$.
+Every prime in the indicated interval either is at most $Z$ or is
+counted by $\mathcal S(Z;s,N)$. By Lemma~\ref{lem:sieve}, the number of primes
+is at most
+\[
+ Z+2N\mathcal V(Z)\le 5Z^L+400Ld .
+\]
+Now $10KZ^L\le r$ since both factors are at most $\sqrt r$,
+and $800KLd\le Cd\le r$. The assertion follows.
+\end{proof}
+
+\section{A first failure and the rounding inequality}\label{sec:balance}
+\subsection{The record parameter}
+
+Suppose there is no positive constant $c$ as in Theorem~\ref{thm:main}.
+For every large integer $C$ choose the least positive $n$ with
+$n>(C\Delta(n))^2$ and an instance attaining $g(n)$. Abbreviate
+$\Delta=\Delta(n)$, $m=g(n)-1$ and $R=\lfloor\sqrt M\rfloor$.
+Since $\Delta\ge1$ by~\cite{strict}, $n>C^2$. Section~\ref{subsec:wide}
+implies $M<(2n)^5$ for $C\ge5$, because otherwise
+$\lfloor\sqrt n\rfloor\le4\Delta$. We work along these records as
+$C\to\infty$. In particular
+\[
+ \Delta=o(\sqrt n),\qquad R\ge\lfloor\sqrt n\rfloor,\qquad
+ \log M=O(\log n),\qquad g(n-1)+1<g(n).
+\]
+For the last inequality, minimality gives $\Delta(n-1)\ge\Delta(n)$,
+since $n-1\ge(C\Delta(n))^2$. All subsequent asymptotic bounds are
+uniform over the records and shifts. See \leanref{RootRecords}.
+
+Take a divisor $T$ of the source product, minimal under divisibility
+with $\tau_I(T)>m$. Then $\tau_I(T)=g(n)$. Write $P$ for the set of
+primes dividing $T$, $E_p=v_p(T)$, and allocate the prime occurrences
+to obtain $T=\prod_{a\in A} b_a$ with $b_a\mid a$.
+The $b_a$ may coincide. Call a prime in $P$ with $E_p=1$ private.
+
+\begin{lemma}\label{lem:multi}
+Every private prime is at most $2n$. For all $p\in P$,
+\[
+ pE_p>M^{1-n/m}=\sqrt M\exp\left(-\frac{(\Delta+1)\log M}{2m}\right)
+             =(1-o(1))\sqrt M .
+\]
+The number $f$ of private primes at most $R$ is $o(\sqrt n)$.
+\end{lemma}
+\begin{proof}
+Let $b_a=qd$ with $q$ private. Cover the source with $a$ removed
+using at most $g(n-1)\le m-1$ sites, in the initial interval whose
+length is the new maximum. Their product covers $T/b_a$. A free
+multiple of $qd$ would finish the cover. Otherwise there is a selected
+multiple of $q$ since $qd\le M$. The selected product then covers
+$q(T/b_a)$ by coprimality. If $q>2n$ there are at least $q$ multiples of
+$d$ and a free one would suffice, a contradiction.
+
+By minimality, $T/p$ has a cover of size at most $m$. This cover has
+exactly $E_p-1$ units at $p$. Full supply leaves an unused multiple
+of $p$, so the cover must have size $m$. Allocate $T/p$ to its sites.
+A smallest allocated factor $d$ satisfies $d^m\le T/p\le M^n$.
+Its site is not divisible by $pd$, since all available $p$-units were
+allocated. A free multiple of $pd$ could replace that site and give a
+cover of $T$. Hence $\lfloor M/(pd)\rfloor\le E_p-1$, proving the bound.
+
+If $p\le R$ is private, then $R\le4n$ eventually since $p\le2n$.
+Using $1-e^{-x}\le x$ and $m\ge n$, we find
+\[
+ R-p\le R\,(\Delta+1)\log M/(2m)\le20\Delta\log(2n).
+\]
+Now apply Lemma~\ref{lem:short} with $d=\Delta$ and arbitrary fixed
+$K$. This yields $f=o(\sqrt n)$, including the case of an empty window.
+\end{proof}
+
+\subsection{Prices and shortfall}
+
+Minimize $\sum_{x\in I}X_x$ subject to $0\le X_x\le1$ and
+$\sum_{x\in I}v_p(x)X_x\ge E_p$ for $p\in P$.
+Choose an optimal vertex and optimal rational dual prices $z_p\ge0$ on
+$P$, extended by zero. The dual objective is $W(T)-\sum_I\phi(W)$.
+Reducing any $z_p>1$ to one decreases the first term by $E_p(z_p-1)$
+and reduces the penalty by at least this much by full supply.
+We may take all prices in $[0,1]$.
+
+On fractional columns $W(x)=1$ by complementary slackness. The tight
+valuation rows restricted to these columns have full column rank,
+as otherwise a small displacement in both directions preserves feasibility.
+Select a square basis of rows. Each selected row receives a positive integer
+contribution from the fractional columns, by subtracting the integral
+contributions from the tight demand. Multiplying by the corresponding
+prices and summing shows that the fractional mass is at least the sum
+of the basis prices. Rounding up therefore costs at most
+$\sum_{p\in P}(1-z_p)$. The rounded cover has size at least $g(n)$, so
+\begin{equation}\label{eq:prices}
+ g(n)+\sum_{x\in I}\phi(W(x))\le W(T)+\sum_{p\in P}(1-z_p).
+\end{equation}
+
+Write $H(x)=G(W(x))-G(V(x))\ge0$ and
+$U=\sum_{a\in A}(2-W(b_a))_+$. If $W(x)>V(x)$, then $V(x)\ge1$,
+whence $\phi(W)-\phi(V)=W-V$ pointwise. Each summand
+$(z_p v_p(x)-1)_+$ of $W-V$ is a sum of nonnegative increments over
+prime-power divisibilities. Its sum over $I$ is at least its sum over
+$[1,M]$. Using $\phi(t)=G(t)+(t-2)_+$ gives
+\[
+ \sum_{x\in I}\phi(W(x))\ge
+ F+\sum_{i=1}^M H(i)+\sum_{i=1}^M(W(i)-2)_+ .
+\]
+Since $b_a\mid a$ and the original rows $a$ are distinct,
+$\sum_a(W(b_a)-2)_+\le\sum_{i\le M}(W(i)-2)_+$.
+Expanding $W(T)$ in \eqref{eq:prices} yields
+\begin{equation}\label{eq:balance0}
+ F+U+\sum_{i\le M}H(i)\le\Delta+\sum_{p\in P}(1-z_p).
+\end{equation}
+
+\subsection{Separating the rounding cost}
+For $q\in P$ put
+\begin{align*}
+ h_q^0&=\sum_{j\ge2,\ q^j\le M}H(q^j),&
+ h_q&=h_q^0+\sum_{\substack{p\in P,\ p\ne q,\ j\ge2\\p^j q\le M}}H(p^j q),\\
+ \delta_q&=\max_{1\le d\le M/q}G(V(d)),&
+ u_q&=\min(1-z_q,h_q),\\
+ w_q&=\min(1-z_q-u_q,\delta_q),&
+ c_q&=1-z_q-u_q-w_q .
+\end{align*}
+Define the three sums
+\[
+ R_c=\sum_{q\in P}c_q,\qquad
+ J_0=\sum_{q\in P}(h_q^0-(1-z_q))_+,\qquad
+ X=\sum_{\substack{i\le M\\p^2 r^2\mid i\ \text{for some distinct primes }p,r}}H(i).
+\]
+The indices in the $h_q$ are disjoint, and none belongs to $X$.
+Thus $\sum_{i\le M}H(i)\ge\sum_q u_q+J_0+X$.
+If $w_q\ge t>0$, a maximizing $d$ gives at least $q$ multiples in $I$
+with $G(V(x))\ge t$. If there are $N_t$ such sites, at most
+$\pi(N_t)\le N_t/3+2$ primes qualify, by counting residue classes modulo six.
+Integrating for $0<t\le1$ gives $\sum_q w_q\le S/3+2$.
+From \eqref{eq:compare} and \eqref{eq:balance0} we obtain
+\begin{equation}\label{eq:balance}
+ \boxed{F/3+J_0+X+U\le \Delta+2+R_c.}
+\end{equation}
+This is the estimate in \leanref{RootBalance}. The separation of the two
+unused sums $J_0$ and $X$ will be important below.
+
+We record the tests on $c_q$ from~\cite[Section 4]{strict}.
+For $q^k\le M$, $k\ge1$, and $1\le d\le M/q$,
+\begin{equation}\label{eq:tests}
+ c_q\le1-z_q,\qquad c_q\le(2-(k+1)z_q)_+,\qquad
+ c_q\le(2-z_q-W(d))_+ .
+\end{equation}
+Indeed, if $c_q>0$, then $h_q+\delta_q<1-z_q$.
+The term $H(q^k)=\min(1,(kz_q-1)_+)$ gives the second test.
+For each $p^j\Vert d$ with $jz_p>1$ and $p\ne q$ we have
+$H(p^j q)=\min(1-z_q,jz_p-1)=jz_p-1$, since truncation
+would exhaust the budget. For $p=q$ use $H(q^{j+1})\ge jz_q-1$.
+Hence $h_q\ge W(d)-V(d)$, while $\delta_q<1$ implies
+$\delta_q\ge V(d)-1$. This proves the last test.
+In particular if $q\mid b\le M$ we can take $d=b/q$.
+If $q\mid b\le R$ we can also take $d=b^2/q$ and obtain
+$c_q\le2(1-W(b))_+$.
+
+\subsection{Distributing the residual cost}\label{subsec:rows}
+
+For a divisor $b$ of $T$ put
+\[
+   u(b)=(2-W(b))_+,\qquad
+   \sigma(b)=\sum_{p\mid b}\frac{v_p(b)}{E_p}\,c_p .
+\]
+Each occurrence of $p$ in the factorization of $T$ receives the same
+share $c_p/E_p$. Thus $\sum_{a\in A}\sigma(b_a)=R_c$, even when
+some of the $b_a$ coincide.
+
+\begin{lemma}\label{lem:row-residual}
+For all sufficiently large record parameters, $R_c\le U+3f$.
+\end{lemma}
+
+\begin{proof}
+First consider $b\mid T$ with $b\le M$ and with no prime divisor
+$p\le R$ of multiplicity $E_p=1$. We prove $\sigma(b)\le u(b)$.
+The following estimate is uniform for every $x\mid T$, $x\le M$:
+\[
+  \sum_{\substack{p\mid x\\ E_p\ge3}}\frac{v_p(x)}{E_p}
+          \le \frac{\log x}{3\log R}+o(1).
+\]
+Indeed, for $p\le R/(\log R)^2$ we have
+$E_p\ge (1-o(1))(\log R)^2$ by the multiplicity bound,
+and $x$ has at most $\log M/\log 2$ prime factors counted with multiplicity.
+Above that cutoff, each occurrence uses at least
+$\log R-2\log\log R$ of $\log x$ and contributes at most $1/3$.
+
+Suppose first that every prime divisor of $b$ is at most $R$.
+Each occurrence with $E_p=2$ has $p\ge (1-o(1))\sqrt M/2$,
+so at most two such occurrences are possible.
+With none, $\sum_{p\mid b}v_p(b)/E_p\le 2/3+o(1)$.
+With just one, the product of the remaining factors is at most
+$(2+o(1))\sqrt M$, so the same sum is at most $1/2+1/3+o(1)$.
+In both cases $c_p\le u(b)$ proves the assertion.
+
+With two such occurrences write $b=pqy$, allowing $p=q$.
+The integer $y$ is at most four, since $y\le4+o(1)$.
+Any prime $t\mid y$ has $E_t\gg R$.
+If $c_p c_q=0$, the sum of $v_r(b)/E_r$ over bases with positive cost
+is at most $1/2+o(1)$. If $\sigma(y)=0$, that sum is at most one.
+Otherwise, with $c_p,c_q>0$ and $\sigma(y)>0$, the only prime base $t$
+of $y$ has positive cost. The power test
+$c_r\le(2-(k+1)z_r)_+$ for $r^k\le M$ gives
+$z_p,z_q<2/3$ and $z_t=o(1)$, using $k=\lfloor\log M/\log t\rfloor$
+for $t$. Consequently
+\[
+ W(b)+\sigma(b)
+ \le z_p+z_q+\tfrac12(1-z_p)+\tfrac12(1-z_q)+o(1)
+ \le \tfrac53+o(1)<2 .
+\]
+
+It remains to treat $b=qd$ with $q>R$ and $d\le R$.
+If $W(d)\ge1$, the bound $c_p\le2(1-W(d))_+$ for $p\mid d$
+gives $\sigma(d)=0$, and $c_q/E_q\le u(b)$ suffices.
+If $W(d)<1$, it suffices to show $\sigma(d)\le1-W(d)$, since
+$c_q/E_q\le1-z_q$. The same bound on $c_p$ proves this whenever
+the sum of $v_p(d)/E_p$ over positive-cost bases is at most $1/2$.
+Without an occurrence of multiplicity two it is at most $1/3+o(1)$.
+If $E_p=2$ and $p\mid d$, then $d/p\le2+o(1)$.
+The only case left is $d=2p$ with $c_2,c_p>0$. As above $z_2=o(1)$,
+$E_2\gg R$ and $z_p<2/3$, whence
+\[
+ W(d)+\sigma(d)\le z_p+\tfrac12(1-z_p)+o(1)<1 .
+\]
+
+Finally erase from each $b_a$ all occurrences with $p\le R$ and $E_p=1$.
+On restoring one occurrence, $\sigma$ increases by $c_p$ and $u$ decreases
+by at most $z_p$. Their combined effect on $\sigma-u$ is at most one,
+since $c_p+z_p\le1$. There are $f$ restorations in total. Summing gives
+$R_c\le U+f$, which implies the stated bound.
+\end{proof}
+
+The formal proof in \texttt{RootRows} and \texttt{RootResidual} uses
+the finite row estimate of \texttt{RowBound} and allows three units per
+erased prime. The argument above uses the asymptotic multiplicity bound
+to simplify those finite estimates.
+
+\section{Localization and the number of low-weight rows}
+\subsection{A bound for prime powers}
+
+Combining Lemmas~\ref{lem:multi} and~\ref{lem:row-residual} with
+\eqref{eq:balance} and \eqref{eq:compare}, put $e=\Delta+2+3f$ to obtain
+\begin{equation}\label{eq:small}
+ e=o(\sqrt n),\qquad F\le3e,\quad S\le6e,\quad X\le e,\quad J_0\le e.
+\end{equation}
+
+\begin{lemma}\label{lem:width}
+There is an absolute $H_0$ such that whenever $jz_p>1.001$,
+\[
+ N=\lfloor M/p^j\rfloor\le H_0+30000S+7200000X.
+\]
+Consequently $W(d)\le1.01$ for all $1\le d\le R$ along sufficiently
+large records.
+\end{lemma}
+\begin{proof}
+We may take $N$ sufficiently large, absorbing bounded values in $H_0$.
+Put $t=\lfloor\sqrt{N/9}\rfloor$, so $t\ge3$ and $9t^2\le N\le36t^2$.
+Write $\nu=\sum_{q\le t,\ q\ne p}z_q/q$ over primes.
+
+Suppose first that $\nu\ge10^{-4}$. Choose uniformly among $N$ consecutive
+integers $y$ with $p^j y\in I$, and put
+$Y=\sum_{q\le t,\ q\ne p}z_q\mathbf 1_{q\mid y}$. For $b\le t^2$ the
+probability of $b\mid y$ differs from $1/b$ by at most $1/N\le1/(9b)$.
+Applying this to primes and products of distinct primes yields
+\[
+ \E Y\ge 8\nu/9,\qquad \E(Y+Y^2)\le(10/9)(2\nu+\nu^2).
+\]
+Since $G(V(p^j y))\ge\min(1,Y)$, Cauchy's inequality gives
+\[
+ S/N\ge\E\min(1,Y)\ge\frac{(\E Y)^2}{\E(Y+Y^2)}
+       \ge\frac{64}{90}\frac{\nu}{2+\nu}\ge\frac1{30000}.
+\]
+
+If $\nu<10^{-4}$, at least $t^2/100$ integers $v\le t^2$ have all
+prime factors at most $t$, by Lemma~\ref{lem:recip} and a union bound.
+Their total weight away from $p$ is at most
+$t^2\sum_{q\le t,\ q\ne p}z_q/(q-1)\le2\nu t^2$ by summing prime powers.
+Thus at least $t^2/200$ of them have weight away from $p$ at most $1/4$.
+Choose $q\in\{2,3\}$ different from $p$, so that $z_q\le3\nu$.
+For each such $v$ the integer $x=p^j q^2 v\le M$ has
+$1\le V(x)\le1+1/4+6\nu<1.5$ and $W(x)-V(x)>0.001$.
+Hence $H(x)\ge0.001$. Since $j\ge2$, these distinct integers all
+contribute to $X$, giving $N\le7200000X$.
+
+For $p^j\le R$ we have $N\ge R$, contradicting the bound and
+\eqref{eq:small} if $jz_p>1.001$. Each $d\le R$ also has at least $R$
+multiples in $I$, so $G(V(d))\le S/R=o(1)$ uniformly. Thus
+$W(d)\le1.001V(d)\le1.01$ eventually. See \leanref{RootWidth}
+and \leanref{RootDensity}.
+\end{proof}
+
+\subsection{Bounding the number of low-weight rows}\label{subsec:allow}
+
+The estimate on $W(d)$ for $d\le R$ allows a second use of the shares.
+We now need a bound on $U$ itself, since a small value of $U-R_c$
+alone permits many low-weight rows.
+
+\begin{lemma}\label{lem:allowance}
+Suppose $W(d)\le1.01$ for $1\le d\le R$ and $U-R_c\le\Delta+2$.
+For all sufficiently large record parameters,
+\[
+ U\le\Delta+2+R_c\le n/40,
+ \qquad
+ \#\{a\in A:W(a)<39/20\}\le n/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $B=4000$. There are at most $\pi(2n)\le n/1000$ primes with
+$E_p=1$ for sufficiently large $n$, by the private-prime bound and
+Chebyshev's estimate. Each prime with $E_p\ge B$ satisfies
+$p^{E_p}\ge M^{1000}$ for sufficiently large $M$. This is immediate
+for $p\ge M^{1/4}$, and otherwise $E_p\ge M^{1/4}/2$ by the
+multiplicity bound, so $p^{E_p}\ge 2^{M^{1/4}/2}$ suffices.
+As $T\le M^n$, there are at most $n/1000$ such primes.
+Each of these two groups contributes at most $n/1000$ to $R_c$.
+
+Write $P_0=\{p\in P:2\le E_p<B\}$ and let $\sigma_0$ restrict
+$\sigma$ to these primes. Each $p\in P_0$ exceeds
+$\sqrt M/(2B)$ for large $M$, so $b_a$ contains at most two
+occurrences from $P_0$. For zero or one occurrence we have
+$2\sigma_0(b_a)\le u(b_a)$ by the row test.
+With two occurrences write $b_a=pqy$, again allowing equality of
+the two primes. Now $y\le4B^2$, so $y^{200}\le R$ eventually, and
+$W(y)=W(y^{200})/200\le1.01/200<1/100$. Thus
+\[
+  2\sigma_0(b_a)\le c_p+c_q\le 2-z_p-z_q
+          \le u(b_a)+1/100 .
+\]
+Summing over the rows and including the two groups already counted gives
+\[
+   2R_c\le U+n/100+4n/1000 .
+\]
+Since $U\le\Delta+2+R_c$ and $\Delta+2\le n/1000$ eventually,
+we get $\Delta+2+R_c\le16n/1000<n/40$.
+Finally $W(b_a)\le W(a)$, so each row with $W(a)<39/20$
+contributes more than $1/20$ to $U$.
+\end{proof}
+
+This is the multiplicity split of \texttt{RootShares}, \texttt{RootMiddle},
+\texttt{RootEnds} and \texttt{RootAllowance}. The formal version chooses
+its fixed cutoff via an eventual power inequality.
+
+\section{Recovering the contribution of large primes}\label{sec:lists}
+\subsection{Primes with a high price}
+Put $\B=\{p\in P:p\le R,\ z_p\ge0.85\}$. We call these primes bright.
+For $p\in\B$ we have $p^2>R$ by Lemma~\ref{lem:width}, hence $p>2$
+eventually. The term $H(p^2)-(1-z_p)=3z_p-2\ge0.55$ gives
+$0.3|\B|\le J_0$. For $1\le i\le R/(4p)$ consider $x=p^2\cdot4i\le M$.
+We have $4i<p$ and $W(4i)\le1.01-z_p\le0.16$, by applying
+Lemma~\ref{lem:width} to $4ip$. Thus $G(W(x))\ge0.7$ while
+$G(V(x))\le0.16$, and $H(x)\ge1/2$ contributes to $X$.
+Distinct bright primes $p,p'$ satisfy $pp'\ge R+1$, so $(pp')^2>M$
+and no two primes count the same integer. Summing the integer parts gives
+\begin{equation}\label{eq:bright}
+ R\sum_{p\in\B}\frac1p\le8X+4|\B|\le8X+14J_0=o(\sqrt n).
+\end{equation}
+In particular the reciprocal sum is $o(1)$.
+
+\subsection{Lists of multiples}
+For $1\le d\le R$ with $V(d)>1$ put
+\[
+ \F_d=\{qd:q\in P,\ q>R,\ qd\le M\}.
+\]
+We compare these sets in the initial interval with multiples of $d$ in
+the translated interval. Using every multiple could count a site too often.
+
+\begin{lemma}\label{lem:lists}
+There is an absolute $A_0$ such that for sufficiently large records
+one can choose lists $B_d\subseteq I$ of multiples of $d$ with
+$8|B_d|\ge|\F_d|$, each site belonging to at most $A_0$ lists.
+\end{lemma}
+\begin{proof}
+Take $L$ from Lemma~\ref{lem:sieve}, $D=10L$, $B\ge1$ from
+Lemma~\ref{lem:band} for this $D$, and $J=D+32B$.
+Put $u=\lfloor R^{1/10}\rfloor$ and $h=\lfloor R/u\rfloor\ge u$.
+If a prime $p>h$ divides $d$, then $a=d/p<u$ and $a^{10}\le R$.
+Thus $W(a)\le0.101$ by Lemma~\ref{lem:width}, and $V(d)>1$
+forces $z_p>0.899$. In particular $p\in\B$.
+
+Label $d$ by its least bright prime divisor $k>h$, using $k=1$ if
+there is none. Put $a=d/k$ and choose the parameters
+\[
+ (X',T')=
+ \begin{cases}
+ (u,h)&k=1,\\
+ (\lfloor R/k\rfloor,\lfloor R/k\rfloor)&k>1.
+ \end{cases}
+ \qquad Z=\lfloor(X')^{1/L}\rfloor .
+\]
+Then $Z\ge1$, $T'Z^L\le R$, $kZ^L\le R$,
+and $a,T'<(Z+1)^D$. For $k=1$ the last assertion follows from
+$R<(u+1)^{10}$ and $u+1\le(Z+1)^L$. For $k>1$ we have $a\le T'<u$.
+Every prime factor of $a$ is at most $T'$, and $k$ has no factor in
+$(Z,T']$.
+
+The quotients $y$ for which $dy\in I$ form an interval of length
+$N\ge\lfloor M/d\rfloor\ge R$. Retain first the $y$ with no prime
+divisor at most $Z$. By Lemma~\ref{lem:sieve} they number at least
+$N\mathcal V(Z)/2$. For any prime $q>Z$ with $qZ^L\le N$, at most
+$4N\mathcal V(Z)/q$ of them are divisible by $q$. Indeed, after
+division by $q$ the interval has length between $Z^L$ and $2N/q$,
+and the same sieve applies.
+
+If $k>1$, discard every $y$ divisible by a bright prime $q$ with
+$h<q<k$. These primes satisfy the preceding bound and their reciprocal
+sum is at most $1/32$ eventually by \eqref{eq:bright}. This discards at
+most $N\mathcal V(Z)/8$ terms. Next discard every $y$ divisible by
+more than $32B$ different primes in $(Z,T']$. Summing the same bound
+over these primes counts at most $4BN\mathcal V(Z)$ incidences, so
+at most $N\mathcal V(Z)/8$ terms are lost here.
+Take the sites $dy$ remaining as $B_d$. Since all primes $q>R$
+in the definition of $\F_d$ survive the sieve up to $Z$ on
+$[1,\lfloor M/d\rfloor]$, we have
+\[
+ |\F_d|\le2N\mathcal V(Z)\le8|B_d|.
+\]
+
+Given a site $x$ on a list, a label $k>1$ must be its least bright
+prime divisor above $h$. Including $k=1$ gives at most two possible
+labels, each fixing $Z,T'$. The factors of $a$ at primes up to $Z$
+are determined by $x/k$ because $y$ has none. Above $T'$ there are none
+in $a$. In $(Z,T']$ the integer $a$ has fewer than $D$ prime factors
+counted with multiplicity, since $a<(Z+1)^D$. Together with $y$ this
+gives at most $J$ distinct candidate primes. Each exponent in $a$ is
+between zero and $J$. Thus at most $A_0=2(J+1)^J$ values of $d=ka$
+are possible.
+\end{proof}
+
+\subsection{The gain from prices above the square root}
+Write $V_0$ for $V$ with prices at primes above $R$ set to zero.
+Applying \eqref{eq:compare} to these prices gives
+\begin{align*}
+ G_*&=\sum_{x\in I}\big(\phi(V(x))-\phi(V_0(x))\big)\le F+E,\\
+ E&=\sum_{i\le M}\big((V(i)-2)_+-(V_0(i)-2)_+\big).
+\end{align*}
+If the summand in $E$ is positive, $i=qd$ with a unique $q\in P$
+above $R$, occurring once, and $d\le R$. We must have $V(d)>1$,
+and the difference is at most $G(V(d))$ since $z_q\le1$. By
+Lemma~\ref{lem:lists} and monotonicity under divisibility,
+\[
+ E\le\sum_{d:V(d)>1,\ d\le R}|\F_d|G(V(d))
+ \le 8\sum_d\sum_{x\in B_d}G(V(x))\le8A_0 S.
+\]
+Thus $G_*=o(\sqrt n)$ by \eqref{eq:small}.
+
+Let $Q$ consist of the primes $q>R$ with $z_q\ge0.95$ admitting a
+prime $p\le R$ with $z_p\ge0.95$ and $pq\le M$. For each $q\in Q$
+choose one such $p$ and a multiple of $pq$ in $I$. At a site chosen
+by $t\ge1$ different $q$ we have $V_0\ge0.95$ and
+$V-V_0\ge0.95t$, so the summand in $G_*$ is at least
+$0.95t-0.05\ge0.9t$. We conclude that
+\begin{equation}\label{eq:labels}
+ |Q|+|\B|=o(\sqrt n).
+\end{equation}
+
+\section{Counting the remaining rows}\label{sec:finish}
+
+By Lemma~\ref{lem:allowance}, at least $n/2$ original rows have
+$W(a)\ge1.95$. We rule out all but $o(n)$ of these rows in three steps.
+
+\paragraph{Marked differences.}
+Mark $x\in I$ when $V(x)\ge1.1$. There are at most $10S$ marked sites.
+If $a$ has a proper divisor $d$ with $V(d)\ge1.1$, both
+$y=d\lfloor s/d\rfloor+a$ and $y-d$ are marked sites in $I$,
+since $a\ge2d$. The pair determines $d$ by subtraction and then $a$.
+Thus at most $100S^2=o(n)$ original rows have such a divisor.
+
+\paragraph{Large powers.}
+For each prime admitting $p^j\le M$ with $jz_p>1.65$, use the least such
+$j$. It is at least two. Because $H(p^i)=\min(1,(iz_p-1)_+)$, we have
+\[
+ H(p^j)+H(p^{j-1})-(1-z_p)\ge2\min(2,jz_p)-3\ge0.3 .
+\]
+Here $H(p)=0$ when $j=2$. Hence there are at most $10J_0/3=o(\sqrt n)$
+such bases. Each selected power divides at most
+$H_0+30000S+7200000X=o(\sqrt n)$ distinct rows by Lemma~\ref{lem:width}.
+Discarding those rows costs $o(n)$ in total.
+
+\paragraph{Two prime factors.}
+In a remaining row with $W(a)\ge1.95$, suppose $p^j\Vert a$, $j\ge2$,
+and $t=jz_p\ge1$. Then $t\le1.65$ and
+\[
+ V(a/p)\ge t/2+\min(1,1.95-t)\ge1.125,
+\]
+a contradiction. In fact the $p$ part gives at least $t/2$, and the
+other parts after capping give at least the smaller of one and their
+total uncapped weight. It follows that $W(a)=V(a)$.
+If $a=uvw$ with $u,v,w>1$, then
+$V(uv)+V(uw)+V(vw)\ge2V(a)$, by considering each prime separately.
+Indeed the three uncapped contributions for that prime sum to twice
+its full contribution and each is bounded by the full contribution.
+Capping each at one preserves the stated inequality by scaling all
+three down by the same factor if necessary. Some proper divisor would
+then have weight at least $1.3$.
+
+A single prime base gives $V(a)\le1$. Hence each surviving row is the
+product of two distinct primes, both priced at least $0.95$. At most
+one exceeds $R$, so both belong to $\B\cup Q$. By \eqref{eq:labels}
+there are $o(n)$ such products. This contradicts the survival of
+at least $n/2-o(n)$ distinct rows and proves Theorem~\ref{thm:main}.
+
+\begin{corollary}
+There exists an integer $C\ge1$ such that
+$g(n)+\lfloor\sqrt n/C\rfloor\le 2n$ for all $n\ge1$.
+For all sufficiently large $n$ one may replace the saving by
+$\max(2,\lfloor\sqrt n/C\rfloor)$.
+\end{corollary}
+\begin{proof}
+Take $1/C\le c$ in Theorem~\ref{thm:main} and observe that
+$\lfloor\sqrt n/C\rfloor\ge2$ once $n\ge4C^2$.
+\end{proof}
+
+\newpage
+\section{Verification and attribution}\label{sec:verification}
+\paragraph{Formal statements.}
+The \href{\repo/tree/\rev/lean}{Lean 4 development} uses the least uniform
+budget for positive intervals and proves the same characterization
+for signed intervals. The theorem \texttt{Root.unrestricted} in
+\leanref{RootConclusion} is Mathlib's two-sided asymptotic relation for
+the real deficit. The corollary is given by \texttt{Root.uniform\_saving}
+and \texttt{Root.eventual\_saving}. The formal proof uses finite inequalities
+after clearing denominators. The limiting estimates here simplify several
+of those inequalities, particularly in Section~\ref{subsec:rows}.
+
+\paragraph{How the hypotheses are discharged.}
+In the namespace \texttt{Erdos708.IntegralBound.Root} the two sieve inputs
+are \texttt{short\_intervals} in \leanref{SiftShort} and
+\texttt{rough\_quotients} in \leanref{RoughFinal}.
+The latter uses the bounded overlap argument in Section~\ref{sec:lists}.
+Applying \texttt{residual\_of\_sieves} in \leanref{RootSieve} gives
+\texttt{ResidualEstimates}. Then \texttt{priceEstimates\_of\_residual}
+in \leanref{RootBalance} gives \texttt{PriceEstimates}, which suffices by
+\texttt{squareRootLaw\_of\_estimates} in \leanref{RootEstimates}.
+The resulting unconditional theorem \texttt{squareRootLaw} is in
+\leanref{RoughFinal}. The separate reductions in \leanref{RootCore}
+and \leanref{SupportCore} are not assumptions of this argument.
+
+\paragraph{Reproduction.}
+Check out \href{\repo/tree/\rev}{\texttt{\rev}}
+and run \href{\repo/blob/\rev/lean/check.sh}{\texttt{sh lean/check.sh}}
+with Lean and Lake 4.30.0. The script builds all 241 project modules
+and compares theorem types and axiom lists with three records. The
+\href{\repo/blob/\rev/lean/audit/square-root-replay.txt}{square-root audit}
+lists only propositional extensionality, classical choice and quotient
+soundness for the final theorem. A
+\href{\repo/actions/runs/49003445029/job/150725353085}{build log}
+is available. Formal verification pertains to the stated Lean theorems.
+Independent mathematical review of the exposition and correspondence
+to the original question is pending.
+
+\paragraph{Prior work and assistance.}
+Romman~\cite{ali} proved the factor of two and the limit earlier.
+Our comparison uses the sampling idea of~\cite{beg}, and we follow
+\cite[Section 2]{dev} in retaining unused terms of a comparison.
+The lower construction comes from~\cite{split,chen}.
+The advances presented for review are the strict integral improvement
+in~\cite{strict} and the matching order of the unrestricted deficit here.
+No priority claim is made. OpenAI Codex assisted extensively with
+mathematical development, Lean formalization, verification and writing.
+
+\begin{thebibliography}{9}
+\bibitem{es} P. Erd\H os and J. Sur\'anyi,
+\href{https://www.renyi.hu/~p_erdos/1959-07.pdf}{1959 paper, Section 9}.
+\bibitem{erdos} T. Bloom,
+\href{https://www.erdosproblems.com/708}{Erd\H os Problem 708}.
+\bibitem{ali} A. Romman,
+\href{https://github.com/aliromman/math/tree/1c1e6c234b34c61797b55ebc1f77de23ee5596e2/conjectures/ErdosSuranyi708}{Lean development on the interval product problem}, 29 November 2026.
+\bibitem{beg} begcdn,
+\href{https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f}{An asymptotic upper bound for the Erd\H os--Sur\'anyi function}, 2026.
+\bibitem{split} erdos-sweep with S. Keerthan,
+\href{https://isitsolved.com/journal/71cd057a4258}{Split-band lower construction}, 2 December 2026.
+\bibitem{chen} Z. Chen,
+\href{https://github.com/zsc907/Erdos_708_solution/blob/ee6aa1381f356ab527f8626c54e4698ab930e268/paper/erdos-708-paper-arxiv-en.tex}{Interval products and the integer deficit bound}, 2026.
+\bibitem{dev} devvv1337,
+\href{https://github.com/devvv1337/mathematical-results/blob/7f3198748c37fcaeef919938aa8344ac49feb9a2/erdos-708/power-saving/proof.pdf}{Power-saving argument for Problem 708}, 2026.
+\bibitem{strict} D. Paliy,
+\href{\repo/blob/main/paper/EP708_Integral_Bound.pdf}{An integral bound for Erd\H os Problem 708}, companion preprint, 12 December 2026.
+\end{thebibliography}
+\end{document}

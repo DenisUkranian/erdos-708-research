@@ -84,13 +84,13 @@ Thus `pair_second_term` gives $g_{\rm sp}(n)=2n-\sqrt{6n}+O(1)$. The [earlier no
 * [SPUnion](src/SPUnion.lean) drops one label per site. The union $U$ of retained labels has size at most $S$ and at most $S$ nonloop edges have an endpoint outside $U$. [SPBad](src/SPBad.lean) bounds nonloop edges whose smaller prime is unmarked by $4S$. There are at most $|T|$ loops.
 * [SPCount](src/SPCount.lean) counts both orientations of every remaining edge in $U^2\setminus(U\setminus T)^2$. Including the exceptions gives $6n\le u^2+30u$, which yields the stated bound.
 
-## Marked sites and the proposed general proof
+## Marked sites in the general proof
 
-The [new draft](../paper/SquareRoot.pdf) gives a proposed proof of the upper estimate. Sections 1–5, the treatment of saturated powers, and the large-prime and sieve arguments still need formal verification as a combined argument.
+Section 7 of the [preprint](../paper/SquareRoot.pdf) counts source rows using marked sites. The [short proof check](../paper/SquareRoot.md) connects this argument with the sieve and the unconditional theorem.
 
 [HotDifferences](src/HotDifferences.lean) proves that if every row has a proper divisor whose multiples in the interval are all marked, then at most $\binom{h}{2}$ such rows exist for $h$ marked sites. [HotWeight](src/HotWeight.lean) proves that for the capped valuation sum $V$ and $S=\sum_{x\in I}\min(1,(V(x)-1)_+)$, the number of rows with $\Omega(a)\ge3$ and $V(a)\ge1.9$ is at most $50 S^2$. The audit checks both statements.
 
-## The unrestricted upper bound still needed in Lean
+## Equivalent formulations of the upper bound
 
 [SquareRootLimit](src/SquareRootLimit.lean) formulates `SquareRootLaw` with Mathlib's two-sided asymptotic relation and proves it equivalent to $\exists K\in\mathbb N,\ \forall n\ge1,\ n\le K D(n)^2$. The separate statement `RequestedBound` requires eventually
 
@@ -110,7 +110,7 @@ $$
 | `requested_iff_core` | `RequestedBound ↔ CoreBound 20000000` |
 | `squareRootLaw_iff_core` | `SquareRootLaw ↔ ∃ K, 8 ≤ K ∧ CoreBound K` |
 
-The reverse implications use [prime deletion](src/PrimeDrop.lean), [division by a common prime](src/CommonPrime.lean) and [periodicity](src/ShiftTau.lean). An induction uses the saving $\min(n-N,\lfloor\sqrt n/K\rfloor)$ above an eventual threshold $N$ so that deleting rows across the threshold is valid. The remaining family is finite at each $n$, with $n$ unbounded. Neither equivalence supplies its right-hand side.
+The reverse implications use [prime deletion](src/PrimeDrop.lean), [division by a common prime](src/CommonPrime.lean) and [periodicity](src/ShiftTau.lean). An induction uses the saving $\min(n-N,\lfloor\sqrt n/K\rfloor)$ above an eventual threshold $N$ so that deleting rows across the threshold is valid. The remaining family is finite at each $n$, with $n$ unbounded. The existential right-hand side follows by applying the forward implication to the theorem in [RoughFinal](src/RoughFinal.lean).
 
 ### Further reduction by distinct prime factors
 
@@ -133,7 +133,7 @@ The existential version now follows from the unrestricted theorem. The fixed con
 
 ## Price estimates
 
-The [new reduction](src/RootEstimates.lean) proves `Root.PriceEstimates → SquareRootLaw`. The argument below supplies this premise. The [audit](audit/square-root-replay.txt) prints the records, hypotheses, theorem types and axiom lists. This route uses the [draft](../paper/SquareRoot.md) with a quadratic formulation that avoids ceiling operations.
+The [new reduction](src/RootEstimates.lean) proves `Root.PriceEstimates → SquareRootLaw`. The argument below supplies this premise. The [audit](audit/square-root-replay.txt) prints the records, hypotheses, theorem types and axiom lists. Section 4 of the [preprint](../paper/SquareRoot.pdf) uses the same quadratic formulation to avoid ceiling operations.
 
 For an integer $C$, take the least positive $n$ with $n>(C D(n))^2$ and an instance attaining $g(n)$. If the law fails, such a [record](src/RootRecords.lean) exists for every $C$. For $C\ge5$ it has $C^2<n$ and $M<(2n)^5$. The [deletion argument](src/RootPrivate.lean) bounds a private prime in a failing divisor by $2n$.
 
@@ -147,7 +147,7 @@ $$
 
 Here $N_{\rm low}$ counts source integers of uncapped weight below $39/20$, $N_{\rm pow}$ counts bases of the indicated powers, and $N_{\rm light}$ counts primes up to $\sqrt M$ of price at least $19/20$. The [pure power charge](src/RootCharge.lean) bounds both prime counts by $10/3$ times `remainder`.
 * $S$ is the sum of capped hinges. $G$ here denotes the [gain](src/PrimeReturn.lean) in the sum of uncapped hinges of capped weights when large primes are restored. The proof handles coincident sites.
-* For $M\ge2401$ and prices with a common denominator on primes up to $M$, the [scaled comparison](src/RootGap.lean) gives $S\le2F$ and $G\le F+E$, where $F$ is the draft's comparison gap and $E$ is the increase of the source excess.
+* For $M\ge2401$ and prices with a common denominator on primes up to $M$, the [scaled comparison](src/RootGap.lean) gives $S\le2F$ and $G\le F+E$, where $F$ is the comparison gap in Section 2.3 and $E$ is the increase of the source excess.
 * [Cofactor counting](src/RootFibers.lean) bounds $E$ by a weighted sum over $d\le\sqrt M$. If each positive-weight cofactor has a list of interval multiples of size at least the number of products $dq\le M$ with supported primes $q>\sqrt M$ divided by $L$, and each site occurs on at most $L$ lists, then $E\le L^2 S$.
 
 ### Sufficient estimates
@@ -171,7 +171,7 @@ For each first failure with $M\ge2401$, `Record.data` supplies all of the follow
 2. An [allocation](src/RootBudget.lean) $T=\prod_{a\in A}b_a$ with $b_a\mid a$.
 3. [Rational prices](src/RootPrices.lean) $z_p=u_p/D$ in $[0,1]$ on the prime support of $T$. Rounding the LP vertex gives $g(n)+\sum_I(W-1)_+\le W(T)+\sum_p(1-z_p)$.
 
-Let $H$ denote the difference of the two capped hinges in Section 2. Put $U=\sum_{a\in A}(2-W(b_a))_+$ and let $X$ sum $H$ over integers up to $M$ with at least two distinct repeated primes. Write $J_0$ for the pure-power `remainder` and $R_c$ for the sum of the scaled integer residuals divided by $D$. Set $B=2n-g(n)+2+R_c$ locally in this section.
+Let $H$ denote the difference $G(W)-G(V)$ defined in Section 4.2 of the preprint. Put $U=\sum_{a\in A}(2-W(b_a))_+$ and let $X$ sum $H$ over integers up to $M$ with at least two distinct repeated primes. Write $J_0$ for the pure-power `remainder` and $R_c$ for the sum of the scaled integer residuals divided by $D$. Set $B=2n-g(n)+2+R_c$ locally in this section.
 
 The [transfer](src/RootTransfer.lean), [prime layer count](src/RootThirds.lean) and [fee decomposition](src/RootLedger.lean) give the following **unconditional inequality on these data**.
 
@@ -195,7 +195,7 @@ The [audit transcript](audit/square-root-replay.txt) includes the exact quantifi
 
 ## Sieve reduction
 
-[RootSieve](src/RootSieve.lean) proves `Root.squareRootLaw_of_sieves` from two explicit hypotheses. The theorem concerns the original unrestricted $g$. [SiftShort](src/SiftShort.lean) proves the first hypothesis and derives `Root.squareRootLaw_of_rough` from the second alone.
+[RootSieve](src/RootSieve.lean) proves `Root.squareRootLaw_of_sieves` from two explicit hypotheses. The theorem concerns the original unrestricted $g$. [SiftShort](src/SiftShort.lean) proves the first hypothesis and derives `Root.squareRootLaw_of_rough` from the second alone. [RoughFinal](src/RoughFinal.lean) proves the second hypothesis and deduces the unconditional theorem.
 
 ### Checked steps
 
