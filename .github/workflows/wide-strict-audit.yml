@@ -8,6 +8,7 @@ on:
       - "research/integral_bound_2026_12_12/WideRangeBridge.lean"
       - "research/integral_bound_2026_12_12/FiniteCofactorHall.lean"
       - "research/integral_bound_2026_12_12/PrimeTopUp.lean"
+      - "research/integral_bound_2026_12_12/FiniteHallUnion.lean"
       - "research/integral_bound_2026_12_12/NarrowReduction.lean"
       - "research/integral_bound_2026_12_12/FinalReduction.lean"
       - "research/integral_bound_2026_12_12/IntegralLedger.lean"
@@ -43,6 +44,7 @@ jobs:
           lean_lib WideIntervalUpper
           lean_lib FiniteCofactorHall
           lean_lib PrimeTopUp
+          lean_lib FiniteHallUnion
           lean_lib IntegralBoundStart
           lean_lib IntegralLedger
           lean_lib SamplingGap
@@ -60,6 +62,7 @@ jobs:
           cp research/article_2026_12_04/WideIntervalUpper.lean /tmp/ep708wide/WideIntervalUpper.lean
           cp research/integral_bound_2026_12_12/FiniteCofactorHall.lean /tmp/ep708wide/FiniteCofactorHall.lean
           cp research/integral_bound_2026_12_12/PrimeTopUp.lean /tmp/ep708wide/PrimeTopUp.lean
+          cp research/integral_bound_2026_12_12/FiniteHallUnion.lean /tmp/ep708wide/FiniteHallUnion.lean
           # Exact source identity with the triggering Git commit:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git show "HEAD:research/article_2026_12_04/WideIntervalUpper.lean" | cmp - /tmp/ep708wide/WideIntervalUpper.lean
@@ -77,6 +80,7 @@ jobs:
           lake build WideIntervalUpper
           lake build FiniteCofactorHall
           lake build PrimeTopUp
+          lake build FiniteHallUnion
           lake build WideRangeBridge
           lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
           grep -q "cover_wide_interval_strict' depends on axioms:" /tmp/wide-axioms.txt
@@ -87,5 +91,8 @@ jobs:
           lake env lean PrimeTopUp.lean | tee /tmp/topup-axioms.txt
           grep -q "forced_prime_valuation_bound' depends on axioms:" /tmp/topup-axioms.txt
           ! grep -q sorryAx /tmp/topup-axioms.txt
+          lake env lean FiniteHallUnion.lean | tee /tmp/union-axioms.txt
+          grep -q "union_lower_bound_step' depends on axioms:" /tmp/union-axioms.txt
+          ! grep -q sorryAx /tmp/union-axioms.txt
           lake env lean WideRangeBridge.lean | tee /tmp/bridge-axioms.txt
           ! grep -q sorryAx /tmp/bridge-axioms.txt
