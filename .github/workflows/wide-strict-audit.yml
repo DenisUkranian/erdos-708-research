@@ -5,7 +5,12 @@ on:
     paths:
       - ".github/workflows/wide-strict-audit.yml"
       - "research/article_2026_12_04/WideIntervalUpper.lean"
-      - "research/integral_bound_2026_12_12/**"
+      - "research/integral_bound_2026_12_12/WideRangeBridge.lean"
+      - "research/integral_bound_2026_12_12/FiniteCofactorHall.lean"
+      - "research/integral_bound_2026_12_12/PrimeTopUp.lean"
+      - "research/integral_bound_2026_12_12/NarrowReduction.lean"
+      - "research/integral_bound_2026_12_12/FinalReduction.lean"
+      - "research/integral_bound_2026_12_12/IntegralLedger.lean"
       - "research/formalization_2026_12_04/IntervalLevelCover.lean"
       - "research/formalization_2026_12_04/PairCoverPipeline.lean"
 
