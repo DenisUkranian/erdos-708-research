@@ -44,7 +44,7 @@ theorem row_from_tickets (D K : Int) (r : Row) (ts : List Ticket)
     (hcap : ∀ t ∈ ts,
       K * t.portion ≤ t.units * max (2 * D - r.price) 0) :
     admissible D r := by
-  have hb : 0 ≤ max (2 * D - r.price) 0 := le_max_right _ _
+  have hb : 0 ≤ max (2 * D - r.price) 0 := by omega
   have ht := ticket_sum_le K (max (2 * D - r.price) 0)
     ts hK hweight hcap hb
   unfold admissible
@@ -74,7 +74,6 @@ theorem row_two_large_and_three
 
 theorem row_two_large_and_four
     (D zp zq z2 tp tq t4 : Int)
-    (hD : 0 ≤ D)
     (hp : 2 * tp ≤ D - zp)
     (hq : 2 * tq ≤ D - zq)
     (h4 : 6 * t4 ≤ 2 * D - 12 * z2)
