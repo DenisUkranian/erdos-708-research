@@ -1,4 +1,5 @@
-import StrictBound
+import StrictResult
+import OneGap
 
 open Erdos708.IntegralBound
 
@@ -35,3 +36,56 @@ open Erdos708.IntegralBound
 #print axioms signed_cover_of_claim
 #print axioms g_bound_of_claim
 #print axioms g_lt_two_mul
+
+#print CapShift.scalarPrimes
+#print CapShift.scalarOmega
+#print CapShift.scalarLine
+#print CapShift.ScalarArithmetic
+#check narrow_base_proved
+#check scaled_vertex_existence
+#check capped_of_arithmetic
+#check interval_of_arithmetic
+#check g_lt_of_arithmetic
+#check g_lt_small
+#print axioms base_hall_all
+#print axioms narrow_base_proved
+#print axioms scaled_vertex_existence
+#print axioms CapShift.capped_of_cutoff
+#print axioms CapShift.capped_of_large
+#print axioms CapShift.largeCutoff_of_arithmetic
+#print axioms capped_of_arithmetic
+#print axioms interval_of_arithmetic
+#print axioms g_lt_of_arithmetic
+#print axioms g_lt_small
+
+#print coverSizes
+#print tau
+#print IntervalClaim
+#check CapShift.scalarBelow
+#check CapShift.gain_weighted
+#check CapShift.scored_proved
+#check capped_gap_proved
+#check interval_proved
+#check strict_cover
+#check strict_cover_signed
+#check g_isGreatest
+#check g_lt_two_mul_unconditional
+#check g_le_two_mul_sub_one
+
+example : NarrowBaseResidue := narrow_base_proved
+example : ScaledVertexExistence := scaled_vertex_existence
+example : CappedGap := capped_gap_proved
+example : IntervalClaim := interval_proved
+example : ∀ n : ℕ, 0 < n → g n < 2*n := g_lt_two_mul_unconditional
+example : ∀ n : ℕ, 0 < n → g n ≤ 2*n-1 := g_le_two_mul_sub_one
+
+#print axioms CapShift.scalarBelow
+#print axioms CapShift.gain_weighted
+#print axioms CapShift.scored_proved
+#print axioms capped_gap_proved
+#print axioms interval_proved
+#print axioms strict_cover
+#print axioms strict_cover_signed
+#print axioms g_isGreatest
+#print axioms g_lt_two_mul_unconditional
+#print axioms g_le_two_mul_sub_one

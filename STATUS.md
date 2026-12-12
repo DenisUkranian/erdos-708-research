@@ -1,16 +1,16 @@
 # Proof status
 
-Updated 12 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. A proposed proof of the unrestricted exact bound is available for review. [Problem and notation](README.md#problem).
+Updated 12 December 2026. The [strict upper bound](research/integral_bound_2026_12_12/StrictResult.lean) has passed a clean local Lean 4.30.0 build. [Problem and notation](README.md#problem).
 
-## Candidate proof of the integral bound
+## Strict bound in the at-most formulation
 
-**Partial Lean check.** The [Lean 4.30 entry point](research/integral_bound_2026_12_12/StrictBound.lean) defines the minimum and supremum and proves `g_lt_two_mul` given three explicit inputs. The finite base `NarrowBaseResidue`, the LP existence statement `ScaledVertexExistence` and the shifted inequality `CappedGap` remain open. The [clean local replay](research/integral_bound_2026_12_12/strict-replay.txt) includes the strict wide theorem and the conditional result. The [core replay](research/integral_bound_2026_12_12/lean-replay.txt) checks 71 declarations in Lean 4.19. See the [dependency guide](research/integral_bound_2026_12_12/LEAN.md) for the exact scope and commands.
+**Unconditional Lean theorem.** The [final module](research/integral_bound_2026_12_12/StrictResult.lean) supplies all three inputs of the original reduction and proves $g(n)\le 2n-1$ for every $n\ge 1$. The [proof guide](research/integral_bound_2026_12_12/LEAN.md) covers the Hall certificates, the rational vertex and the shift inequality. The [audit](research/integral_bound_2026_12_12/strict-replay.txt) gives exact types and axiom dependencies, including a separate result for signed intervals. The theorem establishes an upper bound and leaves the exact values of $g(n)$ as a separate question.
 
 The [12 December manuscript](research/integral_bound_2026_12_12/EP708_Integral_Bound.pdf) claims that for $n\ge1$ distinct integers $A\subseteq\{2,\ldots,M\}$ and every interval $I$ of $M$ consecutive integers, some $B\subseteq I$ satisfies $|B|\le 2n-1$ and $\prod_{a\in A} a\mid\prod_{b\in B}b$. This would imply $g(n)\le2n-1$.
 
 - **Written argument.** A minimal failing divisor forces lower bounds on prime multiplicities. Lemmas 5 and 7–9 compare the cost of rounding with the slack in the valuation program, accounting for overlapping sets of multiples. The sampling argument builds on @begcdn's work. Appendix A uses explicit estimates of Rosser and Schoenfeld.
 - **Replayed computations.** Two implementations checked the scalar inequality for every $9\le N\le2{,}000{,}000$. The smallest margin was $1/4$, first attained at $N=13$. The [bounded-length Hall calculation](research/exact_2026_12_05/finite-cofactor-hall.md) passed for $2\le M\le2400$. A separate script checks the numerical constants by rational arithmetic.
-- **Verification scope.** This AI-assisted research draft awaits independent mathematical review. The general proof has not been formalized in Lean. See the [source, programs and reproduction instructions](research/integral_bound_2026_12_12/) and [replay logs](research/integral_bound_2026_12_12/logs/).
+- **Verification scope.** This AI-assisted research draft awaits independent mathematical review. The Lean proof uses a weighted Chebyshev argument for large lengths. It does not rely on the explicit prime-counting estimates cited by the manuscript. Independent review of statement fidelity is welcome. See the [source, programs and reproduction instructions](research/integral_bound_2026_12_12/) and [replay logs](research/integral_bound_2026_12_12/logs/).
 
 <a id="what-remains-to-the-asymptotic"></a>
 <a id="how-the-asymptotic-is-completed"></a>

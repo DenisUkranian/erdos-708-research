@@ -1,17 +1,18 @@
-# Lean 708: kernel-checked progress on 12 December 2026
-
-**Research status: partial, not a complete proof of Erdős Problem 708.**
+# Lean audit of the strict upper bound, 12 December 2026
 
 ## Current result on the audit branch
 
-The [strict-bound development](integral_bound_2026_12_12/LEAN.md) now includes the full row estimate from the prime ledger, the expensive-prime argument, strict surplus from the shifted comparison, and a theorem about the supremum of the actual minima. A clean local Lean 4.30.0 replay compiled 81 modules against Mathlib v4.30.0. [Exact hypotheses and axioms](integral_bound_2026_12_12/strict-replay.txt).
+The [final theorem](integral_bound_2026_12_12/StrictResult.lean) uses the [at-most definition of g](integral_bound_2026_12_12/StrictBound.lean). A clean local build of 147 project modules with Lean 4.30.0 and Mathlib v4.30.0 verified
 
 ```lean
-theorem g_lt_two_mul (base : NarrowBaseResidue) (lp : ScaledVertexExistence)
-    (gap : CappedGap) (n : Nat) (hn : 0 < n) : g n < 2*n
+theorem g_lt_two_mul_unconditional (n : Nat) (hn : 0 < n) : g n < 2*n
 ```
 
-These three inputs remain unproved. The dated CI notes below describe intermediate stages of the same branch. Their earlier lists of open obligations are historical.
+The [audit](integral_bound_2026_12_12/strict-replay.txt) checks each input of the original reduction and the final type. The proof terms for `narrow_base_proved`, `scaled_vertex_existence`, `capped_gap_proved` and the final bound use only `propext`, `Classical.choice` and `Quot.sound`. The [proof guide](integral_bound_2026_12_12/LEAN.md) explains the new certificates and the large-length inequality.
+
+## Historical notes
+
+The dated notes below describe intermediate stages. Their lists of outstanding hypotheses and CI results apply only to the versions discussed there.
 
 ## Unconditional theorem for the wide range
 
@@ -269,4 +270,4 @@ Additional **kernel-checked**, unconditional *structural* Lean statements:
 
 The local build checks both `PrimePowerFromMinimal.lean` and `SmallExponentWindows.lean`, including the numerical windows for exponents three and four. In the latter, rewriting the powers in `scaled_exponent_rewrite` already closes the goal in Lean 4.30. Removing the redundant trailing tactic fixes the build. These checks and the new reduction are reproducible with `sh research/integral_bound_2026_12_12/check-strict.sh`.
 
-The formalization of the general bound remains conditional on the three inputs at the top of this page.
+The three inputs that were open at this stage have since been discharged in the final theorem above.

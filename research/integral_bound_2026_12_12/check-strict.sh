@@ -1,6 +1,7 @@
 #!/bin/sh
 # Run with Lean and Lake v4.30.0. Build project code from source.
 set -eu
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -33,7 +34,20 @@ PrimeRowTests StockBound MinimalListPower SourceFactorRows ValuationFactors
 WitnessMultiples PrimeLedger BasisMass PriceReduction TopHinge HighPower
 CheapPrice ExpensivePrime SourceExcess StockIndex StockSaving HighSurplus
 StockDisjoint StockValues StockBudget VertexGap ClearResiduals ScaledVertex
-SiteLoss CappedGap StrictBound'
+SiteLoss CappedGap StrictBound
+BaseBlocks1 BaseBlocks2 BaseBlocks3 BaseBlocks4 BaseDemand BaseDemandData BaseFloor
+BaseHall BaseHallOrder BaseHallPacked BaseHallQuick BaseHallTable BaseHallWeighted
+BasePrivate BaseWheel CapShift CapShiftBelow CapShiftBill CapShiftCoin CapShiftCross
+CapShiftDistribution CapShiftEdges CapShiftFG CapShiftInduction CapShiftRecurrence
+CapShiftScalar CapShiftSmooth CapShiftTail CapShiftTally CapShiftTransfer
+CapShiftWeight LPTable OneGap RationalFarkas RationalScale RationalVertex
+ScalarLargeArithmetic ScalarLargeBlocks ScalarLargeSource ScalarLargeTrim ScalarShort
+VertexLists VertexRank
+CapShiftExact CapShiftGain CapShiftPack CapShiftScoredCore CapShiftTrunc
+CapShiftTruncBound CapShiftWeighted CapShiftWindow EntropyCombination EntropyMain
+EntropyTail EntropyWeighted ScalarBlocksCheck ScalarChebyshev ScalarLargeMask
+ScalarOmegaQuot ScalarPop
+CapShiftGainProof CapShiftHalf CapShiftScore CapShiftScored ScalarBelow StrictResult'
 for name in $modules
 do
     test -f "$name.lean" || cp "$src/$name.lean" .
@@ -48,7 +62,7 @@ if test -n "${EP708_DEPENDENCIES:-}"; then
     cp "$EP708_DEPENDENCIES/lake-manifest.json" .
 else
     MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-    lake exe cache get Mathlib.Tactic Mathlib.Combinatorics.Hall.Finite
+    lake exe cache get Mathlib.Tactic Mathlib.Combinatorics.Hall.Finite Mathlib.NumberTheory.Chebyshev Mathlib.Analysis.Complex.ExponentialBounds
 fi
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c5ea00351c28e24afc9f0f84379aa41082b1188f
 lake build $modules
@@ -57,6 +71,11 @@ lake env lean -DwarningAsError=true AuditStrict.lean > audit.txt
 cat audit.txt
 grep -q "cover_wide_interval_strict' depends on axioms:" audit.txt
 grep -q "g_lt_two_mul' depends on axioms:" audit.txt
+for name in base_hall_all narrow_base_proved scaled_vertex_existence capped_gap_proved \
+    interval_proved strict_cover_signed g_isGreatest g_lt_two_mul_unconditional g_le_two_mul_sub_one
+do
+    grep -Fq "${name}' depends on axioms: [propext, Classical.choice, Quot.sound]" audit.txt
+done
 if grep -q 'sorryAx' audit.txt; then
     echo 'Unproved declaration found' >&2
     exit 1

@@ -1,30 +1,61 @@
 # Strict bound in Lean
 
-The [entry point](StrictBound.lean) proves a **conditional** theorem for the at-most formulation of Erdős–Surányi problem 708.
+The [final module](StrictResult.lean) proves the following declarations in `Erdos708.IntegralBound`.
 
 ```lean
-theorem g_lt_two_mul (base : NarrowBaseResidue) (lp : ScaledVertexExistence)
-    (gap : CappedGap) (n : Nat) (hn : 0 < n) : g n < 2*n
+theorem g_lt_two_mul_unconditional (n : Nat) (hn : 0 < n) : g n < 2*n
+theorem g_le_two_mul_sub_one (n : Nat) (hn : 0 < n) : g n ≤ 2*n-1
 ```
 
-Here `tau` is the least attainable cardinality of a covering subset of the positive interval. The definition of `g` takes the supremum over all admissible sources of size n, with M exactly their maximum, and all nonnegative shifts. The minimum is attained by `tau_attained`. The proof bounds every attainable minimum before forming the supremum, and proves boundedness explicitly. The intermediate `IntervalClaim` permits every M at least the maximum. The [signed-interval bridge](StrictBound.lean) handles reflection and intervals containing zero.
+The [definitions](StrictBound.lean) use the at-most convention. For each finite set A of n distinct integers at least 2, put M = max A. The admissible sets B are subsets of an arbitrary interval of M consecutive positive integers whose product is divisible by the product of A. The value `tau` is the minimum of their cardinalities, and `g n` is the supremum of these minima. The theorems `tau_attained` and `g_isGreatest` show that both extrema are attained. The proof bounds every minimum before forming the supremum.
 
-## Three outstanding statements
+The stronger `strict_cover` allows any M at least max A. The theorem `strict_cover_signed` covers any integer interval, by reflection for negative intervals and a singleton for intervals containing zero.
 
-| Hypothesis | Precise scope |
-| --- | --- |
-| [NarrowBaseResidue](NarrowBaseResidue.lean) | For distinct sources of size n ≥ 2, prove strict covering when 2n ≤ M ≤ 2400 and M < 2n³, for starts below the source product. The [Hall replay](verify_cofactor_hall.py) is external to Lean. Periodicity handles all remaining shifts. |
-| [ScaledVertexExistence](ScaledVertex.lean) | For M ≥ 2401 and each positive divisor T of the target product, produce a scaled primal vertex and dual prices with the displayed value identity, active tight rows, rank and fractional-site conditions. |
-| [CappedGap](CappedGap.lean) | For M ≥ 2401 and all allowed prime prices, prove the shifted inequality for the capped valuations. It has no LP or minimal-counterexample hypotheses. The full transfer of sampled sums remains open. |
+## The three inputs of the earlier reduction
 
-Writing V for the sum of the separately capped prime contributions, the last inequality is
+| Input | Proof | Scope |
+| --- | --- | --- |
+| [NarrowBaseResidue](NarrowBaseResidue.lean) | [narrow_base_proved](BaseBlocks4.lean) | The new Hall certificates handle every shift for every length from 2 through 2400. |
+| [ScaledVertexExistence](ScaledVertex.lean) | [scaled_vertex_existence](LPTable.lean) | Rational optimal vertex, active basis, capped dual prices and clearing denominators. |
+| [CappedGap](CappedGap.lean) | [capped_gap_proved](StrictResult.lean) | Shift comparison for every allowed prime-price vector. |
+
+Each entry has a proof with no additional hypotheses. The original `g_lt_two_mul` is still available as a reduction. The [audit](AuditStrict.lean) checks the final types independently and prints transitive axiom dependencies.
+
+## Finite base
+
+[BaseHall](BaseHall.lean) reserves one source and assigns the hard cofactors by Hall's theorem. A full prime-power factor is removed from each hard source. For each order of cofactor labels, give a label the multiples not already available to any earlier label. These sets are disjoint within that order. The [weighted test](BaseHallWeighted.lean) verifies that the weighted sum of private capacities for each label strictly exceeds its demand times the total weight. Summing over any nonempty subset of labels proves the needed extra unit of capacity.
+
+The [packed verifier](BaseHallQuick.lean) uses divisibility counts uniform in the shift. There are 26 ranges and 141 weighted orders in [blocks 1](BaseBlocks1.lean), [2](BaseBlocks2.lean), [3](BaseBlocks3.lean) and [4](BaseBlocks4.lean). Lean checks the factorizations, demand tables and inequalities by kernel reduction. The [table generator](BaseDemandGenerate.py) and the earlier Python Hall replay are outside the trusted proof.
+
+## Linear program
+
+[RationalVertex](RationalVertex.lean) constructs a rational minimizing vertex. [RationalFarkas](RationalFarkas.lean) gives the separation argument by elimination. [VertexRank](VertexRank.lean) and [VertexLists](VertexLists.lean) supply independent active rows and their list representation. [LPTable](LPTable.lean) connects these results to the actual valuation matrix, clips dual prices at one and uses [RationalScale](RationalScale.lean) to give integral data with a common denominator.
+
+## Shift comparison
+
+The [sampling argument](CapShift.lean), building on @begcdn's work, reduces the price inequality to a [cutoff comparison](CapShiftScalar.lean). The weights at a prime cutoff r are powers of one half with exponent equal to the total multiplicity of primes below r. The [two recurrences](CapShiftRecurrence.lean) compare weighted sums on the initial segment and on shifted intervals. The [proof by induction](CapShiftScoredCore.lean) uses the following three facts.
+
+1. **Small lengths.** [ScalarBelow](ScalarBelow.lean) checks 223 blocks covering every integer from 9 through 100000. The bound uses the total number of prime factors of N! with multiplicity, together with the prime counts at N, ⌊N/2⌋ and ⌊N/3⌋. The [sieve](ScalarLargeMask.lean), [bit counts](ScalarPop.lean) and [grouped quotient sums](ScalarOmegaQuot.lean) are verified. The kernel evaluates the [block predicate](ScalarBlocksCheck.lean). The shorter cases are in [ScalarShort](ScalarShort.lean).
+2. **Quotient lengths.** For 1 ≤ t ≤ 300, [score_g](CapShiftGainProof.lean) gives a lower bound of 1 + 2 score(t) on G. The [periodic truncation](CapShiftTrunc.lean) uses divisibility by 2, 4, 8, 3, 9, 5 and 7. The [window certificate](CapShiftWindow.lean) covers all 2520 starts modulo the period and all lengths from 0 through 301. The proof then accounts for 11 and 13 using quotient intervals.
+3. **Unbounded range.** [gain_weighted](EntropyWeighted.lean) proves that for N ≥ 100000 the logarithmically weighted score summed over primes in (N/301, N] is nonnegative. [CapShiftWeighted](CapShiftWeighted.lean) transfers this to the credits needed by induction.
+
+### The estimate for large lengths
+
+The Lean proof takes a different route from the explicit prime-counting estimates in Appendix A. Put
 
 $$
-2\sum_{a=1}^M (V(a)-2D)_+ + \sum_{i\in I} \min(D,(V(i)-D)_+)
-\le 2\sum_{i\in I}(V(i)-D)_+ .
+\chi(t)=t+\lfloor t/30\rfloor-\lfloor t/2\rfloor-\lfloor t/3\rfloor-\lfloor t/5\rfloor .
 $$
 
-The three statements are sufficient for this route. They are explicit proof arguments. An axiom audit does not discharge them.
+This function takes only the values 0 and 1. The [score](CapShiftGain.lean) is a signed sum of 17 terms of the form $a_j\chi(\lfloor t/j\rfloor)/128$. For $m=\lfloor N/j\rfloor$, [EntropyMain](EntropyMain.lean) estimates the logarithm
+
+$$
+H(m)=\log\frac{m!\,\lfloor m/30\rfloor!}{\lfloor m/2\rfloor!\,\lfloor m/3\rfloor!\,\lfloor m/5\rfloor!}.
+$$
+
+For each index in the list, $|H(m)-(N/j)C|\le 0.00061 N$, where $C=\log(2)/2+\log(3)/3+\log(5)/5-\log(30)/30\ge 0.88$. Expanding the factorials with the von Mangoldt function gives exactly the corresponding sum of $\chi$ over prime powers with logarithmic weights. [EntropyTail](EntropyTail.lean) proves that removing the higher powers and small primes costs at most $1.4N/301+2.6\sqrt{N/j}$ using the [Chebyshev estimates](ScalarChebyshev.lean). The [signed combination](EntropyCombination.lean) uses the lower bound for positive coefficients and the upper bound for negative ones.
+
+This argument needs the scalar criterion only up to 100000. [OneGap](OneGap.lean) records a separate sufficient condition using that criterion at all lengths. The final theorem has no dependency on an assumption that it holds in the infinite range. The optional command `python3 ScalarLargeBlocks.py 100000` reproduces the finite block search.
 
 ## Checked connections
 
@@ -39,7 +70,7 @@ The three statements are sufficient for this route. They are explicit proof argu
 Run the scripts from this directory. Each builds project modules in a fresh temporary directory.
 
 * Lean 4.19.0, core only — `sh check-integral.sh`. The [core audit](AuditIntegral.lean) prints the axiom dependencies of 71 declarations, including helper lemmas and conditional statements. See the [core transcript](lean-replay.txt).
-* Lean 4.30.0 with Mathlib v4.30.0 — `sh check-strict.sh`. This builds 81 modules, including the strict wide theorem, the earlier prime-power modules and the full reduction. The [final audit](AuditStrict.lean) prints the definitions, theorem signatures and axiom dependencies. See the [audit output](strict-replay.txt). For a local replay with existing dependencies, set `EP708_DEPENDENCIES` to an absolute Lake workspace containing the pinned Mathlib checkout and manifest. The script reuses only external packages. It renames one `List.Sublist` constructor in a temporary copy of `IntegralLedger.lean` for Lean 4.30 compatibility.
+* Lean 4.30.0 with Mathlib v4.30.0 — `sh check-strict.sh`. This rebuilds 147 project modules, including the strict wide theorem, all certificates and the unconditional result. The [final audit](AuditStrict.lean) prints the definitions, theorem signatures and axiom dependencies. See the [audit output](strict-replay.txt). For a local replay with existing dependencies, set `EP708_DEPENDENCIES` to an absolute Lake workspace containing the pinned Mathlib checkout and manifest. The script reuses only external packages. It renames one `List.Sublist` constructor in a temporary copy of `IntegralLedger.lean` for Lean 4.30 compatibility.
 
 The recorded local audits use only subsets of `propext`, `Classical.choice` and `Quot.sound`. The Mathlib build emits some linter warnings in earlier modules. The script checks the final audit with warnings treated as errors.
 

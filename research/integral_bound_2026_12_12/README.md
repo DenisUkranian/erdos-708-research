@@ -1,6 +1,6 @@
 # An integral bound for Erdős Problem 708
 
-Research draft, 12 December 2026. Theorem 1 claims the bound 2n − 1 for the maximum of the minimum cardinality of a product-divisibility cover. It applies to every length M at least max A. There are no unproved intermediate conjectures assumed in the manuscript. This is a proposed mathematical proof pending external review. The general proof has not been formalized in Lean.
+Research draft, 12 December 2026. Theorem 1 claims the bound 2n − 1 for the maximum of the minimum cardinality of a product-divisibility cover. It applies to every length M at least max A. There are no unproved intermediate conjectures assumed in the manuscript. This is a proposed mathematical proof pending external review. The [Lean proof](LEAN.md) establishes the general bound. The [final theorem](StrictResult.lean) uses a separate argument for large lengths in the shift comparison. The [audit transcript](strict-replay.txt) gives its precise type and axiom dependencies.
 
 ## Guide for review
 

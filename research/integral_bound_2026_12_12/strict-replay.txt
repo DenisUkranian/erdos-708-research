@@ -56,3 +56,65 @@ Erdos708.IntegralBound.g_lt_two_mul (base : NarrowBaseResidue) (lp : ScaledVerte
 'Erdos708.IntegralBound.signed_cover_of_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.g_bound_of_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.g_lt_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.CapShift.scalarPrimes : ℕ → Finset ℕ :=
+fun N => Finset.filter Nat.Prime (Finset.range (N + 1))
+def Erdos708.IntegralBound.CapShift.scalarOmega : ℕ → ℕ :=
+fun N => ∑ p ∈ CapShift.scalarPrimes N, ∑ i ∈ Finset.Ioc 0 N, i.factorization p
+def Erdos708.IntegralBound.CapShift.scalarLine : ℕ → ℕ → ℕ → Prop :=
+fun N b k =>
+  CapShift.scalarOmega N + ((k + 2) * b + (2 ^ (k + 1) - 1) * ((CapShift.scalarPrimes N).card - b)) +
+      (2 ^ k - 1) * ((CapShift.scalarPrimes (N / 2)).card - b) ≤
+    (k + 2) * N
+def Erdos708.IntegralBound.CapShift.ScalarArithmetic : Prop :=
+∀ (N : ℕ),
+  9 ≤ N →
+    have b := (CapShift.scalarPrimes (N / 3)).card + 2;
+    b ≤ (CapShift.scalarPrimes N).card → ∃ k, 1 ≤ k ∧ CapShift.scalarLine N b k
+Erdos708.IntegralBound.narrow_base_proved : NarrowBaseResidue
+Erdos708.IntegralBound.scaled_vertex_existence : ScaledVertexExistence
+Erdos708.IntegralBound.capped_of_arithmetic (h : CapShift.ScalarArithmetic) : CappedGap
+Erdos708.IntegralBound.interval_of_arithmetic (h : CapShift.ScalarArithmetic) : IntervalClaim
+Erdos708.IntegralBound.g_lt_of_arithmetic (h : CapShift.ScalarArithmetic) (n : ℕ) (hn : 0 < n) : g n < 2 * n
+Erdos708.IntegralBound.g_lt_small (n : ℕ) (hn : 0 < n) (hs : n ≤ 10) : g n < 2 * n
+'Erdos708.IntegralBound.base_hall_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.narrow_base_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.scaled_vertex_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.CapShift.capped_of_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.CapShift.capped_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.CapShift.largeCutoff_of_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.capped_of_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.interval_of_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_lt_of_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_lt_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.coverSizes : Finset ℕ → ℕ → ℕ → Set ℕ :=
+fun A M start => {k | ∃ B ⊆ Finset.Ioc start (start + M), B.card = k ∧ ∏ a ∈ A, a ∣ ∏ b ∈ B, b}
+def Erdos708.IntegralBound.tau : Finset ℕ → ℕ → ℕ → ℕ :=
+fun A M start => sInf (coverSizes A M start)
+def Erdos708.IntegralBound.IntervalClaim : Prop :=
+∀ (A : List ℕ) (M start : ℕ),
+  A.Nodup → 0 < A.length → (∀ a ∈ A, 2 ≤ a ∧ a ≤ M) → Covered A.length (product A) (List.range' (start + 1) M)
+Erdos708.IntegralBound.CapShift.scalarBelow (N : ℕ) (lo : 9 ≤ N) (hi : N ≤ 100000) :
+  have b := (CapShift.scalarPrimes (N / 3)).card + 2;
+  b ≤ (CapShift.scalarPrimes N).card → ∃ k, 1 ≤ k ∧ CapShift.scalarLine N b k
+Erdos708.IntegralBound.CapShift.gain_weighted (N : ℕ) (hN : 100000 ≤ N) :
+  0 ≤ ∑ p ∈ Finset.Ioc (N / 301) N with Nat.Prime p, ↑(CapShift.score (N / p)) * Real.log ↑p
+Erdos708.IntegralBound.CapShift.scored_proved : CapShift.Scored
+Erdos708.IntegralBound.capped_gap_proved : CappedGap
+Erdos708.IntegralBound.interval_proved : IntervalClaim
+Erdos708.IntegralBound.strict_cover (A : Finset ℕ) (M start : ℕ) (hn : 0 < A.card) (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) :
+  ∃ B ⊆ Finset.Ioc start (start + M), B.card < 2 * A.card ∧ ∏ a ∈ A, a ∣ ∏ b ∈ B, b
+Erdos708.IntegralBound.strict_cover_signed (A : Finset ℕ) (M : ℕ) (s : ℤ) (hn : 0 < A.card)
+  (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) : ∃ B ⊆ Finset.Ioc s (s + ↑M), B.card < 2 * A.card ∧ ↑(∏ a ∈ A, a) ∣ ∏ b ∈ B, b
+Erdos708.IntegralBound.g_isGreatest (n : ℕ) (hn : 0 < n) : IsGreatest (gValues n) (g n)
+Erdos708.IntegralBound.g_lt_two_mul_unconditional (n : ℕ) (hn : 0 < n) : g n < 2 * n
+Erdos708.IntegralBound.g_le_two_mul_sub_one (n : ℕ) (hn : 0 < n) : g n ≤ 2 * n - 1
+'Erdos708.IntegralBound.CapShift.scalarBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.CapShift.gain_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.CapShift.scored_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.capped_gap_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.interval_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.strict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.strict_cover_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_lt_two_mul_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_le_two_mul_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]

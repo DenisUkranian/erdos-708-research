@@ -3,7 +3,7 @@ import ScaledVertex
 
 /-!
 The at-most version of the Erdős–Surányi interval product problem.
-The reduction is conditional. Its three hypotheses are printed in the audit.
+The reduction takes three hypotheses. StrictResult supplies all three proofs.
 -/
 namespace Erdos708.IntegralBound
 open Finset
