@@ -31,7 +31,7 @@ private theorem double_transfer (k : ℕ) :
   calc
     625^k * 2^(2*k+1) = (625^k * 4^k) * 2 := by
       rw [h]
-      norm_num
+      ring
     _ = (625*4)^k * 2 := by rw [mul_pow]
     _ = 2 * 2500^k := by norm_num [Nat.mul_comm]
 
