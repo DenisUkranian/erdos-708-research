@@ -1,0 +1,49 @@
+name: Lean Mathlib wide interval audit
+on:
+  push:
+    branches: [formal-audit-2026-12-12]
+    paths:
+      - ".github/workflows/wide-strict-audit.yml"
+      - "research/article_2026_12_04/WideIntervalUpper.lean"
+      - "research/formalization_2026_12_04/IntervalLevelCover.lean"
+      - "research/formalization_2026_12_04/PairCoverPipeline.lean"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-wide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Create pinned Mathlib 4.19 workspace
+        run: |
+          mkdir -p /tmp/ep708wide
+          cat > /tmp/ep708wide/lean-toolchain <<'EOF'
+          leanprover/lean4:v4.19.0
+          EOF
+          cat > /tmp/ep708wide/lakefile.lean <<'EOF'
+          import Lake
+          open Lake DSL
+          package ep708wide where
+          require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.19.0"
+          lean_lib PairCoverPipeline
+          lean_lib IntervalLevelCover
+          @[default_target] lean_lib WideIntervalUpper
+          EOF
+          cp research/formalization_2026_12_04/PairCoverPipeline.lean /tmp/ep708wide/PairCoverPipeline.lean
+          cp research/formalization_2026_12_04/IntervalLevelCover.lean /tmp/ep708wide/IntervalLevelCover.lean
+          cp research/article_2026_12_04/WideIntervalUpper.lean /tmp/ep708wide/WideIntervalUpper.lean
+      - name: Download Mathlib cache and build wide theorem
+        working-directory: /tmp/ep708wide
+        run: |
+          lake update
+          lake exe cache get
+          lake build WideIntervalUpper
+          lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
+          ! grep -q sorryAx /tmp/wide-axioms.txt
