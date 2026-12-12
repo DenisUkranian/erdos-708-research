@@ -1,0 +1,21 @@
+Erdos708.IntegralBound.noExactTen :
+  ¬∃ k,
+      ∀ (A : Finset ℕ),
+        #A = 10 → (∀ a ∈ A, 2 ≤ a) → ∀ (s : ℕ), 1 ≤ s → ∃ B ⊆ Ico s (s + A.sup id), #B = k ∧ ∏ a ∈ A, a ∣ ∏ b ∈ B, b
+'Erdos708.IntegralBound.noExactTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.short_intervals : Root.ShortIntervals
+Erdos708.IntegralBound.Root.rough_quotients : Root.RoughQuotients
+Erdos708.IntegralBound.verifyPrices : Root.PriceEstimates
+Erdos708.IntegralBound.verifyLaw : SquareRootLaw
+Erdos708.IntegralBound.verifyBoth : ∃ K, 256 ≤ K ∧ CoreBound K ∧ ResidualBound K
+Erdos708.IntegralBound.Root.unrestricted : (fun n => 2 * ↑n - ↑(g n)) =Θ[Filter.atTop] fun n => √↑n
+Erdos708.IntegralBound.Root.uniform_saving : ∃ C, 1 ≤ C ∧ ∀ (n : ℕ), 0 < n → g n + n.sqrt / C ≤ 2 * n
+Erdos708.IntegralBound.Root.eventual_saving : ∃ C, 1 ≤ C ∧ ∀ᶠ (n : ℕ) in Filter.atTop, g n + max 2 (n.sqrt / C) ≤ 2 * n
+'Erdos708.IntegralBound.Root.short_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.rough_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.verifyPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.verifyLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.verifyBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.uniform_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.eventual_saving' depends on axioms: [propext, Classical.choice, Quot.sound]

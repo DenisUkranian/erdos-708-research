@@ -24,7 +24,7 @@ for some absolute $c>0$. The proof leaves the constant unspecified. In particula
 
 The following check starts from the two sieve theorems. It derives the price estimates and the unrestricted law, then uses [SupportCore](../lean/src/SupportCore.lean) to obtain one common constant for both reductions. It makes no assumption about `CoreInstance`.
 
-To run this check in isolation, copy the block to a separate file. In a disposable checkout of [the proof revision](https://github.com/DenisUkranian/erdos-708-research/tree/9726e364d0d1a15eb68c1f048c9fec614e08848c), insert `lake env lean -DwarningAsError=true /absolute/path/to/Check708.lean` immediately after `lake build "$@"` in [lean/check.sh](../lean/check.sh) and run `sh lean/check.sh` from the repository root. The ordinary build already checks the [unconditional conclusion](../lean/audit/square-root-replay.txt).
+From the repository root run `sh paper/checks/check708.sh` with Lean and Lake 4.30.0. It runs the [standard build](../lean/check.sh) and checks the [full snippet](checks/Check708.lean) against the [supplemental transcript](checks/Check708.txt). The ordinary build already checks the [unconditional conclusion](../lean/audit/square-root-replay.txt).
 
 ~~~lean
 import RootConclusion

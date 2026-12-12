@@ -11,6 +11,12 @@ These AI-assisted preprints are available for independent review. The exposition
 
 To typeset either paper, run `pdflatex` twice on its source with a current TeX Live installation including Latin Modern and microtype.
 
+## Checking the two readings of the problem
+
+The [supplemental check](checks/Check708.lean) proves `noExactTen`. A single exact cardinality for all inputs of size ten would have to be at most eleven on the shortest interval. The existing deficit bound forces a uniform budget of at least thirteen. This formalizes the obstruction on page 1 of the first paper using the general lower bound.
+
+Run `sh paper/checks/check708.sh` from the repository root with Lean and Lake 4.30.0. The wrapper runs the standard build in a temporary copy and adds the [supplemental transcript](checks/Check708.txt), including the proof of the price estimates and the two reductions with the same constant. The ordinary three audits and the 241 proof modules are unchanged.
+
 ## Reviewing the integral bound
 
 The argument uses a minimal divisor D of the source product that would need at least 2n sites. Write L for 2n minus the fractional optimum.
