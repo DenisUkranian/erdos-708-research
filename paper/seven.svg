@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-labelledby="title desc">
+  <title id="title">The seven positions of a minimum cover</title>
+  <desc id="desc">The offset zero contributes two copies of each of 17, 19 and 23. Each of the six other positions contributes one copy of its matching prime. The spacing is schematic.</desc>
+  <rect width="900" height="210" rx="14" fill="#f5f8f8"/>
+  <g font-family="system-ui, sans-serif" fill="#365366" font-weight="600" font-size="15" letter-spacing="1.7">
+    <text x="38" y="32">OFFSET FROM THE CENTER</text>
+    <text x="862" y="32" text-anchor="end">7 OF 529 ENTRIES</text>
+  </g>
+  <path d="M33 88H867" stroke="#a9c2c7" stroke-width="2"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif">
+    <g transform="translate(79 88)">
+      <circle r="30" fill="#fff" stroke="#94451f" stroke-width="2"/>
+      <text y="7" font-size="21" font-weight="650" fill="#94451f">−23</text>
+      <text y="67" font-size="22" font-weight="600" fill="#94451f">23</text>
+    </g>
+    <g transform="translate(184 88)">
+      <circle r="30" fill="#fff" stroke="#324c99" stroke-width="2"/>
+      <text y="7" font-size="21" font-weight="650" fill="#324c99">−19</text>
+      <text y="67" font-size="22" font-weight="600" fill="#324c99">19</text>
+    </g>
+    <g transform="translate(289 88)">
+      <circle r="30" fill="#fff" stroke="#006855" stroke-width="2"/>
+      <text y="7" font-size="21" font-weight="650" fill="#006855">−17</text>
+      <text y="67" font-size="22" font-weight="600" fill="#006855">17</text>
+    </g>
+    <g transform="translate(450 88)">
+      <circle r="35" fill="#15354b" stroke="#15354b" stroke-width="2"/>
+      <text y="7" font-size="21" font-weight="650" fill="#fff">0</text>
+      <text y="67" font-size="22" font-weight="600" fill="#15354b">17² · 19² · 23²</text>
+    </g>
+    <g transform="translate(611 88)">
+      <circle r="30" fill="#fff" stroke="#006855" stroke-width="2"/>
+      <text y="7" font-size="21" font-weight="650" fill="#006855">+17</text>
+      <text y="67" font-size="22" font-weight="600" fill="#006855">17</text>
+    </g>
+    <g transform="translate(716 88)">
+      <circle r="30" fill="#fff" stroke="#324c99" stroke-width="2"/>
+      <text y="7" font-size="21" font-weight="650" fill="#324c99">+19</text>
+      <text y="67" font-size="22" font-weight="600" fill="#324c99">19</text>
+    </g>
+    <g transform="translate(821 88)">
+      <circle r="30" fill="#fff" stroke="#94451f" stroke-width="2"/>
+      <text y="7" font-size="21" font-weight="650" fill="#94451f">+23</text>
+      <text y="67" font-size="22" font-weight="600" fill="#94451f">23</text>
+    </g>
+    <text x="450" y="190" font-size="16" fill="#365366">Prime factors contributed by each entry</text>
+  </g>
+</svg>

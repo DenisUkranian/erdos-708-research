@@ -1,0 +1,69 @@
+#!/bin/sh
+# Run with Lean and Lake v4.30.0. Build project code from source.
+set -eu
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cd "$work"
+echo 'leanprover/lean4:v4.30.0' > lean-toolchain
+lean --version
+cat > lakefile.lean <<'EOF'
+import Lake
+open Lake DSL
+package ep708wide where
+require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.30.0"
+EOF
+export LC_ALL=C
+set --
+for file in "$src"/src/*.lean
+do
+    cp "$file" .
+    name=$(basename "$file" .lean)
+    echo "lean_lib $name" >> lakefile.lean
+    set -- "$@" "$name"
+done
+echo "Building $# project modules"
+test "$#" -eq 191
+if test -n "${EP708_DEPENDENCIES:-}"; then
+    # Reuse pinned external packages only, never project oleans.
+    mkdir -p .lake
+    ln -s "$EP708_DEPENDENCIES/.lake/packages" .lake/packages
+    cp "$EP708_DEPENDENCIES/lake-manifest.json" .
+else
+    MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+    lake exe cache get
+fi
+test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c5ea00351c28e24afc9f0f84379aa41082b1188f
+lake build "$@"
+
+audit() {
+    module=$1
+    record=$2
+    shift 2
+    cp "$src/audit/$module.lean" .
+    lake env lean -DwarningAsError=true "$module.lean" > "$record" || { cat "$record"; exit 1; }
+    cat "$record"
+    for name in "$@"
+    do
+        grep -Fq "Erdos708.IntegralBound.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$record"
+    done
+    if grep -q 'sorryAx' "$record"; then
+        echo "Unproved declaration in $module" >&2
+        exit 1
+    fi
+    diff -u "$src/audit/$record" "$record"
+}
+audit AuditStrict strict-replay.txt base_hall_all narrow_base_proved scaled_vertex_existence \
+    capped_gap_proved interval_proved strict_cover_signed g_isGreatest \
+    g_lt_two_mul_unconditional g_le_two_mul_sub_one
+audit AuditLimit limit-replay.txt tau_attained g_isGreatest g_exact_budget g_eq_min_budget \
+    error_bound ratio_error tendsto_ratio min_positive_budget_isLeast tendsto_min_positive_budget_ratio \
+    g_signed_isLeast tendsto_signed_budget_ratio
+audit AuditSquareRoot square-root-replay.txt large_band_witness deficit_product g_sqrt_lower \
+    tendsto_ratio error_bigO pair_bounds pair_second_term sqrt_omega_extended sqrt_wide \
+    omega_square_root known_bounds squareRootLaw_known squareRootLaw_wide squareRootLaw_semiprimes \
+    squareRootLaw_omega requested_iff_core squareRootLaw_iff_core mixed_credit sqrt_distinct \
+    sqrt_two_bases requested_support tau_support support_bounds squareRootLaw_support \
+    requested_iff_residual squareRootLaw_iff_residual
+echo 'All three audits match the recorded theorem types and axiom lists.'

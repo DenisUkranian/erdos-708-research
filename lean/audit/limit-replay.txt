@@ -1,0 +1,44 @@
+def Erdos708.CoverBudget.PositiveSuffices : ℕ → ℕ → Prop :=
+fun n k =>
+  ∀ (A : Finset ℕ),
+    A.card = n →
+      (∀ a ∈ A, 2 ≤ a) → ∀ (s : ℕ), 1 ≤ s → ∃ B ⊆ Finset.Ico s (s + A.sup id), B.card ≤ k ∧ ∏ a ∈ A, a ∣ ∏ b ∈ B, b
+def Erdos708.IntegralBound.coverSizes : Finset ℕ → ℕ → ℕ → Set ℕ :=
+fun A M start => {k | ∃ B ⊆ Finset.Ioc start (start + M), B.card = k ∧ ∏ a ∈ A, a ∣ ∏ b ∈ B, b}
+def Erdos708.IntegralBound.tau : Finset ℕ → ℕ → ℕ → ℕ :=
+fun A M start => sInf (coverSizes A M start)
+def Erdos708.IntegralBound.gValues : ℕ → Set ℕ :=
+fun n => {k | ∃ A M start, A.card = n ∧ M ∈ A ∧ (∀ a ∈ A, 2 ≤ a ∧ a ≤ M) ∧ tau A M start = k}
+def Erdos708.IntegralBound.g : ℕ → ℕ :=
+fun n => sSup (gValues n)
+Erdos708.IntegralBound.tau_attained (A : Finset ℕ) (M start : ℕ) (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) :
+  tau A M start ∈ coverSizes A M start
+Erdos708.IntegralBound.g_isGreatest (n : ℕ) (hn : 0 < n) : IsGreatest (gValues n) (g n)
+Erdos708.IntegralBound.g_exact_budget {n k : ℕ} (hn : 0 < n) : g n ≤ k ↔ PositiveSuffices n k
+Erdos708.IntegralBound.g_eq_min_budget (n : ℕ) (hn : 0 < n) : g n = sInf {k | PositiveSuffices n k}
+Erdos708.IntegralBound.error_bound (n : ℕ) (hn : 0 < n) : ‖2 * ↑n - ↑(g n)‖ < √6 * √↑n
+Erdos708.IntegralBound.ratio_error {ε : ℝ} (he : 0 < ε) (n : ℕ) (hn : 6 ≤ ε ^ 2 * ↑n) :
+  0 < 2 - ↑(g n) / ↑n ∧ 2 - ↑(g n) / ↑n < ε
+Erdos708.IntegralBound.tendsto_ratio : Tendsto (fun n => ↑(g n) / ↑n) atTop (nhds 2)
+Erdos708.IntegralBound.min_positive_budget_isLeast (n : ℕ) (hn : 0 < n) :
+  IsLeast {k | PositiveSuffices n k} (sInf {k | PositiveSuffices n k})
+Erdos708.IntegralBound.tendsto_min_positive_budget_ratio :
+  Tendsto (fun n => ↑(sInf {k | PositiveSuffices n k}) / ↑n) atTop (nhds 2)
+'Erdos708.IntegralBound.tau_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_eq_min_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.ratio_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.tendsto_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.min_positive_budget_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.tendsto_min_positive_budget_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.SignedSuffices : ℕ → ℕ → Prop :=
+fun n k =>
+  ∀ (A : Finset ℕ),
+    #A = n → (∀ a ∈ A, 2 ≤ a) → ∀ (s : ℤ), ∃ B ⊆ Ioc s (s + ↑(A.sup id)), #B ≤ k ∧ ↑(∏ a ∈ A, a) ∣ ∏ b ∈ B, b
+Erdos708.IntegralBound.g_signed_isLeast (n : ℕ) (hn : 0 < n) : IsLeast {k | SignedSuffices n k} (g n)
+Erdos708.IntegralBound.tendsto_signed_budget_ratio :
+  Tendsto (fun n => ↑(sInf {k | SignedSuffices n k}) / ↑n) atTop (nhds 2)
+'Erdos708.IntegralBound.g_signed_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.tendsto_signed_budget_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

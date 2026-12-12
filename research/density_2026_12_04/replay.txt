@@ -1,9 +1,0 @@
-threshold/10000: 3750
-verify_density.cpp  PASS density=3775..3800 low_mean=0 nodes=26686099 schur_nodes=291048
-verify_density.cpp  PASS density=3800..3850 low_mean=0 nodes=6583035 schur_nodes=155642
-verify_density.cpp  PASS density=3850..3920 low_mean=0 nodes=1298353 schur_nodes=68016
-verify_density.cpp  PASS density=3750..3775 low_mean=1 nodes=3364869 schur_nodes=191226
-verify_density.cpp  PASS density=3775..3850 low_mean=1 nodes=1382021 schur_nodes=92823
-verify_density.cpp  PASS density=3850..3920 low_mean=1 nodes=212643 schur_nodes=16968
-unrounded.cpp  PASS density=3750..3775 low_mean=0 nodes=455433509 schur_nodes=532566
-extra_tail.cpp  PASS density=3700..3750 low_mean=1 nodes=102427895 schur_nodes=3124376
