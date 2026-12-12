@@ -165,3 +165,53 @@ These results close a significant section of the minimal-divisor
 component of `NarrowBuild`. They do **not** construct the rational LP,
 sampling transfer, strict surplus, or the full `Inputs` object.
 The finite Hall certificates for `NarrowBase` also remain unformalized.
+
+
+## Further Lean 4.30 results: globally bounded prime exponent charges
+
+**Successful kernel logs, each at the exact GitHub commit shown by Actions:**
+
+* [48910645783](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48910645783):
+  `SmallPrimeNumerics.lean` proves the lower bounds
+  `E₂ >= 21, E₃ >= 15, E₅ >= 9, E₇ >= 7`
+  from the already checked integer exponent-power inequality for
+  `M >= 2401` and `n >= 11`.
+* [48911464925](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48911464925)
+  printed the clean standard-axiom dependency of
+  `SmallPrimeNumericsFromMinimal.two_three_five_seven_lower_bounds`
+  before encountering an independent `DoublePrimeWindow` error.
+* [48911774510](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48911774510):
+  the kernel checked `DoublePrimeWindow.double_prime_window_of_minimal_failure`,
+  giving `E_p = 2 -> 625*M < 2704*p*p`. That overall CI run
+  failed in `PrimePowerDomination`, fixed in a subsequent green run.
+* [48912058727](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912058727):
+  **green** Mathlib 4.30 run checking `PrimePowerDomination`, notably
+  `prime_power_exceeds_interval`: if `E>=3, k>=10`,
+  `M^k < (p*p)^k*E^(2*k+1)`, and
+  `E^21 <= p^(10*(E-2))`, then `M < p^E`.
+  Also verifies the last condition for every `p>=11, E>=3`,
+  using a simple inductive inequality, with no logarithms.
+* [48912076989](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912076989):
+  **green** check of `WeightedPrimeBudget.weighted_sum_le_denominator`.
+  Given `p_i^(E_i) >= M`, a common denominator `K` and
+  `product_i(p_i^(v_i)) <= M`, the weighted normalized valuation
+  satisfies `sum_i v_i*K/E_i <= K`.
+  **Repeated prime occurrences are explicitly allowed.**
+* [48912139827](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912139827):
+  **green** check of `GlobalRowBudget.row_charge_with_repetitions`.
+  When each per-occurrence charge respects its weighted share of the
+  row's residual budget, the *sum of all charges* respects the total
+  budget. This is global, repetition-safe, and assumes no uniqueness.
+
+Newly proposed but not yet reported as fully kernel-checked in this note:
+`AutomaticPrimeBudget.lean` (construct the common denominator),
+`PrimePowerFromMinimal.lean` (connect `p^E>M` to the divisor-minimal
+counterexample, including small primes).
+Both are included in experimental branch CI.
+
+**Unresolved:** These weighted row results are structural conditional
+lemmas, not yet a proof that every actual row of the LP rounding
+construction satisfies their charge hypotheses. The tight LP basis,
+the sampled shifted-interval transfer and the numeric finite-range Hall
+certificates are not yet certified by Lean. This is not a claim of a
+complete proof of Erdős Problem 708.
