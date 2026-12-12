@@ -54,6 +54,8 @@ jobs:
           for name in IntegralBoundStart IntegralLedger SamplingGap LayerCount StrictPower Surplus ProductCover IntervalSupply FinalReduction NarrowReduction WideRangeBridge; do
             cp "research/integral_bound_2026_12_12/${name}.lean" "/tmp/ep708wide/${name}.lean"
           done
+          # Lean 4.30 renamed a List.Sublist constructor; adapt the older core source.
+          sed -i 's/| @cons₂ bs ps e sub ih =>/| @cons_cons bs ps e sub ih =>/' /tmp/ep708wide/IntegralLedger.lean
       - name: Download Mathlib cache and build wide theorem
         working-directory: /tmp/ep708wide
         run: |
