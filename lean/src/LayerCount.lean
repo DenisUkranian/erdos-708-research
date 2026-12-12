@@ -166,4 +166,47 @@ theorem layer_cake_of_witnesses (fees sites : List Int) (w2 w3 : Int)
 #print axioms layer_cake_of_witnesses
 #print axioms layer_cake
 #print axioms prime_layer_count
+
+/-- Integrate a three-to-one layer bound with two exceptional labels. -/
+theorem layer_thirds (fees sites : List Int) (D : Int) (pos : 0 ≤ D)
+    (hf : ∀ x ∈ fees, 0 ≤ x ∧ x ≤ D) (hs : ∀ x ∈ sites, 0 ≤ x)
+    (hc : ∀ t : Int, 0 < t → 3 * layerCount fees t ≤ layerCount sites t + 6) :
+    3 * fees.sum ≤ sites.sum + 6*D := by
+  have ht : ∀ n : Nat, 3 * cut fees n ≤ cut sites n + 6*(n : Int) := by
+    intro n
+    induction n with
+    | zero =>
+      rw [Int.natCast_zero, cut_zero fees (fun x h => (hf x h).1), cut_zero sites hs]
+      omega
+    | succ n ih =>
+      rw [Int.natCast_succ, cut_step, cut_step]
+      have := hc ((n : Int) + 1) (by omega)
+      omega
+  have h := ht D.toNat
+  rw [Int.toNat_of_nonneg pos] at h
+  have f : cut fees D = fees.sum := by
+    clear ht h hc
+    induction fees with
+    | nil => rfl
+    | cons a l ih =>
+      simp only [List.forall_mem_cons] at hf
+      unfold cut at *
+      simp only [List.map_cons,List.sum_cons,ih hf.2]
+      omega
+  have s : cut sites D ≤ sites.sum := by
+    clear ht h hc
+    induction sites with
+    | nil => exact Int.le_refl _
+    | cons a l ih =>
+      simp only [List.forall_mem_cons] at hs
+      have := ih hs.2
+      unfold cut at *
+      simp only [List.map_cons,List.sum_cons]
+      omega
+  omega
+
+theorem third_slots (n : Nat) (xs : List Nat)
+    (hd : xs.Nodup) (h : ∀ x ∈ xs, 1 ≤ x ∧ x ≤ n/3+2) : 3*xs.length ≤ n+6 := by
+  have := interval_size _ _ hd h
+  omega
 end Erdos708.IntegralBound

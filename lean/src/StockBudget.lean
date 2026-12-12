@@ -87,5 +87,34 @@ theorem four_budget (M : Nat) (D : Int) (ps : List Nat) (z : Nat → Nat) (p : N
   exact le_trans (add_le_add_left (four_value D ps z p k pos nd pr h2 hp hne z2 hz) _) pay
 
 #print axioms stock_budget
+noncomputable def twiceRepeated (M : ℕ) : Finset ℕ := by
+  classical
+  exact (Ioc 0 M).filter fun x => ∃ p q, p ≠ q ∧ 2 ≤ x.factorization p ∧ 2 ≤ x.factorization q
+
+theorem double_budget (M : Nat) (D : Int) (ps : List Nat) (z : Nat → Nat)
+    (pos : 0 < D) (nd : ps.Nodup) (pr : ∀ q ∈ ps, Nat.Prime q)
+    (zp : ∀ q ∈ ps, (z q : Int) ≤ D) :
+    (ps.map (stockSum M D ps z)).sum + (∑ i ∈ twiceRepeated M, priceGap D ps z i) ≤
+      ((List.range' 1 M).map (priceGap D ps z)).sum := by
+  classical
+  let S := (triples M ps).image indexOfTerm
+  have dis : Disjoint S (twiceRepeated M) := by
+    apply disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨⟨q,b,j⟩,ht,rfl⟩ := mem_image.mp hx
+    obtain ⟨hq,hb,hj,_⟩ := parts ht
+    obtain ⟨p,r,ne,a,c⟩ := (mem_filter.mp hy).2
+    have eq := stock_repeated (pr q hq) (pr b hb) hj
+    exact ne (((eq p).mp a).symm.trans ((eq r).mp c))
+  have inc : S ∪ twiceRepeated M ⊆ (List.range' 1 M).toFinset := by
+    apply union_subset (index_subset M ps pr)
+    intro x h
+    obtain ⟨l,r⟩ := mem_Ioc.mp (mem_filter.mp h).1
+    rw [List.mem_toFinset,List.mem_range'_1]
+    omega
+  rw [stock_as_sum M D ps z pos nd pr zp,← sum_union dis,
+    ← List.sum_toFinset _ (List.nodup_range' 1)]
+  exact sum_le_sum_of_subset_of_nonneg inc (fun i _ _ => gap_nonneg D ps z i)
+
 #print axioms four_budget
 end Erdos708.IntegralBound

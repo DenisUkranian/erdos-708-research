@@ -24,7 +24,7 @@ do
     set -- "$@" "$name"
 done
 echo "Building $# project modules"
-test "$#" -eq 202
+test "$#" -eq 210
 if test -n "${EP708_DEPENDENCIES:-}"; then
     # Reuse pinned external packages only, never project oleans.
     mkdir -p .lake
@@ -46,7 +46,11 @@ audit() {
     cat "$record"
     for name in "$@"
     do
-        grep -Fq "Erdos708.IntegralBound.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$record"
+        case "$name" in
+            layer_thirds|Root.allocate) axioms='[propext, Quot.sound]' ;;
+            *) axioms='[propext, Classical.choice, Quot.sound]' ;;
+        esac
+        grep -Fq "Erdos708.IntegralBound.$name' depends on axioms: $axioms" "$record"
     done
     if grep -q 'sorryAx' "$record"; then
         echo "Unproved declaration in $module" >&2
@@ -69,5 +73,12 @@ audit AuditSquareRoot square-root-replay.txt large_band_witness deficit_product 
     Root.records Root.Record.narrow Root.Record.step Root.Record.private_bound \
     Root.classify Root.large_return Root.power_count Root.row_count \
     Root.charge_count Root.lights_subset Root.comparison Root.gain_le \
-    Root.fiber_bound Root.sieve_bound Root.incompatible Root.squareRootLaw_of_estimates
+    Root.fiber_bound Root.sieve_bound Root.incompatible Root.squareRootLaw_of_estimates \
+    layer_thirds double_budget Root.Record.demand \
+    Root.Demand.vertex Root.Requires.rounded Root.Demand.prices \
+    Root.transfer Root.allocate Root.Prices.budget \
+    Root.witness_thirds Root.pure_le_stock Root.split_budget \
+    Root.Record.data Root.Data.balance Root.Data.low_le \
+    Root.quiet_count Root.Data.localize Root.priceEstimates_of_residual \
+    Root.squareRootLaw_of_balance
 echo 'All three audits match the recorded theorem types and axiom lists.'

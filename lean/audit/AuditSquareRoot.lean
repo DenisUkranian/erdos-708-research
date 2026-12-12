@@ -4,6 +4,7 @@ import SupportCore
 import SupportLaw
 import HotWeight
 import RootEstimates
+import RootLocalization
 
 open Erdos708.IntegralBound
 open Filter Asymptotics Real
@@ -162,3 +163,54 @@ example : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K := square
 #print axioms Root.incompatible
 #check Root.squareRootLaw_of_estimates
 #print axioms Root.squareRootLaw_of_estimates
+
+#print Root.Requires
+#print Root.Demand
+#print Root.Prices
+#print Root.loss
+#print Root.stock
+#print Root.shortfall
+#print Root.remaining
+#print Root.extraLoss
+#print Root.Data
+#print Root.allowance
+#print Root.quiet
+#print Root.ResidualEstimates
+#check layer_thirds
+#print axioms layer_thirds
+#check double_budget
+#print axioms double_budget
+#check Root.Record.demand
+#print axioms Root.Record.demand
+#check Root.Demand.vertex
+#print axioms Root.Demand.vertex
+#check Root.Requires.rounded
+#print axioms Root.Requires.rounded
+#check Root.Demand.prices
+#print axioms Root.Demand.prices
+#check Root.transfer
+#print axioms Root.transfer
+#check Root.allocate
+#print axioms Root.allocate
+#check Root.Prices.budget
+#print axioms Root.Prices.budget
+#check Root.witness_thirds
+#print axioms Root.witness_thirds
+#check Root.pure_le_stock
+#print axioms Root.pure_le_stock
+#check Root.split_budget
+#print axioms Root.split_budget
+#check Root.Record.data
+#print axioms Root.Record.data
+#check Root.Data.balance
+#print axioms Root.Data.balance
+#check Root.Data.low_le
+#print axioms Root.Data.low_le
+#check Root.quiet_count
+#print axioms Root.quiet_count
+#check Root.Data.localize
+#print axioms Root.Data.localize
+#check Root.priceEstimates_of_residual
+#print axioms Root.priceEstimates_of_residual
+#check Root.squareRootLaw_of_balance
+#print axioms Root.squareRootLaw_of_balance

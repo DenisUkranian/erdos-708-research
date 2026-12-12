@@ -271,3 +271,146 @@ Erdos708.IntegralBound.Root.incompatible {n M s k : ℕ} {A P : Finset ℕ} {z :
 'Erdos708.IntegralBound.Root.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
 Erdos708.IntegralBound.Root.squareRootLaw_of_estimates (h : Root.PriceEstimates) : SquareRootLaw
 'Erdos708.IntegralBound.Root.squareRootLaw_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.Root.Requires : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun T M s k => ∀ B ⊆ Finset.Ioc s (s + M), T ∣ ∏ x ∈ B, x → k ≤ B.card
+structure Erdos708.IntegralBound.Root.Demand (A : Finset ℕ) (M s k T : ℕ) : Prop
+number of parameters: 5
+fields:
+  Erdos708.IntegralBound.Root.Demand.pos : 0 < T
+  Erdos708.IntegralBound.Root.Demand.divides : T ∣ ∏ a ∈ A, a
+  Erdos708.IntegralBound.Root.Demand.lower : Root.Requires T M s k
+  Erdos708.IntegralBound.Root.Demand.minimal : ∀ (t : ℕ),
+      t ∣ T → t < T → ∃ B ⊆ Finset.Ioc s (s + M), t ∣ ∏ x ∈ B, x ∧ B.card < k
+constructor:
+  Erdos708.IntegralBound.Root.Demand.mk {A : Finset ℕ} {M s k T : ℕ} (pos : 0 < T) (divides : T ∣ ∏ a ∈ A, a)
+    (lower : Root.Requires T M s k)
+    (minimal : ∀ (t : ℕ), t ∣ T → t < T → ∃ B ⊆ Finset.Ioc s (s + M), t ∣ ∏ x ∈ B, x ∧ B.card < k) :
+    Root.Demand A M s k T
+structure Erdos708.IntegralBound.Root.Prices (T M s k : ℕ) (z : ℕ → ℝ) : Prop
+number of parameters: 5
+fields:
+  Erdos708.IntegralBound.Root.Prices.unit : ∀ p ∈ T.primeFactors, 0 ≤ z p ∧ z p ≤ 1
+  Erdos708.IntegralBound.Root.Prices.scaled : Root.Scaled T.primeFactors z
+  Erdos708.IntegralBound.Root.Prices.lower : ↑k + Root.bill T.primeFactors z M s ≤
+      Root.mass T.primeFactors z T + Root.fees T.primeFactors z
+constructor:
+  Erdos708.IntegralBound.Root.Prices.mk {T M s k : ℕ} {z : ℕ → ℝ} (unit : ∀ p ∈ T.primeFactors, 0 ≤ z p ∧ z p ≤ 1)
+    (scaled : Root.Scaled T.primeFactors z)
+    (lower : ↑k + Root.bill T.primeFactors z M s ≤ Root.mass T.primeFactors z T + Root.fees T.primeFactors z) :
+    Root.Prices T M s k z
+def Erdos708.IntegralBound.Root.loss : Finset ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun P z a => Root.layer (Root.mass P z a) - Root.layer (hotCapped P z a)
+def Erdos708.IntegralBound.Root.stock : Finset ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun P z M => ∑ a ∈ Finset.Ioc 0 M, Root.loss P z a
+def Erdos708.IntegralBound.Root.shortfall : Finset ℕ → Finset ℕ → (ℕ → ℝ) → (ℕ → ℕ) → ℝ :=
+fun A P z b => ∑ a ∈ A, max (2 - Root.mass P z (b a)) 0
+def Erdos708.IntegralBound.Root.remaining : Finset ℕ → ℕ → ℤ → (ℕ → ℕ) → ℤ :=
+fun P M D u => (List.map (Erdos708.IntegralBound.residual D) (entries M D P.toList u)).sum
+def Erdos708.IntegralBound.Root.extraLoss : Finset ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun P z M => ∑ i ∈ twiceRepeated M, Root.loss P z i
+structure Erdos708.IntegralBound.Root.Data (n : ℕ) (A : Finset ℕ) (M s T : ℕ) (b : ℕ → ℕ) (z : ℕ → ℝ) (D : ℤ)
+  (u : ℕ → ℕ) : Prop
+number of parameters: 9
+fields:
+  Erdos708.IntegralBound.Root.Data.demand : Root.Demand A M s (g n) T
+  Erdos708.IntegralBound.Root.Data.alloc : Root.Allocation A T b
+  Erdos708.IntegralBound.Root.Data.prices : Root.Prices T M s (g n) z
+  Erdos708.IntegralBound.Root.Data.pos : 0 < D
+  Erdos708.IntegralBound.Root.Data.scale : ∀ p ∈ T.primeFactors, ↑D * z p = ↑(u p)
+constructor:
+  Erdos708.IntegralBound.Root.Data.mk {n : ℕ} {A : Finset ℕ} {M s T : ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+    (demand : Root.Demand A M s (g n) T) (alloc : Root.Allocation A T b) (prices : Root.Prices T M s (g n) z)
+    (pos : 0 < D) (scale : ∀ p ∈ T.primeFactors, ↑D * z p = ↑(u p)) : Root.Data n A M s T b z D u
+def Erdos708.IntegralBound.Root.allowance : ℕ → ℕ → ℕ → ℤ → (ℕ → ℕ) → ℝ :=
+fun n M T D u => ↑(deficit n) + 2 + ↑(Root.remaining T.primeFactors M D u) / ↑D
+def Erdos708.IntegralBound.Root.quiet : Finset ℕ → (ℕ → ℝ) → ℕ → ℕ → ℕ → Finset ℕ :=
+fun P z M p j =>
+  {d ∈ Finset.Ioc 0 (M / p ^ j) | Root.mass (P.erase p) z d ≤ 1 / 2 ∧ ∃ q, Nat.Prime q ∧ p ≠ q ∧ q ^ 2 ∣ d}
+def Erdos708.IntegralBound.Root.ResidualEstimates : Prop :=
+∀ᶠ (C : ℕ) in atTop,
+  ∀ (n : ℕ) (A : Finset ℕ) (M s : ℕ),
+    Root.Record C n A M s →
+      M < (2 * n) ^ 5 →
+        ∀ (T : ℕ) (b : ℕ → ℕ) (z : ℕ → ℝ) (D : ℤ) (u : ℕ → ℕ),
+          Root.Data n A M s T b z D u →
+            ∃ k L B,
+              100 * k ≤ n.sqrt ∧
+                (∀ p ∈ T.primeFactors, ∀ (j : ℕ), p ^ j ≤ M → 33 / 20 < z p * ↑j → M / p ^ j ≤ k) ∧
+                  Root.Lists T.primeFactors z M s L B ∧
+                    40 * Root.allowance n M T D u ≤ ↑n ∧
+                      1200 * (1 + ↑L ^ 2) * (Root.allowance n M T D u - Root.shortfall A T.primeFactors z b) ≤ ↑n.sqrt
+Erdos708.IntegralBound.layer_thirds (fees sites : List ℤ) (D : ℤ) (pos : 0 ≤ D) (hf : ∀ x ∈ fees, 0 ≤ x ∧ x ≤ D)
+  (hs : ∀ x ∈ sites, 0 ≤ x) (hc : ∀ (t : ℤ), 0 < t → 3 * layerCount fees t ≤ layerCount sites t + 6) :
+  3 * fees.sum ≤ sites.sum + 6 * D
+'Erdos708.IntegralBound.layer_thirds' depends on axioms: [propext, Quot.sound]
+Erdos708.IntegralBound.double_budget (M : ℕ) (D : ℤ) (ps : List ℕ) (z : ℕ → ℕ) (pos : 0 < D) (nd : ps.Nodup)
+  (pr : ∀ q ∈ ps, Nat.Prime q) (zp : ∀ q ∈ ps, ↑(z q) ≤ D) :
+  (List.map (stockSum M D ps z) ps).sum + ∑ i ∈ twiceRepeated M, priceGap D ps z i ≤
+    (List.map (priceGap D ps z) (List.range' 1 M)).sum
+'Erdos708.IntegralBound.double_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Record.demand {C n M s : ℕ} {A : Finset ℕ} (r : Root.Record C n A M s) :
+  ∃ T, Root.Demand A M s (g n) T
+'Erdos708.IntegralBound.Root.Record.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Demand.vertex {M s k T : ℕ} {A : Finset ℕ} (h : Root.Demand A M s k T)
+  (b : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) (hm : 2401 ≤ M) : Nonempty (LPData M T (intervalList M s) (primesOf T))
+'Erdos708.IntegralBound.Root.Demand.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Requires.rounded {M s k T : ℕ} (h : Root.Requires T M s k) (pos : 0 < T)
+  (a : LPData M T (intervalList M s) (primesOf T)) :
+  a.D * ↑k ≤
+    totalPrice (primesOf T) a.z T -
+        (List.map (fun i => hinge a.D (totalPrice (primesOf T) a.z i)) (intervalList M s)).sum +
+      (List.map (fee a.D) (entries M a.D (primesOf T) a.z)).sum
+'Erdos708.IntegralBound.Root.Requires.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Demand.prices {A : Finset ℕ} {M s k T : ℕ} (h : Root.Demand A M s k T)
+  (b : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) (hm : 2401 ≤ M) : ∃ z, Root.Prices T M s k z
+'Erdos708.IntegralBound.Root.Demand.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.transfer (P : Finset ℕ) (z : ℕ → ℝ) (M s : ℕ) (pr : ∀ p ∈ P, Nat.Prime p)
+  (nn : ∀ p ∈ P, 0 ≤ z p) (sc : Root.Scaled P z) :
+  Root.gap P z M s + Root.stock P z M + ∑ a ∈ Finset.Ioc 0 M, max (Root.mass P z a - 2) 0 ≤ Root.bill P z M s
+'Erdos708.IntegralBound.Root.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.allocate (A : Finset ℕ) (T : ℕ) (hd : T ∣ ∏ a ∈ A, a) : ∃ b, Root.Allocation A T b
+'Erdos708.IntegralBound.Root.allocate' depends on axioms: [propext, Quot.sound]
+Erdos708.IntegralBound.Root.Prices.budget {T M s n : ℕ} {z : ℕ → ℝ} {A : Finset ℕ} {b : ℕ → ℕ}
+  (h : Root.Prices T M s (g n) z) (alloc : Root.Allocation A T b) (size : A.card = n) (sub : A ⊆ Finset.Ioc 0 M) :
+  Root.gap T.primeFactors z M s + Root.stock T.primeFactors z M + Root.shortfall A T.primeFactors z b ≤
+    ↑(deficit n) + Root.fees T.primeFactors z
+'Erdos708.IntegralBound.Root.Prices.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.witness_thirds (M s : ℕ) (D : ℤ) (ps : List ℕ) (u : ℕ → ℕ) (hd : 0 < D) (nd : ps.Nodup)
+  (pr : ∀ p ∈ ps, Nat.Prime p) (hi : ∀ p ∈ ps, ↑(u p) ≤ D) :
+  3 * (List.map (witness D) (entries M D ps u)).sum ≤ (List.map (siteWeight D ps u) (intervalList M s)).sum + 6 * D
+'Erdos708.IntegralBound.Root.witness_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.pure_le_stock (M : ℕ) (D : ℤ) (ps : List ℕ) (u : ℕ → ℕ) (p : ℕ) (w : ℝ) (hd : 0 < D)
+  (m : p ∈ ps) (pr : Nat.Prime p) (hi : ↑(u p) ≤ D) (e : ↑D * w = ↑(u p)) :
+  ↑D * Root.pure p M w ≤ ↑(stockSum M D ps u p)
+'Erdos708.IntegralBound.Root.pure_le_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.split_budget (P : Finset ℕ) (M s : ℕ) (z : ℕ → ℝ) (D : ℤ) (u : ℕ → ℕ) (hd : 0 < D)
+  (e : ∀ p ∈ P, ↑D * z p = ↑(u p)) (pr : ∀ p ∈ P, Nat.Prime p) (hi : ∀ p ∈ P, z p ≤ 1) :
+  Root.fees P z + Root.remainder P z M + Root.extraLoss P z M ≤
+    Root.stock P z M + Root.cost P z M s / 3 + 2 + ↑(Root.remaining P M D u) / ↑D
+'Erdos708.IntegralBound.Root.split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Record.data {C n M s : ℕ} {A : Finset ℕ} (r : Root.Record C n A M s) (hm : 2401 ≤ M) :
+  ∃ T b z D u, Root.Data n A M s T b z D u
+'Erdos708.IntegralBound.Root.Record.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.balance {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hm : 2401 ≤ M) :
+  Root.gap T.primeFactors z M s / 3 + Root.remainder T.primeFactors z M + Root.extraLoss T.primeFactors z M +
+      Root.shortfall A T.primeFactors z b ≤
+    Root.allowance n M T D u
+'Erdos708.IntegralBound.Root.Data.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.low_le {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) :
+  ↑(Root.low A T.primeFactors z).card ≤ 20 * Root.shortfall A T.primeFactors z b
+'Erdos708.IntegralBound.Root.Data.low_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.quiet_count (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ) (m : p ∈ P) (pr : Nat.Prime p)
+  (unit : ∀ q ∈ P, 0 ≤ z q ∧ z q ≤ 1) (high : 33 / 20 < z p * ↑j) :
+  ↑(Root.quiet P z M p j).card ≤ 2 * Root.extraLoss P z M
+'Erdos708.IntegralBound.Root.quiet_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.localize {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hm : 2401 ≤ M) (p j K : ℕ) (m : p ∈ T.primeFactors)
+  (high : 33 / 20 < z p * ↑j) (density : M / p ^ j ≤ K * (Root.quiet T.primeFactors z M p j).card) :
+  ↑(M / p ^ j) ≤ 2 * ↑K * (Root.allowance n M T D u - Root.shortfall A T.primeFactors z b)
+'Erdos708.IntegralBound.Root.Data.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.priceEstimates_of_residual (h : Root.ResidualEstimates) : Root.PriceEstimates
+'Erdos708.IntegralBound.Root.priceEstimates_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.squareRootLaw_of_balance (h : Root.ResidualEstimates) : SquareRootLaw
+'Erdos708.IntegralBound.Root.squareRootLaw_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]

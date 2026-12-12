@@ -143,7 +143,7 @@ Here $N_{\rm low}$ counts source integers of uncapped weight below $39/20$, $N_{
 * For $M\ge2401$ and prices with a common denominator on primes up to $M$, the [scaled comparison](src/RootGap.lean) gives $S\le2F$ and $G\le F+E$, where $F$ is the draft's comparison gap and $E$ is the increase of the source excess.
 * [Cofactor counting](src/RootFibers.lean) bounds $E$ by a weighted sum over $d\le\sqrt M$. If each positive-weight cofactor has a list of interval multiples of size at least the number of products $dq\le M$ with supported primes $q>\sqrt M$ divided by $L$, and each site occurs on at most $L$ lists, then $E\le L^2 S$.
 
-### Open input
+### Sufficient estimates
 
 For all sufficiently large $C$ and every such narrow record, construct one system of supported rational prices, a width $k$ and lists with parameter $L$ satisfying the conditions above and, with $r=\lfloor\sqrt n\rfloor$,
 
@@ -152,4 +152,36 @@ $$
  \quad 200F\le r,\quad 400L^2F\le r.
 $$
 
-These require the rounding and weight estimates in Sections 2–5 and the sieve construction in the appendix. Lean proves that the simultaneous bounds contradict the finite row count. No specific saving constant follows from this conditional argument.
+The simultaneous bounds contradict the finite row count. The next reduction constructs the prices and reduces the remaining estimates to conditions on this construction.
+
+## Rounding and localization
+
+[RootBalance](src/RootBalance.lean) derives `Root.PriceEstimates` from `Root.ResidualEstimates` and then applies the counting reduction. The theorem `Root.squareRootLaw_of_balance` takes only `Root.ResidualEstimates` as input. **This input remains open.**
+
+For each first failure with $M\ge2401$, `Record.data` supplies all of the following.
+
+1. A [minimal divisor](src/RootDemand.lean) $T\mid\prod A$ that requires at least $g(n)$ sites, with a smaller cover for every proper divisor.
+2. An [allocation](src/RootBudget.lean) $T=\prod_{a\in A}b_a$ with $b_a\mid a$.
+3. [Rational prices](src/RootPrices.lean) $z_p=u_p/D$ in $[0,1]$ on the prime support of $T$. Rounding the LP vertex gives $g(n)+\sum_I(W-1)_+\le W(T)+\sum_p(1-z_p)$.
+
+Let $H$ denote the difference of the two capped hinges in Section 2. Put $U=\sum_{a\in A}(2-W(b_a))_+$ and let $X$ sum $H$ over integers up to $M$ with at least two distinct repeated primes. Write $J_0$ for the pure-power `remainder` and $R_c$ for the sum of the scaled integer residuals divided by $D$. Set $B=2n-g(n)+2+R_c$ locally in this section.
+
+The [transfer](src/RootTransfer.lean), [prime layer count](src/RootThirds.lean) and [fee decomposition](src/RootLedger.lean) give the following **unconditional inequality on these data**.
+
+$$
+ F/3 + J_0 + X + U \le B.
+$$
+
+In particular, the witness fees total at most $S/3+2$. Each prime above 3 has a distinct slot $\lfloor p/3\rfloor$ because it is odd and indivisible by 3. The two exceptional primes use separate slots. The bound on $X$ uses disjointness from every pure and mixed stock index.
+
+[RootLocalization](src/RootLocalization.lean) also proves a finite implication. For $jz_p>33/20$ let $N=\lfloor M/p^j\rfloor$. Count the positive $d\le N$ divisible by a square of a prime other than $p$ with weight outside $p$ at most $1/2$. Their count is at most $2X$. If the count is at least $N/K$ for positive integer $K$, then $N\le2K(B-U)$.
+
+### Remaining work
+
+For all sufficiently large record parameters, it suffices to prove the following bounds for the data in the narrow range.
+
+* Show $40B\le n$ and $1200(1+L^2)(B-U)\le\lfloor\sqrt n\rfloor$ by controlling the residual row costs.
+* Bound $N$ by $\lfloor\sqrt n\rfloor/100$ for every indicated power. The localization lemma still needs a density argument when $N$ is large.
+* Construct the lists in `Root.Lists` with the same $L$ as in the first bound.
+
+The [audit transcript](audit/square-root-replay.txt) includes the exact quantifiers and dependencies. No explicit saving constant follows yet.
