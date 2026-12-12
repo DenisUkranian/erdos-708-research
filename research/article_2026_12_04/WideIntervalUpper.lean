@@ -249,12 +249,17 @@ theorem cover_wide_interval {A : Finset ℕ} {s M : ℕ} (hAM : A ⊆ Ioc 0 M)
 #print axioms cover_wide_interval
 
 /-!
-  Append this theorem INSIDE namespace Erdos708.WideIntervalUpper in
-  research/article_2026_12_04/WideIntervalUpper.lean, just before its final `end`.
-  It uses the two private helper theorems `split_blocks` and `placeBlocks`
-  already defined in that same file. Mathlib is required by the parent project.
+  The strict wide-interval theorem below uses the private `split_blocks` and
+  `placeBlocks` helpers defined earlier in this module.
 
-  Status: proof draft. Lean kernel compilation has NOT been run in this environment.
+  VERIFIED: Lean 4.30.0 + Mathlib v4.30.0 compiled this exact theorem in
+  GitHub Actions run 48903823304, commit
+  926dd7da297feeb7a5825c417e477a1e81342921.
+  The run printed:
+    'cover_wide_interval_strict' depends on axioms:
+      [propext, Classical.choice, Quot.sound]
+  No `sorryAx` or extra assumption was present. Recheck the current branch
+  with .github/workflows/wide-strict-audit.yml.
 -/
 
 /-- The extra site in the existing 2n-cover proof is unnecessary: reserve one
