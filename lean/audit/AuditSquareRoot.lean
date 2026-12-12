@@ -1,3 +1,4 @@
+import SiftShort
 import RootSieve
 import RootCore
 import ScopedLaw
@@ -284,3 +285,31 @@ example : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K := square
 #print axioms Root.residual_of_sieves
 #check Root.squareRootLaw_of_sieves
 #print axioms Root.squareRootLaw_of_sieves
+
+#print Root.avoids
+#print Root.sift
+#print Root.volume
+#print Root.err
+#print Root.errorCap
+#print Root.Valid
+#print Root.SieveRange
+#check Root.err_step
+#print axioms Root.err_step
+#check Root.err_add
+#print axioms Root.err_add
+#check Root.short_block
+#print axioms Root.short_block
+#check Root.vol_sqrt
+#print axioms Root.vol_sqrt
+#check Root.uniform_error
+#print axioms Root.uniform_error
+#check Root.sieve_range
+#print axioms Root.sieve_range
+#check Root.vol_log
+#print axioms Root.vol_log
+#check Root.prime_window
+#print axioms Root.prime_window
+#check Root.short_intervals
+#print axioms Root.short_intervals
+#check Root.squareRootLaw_of_rough
+#print axioms Root.squareRootLaw_of_rough

@@ -585,3 +585,49 @@ Erdos708.IntegralBound.Root.residual_of_sieves (short : Root.ShortIntervals) (ro
 Erdos708.IntegralBound.Root.squareRootLaw_of_sieves (short : Root.ShortIntervals) (rough : Root.RoughQuotients) :
   SquareRootLaw
 'Erdos708.IntegralBound.Root.squareRootLaw_of_sieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.Root.avoids : ℕ → ℕ → Prop :=
+fun z x => ∀ p ∈ z.primesLE, ¬p ∣ x
+def Erdos708.IntegralBound.Root.sift : ℕ → ℕ → ℕ → Finset ℕ :=
+fun z s N => Finset.filter (Root.avoids z) (Finset.Ioc s (s + N))
+def Erdos708.IntegralBound.Root.volume : ℕ → ℝ :=
+fun z => ∏ p ∈ z.primesLE, (1 - 1 / ↑p)
+def Erdos708.IntegralBound.Root.err : ℕ → ℕ → ℕ → ℝ :=
+fun z s N => |↑(Root.sift z s N).card - ↑N * Root.volume z|
+def Erdos708.IntegralBound.Root.errorCap : ℝ → ℕ → ℕ → ℕ → ℝ :=
+fun A k z N => A / ↑k ^ 10 * ↑N * Root.volume z
+def Erdos708.IntegralBound.Root.Valid : ℝ → ℕ → Prop :=
+fun A z => ∀ (k s N : ℕ), 1 ≤ k → z ^ k ≤ N → Root.err z s N ≤ Root.errorCap A k z N
+def Erdos708.IntegralBound.Root.SieveRange : ℕ → Prop :=
+fun L =>
+  ∀ (z s N : ℕ),
+    1 ≤ z →
+      z ^ L ≤ N → ↑N * Root.volume z / 2 ≤ ↑(Root.sift z s N).card ∧ ↑(Root.sift z s N).card ≤ 2 * ↑N * Root.volume z
+Erdos708.IntegralBound.Root.err_step (z s N : ℕ) (hp : Nat.Prime (z + 1)) :
+  Root.err (z + 1) s N ≤ Root.err z s N + Root.err z (s / (z + 1)) (Root.lengthQ s N (z + 1)) + Root.volume z
+'Erdos708.IntegralBound.Root.err_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.err_add (t z s N : ℕ) (h : t ≤ z) (A : ℝ)
+  (step :
+    ∀ (p : ℕ),
+      t < p →
+        p ≤ z → Nat.Prime p → Root.err (p - 1) (s / p) (Root.lengthQ s N p) + Root.volume (p - 1) ≤ A * (1 / ↑p)) :
+  Root.err z s N ≤ Root.err t s N + A * ∑ p ∈ z.primesLE \ t.primesLE, 1 / ↑p
+'Erdos708.IntegralBound.Root.err_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.short_block :
+  ∀ᶠ (z : ℕ) in atTop, ∃ t, 2 ≤ t ∧ t < z ∧ t ^ 10 ≤ z ^ 9 ∧ ∑ p ∈ z.primesLE \ t.primesLE, 1 / ↑p ≤ 1 / 5
+'Erdos708.IntegralBound.Root.short_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.vol_sqrt :
+  ∀ᶠ (z : ℕ) in atTop, 2 ≤ z.sqrt ∧ z.sqrt < z ∧ Root.volume z.sqrt ≤ 200 * Root.volume z
+'Erdos708.IntegralBound.Root.vol_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.uniform_error : ∃ A, 1 ≤ A ∧ ∀ (z : ℕ), 2 ≤ z → Root.Valid A z
+'Erdos708.IntegralBound.Root.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.sieve_range : ∃ L, 1 ≤ L ∧ Root.SieveRange L
+'Erdos708.IntegralBound.Root.sieve_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.vol_log (z : ℕ) (hz : 1 ≤ z) : Root.volume z * log ↑z ≤ 1
+'Erdos708.IntegralBound.Root.vol_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.prime_window (L n R d z : ℕ) (sv : Root.SieveRange L) (lp : 1 ≤ L) (zp : 2 ≤ z) (np : 1 ≤ n)
+  (hi : n.sqrt < (z + 1) ^ (2 * L)) : (Root.window n R d).card ≤ 5 * z ^ L + 400 * L * d
+'Erdos708.IntegralBound.Root.prime_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.short_intervals : Root.ShortIntervals
+'Erdos708.IntegralBound.Root.short_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.squareRootLaw_of_rough (rough : Root.RoughQuotients) : SquareRootLaw
+'Erdos708.IntegralBound.Root.squareRootLaw_of_rough' depends on axioms: [propext, Classical.choice, Quot.sound]

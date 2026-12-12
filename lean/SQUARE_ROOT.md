@@ -188,7 +188,7 @@ The [audit transcript](audit/square-root-replay.txt) includes the exact quantifi
 
 ## Sieve reduction
 
-[RootSieve](src/RootSieve.lean) proves `Root.squareRootLaw_of_sieves` from two explicit hypotheses. The theorem concerns the original unrestricted $g$. **Neither sieve hypothesis is discharged by this theorem.**
+[RootSieve](src/RootSieve.lean) proves `Root.squareRootLaw_of_sieves` from two explicit hypotheses. The theorem concerns the original unrestricted $g$. [SiftShort](src/SiftShort.lean) proves the first hypothesis and derives `Root.squareRootLaw_of_rough` from the second alone.
 
 ### Checked steps
 
@@ -200,9 +200,12 @@ The [audit transcript](audit/square-root-replay.txt) includes the exact quantifi
 * [Bright primes](src/RootBright.lean). With $R=\lfloor\sqrt M\rfloor$, $R\ge4$ and $W(d)\le1.01$ for $d\le R$, the reciprocal sum over supported $p\le R$ with $z_p\ge0.85$, multiplied by $R$, is at most $8X+14J_0$.
 * [Lists](src/RootLists.lean). For fixed sieve windows, the lists are explicit filters of the interval. A site belongs to at most $2(J+1)^J$ lists by encoding the variable prime exponents. The proof of this overlap bound does not need a lower bound on the number of retained sites.
 
-### Open estimates
+* [Uniform sieve](src/SiftMain.lean). Write $V(z)=\prod_{p\le z}(1-1/p)$. For $z\ge2$, $k\ge1$ and $N\ge z^k$, the number of integers in $(s,s+N]$ free of prime factors up to $z$ differs from $NV(z)$ by at most $A NV(z)/k^{10}$ with absolute $A$. The proof uses [integer division](src/SiftCount.lean), [short blocks of primes](src/SiftBlocks.lean), [small exponents](src/SiftBase.lean) and [induction on the cutoff](src/SiftStep.lean).
+* [Sieve volume](src/SiftVolume.lean). Lean proves $V(z)\log z\le1$ and fixes an absolute $L$ giving counts between $NV(z)/2$ and $2NV(z)$ whenever $z\ge1$ and $N\ge z^L$.
+* [Short intervals](src/SiftShort.lean). For $z^{2L}\le\lfloor\sqrt n\rfloor<(z+1)^{2L}$ and $z\ge2$, the window in [RootWindow](src/RootWindow.lean) contains at most $5z^L+400Ld$ primes. This proves `ShortIntervals`.
 
-1. `ShortIntervals` asks for a uniform $o(\sqrt n)$ prime count in $[R-20d\log(2n),R]$ when $R\le4n$, $C^2<n$, $Cd\le\lfloor\sqrt n\rfloor$ and $C\to\infty$. [RootWindow](src/RootWindow.lean) places all exceptional primes there.
-2. `RoughQuotients` asks for windows retaining enough sites for each cofactor of positive excess, with an absolute bound on the encoding size. The precise small-mass and reciprocal-sum assumptions appear in [the final module](src/RootSieve.lean). This is the lower-count part of the appendix, including the restrictions on intermediate prime factors.
+### Remaining estimate
+
+`RoughQuotients` asks for windows retaining enough sites for each cofactor of positive excess, with an absolute bound on the encoding size. The precise small-mass and reciprocal-sum assumptions appear in [the final module](src/RootSieve.lean). This is the lower-count part of the appendix, including the restrictions on intermediate prime factors.
 
 See the [replay](audit/square-root-replay.txt) for the exact theorem signatures and axiom lists.

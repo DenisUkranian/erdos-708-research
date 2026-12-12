@@ -23,7 +23,7 @@ private theorem step_log (x : ℝ) (hx : 1 < x) :
   rw [sub_div,div_self b.ne']
   linarith
 
-private theorem cheb :
+theorem cheb :
     ∀ᶠ k : ℕ in atTop, ((Nat.primesLE k).card:ℝ) ≤ 1.41 * k / log ((k:ℝ)+1) := by
   have a : 0 < 1.4 - log 4 := by
     rw [show (4:ℝ) = 2*2 by norm_num,log_mul (by norm_num) (by norm_num)]
@@ -41,7 +41,7 @@ private theorem cheb :
   apply div_le_div_of_nonneg_right _ (Real.log_nonneg (by linarith))
   nlinarith
 
-private theorem harmonic_aux (t m : ℕ) (ht : 1 < t) (hm : t ≤ m)
+theorem harmonic_aux (t m : ℕ) (ht : 1 < t) (hm : t ≤ m)
     (h : ∀ k ≥ t, ((Nat.primesLE k).card:ℝ) ≤ 1.41 * k / log ((k:ℝ)+1)) :
     (∑ p ∈ Nat.primesLE m \ Nat.primesLE t, (1:ℝ)/p) ≤
       ((Nat.primesLE m).card:ℝ)/m + 1.41*(log (log m) - log (log t)) := by

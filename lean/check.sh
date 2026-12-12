@@ -24,7 +24,7 @@ do
     set -- "$@" "$name"
 done
 echo "Building $# project modules"
-test "$#" -eq 227
+test "$#" -eq 234
 if test -n "${EP708_DEPENDENCIES:-}"; then
     # Reuse pinned external packages only, never project oleans.
     mkdir -p .lake
@@ -90,5 +90,9 @@ audit AuditSquareRoot square-root-replay.txt large_band_witness deficit_product 
     Root.Data.middle_total Root.Data.private_le Root.rare_private \
     Root.Data.frequent_le Root.allowance_small Root.Data.in_window \
     Root.bright_sum Root.error_small Root.residual_of_sieves \
-    Root.squareRootLaw_of_sieves
+    Root.squareRootLaw_of_sieves \
+    Root.err_step Root.err_add Root.short_block \
+    Root.vol_sqrt Root.uniform_error Root.sieve_range \
+    Root.vol_log Root.prime_window Root.short_intervals \
+    Root.squareRootLaw_of_rough
 echo 'All three audits match the recorded theorem types and axiom lists.'
