@@ -215,3 +215,53 @@ construction satisfies their charge hypotheses. The tight LP basis,
 the sampled shifted-interval transfer and the numeric finite-range Hall
 certificates are not yet certified by Lean. This is not a claim of a
 complete proof of Erdős Problem 708.
+
+
+## 12 December: repetition-safe row Lemma 9, automatic denominators, and power amplification
+
+Additional **kernel-checked**, unconditional *structural* Lean statements:
+
+* [48911464925](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48911464925) checked
+  `SmallPrimeNumericsFromMinimal.two_three_five_seven_lower_bounds` without
+  `sorryAx`. This is the composition of the exact 2,3,5,7 numerical
+  multiplicity estimates with the minimal-divisor theorem. That overall
+  run failed in an independent (subsequently repaired) E=2 module.
+* [48911774510](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48911774510)
+  checked `DoublePrimeWindow.double_prime_window_of_minimal_failure`
+  with only standard Lean axioms: `E_p=2 → 625M < 2704p²`.
+* [48912058727](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912058727)
+  was **green**: `PrimePowerDomination.prime_power_exceeds_interval`
+  proves `M<p^E` from `M^k<p^(2k) E^(2k+1)` and the completely
+  integer `E^21≤p^(10(E−2))` certificate. The latter certificate
+  is automatic for all `p≥11,E≥3`.
+* [48912076989](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912076989)
+  was **green**: `WeightedPrimeBudget.weighted_sum_le_denominator`
+  proves the normalized valuation budget `Σ v_i/E_i ≤ 1` using
+  the product bound `b≤M` and `p_i^E_i≥M`, with repeated primes.
+* [48912139827](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912139827)
+  was **green**: `GlobalRowBudget.row_charge_with_repetitions`
+  proves globally that appropriately weighted per-occurrence charges
+  sum to no more than the total row budget, with repeated primes.
+* [48912350729](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912350729)
+  was **green**: `AutomaticPrimeBudget.automatic_weight_budget`
+  constructs the common integer denominator `K=∏E_i` on an arbitrary
+  list and obtains the normalized budget without a separately assumed
+  common denominator.
+* [48912758645](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48912758645)
+  checked `PowerAmplifiedBudget.amplified_weighted_budget` and
+  `half_weighted_budget` without `sorryAx`. Given `b≤H` and
+  `p_i^E_i≥H^r`, it proves `Σ v_i/E_i ≤1/r`, including `r=2`
+  and repeated prime occurrences. The overall run failed in another
+  module (small-prime case split) and is not a green full-suite result.
+
+The following newly added files are **candidate** connections pending
+a successful CI run and are not yet claimed kernel-checked:
+`PrimePowerFromMinimal.lean` (uniform `p^E>M` for all primes with
+`E≥3`), `SmallExponentWindows.lean` (E=3,4 numerical thresholds
+3.19 and 4.31).
+
+**The full problem remains open in this development.**
+`NarrowBase` still lacks verified finite numerical Hall certificates,
+and `NarrowBuild` still lacks complete LP and shift-transfer
+construction and a proof that all real row charges satisfy the
+abstract hypotheses.
