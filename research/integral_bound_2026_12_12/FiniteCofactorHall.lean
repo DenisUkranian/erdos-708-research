@@ -77,6 +77,8 @@ theorem match_avoiding_two_anchors
       have hc := uniform_certificate D hDne hD
       have hr := row_budget E hE
       rw [hEcard] at hr
+      have hbudget : S.card ≤ (∑ d ∈ D, demand d) := by
+        simpa only [D] using hr
       omega
   obtain ⟨place, hInjective, hCandidate⟩ :=
     (Finset.all_card_le_biUnion_card_iff_existsInjective' candidates).mp hall
