@@ -94,6 +94,35 @@ theorem reduction_narrow_only
     (base : NarrowBase) (build : NarrowBuild) : IntervalClaim :=
   reduction_without_wide wide_range_proved base build
 
+/-- For every shifted interval of length M, the entire source product
+divides the product of all target sites. This transfers the already
+kernel-checked Lean-core interval-factorial lemma to Mathlib Finset,
+and is used to certify prime-power capacity of a failing divisor. -/
+theorem full_supply_finset (A : Finset ℕ) (M start : ℕ)
+    (hA : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) :
+    (∏ a ∈ A, a) ∣ ∏ b ∈ Finset.Ioc start (start+M), b := by
+  classical
+  let xs := A.toList
+  have hnd : xs.Nodup := Finset.nodup_toList A
+  have hb : ∀ a ∈ xs, 2 ≤ a ∧ a ≤ M := by
+    intro a ha
+    exact hA a (by simpa [xs] using ha)
+  have hd := full_supply xs M start hnd hb
+  have hAprod : product xs = ∏ a ∈ A, a := by
+    simpa only [xs, Finset.toList_toFinset] using
+      (product_eq_finset_product xs hnd)
+  have hIprod : product (List.range' (start+1) M) =
+      ∏ b ∈ Finset.Ioc start (start+M), b := by
+    rw [product_eq_finset_product _ (List.nodup_range' 1)]
+    congr 1
+    ext b
+    simp only [List.mem_toFinset]
+    exact (mem_interval_iff_range start M b).symm
+  rw [hAprod, hIprod] at hd
+  exact hd
+
+#print axioms full_supply_finset
+
 #print axioms wide_range_proved
 #print axioms reduction_narrow_only
 end Erdos708.IntegralBound
