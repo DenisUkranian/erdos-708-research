@@ -186,6 +186,9 @@ theorem coverFromCredits {Atom Site Base : Type*}
       unfold chargeCount
       have hf := congrArg (fun X : Finset Atom => (X.filter fun x =>
         base x = p ∧ j ≤ exponent x).card) h₁
+      change ((paid ∪ (T \ paid)).filter
+        (fun x => base x = p ∧ j ≤ exponent x)).card =
+        (T.filter (fun x => base x = p ∧ j ≤ exponent x)).card at hf
       rw [filter_union, card_union_of_disjoint] at hf
       · exact hf.symm
       · exact h₂.mono (filter_subset _ _) (filter_subset _ _)
