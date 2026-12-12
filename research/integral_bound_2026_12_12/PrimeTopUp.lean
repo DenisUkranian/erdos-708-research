@@ -24,7 +24,7 @@ theorem forced_divisor_count
     exact forced x hxI hxd
   have hcard := card_le_card hsub
   rw [countMultiples s M q hq] at hcard
-  have hfloor := Nat.div_add_div_le_add_div s M q
+  have hfloor : s / q + M / q ≤ (s + M) / q := Nat.div_add_div_le_add_div
   omega
 
 theorem forced_prime_count
@@ -55,7 +55,7 @@ theorem prime_divisor_count_le_valuation
     · simp [hd]
   have id : (B.filter (fun x => p ∣ x)).card =
       ∑ x ∈ B, if p ∣ x then 1 else 0 := by
-    simp [Finset.sum_ite]
+    simp
   rw [id]
   exact Finset.sum_le_sum point
 
@@ -66,6 +66,21 @@ theorem forced_prime_valuation_bound
     M / (p*d) ≤ ∑ x ∈ B, x.factorization p := by
   exact (forced_prime_count p d s M hp hd B forced).trans
     (prime_divisor_count_le_valuation p s M hp B hBI)
+
+
+/-- A direct integer form of the forced-multiplicity estimate.
+If the selected sites have exactly E-1 p-factors and all p*d multiples
+are forced to be selected, then floor(M/(p*d)) is strictly below E. -/
+theorem forced_exponent_lower
+    (E p d s M : Nat) (hp : p.Prime) (hd : 0 < d) (hE : 0 < E)
+    (B : Finset Nat) (hBI : B ⊆ Ioc s (s + M))
+    (forced : ∀ x ∈ Ioc s (s + M), p*d ∣ x → x ∈ B)
+    (exact : (∑ x ∈ B, x.factorization p) = E - 1) :
+    M / (p*d) < E := by
+  have h := forced_prime_valuation_bound p d s M hp hd B hBI forced
+  omega
+
+#print axioms forced_exponent_lower
 
 #print axioms forced_divisor_count
 #print axioms forced_prime_count
