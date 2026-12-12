@@ -91,13 +91,16 @@ two-anchor Hall placement theorem `match_from_fiber_counts`; request
 budgets follow from actual label fiber counts, with no assumption of
 distinct cofactor labels. Another module, `FiniteHallUnion.lean`,
 proves `union_lower_bound_step`, the pairwise-overlap lower bound used
-by the finite Hall verifier. Both were accepted by the Lean kernel and
-the axiom audit reported no `sorryAx` in
-[run 48906137434](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48906137434).
-That *overall run failed* because of a separate syntax/implicit-argument
-problem in `PrimeTopUp.lean`; do not treat its conclusion as a passed run.
-The defective argument has been corrected and is pending a separate
-successful replay.
+by the finite Hall verifier. They and the new `PrimeTopUp.lean` module were all accepted by the
+kernel in the *successful* combined Mathlib CI run
+[48906452722](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48906452722).
+Its axiom audit reports only `[propext, Classical.choice, Quot.sound]`.
+`PrimeTopUp.lean` formalizes the uniform-in-shift implication
+`forced multiples of p*d → floor(M/(p*d)) < E_p`, given the selected
+sites have total p-valuation exactly `E_p - 1`. The antecedent
+(factor-replacement forcing all multiples into the chosen cover)
+is not yet constructed from minimal failure, so this is conditional
+arithmetic, not a global proof.
 
 Importantly, neither the complete numerical Hall certificates for
 `NarrowBase`, nor the general LP/analytic certificates for `NarrowBuild`,
