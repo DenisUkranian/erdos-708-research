@@ -25,7 +25,7 @@ theorem multiplicity_power_bound
   have hprod :
       (p*d) ^ (2*k+1) = (p*d^(2*k+1)) * (p*p)^k := by
     rw [mul_pow, hexp]
-    ac_rfl
+    ring
   have hm : 2*k+1 ≠ 0 := by omega
   have hstrict : M^(2*k+1) < (p*d*E)^(2*k+1) :=
     Nat.pow_lt_pow_left hforce hm
@@ -46,7 +46,11 @@ theorem multiplicity_power_bound
   have hpositive : 0 < M^(k+1) := pow_pos hM _
   have hcancel : (M^k)*M^(k+1) <
       ((p*p)^k*E^(2*k+1))*M^(k+1) := by
-    simpa only [hpowers, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hmain
+    calc
+      M^k * M^(k+1) = M^(2*k+1) := hpowers.symm
+      _ < M^(k+1)*((p*p)^k*E^(2*k+1)) := hmain
+      _ = ((p*p)^k*E^(2*k+1))*M^(k+1) := by
+        rw [Nat.mul_comm]
   by_contra hn
   have hreverse : (p*p)^k*E^(2*k+1) ≤ M^k := by omega
   have hcontr := Nat.mul_le_mul_right (M^(k+1)) hreverse
