@@ -82,5 +82,57 @@ theorem match_avoiding_two_anchors
     (Finset.all_card_le_biUnion_card_iff_existsInjective' candidates).mp hall
   exact ⟨place, hInjective, hCandidate⟩
 
+
+/-- The cofactor request-budget hypothesis follows from per-label counts.
+The source rows can share a cofactor label, and that multiplicity is
+accounted for by the cardinality of each label fiber. -/
+theorem row_budget_of_fiber_caps
+    {Request Label : Type*} [DecidableEq Request] [DecidableEq Label]
+    (rows : Finset Request) (label : Request → Label) (demand : Label → Nat)
+    (hc : ∀ d ∈ rows.image label,
+       (rows.filter (fun r => label r = d)).card ≤ demand d) :
+    ∀ E : Finset Request, E ⊆ rows →
+       E.card ≤ ∑ d ∈ E.image label, demand d := by
+  classical
+  intro E hE
+  have hm : ∀ r ∈ E, label r ∈ E.image label := by
+    intro r hr
+    exact mem_image_of_mem label hr
+  have hfiber : E.card = ∑ d ∈ E.image label,
+      (E.filter (fun r => label r = d)).card := by
+    exact card_eq_sum_card_fiberwise hm
+  calc
+    E.card = ∑ d ∈ E.image label, (E.filter (fun r => label r = d)).card :=
+      hfiber
+    _ ≤ ∑ d ∈ E.image label, demand d := by
+      apply sum_le_sum
+      intro d hd
+      have hdrow : d ∈ rows.image label := by
+        obtain ⟨r,hr,heq⟩ := mem_image.mp hd
+        exact mem_image.mpr ⟨r,hE hr,heq⟩
+      exact (card_le_card (filter_subset_filter _ hE)).trans (hc d hdrow)
+
+/-- A single uniform certificate for divisor-label sets and the actual
+per-label source counts imply an anchor-avoiding Hall matching. -/
+theorem match_from_fiber_counts
+    {Request Site Label : Type*}
+    [DecidableEq Request] [DecidableEq Site] [DecidableEq Label]
+    (rows : Finset Request) (label : Request → Label)
+    (bank : Label → Finset Site) (demand : Label → Nat)
+    (anchors : Finset Site)
+    (hanchors : anchors.card ≤ 2)
+    (hc : ∀ d ∈ rows.image label,
+       (rows.filter (fun r => label r = d)).card ≤ demand d)
+    (uniform_certificate : ∀ D : Finset Label,
+      D.Nonempty → D ⊆ rows.image label →
+        2 + ∑ d ∈ D, demand d ≤ (D.biUnion bank).card) :
+    ∃ place : {r // r ∈ rows} → Site, Function.Injective place ∧
+      ∀ r, place r ∈ bank (label r.val) \ anchors := by
+  exact match_avoiding_two_anchors rows label bank demand anchors
+    hanchors (row_budget_of_fiber_caps rows label demand hc) uniform_certificate
+
+#print axioms row_budget_of_fiber_caps
+#print axioms match_from_fiber_counts
+
 #print axioms match_avoiding_two_anchors
 end Erdos708.FiniteCofactorHall
