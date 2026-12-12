@@ -12,6 +12,7 @@ on:
       - "research/integral_bound_2026_12_12/MinAllocatedFactor.lean"
       - "research/integral_bound_2026_12_12/SmallPrimeMultiplicity.lean"
       - "research/integral_bound_2026_12_12/QuantitativeMultiplicity.lean"
+      - "research/integral_bound_2026_12_12/SmallPrimeSource.lean"
       - "research/integral_bound_2026_12_12/FiniteHallUnion.lean"
       - "research/integral_bound_2026_12_12/NarrowReduction.lean"
       - "research/integral_bound_2026_12_12/FinalReduction.lean"
@@ -52,6 +53,7 @@ jobs:
           lean_lib MinAllocatedFactor
           lean_lib SmallPrimeMultiplicity
           lean_lib QuantitativeMultiplicity
+          lean_lib SmallPrimeSource
           lean_lib FiniteHallUnion
           lean_lib IntegralBoundStart
           lean_lib IntegralLedger
@@ -74,6 +76,7 @@ jobs:
           cp research/integral_bound_2026_12_12/MinAllocatedFactor.lean /tmp/ep708wide/MinAllocatedFactor.lean
           cp research/integral_bound_2026_12_12/SmallPrimeMultiplicity.lean /tmp/ep708wide/SmallPrimeMultiplicity.lean
           cp research/integral_bound_2026_12_12/QuantitativeMultiplicity.lean /tmp/ep708wide/QuantitativeMultiplicity.lean
+          cp research/integral_bound_2026_12_12/SmallPrimeSource.lean /tmp/ep708wide/SmallPrimeSource.lean
           cp research/integral_bound_2026_12_12/FiniteHallUnion.lean /tmp/ep708wide/FiniteHallUnion.lean
           # Exact source identity with the triggering Git commit:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -89,7 +92,7 @@ jobs:
         run: |
           lake update
           lake exe cache get
-          lake build WideIntervalUpper FiniteCofactorHall PrimeTopUp FiniteHallUnion WideRangeBridge ForcedReplacement MinAllocatedFactor SmallPrimeMultiplicity QuantitativeMultiplicity
+          lake build WideIntervalUpper FiniteCofactorHall PrimeTopUp FiniteHallUnion WideRangeBridge ForcedReplacement MinAllocatedFactor SmallPrimeMultiplicity QuantitativeMultiplicity SmallPrimeSource
           lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
           grep -q "cover_wide_interval_strict' depends on axioms:" /tmp/wide-axioms.txt
           ! grep -q sorryAx /tmp/wide-axioms.txt
@@ -114,5 +117,8 @@ jobs:
           lake env lean QuantitativeMultiplicity.lean | tee /tmp/power-axioms.txt
           grep -q "multiplicity_power_bound' depends on axioms:" /tmp/power-axioms.txt
           ! grep -q sorryAx /tmp/power-axioms.txt
+          lake env lean SmallPrimeSource.lean | tee /tmp/source-axioms.txt
+          grep -q "small_prime_exponent_from_source' depends on axioms:" /tmp/source-axioms.txt
+          ! grep -q sorryAx /tmp/source-axioms.txt
           lake env lean WideRangeBridge.lean | tee /tmp/bridge-axioms.txt
           ! grep -q sorryAx /tmp/bridge-axioms.txt
