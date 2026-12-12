@@ -63,7 +63,8 @@ theorem reduction_without_wide (wide : WideRange) (base : NarrowBase)
   by_cases special : M ≤ 2400
   · exact base A M start nd (by omega) bound (by omega) special (by omega)
   have nlarge : 11 ≤ A.length := by
-    by_contra hsmall
+    apply Classical.byContradiction
+    intro hsmall
     have hb := small_cube A.length (by omega)
     omega
   suffices h : ∀ T, T ∣ product A →
