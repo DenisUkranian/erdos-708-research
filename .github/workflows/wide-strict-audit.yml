@@ -18,6 +18,7 @@ on:
       - "research/integral_bound_2026_12_12/DivisorDeficit.lean"
       - "research/integral_bound_2026_12_12/FactorAllocation.lean"
       - "research/integral_bound_2026_12_12/SmallPrimeIntegrated.lean"
+      - "research/integral_bound_2026_12_12/MinimalCoverSize.lean"
       - "research/integral_bound_2026_12_12/FiniteHallUnion.lean"
       - "research/integral_bound_2026_12_12/NarrowReduction.lean"
       - "research/integral_bound_2026_12_12/FinalReduction.lean"
@@ -64,6 +65,7 @@ jobs:
           lean_lib DivisorDeficit
           lean_lib FactorAllocation
           lean_lib SmallPrimeIntegrated
+          lean_lib MinimalCoverSize
           lean_lib FiniteHallUnion
           lean_lib IntegralBoundStart
           lean_lib IntegralLedger
@@ -92,6 +94,7 @@ jobs:
           cp research/integral_bound_2026_12_12/DivisorDeficit.lean /tmp/ep708wide/DivisorDeficit.lean
           cp research/integral_bound_2026_12_12/FactorAllocation.lean /tmp/ep708wide/FactorAllocation.lean
           cp research/integral_bound_2026_12_12/SmallPrimeIntegrated.lean /tmp/ep708wide/SmallPrimeIntegrated.lean
+          cp research/integral_bound_2026_12_12/MinimalCoverSize.lean /tmp/ep708wide/MinimalCoverSize.lean
           cp research/integral_bound_2026_12_12/FiniteHallUnion.lean /tmp/ep708wide/FiniteHallUnion.lean
           # Exact source identity with the triggering Git commit:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -107,7 +110,7 @@ jobs:
         run: |
           lake update
           lake exe cache get
-          lake build WideIntervalUpper FiniteCofactorHall PrimeTopUp FiniteHallUnion WideRangeBridge ForcedReplacement MinAllocatedFactor SmallPrimeMultiplicity QuantitativeMultiplicity SmallPrimeSource SelectedValuation MinimalSmallPrime DivisorDeficit FactorAllocation SmallPrimeIntegrated
+          lake build WideIntervalUpper FiniteCofactorHall PrimeTopUp FiniteHallUnion WideRangeBridge ForcedReplacement MinAllocatedFactor SmallPrimeMultiplicity QuantitativeMultiplicity SmallPrimeSource SelectedValuation MinimalSmallPrime DivisorDeficit FactorAllocation SmallPrimeIntegrated MinimalCoverSize MinimalCoverSize
           lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
           grep -q "cover_wide_interval_strict' depends on axioms:" /tmp/wide-axioms.txt
           ! grep -q sorryAx /tmp/wide-axioms.txt
@@ -150,5 +153,8 @@ jobs:
           lake env lean SmallPrimeIntegrated.lean | tee /tmp/integrated-axioms.txt
           grep -q "small_prime_multiplicity_of_cover' depends on axioms:" /tmp/integrated-axioms.txt
           ! grep -q sorryAx /tmp/integrated-axioms.txt
+          lake env lean MinimalCoverSize.lean | tee /tmp/min-cover-axioms.txt
+          grep -q "cover_of_smaller_divisor_uses_full_budget' depends on axioms:" /tmp/min-cover-axioms.txt
+          ! grep -q sorryAx /tmp/min-cover-axioms.txt
           lake env lean WideRangeBridge.lean | tee /tmp/bridge-axioms.txt
           ! grep -q sorryAx /tmp/bridge-axioms.txt
