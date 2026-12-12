@@ -1,3 +1,4 @@
+import RootSieve
 import RootCore
 import ScopedLaw
 import SupportCore
@@ -214,3 +215,72 @@ example : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K := square
 #print axioms Root.priceEstimates_of_residual
 #check Root.squareRootLaw_of_balance
 #print axioms Root.squareRootLaw_of_balance
+
+#print Root.fringe
+#print Root.errorSize
+#print Root.Local
+#print Root.Windows
+#print Root.eligible
+#print Root.sites
+#print Root.Abundant
+#print Root.window
+#print Root.bright
+#print Root.SmallMass
+#print Root.ShortIntervals
+#print Root.RoughQuotients
+#check Root.variable_budget
+#print axioms Root.variable_budget
+#check Root.Demand.window
+#print axioms Root.Demand.window
+#check Root.Demand.exponent
+#print axioms Root.Demand.exponent
+#check Root.Demand.row
+#print axioms Root.Demand.row
+#check Root.Data.residual_bound
+#print axioms Root.Data.residual_bound
+#check Root.harmonic_tail
+#print axioms Root.harmonic_tail
+#check Root.smooth_size
+#print axioms Root.smooth_size
+#check Root.smooth_mass
+#print axioms Root.smooth_mass
+#check Root.hit_bounds
+#print axioms Root.hit_bounds
+#check Root.collision_bound
+#print axioms Root.collision_bound
+#check Root.freq_cost
+#print axioms Root.freq_cost
+#check Root.freq_quiet
+#print axioms Root.freq_quiet
+#check Root.uniform_width
+#print axioms Root.uniform_width
+#check Root.Data.remainders
+#print axioms Root.Data.remainders
+#check Root.overlap_bound
+#print axioms Root.overlap_bound
+#check Root.build_lists
+#print axioms Root.build_lists
+#check Root.small_mass_bound
+#print axioms Root.small_mass_bound
+#check Root.Data.charge_row
+#print axioms Root.Data.charge_row
+#check Root.Data.middle_total
+#print axioms Root.Data.middle_total
+#check Root.Data.private_le
+#print axioms Root.Data.private_le
+#check Root.rare_private
+#print axioms Root.rare_private
+#check Root.Data.frequent_le
+#print axioms Root.Data.frequent_le
+#check Root.allowance_small
+#print axioms Root.allowance_small
+#check Root.Data.in_window
+#print axioms Root.Data.in_window
+#check Root.bright_sum
+#print axioms Root.bright_sum
+#check Root.error_small
+#print axioms Root.error_small
+#check Root.residual_of_sieves
+#print axioms Root.residual_of_sieves
+#check Root.squareRootLaw_of_sieves
+#print axioms Root.squareRootLaw_of_sieves

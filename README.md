@@ -35,7 +35,7 @@ The inputs require four copies of each prime. The center supplies two of each. E
 
 [Read the seven-page proof draft](paper/SquareRoot.pdf) · [Source](paper/SquareRoot.md) · [Lean checks](lean/src/HotWeight.lean)
 
-The new argument proposes $2n-g(n)=\Theta(\sqrt n)$ for unrestricted inputs. It counts source rows by differences of interval entries and uses a sieve to bound the number of large primes. The constant is unspecified. **Independent review and full Lean verification are pending.** Lean now checks the [finite counting argument and conditional conclusion](lean/SQUARE_ROOT.md#price-estimates). Lean constructs rational prices on first counterexamples and proves a [rounding inequality](lean/SQUARE_ROOT.md#rounding-and-localization). Bounds on the residual, high powers and sieve lists remain open.
+The new argument proposes $2n-g(n)=\Theta(\sqrt n)$ for unrestricted inputs. It counts source rows by differences of interval entries and uses a sieve to bound the number of large primes. The constant is unspecified. **Independent review and full Lean verification are pending.** Lean now checks the [finite counting argument and conditional conclusion](lean/SQUARE_ROOT.md#price-estimates). The [Lean reduction to two sieve estimates](lean/SQUARE_ROOT.md#sieve-reduction) includes the residual bounds and uniform localization of prime powers. The short-interval and rough-quotient estimates are still hypotheses.
 
 [Problem statement](https://www.erdosproblems.com/708) · [Proof history and attribution](PRIORITY.md) · [Research archive](https://github.com/DenisUkranian/erdos-708-research/tree/cfb6bd8a34b9af02a5e75ed0377355175dcb400d/research)
 

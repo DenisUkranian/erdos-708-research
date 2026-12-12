@@ -16,18 +16,17 @@ private theorem twice {q x : ℕ} (pr : q.Prime) (pos : 0 < x) (dv : q^2 ∣ x) 
   have h := (Nat.factorization_le_iff_dvd (pow_ne_zero 2 pr.ne_zero) pos.ne').mpr dv q
   simpa [pr.factorization_pow] using h
 
-theorem quiet_count (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ)
+theorem quiet_scaled (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ)
     (m : p ∈ P) (pr : p.Prime) (unit : ∀ q ∈ P, 0 ≤ z q ∧ z q ≤ 1)
-    (high : 33/20 < z p * j) :
-    ((quiet P z M p j).card:ℝ) ≤ 2 * extraLoss P z M := by
+    (ε : ℝ) (he : 0 < ε) (le : ε ≤ 1/2) (high : 1+ε < z p * j) :
+    ε * ((quiet P z M p j).card:ℝ) ≤ extraLoss P z M := by
   let U := quiet P z M p j
   let f := fun d => p^j*d
   have pp := pow_pos pr.pos j
   have j2 : 2 ≤ j := by
     have hi := (unit p m).2
     by_contra! lo
-    rcases (show j = 0 ∨ j = 1 by omega) with rfl|rfl <;> norm_num at high
-    linarith
+    rcases (show j = 0 ∨ j = 1 by omega) with rfl|rfl <;> norm_num at high <;> linarith
   have sub : U.image f ⊆ twiceRepeated M := by
     intro x hx
     obtain ⟨d,md,rfl⟩ := mem_image.mp hx
@@ -40,7 +39,7 @@ theorem quiet_count (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ)
       exact (Nat.le_div_iff_mul_le pp).mp fit⟩,
       p,q,ne,twice pr pos ((pow_dvd_pow p j2).trans (dvd_mul_right _ _)),
       twice pq pos (dv.trans (dvd_mul_left _ _))⟩
-  have lower (d) (hd : d ∈ U) : 1/2 ≤ loss P z (f d) := by
+  have lower (d) (hd : d ∈ U) : ε ≤ loss P z (f d) := by
     obtain ⟨i,light,_⟩ := mem_filter.mp hd
     have dp := (mem_Ioc.mp i).1
     have away : mass (P.erase p) z (f d) = mass (P.erase p) z d := by
@@ -53,7 +52,7 @@ theorem quiet_count (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ)
       unfold hotCapped
       rw [← sum_erase_add _ _ m]
       exact add_le_add ((capped_le (P.erase p) z (f d)).trans (away.le.trans light)) (min_le_left _ _)
-    have raw : 33/20 < mass P z (f d) := by
+    have raw : 1+ε < mass P z (f d) := by
       have a := mass_mono P z (fun q h => (unit q h).1) (Nat.mul_pos pp dp) (dvd_mul_right (p^j) d)
       apply high.trans_le
       apply le_trans _ a
@@ -67,7 +66,7 @@ theorem quiet_count (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ)
       (dvd_mul_right _ _) p
     rw [pr.factorization_pow,Finsupp.single_eq_same] at vp
     have pow := high.trans_le (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr vp) (unit p m).1)
-    have diff : hotCapped P z (f d) + 1/2 ≤ mass P z (f d) := by
+    have diff : hotCapped P z (f d) + ε ≤ mass P z (f d) := by
       have t := capped_le (P.erase p) z (f d)
       unfold hotCapped mass at t ⊢
       rw [← sum_erase_add _ _ m,← sum_erase_add _ _ m]
@@ -89,7 +88,14 @@ theorem quiet_count (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ)
   have cnt := (sum_le_sum lower).trans h
   rw [sum_const,nsmul_eq_mul] at cnt
   unfold extraLoss
-  change (U.card:ℝ) ≤ _
+  change ε * (U.card:ℝ) ≤ _
+  linarith
+
+theorem quiet_count (P : Finset ℕ) (z : ℕ → ℝ) (M p j : ℕ)
+    (m : p ∈ P) (pr : p.Prime) (unit : ∀ q ∈ P, 0 ≤ z q ∧ z q ≤ 1)
+    (high : 33/20 < z p * j) :
+    ((quiet P z M p j).card:ℝ) ≤ 2 * extraLoss P z M := by
+  have h := quiet_scaled P z M p j m pr unit (1/2) (by norm_num) le_rfl (by linarith)
   linarith
 
 theorem Data.localize {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ}

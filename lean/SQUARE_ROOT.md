@@ -176,12 +176,33 @@ In particular, the witness fees total at most $S/3+2$. Each prime above 3 has a 
 
 [RootLocalization](src/RootLocalization.lean) also proves a finite implication. For $jz_p>33/20$ let $N=\lfloor M/p^j\rfloor$. Count the positive $d\le N$ divisible by a square of a prime other than $p$ with weight outside $p$ at most $1/2$. Their count is at most $2X$. If the count is at least $N/K$ for positive integer $K$, then $N\le2K(B-U)$.
 
-### Remaining work
+### Earlier intermediate targets
 
 For all sufficiently large record parameters, it suffices to prove the following bounds for the data in the narrow range.
 
 * Show $40B\le n$ and $1200(1+L^2)(B-U)\le\lfloor\sqrt n\rfloor$ by controlling the residual row costs.
-* Bound $N$ by $\lfloor\sqrt n\rfloor/100$ for every indicated power. The localization lemma still needs a density argument when $N$ is large.
+* Bound $N$ by $\lfloor\sqrt n\rfloor/100$ for every indicated power. The density argument is now verified below.
 * Construct the lists in `Root.Lists` with the same $L$ as in the first bound.
 
 The [audit transcript](audit/square-root-replay.txt) includes the exact quantifiers and dependencies. No explicit saving constant follows yet.
+
+## Sieve reduction
+
+[RootSieve](src/RootSieve.lean) proves `Root.squareRootLaw_of_sieves` from two explicit hypotheses. The theorem concerns the original unrestricted $g$. **Neither sieve hypothesis is discharged by this theorem.**
+
+### Checked steps
+
+* [Variable covering budget](src/RootMultiplicity.lean). For $m=g(n)-1$, a first failure gives $M^m<(pE_p)^m M^n$. For $C\ge600$, the exponent test of the strict proof applies unless $E_p=1$ and $p^2\le M$.
+* [Row costs](src/RootRows.lean) and [residual bound](src/RootResidual.lean). If $f$ counts those exceptions, Lean proves $R_c\le U+3f$. Consequently $F\le 3e$, $S\le6e$, $X\le e$ and $J_0\le e$ with $e=2n-g(n)+2+3f$.
+* [Density](src/RootDensity.lean). Discrete summation by parts and the Chebyshev bound give an eventual [reciprocal sum](src/RootHarmonic.lean) at most $0.99$ over $t<p\le t^2$. Thus at least one percent of $1,\ldots,t^2$ are [smooth](src/RootSmooth.lean) at $t$. The [collision estimate](src/RootMoments.lean) counts single and double divisibility in any translate.
+* [Uniform localization](src/RootWidth.lean). For an absolute $H$, whenever $jz_p>1.001$, Lean proves $\lfloor M/p^j\rfloor\le H+30000S+7200000X$. This result has no sieve or density hypothesis.
+* [Small arguments](src/RootSmall.lean), [middle multiplicities](src/RootMiddle.lean) and [extreme multiplicities](src/RootEnds.lean) imply [the allowance bound](src/RootAllowance.lean) once localization and the capped cost are small relative to $\sqrt M$. In particular, the proof no longer assumes a bound on the number of low-weight rows.
+* [Bright primes](src/RootBright.lean). With $R=\lfloor\sqrt M\rfloor$, $R\ge4$ and $W(d)\le1.01$ for $d\le R$, the reciprocal sum over supported $p\le R$ with $z_p\ge0.85$, multiplied by $R$, is at most $8X+14J_0$.
+* [Lists](src/RootLists.lean). For fixed sieve windows, the lists are explicit filters of the interval. A site belongs to at most $2(J+1)^J$ lists by encoding the variable prime exponents. The proof of this overlap bound does not need a lower bound on the number of retained sites.
+
+### Open estimates
+
+1. `ShortIntervals` asks for a uniform $o(\sqrt n)$ prime count in $[R-20d\log(2n),R]$ when $R\le4n$, $C^2<n$, $Cd\le\lfloor\sqrt n\rfloor$ and $C\to\infty$. [RootWindow](src/RootWindow.lean) places all exceptional primes there.
+2. `RoughQuotients` asks for windows retaining enough sites for each cofactor of positive excess, with an absolute bound on the encoding size. The precise small-mass and reciprocal-sum assumptions appear in [the final module](src/RootSieve.lean). This is the lower-count part of the appendix, including the restrictions on intermediate prime factors.
+
+See the [replay](audit/square-root-replay.txt) for the exact theorem signatures and axiom lists.

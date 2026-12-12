@@ -414,3 +414,174 @@ Erdos708.IntegralBound.Root.priceEstimates_of_residual (h : Root.ResidualEstimat
 'Erdos708.IntegralBound.Root.priceEstimates_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 Erdos708.IntegralBound.Root.squareRootLaw_of_balance (h : Root.ResidualEstimates) : SquareRootLaw
 'Erdos708.IntegralBound.Root.squareRootLaw_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.Root.fringe : ℕ → ℕ → Finset ℕ :=
+fun T M => {p ∈ T.primeFactors | T.factorization p = 1 ∧ p * p ≤ M}
+def Erdos708.IntegralBound.Root.errorSize : ℕ → ℕ → ℕ → ℝ :=
+fun n M T => ↑(deficit n) + 2 + 3 * ↑(Root.fringe T M).card
+def Erdos708.IntegralBound.Root.Local : Finset ℕ → (ℕ → ℝ) → ℕ → ℕ → Prop :=
+fun P z M k => ∀ p ∈ P, ∀ (j : ℕ), 1001 / 1000 < z p * ↑j → M / p ^ j ≤ k
+structure Erdos708.IntegralBound.Root.Windows : Type
+number of parameters: 0
+fields:
+  Erdos708.IntegralBound.Root.Windows.label : ℕ → ℕ
+  Erdos708.IntegralBound.Root.Windows.select : ℕ → ℕ
+  Erdos708.IntegralBound.Root.Windows.cut : ℕ → ℕ
+  Erdos708.IntegralBound.Root.Windows.top : ℕ → ℕ
+  Erdos708.IntegralBound.Root.Windows.J : ℕ
+constructor:
+  Erdos708.IntegralBound.Root.Windows.mk (label select cut top : ℕ → ℕ) (J : ℕ) : Root.Windows
+def Erdos708.IntegralBound.Root.eligible : Root.Windows → ℕ → ℕ → Prop :=
+fun w d x =>
+  have k := w.label d;
+  (k = 1 ∨ k = w.select x) ∧
+    (Root.band w k x).card ≤ w.J ∧
+      ∃ a y,
+        d = k * a ∧
+          x = d * y ∧
+            a < (w.cut k + 1) ^ (w.J + 1) ∧ (∀ p ∈ a.primeFactors, p ≤ w.top k) ∧ ∀ p ∈ y.primeFactors, w.cut k < p
+def Erdos708.IntegralBound.Root.sites : Root.Windows → ℕ → ℕ → ℕ → Finset ℕ :=
+fun w M s d => Finset.filter (Root.eligible w d) (Finset.Ioc s (s + M))
+def Erdos708.IntegralBound.Root.Abundant : Root.Windows → Finset ℕ → (ℕ → ℝ) → ℕ → ℕ → ℕ → Prop :=
+fun w P z M s K => ∀ d ∈ Root.cofactors M, 1 < hotCapped P z d → (Root.fiber P M d).card ≤ K * (Root.sites w M s d).card
+def Erdos708.IntegralBound.Root.window : ℕ → ℕ → ℕ → Finset ℕ :=
+fun n R d => {p ∈ R.primesLE | ↑R - ↑p ≤ 20 * ↑d * log (2 * ↑n)}
+def Erdos708.IntegralBound.Root.bright : Finset ℕ → (ℕ → ℝ) → ℕ → Finset ℕ :=
+fun P z M => {p ∈ Root.small P M | 0.85 ≤ z p}
+def Erdos708.IntegralBound.Root.SmallMass : Finset ℕ → (ℕ → ℝ) → ℕ → Prop :=
+fun P z M => ∀ (d : ℕ), 0 < d → d * d ≤ M → Root.mass P z d ≤ 1.01
+def Erdos708.IntegralBound.Root.ShortIntervals : Prop :=
+∀ (K : ℕ),
+  ∀ᶠ (C : ℕ) in atTop, ∀ (n R d : ℕ), C ^ 2 < n → R ≤ 4 * n → C * d ≤ n.sqrt → K * (Root.window n R d).card ≤ n.sqrt
+def Erdos708.IntegralBound.Root.RoughQuotients : Prop :=
+∃ L,
+  1 ≤ L ∧
+    ∀ (P : Finset ℕ) (z : ℕ → ℝ) (M s : ℕ),
+      L ≤ M.sqrt →
+        (∀ p ∈ P, Nat.Prime p) →
+          (∀ p ∈ P, 0 ≤ z p ∧ z p ≤ 1) →
+            Root.SmallMass P z M →
+              ↑L * ∑ p ∈ Root.bright P z M, 1 / ↑p ≤ 1 → ∃ w, Root.width w ≤ L ∧ Root.Abundant w P z M s L
+Erdos708.IntegralBound.Root.variable_budget (A B : Finset ℕ) (M start D p n m : ℕ) (hm : 0 < m) (hp : Nat.Prime p)
+  (hA : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) (hAcard : A.card = n) (hDdiv : D ∣ ∏ a ∈ A, a) (hPdiv : p ∣ D)
+  (hBI : B ⊆ Finset.Ioc start (start + M)) (hBcard : B.card ≤ m) (hTcover : D / p ∣ ∏ b ∈ B, b)
+  (hFailure : ∀ C ⊆ Finset.Ioc start (start + M), C.card ≤ m → ¬D ∣ ∏ c ∈ C, c) :
+  M ^ m < (p * D.factorization p) ^ m * M ^ n
+'Erdos708.IntegralBound.Root.variable_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Demand.window {C n M s T : ℕ} {A : Finset ℕ} (d : Root.Demand A M s (g n) T)
+  (r : Root.Record C n A M s) (hc : 600 ≤ C) (p : ℕ) (hp : p ∈ T.primeFactors) :
+  M ^ (g n - 1) < ((p * T.factorization p) ^ 2) ^ (g n - 1) * M ^ (deficit n + 1)
+'Erdos708.IntegralBound.Root.Demand.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Demand.exponent {C n M s T : ℕ} {A : Finset ℕ} (d : Root.Demand A M s (g n) T)
+  (r : Root.Record C n A M s) (hc : 600 ≤ C) (p : ℕ) (hp : p ∈ T.primeFactors)
+  (good : 2 ≤ T.factorization p ∨ M < p * p) : M ^ 19 < T.factorization p ^ 40 * p ^ 38
+'Erdos708.IntegralBound.Root.Demand.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Demand.row {C n M s T : ℕ} {A : Finset ℕ} {D : ℤ} {u c : ℕ → ℕ}
+  (d : Root.Demand A M s (g n) T) (r : Root.Record C n A M s) (hc : 600 ≤ C) (big : 2401 ≤ M) (pos : 0 < D)
+  (up : ∀ p ∈ T.primeFactors, ↑(u p) ≤ D)
+  (share :
+    ∀ p ∈ T.primeFactors,
+      ↑(T.factorization p * c p) = Erdos708.IntegralBound.residual D (ledgerEntry M D (primesOf T) u p))
+  (xs : List ℕ) (sub : xs ⊆ primesOf T) (size : product xs ≤ M) :
+  ↑(List.map c xs).sum ≤ max (2 * D - ↑(List.map u xs).sum) 0 + ↑(List.map (Root.penalty T M D) xs).sum
+'Erdos708.IntegralBound.Root.Demand.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.residual_bound {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ}
+  {u : ℕ → ℕ} (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hc : 600 ≤ C) (big : 2401 ≤ M) :
+  ↑(Root.remaining T.primeFactors M D u) / ↑D ≤ Root.shortfall A T.primeFactors z b + 3 * ↑(Root.fringe T M).card
+'Erdos708.IntegralBound.Root.Data.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.harmonic_tail : ∀ᶠ (t : ℕ) in atTop, ∑ p ∈ (t * t).primesLE \ t.primesLE, 1 / ↑p ≤ 99 / 100
+'Erdos708.IntegralBound.Root.harmonic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.smooth_size : ∀ᶠ (t : ℕ) in atTop, ↑t * ↑t ≤ 100 * ↑(Root.smooth t).card
+'Erdos708.IntegralBound.Root.smooth_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.smooth_mass (t : ℕ) (P : Finset ℕ) (z : ℕ → ℝ) (pr : ∀ p ∈ P, Nat.Prime p)
+  (nn : ∀ p ∈ P, 0 ≤ z p) : ∑ v ∈ Root.smooth t, Root.mass P z v ≤ 2 * (↑t * ↑t) * Root.freq ({x ∈ P | x ≤ t}) z
+'Erdos708.IntegralBound.Root.smooth_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.hit_bounds (M s a r : ℕ) (ap : 0 < a) (rp : 0 < r) (fit : r ≤ M / a) :
+  ↑(M / a) / ↑r / 2 ≤ ↑(Root.hits M s a r).card ∧ ↑(Root.hits M s a r).card ≤ 2 * ↑(M / a) / ↑r
+'Erdos708.IntegralBound.Root.hit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.collision_bound (M s a t : ℕ) (U : Finset ℕ) (w : ℕ → ℝ) (ap : 0 < a) (fit : t * t ≤ M / a)
+  (pr : ∀ r ∈ U, Nat.Prime r ∧ r ≤ t) (unit : ∀ r ∈ U, 0 ≤ w r ∧ w r ≤ 1) :
+  ↑(M / a) * Root.freq U w / 2 - 2 * ↑(M / a) * Root.freq U w * Root.freq U w ≤
+    ∑ x ∈ Finset.Ioc s (s + M), min 1 (∑ r ∈ U, Root.term a w x r)
+'Erdos708.IntegralBound.Root.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.freq_cost (P : Finset ℕ) (z : ℕ → ℝ) (M s p j t : ℕ) (pr : ∀ q ∈ P, Nat.Prime q)
+  (unit : ∀ q ∈ P, 0 ≤ z q ∧ z q ≤ 1) (m : p ∈ P) (high : 1001 / 1000 < z p * ↑j) (fit : t * t ≤ M / p ^ j)
+  (big : 1 / 10000 ≤ Root.freq ({x ∈ P.erase p | x ≤ t}) z) : ↑(M / p ^ j) ≤ 30000 * Root.cost P z M s
+'Erdos708.IntegralBound.Root.freq_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.freq_quiet (P : Finset ℕ) (z : ℕ → ℝ) (M p j t : ℕ) (pr : ∀ q ∈ P, Nat.Prime q)
+  (unit : ∀ q ∈ P, 0 ≤ z q ∧ z q ≤ 1) (ht : 3 ≤ t) (fit : 9 * (t * t) ≤ M / p ^ j)
+  (sz : ↑t * ↑t ≤ 100 * ↑(Root.smooth t).card) (sm : Root.freq ({x ∈ P.erase p | x ≤ t}) z ≤ 1 / 10000) :
+  ↑t * ↑t ≤ 200 * ↑(Root.quiet P z M p j).card
+'Erdos708.IntegralBound.Root.freq_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.uniform_width :
+  ∃ H,
+    ∀ (P : Finset ℕ) (z : ℕ → ℝ) (M s p j : ℕ),
+      (∀ q ∈ P, Nat.Prime q) →
+        (∀ q ∈ P, 0 ≤ z q ∧ z q ≤ 1) →
+          p ∈ P →
+            1001 / 1000 < z p * ↑j → ↑(M / p ^ j) ≤ ↑H + 30000 * Root.cost P z M s + 7200000 * Root.extraLoss P z M
+'Erdos708.IntegralBound.Root.uniform_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.remainders {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hc : 600 ≤ C) (hm : 2401 ≤ M) :
+  Root.cost T.primeFactors z M s ≤ 6 * Root.errorSize n M T ∧
+    Root.gap T.primeFactors z M s ≤ 3 * Root.errorSize n M T ∧
+      Root.remainder T.primeFactors z M ≤ Root.errorSize n M T ∧
+        Root.extraLoss T.primeFactors z M ≤ Root.errorSize n M T
+'Erdos708.IntegralBound.Root.Data.remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.overlap_bound (w : Root.Windows) (M s x : ℕ) (hx : x ∈ Finset.Ioc s (s + M)) :
+  {d ∈ Root.cofactors M | x ∈ Root.sites w M s d}.card ≤ Root.width w
+'Erdos708.IntegralBound.Root.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.build_lists {w : Root.Windows} {P : Finset ℕ} {z : ℕ → ℝ} {M s K : ℕ}
+  (many : Root.Abundant w P z M s K) : Root.Lists P z M s (max K (Root.width w)) (Root.sites w M s)
+'Erdos708.IntegralBound.Root.build_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.small_mass_bound (P : Finset ℕ) (z : ℕ → ℝ) (M s k d : ℕ) (pr : ∀ p ∈ P, Nat.Prime p)
+  (nn : ∀ p ∈ P, 0 ≤ z p) (loc : Root.Local P z M k) (dp : 0 < d) (sm : d * d ≤ M) (le : k < M.sqrt)
+  (cheap : 1000 * Root.cost P z M s ≤ ↑M.sqrt) : Root.mass P z d ≤ 1.01
+'Erdos708.IntegralBound.Root.small_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.charge_row {n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (p x : ℕ) (m : p ∈ T.primeFactors) (dv : p ∣ x) (xp : 0 < x) (fit : x ≤ M)
+  (dx : x ∣ T) : Root.charge M T D u p ≤ max (2 - Root.mass T.primeFactors z x) 0
+'Erdos708.IntegralBound.Root.Data.charge_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.middle_total {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hc : 600 ≤ C) (B : ℕ)
+  (size : (B ^ 40) ^ 200 * (B ^ 40) ^ 200 ≤ M) (hb : 2 ≤ B)
+  (tiny : ∀ (x : ℕ), 0 < x → x ≤ B ^ 40 → Root.mass T.primeFactors z x ≤ 1 / 100) :
+  2 * ∑ p ∈ Root.middle T B, Root.charge M T D u p ≤ Root.shortfall A T.primeFactors z b + ↑n / 100
+'Erdos708.IntegralBound.Root.Data.middle_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.private_le {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hc : 1 ≤ C) (p : ℕ) (hp : p ∈ T.primeFactors)
+  (e : T.factorization p = 1) : p ≤ 2 * n
+'Erdos708.IntegralBound.Root.Data.private_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.rare_private : ∀ᶠ (n : ℕ) in atTop, 1000 * (2 * n).primesLE.card ≤ n
+'Erdos708.IntegralBound.Root.rare_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.frequent_le {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hc : 600 ≤ C) {B : ℕ} (hb : 2 ≤ B)
+  (power : ∀ (E p M : ℕ), B ≤ E → 2 ≤ p → 1 < M → M ^ 19 < E ^ 40 * p ^ 38 → M ^ 1000 ≤ p ^ E) :
+  1000 * (Root.frequent T B).card ≤ n
+'Erdos708.IntegralBound.Root.Data.frequent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.allowance_small :
+  ∀ᶠ (C : ℕ) in atTop,
+    ∀ (n : ℕ) (A : Finset ℕ) (M s T : ℕ) (b : ℕ → ℕ) (z : ℕ → ℝ) (D : ℤ) (u : ℕ → ℕ) (k : ℕ),
+      Root.Record C n A M s →
+        Root.Data n A M s T b z D u →
+          Root.Local T.primeFactors z M k →
+            k < M.sqrt → 1000 * Root.cost T.primeFactors z M s ≤ ↑M.sqrt → 40 * Root.allowance n M T D u ≤ ↑n
+'Erdos708.IntegralBound.Root.allowance_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Data.in_window {C n M s T : ℕ} {A : Finset ℕ} {b : ℕ → ℕ} {z : ℕ → ℝ} {D : ℤ} {u : ℕ → ℕ}
+  (a : Root.Data n A M s T b z D u) (r : Root.Record C n A M s) (hc : 600 ≤ C) (p : ℕ) (hp : p ∈ Root.fringe T M) :
+  M.sqrt ≤ 4 * n ∧ p ∈ Root.window n M.sqrt (deficit n)
+'Erdos708.IntegralBound.Root.Data.in_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.bright_sum (P : Finset ℕ) (z : ℕ → ℝ) (M : ℕ) (big : 4 ≤ M.sqrt) (pr : ∀ q ∈ P, Nat.Prime q)
+  (unit : ∀ q ∈ P, 0 ≤ z q ∧ z q ≤ 1) (sm : Root.SmallMass P z M) :
+  ↑M.sqrt * ∑ p ∈ Root.bright P z M, 1 / ↑p ≤ 8 * Root.extraLoss P z M + 14 * Root.remainder P z M
+'Erdos708.IntegralBound.Root.bright_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.error_small (short : Root.ShortIntervals) (K : ℕ) :
+  ∀ᶠ (C : ℕ) in atTop,
+    ∀ (n : ℕ) (A : Finset ℕ) (M s T : ℕ) (b : ℕ → ℕ) (z : ℕ → ℝ) (D : ℤ) (u : ℕ → ℕ),
+      Root.Record C n A M s → Root.Data n A M s T b z D u → ↑K * Root.errorSize n M T ≤ ↑n.sqrt
+'Erdos708.IntegralBound.Root.error_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.residual_of_sieves (short : Root.ShortIntervals) (rough : Root.RoughQuotients) :
+  Root.ResidualEstimates
+'Erdos708.IntegralBound.Root.residual_of_sieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.squareRootLaw_of_sieves (short : Root.ShortIntervals) (rough : Root.RoughQuotients) :
+  SquareRootLaw
+'Erdos708.IntegralBound.Root.squareRootLaw_of_sieves' depends on axioms: [propext, Classical.choice, Quot.sound]

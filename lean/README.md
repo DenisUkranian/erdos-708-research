@@ -11,7 +11,7 @@ elan toolchain install leanprover/lean4:v4.30.0
 sh lean/check.sh
 ```
 
-The [script](check.sh) creates a temporary workspace, checks the Mathlib v4.30.0 revision [c5ea0035](https://github.com/leanprover-community/mathlib4/commit/c5ea00351c28e24afc9f0f84379aa41082b1188f), builds all 210 project modules from source, then checks three audit files with warnings treated as errors. It compares the complete outputs with the checked-in transcripts. The allowed dependencies of the final theorems are `propext`, `Classical.choice` and `Quot.sound`.
+The [script](check.sh) creates a temporary workspace, checks the Mathlib v4.30.0 revision [c5ea0035](https://github.com/leanprover-community/mathlib4/commit/c5ea00351c28e24afc9f0f84379aa41082b1188f), builds all 227 project modules from source, then checks three audit files with warnings treated as errors. It compares the complete outputs with the checked-in transcripts. The allowed dependencies of the final theorems are `propext`, `Classical.choice` and `Quot.sound`.
 
 | Question | Proof | Statement check | Transcript |
 | --- | --- | --- | --- |
