@@ -105,7 +105,7 @@ theorem all_primes_of_exponent_ge_three_exceed_M
   have hsmall : p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 := by
     have hlower : 2 ≤ p := hp.two_le
     have hupper : p ≤ 10 := by omega
-    interval_cases p <;> norm_num at hp ⊢
+    interval_cases p <;> (norm_num at hp <;> norm_num)
   obtain ⟨h2,h3,h5,h7⟩ :=
     two_three_five_seven_exceed_M A M start D k
       hM hk hA hcard hDdiv hbad hmin
