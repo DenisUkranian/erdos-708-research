@@ -58,13 +58,18 @@ theorem exact_prime_deficit
     intro hpd
     obtain ⟨v, hv⟩ := hpd
     apply hbad
+    have hDprime : D = p*T := hfact
     refine ⟨v, ?_⟩
-    rw [hfact, hu, hv]
-    dsimp [T, P]
-    ring
+    change P = D * v
+    calc
+      P = T * u := hu
+      _ = T * (p * v) := by rw [hv]
+      _ = (p * T) * v := by ring
+      _ = D * v := by rw [hDprime]
   have hDfactor : D.factorization p = 1 + T.factorization p := by
-    simp [hfact, Nat.factorization_mul hp.ne_zero (Nat.ne_of_gt hTpos),
-      hp.factorization_self]
+    have hDprime : D = p*T := hfact
+    rw [hDprime, Nat.factorization_mul hp.ne_zero (Nat.ne_of_gt hTpos)]
+    simp [hp.factorization_self]
   have hPfactor : P.factorization p = T.factorization p + u.factorization p := by
     simp [hu, Nat.factorization_mul (Nat.ne_of_gt hTpos) hu0]
   have huFactor : u.factorization p = 0 :=
