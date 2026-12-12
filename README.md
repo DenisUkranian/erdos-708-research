@@ -12,6 +12,14 @@ $$
 2n-\sqrt{6n}+\tfrac12 < g(n) \le 2n-1.
 $$
 
+**The unrestricted second-order result is now proved in Lean.**
+
+$$
+\boxed{2n-g(n)=\Theta(\sqrt n)}
+$$
+
+[Theorem](lean/src/RootConclusion.lean) · [Proof guide](lean/SQUARE_ROOT.md) · [Types and axioms](lean/audit/square-root-replay.txt)
+
 In particular, $g(n)/n\to 2$. The [limit audit](lean/audit/limit-replay.txt) checks the extremal definition and the least uniform budget for both positive and signed intervals.
 
 ## Six inputs can require seven entries
@@ -27,15 +35,16 @@ The inputs require four copies of each prime. The center supplies two of each. E
 | Scope | Result | Proof |
 | --- | --- | --- |
 | All inputs | $g(n)\le 2n-1$ | [Strict bound](lean/src/StrictResult.lean) |
+| All inputs | $2n-g(n)=\Theta(\sqrt n)$ | [Unrestricted theorem](lean/src/RootConclusion.lean) |
 | All inputs | $g(n)/n\to2$ | [Limit](lean/audit/AuditLimit.lean) |
 | Semiprimes, including squares | $g_{\rm sp}(n)=2n-\sqrt{6n}+O(1)$ | [Second term](lean/src/SPResult.lean) |
 | Additional restricted classes | $2n-g_P(n)=\Theta(\sqrt n)$ | [Conditions and proofs](lean/SQUARE_ROOT.md) |
 
-## Proposed square-root bound
+## The square-root saving
 
-[Read the seven-page proof draft](paper/SquareRoot.pdf) · [Source](paper/SquareRoot.md) · [Lean checks](lean/src/HotWeight.lean)
+[Read the seven-page proof draft](paper/SquareRoot.pdf) · [Source](paper/SquareRoot.md) · [Formal proof](lean/SQUARE_ROOT.md#sieve-reduction)
 
-The new argument proposes $2n-g(n)=\Theta(\sqrt n)$ for unrestricted inputs. It counts source rows by differences of interval entries and uses a sieve to bound the number of large primes. The constant is unspecified. **Independent review and full Lean verification are pending.** Lean now checks the [finite counting argument and conditional conclusion](lean/SQUARE_ROOT.md#price-estimates). The [Lean reduction to one sieve estimate](lean/SQUARE_ROOT.md#sieve-reduction) includes the residual bounds and uniform localization of prime powers. The short-interval bound is proved. The remaining hypothesis is the rough-quotient count.
+For some absolute integer $C\ge1$, the proof gives $g(n)+\lfloor\sqrt n/C\rfloor\le 2n$ for every $n\ge1$. It uses a count of marked pairs, a uniform sieve in translated intervals and a bound on the number of lists containing each site. The proof gives no specific value such as $C=20\,000\,000$. The linked paper is an earlier draft for independent review. The Lean proof uses its own sieve argument.
 
 [Problem statement](https://www.erdosproblems.com/708) · [Proof history and attribution](PRIORITY.md) · [Research archive](https://github.com/DenisUkranian/erdos-708-research/tree/cfb6bd8a34b9af02a5e75ed0377355175dcb400d/research)
 

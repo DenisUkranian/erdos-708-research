@@ -1,3 +1,4 @@
+import RootConclusion
 import SiftShort
 import RootSieve
 import RootCore
@@ -313,3 +314,40 @@ example : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K := square
 #print axioms Root.short_intervals
 #check Root.squareRootLaw_of_rough
 #print axioms Root.squareRootLaw_of_rough
+
+#print Root.reciprocals
+#print Root.divHits
+#print Root.middleSet
+#print Root.leader
+#print Root.earlier
+#print Root.makeWindows
+#check Root.band_constant
+#print axioms Root.band_constant
+#check Root.hit_bound
+#print axioms Root.hit_bound
+#check Root.many_good
+#print axioms Root.many_good
+#check Root.few_divisors
+#print axioms Root.few_divisors
+#check Root.band_estimate
+#print axioms Root.band_estimate
+#check Root.sift_fiber_bound
+#print axioms Root.sift_fiber_bound
+#check Root.lift_sites
+#print axioms Root.lift_sites
+#check Root.leader_mul
+#print axioms Root.leader_mul
+#check Root.large_bright
+#print axioms Root.large_bright
+#check Root.rough_quotients
+#print axioms Root.rough_quotients
+#check Root.squareRootLaw
+#print axioms Root.squareRootLaw
+#check Root.unrestricted
+#print axioms Root.unrestricted
+#check Root.uniform_deficit
+#print axioms Root.uniform_deficit
+#check Root.uniform_saving
+#print axioms Root.uniform_saving
+#check Root.eventual_saving
+#print axioms Root.eventual_saving

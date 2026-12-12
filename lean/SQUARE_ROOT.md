@@ -9,7 +9,14 @@ $$
 2n-\sqrt{6n}+\tfrac12<g(n)\le 2n-1.
 $$
 
-The [limit theorems](src/SquareRootLimit.lean) include $g(n)/n\to 2$ and $D(n)=O(\sqrt n)$. The other direction $D(n)=\Omega(\sqrt n)$ remains open in this development. The [price estimates](#price-estimates) below give a second route to the remaining direction.
+The [limit theorems](src/SquareRootLimit.lean) include $g(n)/n\to 2$ and $D(n)=O(\sqrt n)$. The converse follows from [RoughFinal](src/RoughFinal.lean). The theorem [Root.unrestricted](src/RootConclusion.lean) combines the two directions without hypotheses.
+
+$$
+D(n)=\Theta(\sqrt n),\qquad
+\exists C\in\mathbb N_{>0}\ \forall n\ge1,\quad g(n)+\lfloor\sqrt n/C\rfloor\le 2n.
+$$
+
+The [audit](audit/square-root-replay.txt) ends with the full types and axiom lists for the unrestricted law and its integer consequences. The constant is existential. [Jump to the sieve proof](#sieve-reduction).
 
 See the [comparison with earlier work](../PRIORITY.md), including the sharper semiprime results of Tripodo and Chen.
 
@@ -120,13 +127,13 @@ requested_iff_residual       : RequestedBound ↔ ResidualBound 20000000
 squareRootLaw_iff_residual   : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K
 ```
 
-The estimate on this smaller family remains open.
+The existential version now follows from the unrestricted theorem. The fixed constant 20,000,000 remains unproved.
 
 [Build guide](README.md) · [Audit](audit/AuditSquareRoot.lean) · [Transcript](audit/square-root-replay.txt)
 
 ## Price estimates
 
-The [new reduction](src/RootEstimates.lean) proves `Root.PriceEstimates → SquareRootLaw`. **The premise is open.** The [audit](audit/square-root-replay.txt) prints the records, hypotheses, theorem types and axiom lists. This route uses the [draft](../paper/SquareRoot.md) with a quadratic formulation that avoids ceiling operations.
+The [new reduction](src/RootEstimates.lean) proves `Root.PriceEstimates → SquareRootLaw`. The argument below supplies this premise. The [audit](audit/square-root-replay.txt) prints the records, hypotheses, theorem types and axiom lists. This route uses the [draft](../paper/SquareRoot.md) with a quadratic formulation that avoids ceiling operations.
 
 For an integer $C$, take the least positive $n$ with $n>(C D(n))^2$ and an instance attaining $g(n)$. If the law fails, such a [record](src/RootRecords.lean) exists for every $C$. For $C\ge5$ it has $C^2<n$ and $M<(2n)^5$. The [deletion argument](src/RootPrivate.lean) bounds a private prime in a failing divisor by $2n$.
 
@@ -156,7 +163,7 @@ The simultaneous bounds contradict the finite row count. The next reduction cons
 
 ## Rounding and localization
 
-[RootBalance](src/RootBalance.lean) derives `Root.PriceEstimates` from `Root.ResidualEstimates` and then applies the counting reduction. The theorem `Root.squareRootLaw_of_balance` takes only `Root.ResidualEstimates` as input. **This input remains open.**
+[RootBalance](src/RootBalance.lean) derives `Root.PriceEstimates` from `Root.ResidualEstimates` and then applies the counting reduction. The theorem `Root.squareRootLaw_of_balance` takes only `Root.ResidualEstimates` as input. The theorem `Root.residual_of_sieves` supplies this input using the two estimates proved below.
 
 For each first failure with $M\ge2401$, `Record.data` supplies all of the following.
 
@@ -184,7 +191,7 @@ For all sufficiently large record parameters, it suffices to prove the following
 * Bound $N$ by $\lfloor\sqrt n\rfloor/100$ for every indicated power. The density argument is now verified below.
 * Construct the lists in `Root.Lists` with the same $L$ as in the first bound.
 
-The [audit transcript](audit/square-root-replay.txt) includes the exact quantifiers and dependencies. No explicit saving constant follows yet.
+The [audit transcript](audit/square-root-replay.txt) includes the exact quantifiers and dependencies. The proof does not extract a numerical saving constant.
 
 ## Sieve reduction
 
@@ -204,8 +211,13 @@ The [audit transcript](audit/square-root-replay.txt) includes the exact quantifi
 * [Sieve volume](src/SiftVolume.lean). Lean proves $V(z)\log z\le1$ and fixes an absolute $L$ giving counts between $NV(z)/2$ and $2NV(z)$ whenever $z\ge1$ and $N\ge z^L$.
 * [Short intervals](src/SiftShort.lean). For $z^{2L}\le\lfloor\sqrt n\rfloor<(z+1)^{2L}$ and $z\ge2$, the window in [RootWindow](src/RootWindow.lean) contains at most $5z^L+400Ld$ primes. This proves `ShortIntervals`.
 
-### Remaining estimate
+### Constructing the lists
 
-`RoughQuotients` asks for windows retaining enough sites for each cofactor of positive excess, with an absolute bound on the encoding size. The precise small-mass and reciprocal-sum assumptions appear in [the final module](src/RootSieve.lean). This is the lower-count part of the appendix, including the restrictions on intermediate prime factors.
+[Root.rough_quotients](src/RoughFinal.lean) proves the second sieve estimate. Let $R=\lfloor\sqrt M\rfloor$, choose $U^{10}\le R<(U+1)^{10}$ and put $H=\lfloor R/U\rfloor$.
 
-See the [replay](audit/square-root-replay.txt) for the exact theorem signatures and axiom lists.
+1. [Choose the label](src/RoughLabels.lean). For a cofactor $d$ of positive excess, any prime divisor $p>H$ leaves $a=d/p$ with $a^{10}\le R$. The small-mass estimate applied to $a^{10}$ forces $p$ to be bright. Use the least bright divisor above $H$ as label $k$, defaulting to $1$.
+2. For $k=1$ take $X=U$ and $T=H$. For $k>1$ take $X=T=\lfloor R/k\rfloor$. In both cases choose $Z^L\le X<(Z+1)^L$. Then $TZ^L\le R$ and $T<(Z+1)^{10L}$. The [reciprocal sum](src/RoughBand.lean) over $Z<p\le T$ has an absolute bound $B$.
+3. [Retain quotients](src/RoughCount.lean). Among the sifted $y$ with $dy$ in the interval, discard those divisible by an earlier eligible label when $k>1$, and those with more than $32B$ distinct intermediate factors. The first set of primes has reciprocal sum at most $1/32$. Double counting shows that at least $NV(Z)/4$ quotients survive, where $N$ is the interval length after division by $d$.
+4. [Lift to sites](src/RoughLift.lean). The [fiber count](src/RoughSites.lean) is at most $2NV(Z)$, so the fiber has size at most eight times the size of the corresponding list. The cofactor contributes at most $10L$ intermediate factors after removing its label. Thus $J=10L+32B$ works for all lists and the overlap bound applies.
+
+The two unconditional estimates feed into [RootSieve](src/RootSieve.lean), [RootBalance](src/RootBalance.lean) and [RootEstimates](src/RootEstimates.lean). The [final theorem](src/RootConclusion.lean) uses the original $g$.

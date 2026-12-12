@@ -4,7 +4,7 @@ author: "Denis Paliy · AI-assisted research draft"
 date: "12 December 2026"
 ---
 
-**Status.** Proposed proof for independent review. Only the inputs identified below and the marked-pair argument have Lean checks. The argument gives an unspecified absolute constant.
+**Status.** Proposed proof for independent review. The [Lean development](../lean/src/RootConclusion.lean) now proves the theorem, with a separate elementary sieve argument. This draft and its PDF predate the completed formal proof. The argument gives an unspecified absolute constant.
 
 ## Statement and inputs
 

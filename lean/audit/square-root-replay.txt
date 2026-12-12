@@ -631,3 +631,69 @@ Erdos708.IntegralBound.Root.short_intervals : Root.ShortIntervals
 'Erdos708.IntegralBound.Root.short_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
 Erdos708.IntegralBound.Root.squareRootLaw_of_rough (rough : Root.RoughQuotients) : SquareRootLaw
 'Erdos708.IntegralBound.Root.squareRootLaw_of_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.Root.reciprocals : Finset ℕ → ℝ :=
+fun S => ∑ p ∈ S, 1 / ↑p
+def Erdos708.IntegralBound.Root.divHits : Finset ℕ → ℕ → ℕ :=
+fun S y => {p ∈ S | p ∣ y}.card
+def Erdos708.IntegralBound.Root.middleSet : ℕ → ℕ → Finset ℕ :=
+fun Z T => T.primesLE \ Z.primesLE
+def Erdos708.IntegralBound.Root.leader : Finset ℕ → ℕ → ℕ :=
+fun S x => if h : (Root.leaders S x).Nonempty then (Root.leaders S x).min' h else 1
+def Erdos708.IntegralBound.Root.earlier : Finset ℕ → ℕ → Finset ℕ :=
+fun S k => {p ∈ S | p < k}
+def Erdos708.IntegralBound.Root.makeWindows : Finset ℕ → ℕ → ℕ → ℕ → ℕ → Root.Windows :=
+fun S R U L B =>
+  { label := Root.leader S, select := Root.leader S, cut := fun k => Root.cutoff L (if k = 1 then U else R / k),
+    top := fun k => if k = 1 then R / U else R / k, J := L * 10 + 32 * B }
+Erdos708.IntegralBound.Root.band_constant (D : ℕ) :
+  ∃ B, ∀ (Z T : ℕ), 1 ≤ Z → T < (Z + 1) ^ D → Root.reciprocals (T.primesLE \ Z.primesLE) ≤ ↑B
+'Erdos708.IntegralBound.Root.band_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.hit_bound (L Z s N : ℕ) (sv : Root.SieveRange L) (zp : 1 ≤ Z) (S : Finset ℕ)
+  (ok : ∀ p ∈ S, Nat.Prime p ∧ Z < p ∧ p * Z ^ L ≤ N) :
+  ∑ y ∈ Root.sift Z s N, ↑(Root.divHits S y) ≤ 4 * ↑N * Root.volume Z * Root.reciprocals S
+'Erdos708.IntegralBound.Root.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.many_good (L Z s N B : ℕ) (sv : Root.SieveRange L) (zp : 1 ≤ Z) (n : Z ^ L ≤ N)
+  (F G : Finset ℕ) (f : ∀ p ∈ F, Nat.Prime p ∧ Z < p ∧ p * Z ^ L ≤ N) (g : ∀ p ∈ G, Nat.Prime p ∧ Z < p ∧ p * Z ^ L ≤ N)
+  (rf : Root.reciprocals F ≤ 1 / 32) (rg : Root.reciprocals G ≤ ↑B) (Q : Finset ℕ)
+  (keep : ∀ y ∈ Root.sift Z s N, Root.divHits F y = 0 → Root.divHits G y ≤ 32 * B → y ∈ Q) :
+  ↑N * Root.volume Z ≤ 4 * ↑Q.card
+'Erdos708.IntegralBound.Root.many_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.few_divisors (a Z T D : ℕ) (ap : 0 < a) (sm : a < (Z + 1) ^ D) :
+  Root.divHits (Root.middleSet Z T) a ≤ D
+'Erdos708.IntegralBound.Root.few_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.band_estimate (w : Root.Windows) (d y k a Z T D B : ℕ) (cut : w.cut k = Z)
+  (top : w.top k = T) (ka : d = k * a) (ap : 0 < a) (sm : a < (Z + 1) ^ D) (avoid : ∀ p ∈ Root.middleSet Z T, ¬p ∣ k)
+  (few : Root.divHits (Root.middleSet Z T) y ≤ 32 * B) : (Root.band w k (d * y)).card ≤ D + 32 * B
+'Erdos708.IntegralBound.Root.band_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.sift_fiber_bound (P : Finset ℕ) (M d L Z : ℕ) (sv : Root.SieveRange L)
+  (pr : ∀ q ∈ P, Nat.Prime q) (zp : 1 ≤ Z) (zr : Z ≤ M.sqrt) (dp : 0 < d) (n : Z ^ L ≤ M / d) :
+  ↑(Root.fiber P M d).card ≤ 2 * ↑(M / d) * Root.volume Z
+'Erdos708.IntegralBound.Root.sift_fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.lift_sites (w : Root.Windows) (P : Finset ℕ) (M s d k a L Z T D B : ℕ)
+  (pr : ∀ q ∈ P, Nat.Prime q) (sv : Root.SieveRange L) (dp : 0 < d) (dr : d ≤ M.sqrt) (lab : w.label d = k)
+  (cut : w.cut k = Z) (top : w.top k = T) (j : w.J = D + 32 * B) (ka : d = k * a) (ap : 0 < a) (sm : a < (Z + 1) ^ D)
+  (smooth : ∀ p ∈ a.primeFactors, p ≤ T) (avoid : ∀ p ∈ Root.middleSet Z T, ¬p ∣ k) (zp : 1 ≤ Z) (lp : 1 ≤ L)
+  (fit : Z ^ L ≤ M.sqrt) (size : T * Z ^ L ≤ M.sqrt) (G : Root.reciprocals (Root.middleSet Z T) ≤ ↑B) (F : Finset ℕ)
+  (f : ∀ p ∈ F, Nat.Prime p ∧ Z < p ∧ p * Z ^ L ≤ M.sqrt) (rf : Root.reciprocals F ≤ 1 / 32)
+  (sel : ∀ (y : ℕ), Root.divHits F y = 0 → k = 1 ∨ k = w.select (d * y)) :
+  (Root.fiber P M d).card ≤ 8 * (Root.sites w M s d).card
+'Erdos708.IntegralBound.Root.lift_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.leader_mul (S : Finset ℕ) (x y k : ℕ) (pr : ∀ p ∈ S, Nat.Prime p) (l : Root.leader S x = k)
+  (ne : k ≠ 1) (ok : Root.divHits (Root.earlier S k) y = 0) : k = Root.leader S (x * y)
+'Erdos708.IntegralBound.Root.leader_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.large_bright (P : Finset ℕ) (z : ℕ → ℝ) (M d p U : ℕ) (sm : Root.SmallMass P z M)
+  (hot : 1 < hotCapped P z d) (dp : 0 < d) (dr : d ≤ M.sqrt) (u : U ^ 10 ≤ M.sqrt) (up : 0 < U) (m : p ∈ d.primeFactors)
+  (l : M.sqrt / U < p) : p ∈ Root.bright P z M
+'Erdos708.IntegralBound.Root.large_bright' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.rough_quotients : Root.RoughQuotients
+'Erdos708.IntegralBound.Root.rough_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.squareRootLaw : SquareRootLaw
+'Erdos708.IntegralBound.Root.squareRootLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.unrestricted : (fun n => 2 * ↑n - ↑(g n)) =Θ[atTop] fun n => √↑n
+'Erdos708.IntegralBound.Root.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.uniform_deficit : ∃ K, ∀ (n : ℕ), 0 < n → n ≤ K * (2 * n - g n) ^ 2
+'Erdos708.IntegralBound.Root.uniform_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.uniform_saving : ∃ C, 1 ≤ C ∧ ∀ (n : ℕ), 0 < n → g n + n.sqrt / C ≤ 2 * n
+'Erdos708.IntegralBound.Root.uniform_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.eventual_saving : ∃ C, 1 ≤ C ∧ ∀ᶠ (n : ℕ) in atTop, g n + max 2 (n.sqrt / C) ≤ 2 * n
+'Erdos708.IntegralBound.Root.eventual_saving' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -11,13 +11,13 @@ elan toolchain install leanprover/lean4:v4.30.0
 sh lean/check.sh
 ```
 
-The [script](check.sh) creates a temporary workspace, checks the Mathlib v4.30.0 revision [c5ea0035](https://github.com/leanprover-community/mathlib4/commit/c5ea00351c28e24afc9f0f84379aa41082b1188f), builds all 234 project modules from source, then checks three audit files with warnings treated as errors. It compares the complete outputs with the checked-in transcripts. The allowed dependencies of the final theorems are `propext`, `Classical.choice` and `Quot.sound`.
+The [script](check.sh) creates a temporary workspace, checks the Mathlib v4.30.0 revision [c5ea0035](https://github.com/leanprover-community/mathlib4/commit/c5ea00351c28e24afc9f0f84379aa41082b1188f), builds all 241 project modules from source, then checks three audit files with warnings treated as errors. It compares the complete outputs with the checked-in transcripts. The allowed dependencies of the final theorems are `propext`, `Classical.choice` and `Quot.sound`.
 
 | Question | Proof | Statement check | Transcript |
 | --- | --- | --- | --- |
 | Is the bound strict for all positive sizes? | [StrictResult](src/StrictResult.lean) | [AuditStrict](audit/AuditStrict.lean) | [Strict](audit/strict-replay.txt) |
 | Does the unrestricted ratio tend to two? | [SquareRootLimit](src/SquareRootLimit.lean) | [AuditLimit](audit/AuditLimit.lean) | [Limit](audit/limit-replay.txt) |
-| Which second-order estimates hold? | [SupportLaw](src/SupportLaw.lean) · [SupportCore](src/SupportCore.lean) | [AuditSquareRoot](audit/AuditSquareRoot.lean) | [Square root](audit/square-root-replay.txt) |
+| Which second-order estimates hold? | [RootConclusion](src/RootConclusion.lean) | [AuditSquareRoot](audit/AuditSquareRoot.lean) | [Square root](audit/square-root-replay.txt) |
 
 ## The same limit in three formulations
 
@@ -40,7 +40,7 @@ theorem tendsto_signed_budget_ratio :
       atTop (nhds 2)
 ```
 
-For every $\varepsilon>0$, the theorem `ratio_error` gives $0<2-g(n)/n<\varepsilon$ as soon as $\varepsilon^2n\ge6$. None of the three limits takes a density, factor-count or interval-growth hypothesis. The [reduction of the square-root question](src/SupportCore.lean) proves an equivalence and leaves the unrestricted upper estimate open.
+For every $\varepsilon>0$, the theorem `ratio_error` gives $0<2-g(n)/n<\varepsilon$ as soon as $\varepsilon^2n\ge6$. None of the three limits takes a density, factor-count or interval-growth hypothesis. The [unrestricted theorem](src/RootConclusion.lean) gives the sharper $2n-g(n)=\Theta(\sqrt n)$ using the same extremal definition.
 
 ## Reproduction notes
 

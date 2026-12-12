@@ -10,7 +10,7 @@
 | --- | --- |
 | $g(n)/n\to2$ and $g(n)\le2n$ | Earlier Lean results exist. The earliest successful run located for both is Ali Romman's on 29 November. |
 | $g(n)\le2n-1$ for every $n\ge1$ | The earliest explicit manuscript and Lean theorem located in this search are in this project. The dates below document the evidence available for review. |
-| $2n-g(n)=\Theta(\sqrt n)$ without restrictions | The [new draft](paper/SquareRoot.pdf) proposes an argument. Full verification and independent review are pending. No claim of priority is made here. |
+| $2n-g(n)=\Theta(\sqrt n)$ without restrictions | The [Lean proof](lean/src/RootConclusion.lean) establishes the unrestricted statement. Independent review is pending. No claim of priority is made here. |
 | Lower bound and semiprime second term | Earlier constructions and sharper restricted results exist. No claim of numerical priority is made. |
 
 The search compared statements, repositories, commit history and build logs. A commit date alone does not establish when the work first became public. A successful build verifies a particular formal statement. Mathematical priority also depends on earlier versions, public disclosure and independent review.
