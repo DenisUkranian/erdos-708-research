@@ -106,3 +106,62 @@ Importantly, neither the complete numerical Hall certificates for
 `NarrowBase`, nor the general LP/analytic certificates for `NarrowBuild`,
 has yet been formalized. The unrestricted bound remains **open in this
 development**.
+
+
+## 12 December continuation: minimal-divisor arithmetic (kernel checked)
+
+The previous note's statement that the factor-replacement antecedent was
+unproved is now superseded by the following actual Lean proofs.
+
+**Green Mathlib 4.30 CI:**
+[48907894934](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48907894934),
+[48908456298](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48908456298),
+[48908672068](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48908672068),
+[48909613222](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48909613222),
+[48910012025](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48910012025).
+
+* `ForcedReplacement.lean`: a fresh multiple of `p*allocated(b)`
+  outside the selected cover would replace one site and cover D, contradicting
+  failure; therefore every such multiple must already be selected. Works
+  even when `p | allocated(b)`.
+* `SelectedValuation.lean` and `DivisorDeficit.lean`:
+  `D=p*T`, `T | product B`, `D ∤ product B`
+  imply the *exact* p-valuation deficit of one, without an allocation
+  premise in the latter theorem.
+* `MinAllocatedFactor.lean`: the smallest assigned factor d in a
+  selected m-site cover satisfies `d^m ≤ product(allocated)`.
+* `FactorAllocation.lean`: **unconditional integer divisor
+  allocation**: `T>0`, `T | product B` imply a function of strictly
+  positive local factors `allocated(b) | b` and
+  `product(allocated)=T`; the construction uses gcd cancellation.
+* `MinimalCoverSize.lean`, `FullIntervalCapacity.lean`, and the
+  `full_supply_finset` theorem in `WideRangeBridge.lean` prove
+  that a D/p-cover with `≤m` sites must use exactly m sites if D
+  is not coverable within that budget. The target prime capacity follows
+  from the original source bounds and arbitrary shifted interval.
+* `SmallPrimeFinal.lean` composes these results to obtain `v_p(D)≥2`
+  for `p*p≤M`, with no independent assumptions on allocations,
+  saturated cover size, or valuation exactness.
+
+The **direct divisor-minimal form** is additionally compiled in
+`MinimalPrimeLemma.lean`: if D is a divisor-minimal noncoverable
+divisor of the source product, then for every prime `p|D` with
+`p*p≤M`, `v_p(D)≥2`, with D/p-cover existence derived by minimality.
+Lean printed standard axioms only in
+[48910116922](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48910116922).
+That overall CI **failed** in a different module,
+`QuantitativeFromMinimal.lean`; the error is under correction and
+the pass of the stand-alone minimal-prime lemma is still genuine.
+
+The exact **quantitative** inequality
+`M^(n-1) < (p*p)^(n-1) * E_p^(2n-1)` already compiles for its
+integer allocation/forcing hypotheses in `QuantitativeMultiplicity.lean`.
+The stronger `QuantitativeFromMinimal.lean` and
+`MinimalPrimePowerBound.lean` aim to derive it directly from
+divisor-minimal failure, but should **not** be considered checked until
+a new green CI run establishes this.
+
+These results close a significant section of the minimal-divisor
+component of `NarrowBuild`. They do **not** construct the rational LP,
+sampling transfer, strict surplus, or the full `Inputs` object.
+The finite Hall certificates for `NarrowBase` also remain unformalized.
