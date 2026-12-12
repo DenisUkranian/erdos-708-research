@@ -26,6 +26,8 @@ on:
       - "research/integral_bound_2026_12_12/QuantitativeFromMinimal.lean"
       - "research/integral_bound_2026_12_12/MinimalPrimePowerBound.lean"
       - "research/integral_bound_2026_12_12/SmallPrimeNumerics.lean"
+      - "research/integral_bound_2026_12_12/DoublePrimeWindow.lean"
+      - "research/integral_bound_2026_12_12/SmallPrimeNumericsFromMinimal.lean"
       - "research/integral_bound_2026_12_12/FiniteHallUnion.lean"
       - "research/integral_bound_2026_12_12/NarrowReduction.lean"
       - "research/integral_bound_2026_12_12/FinalReduction.lean"
@@ -80,6 +82,8 @@ jobs:
           lean_lib QuantitativeFromMinimal
           lean_lib MinimalPrimePowerBound
           lean_lib SmallPrimeNumerics
+          lean_lib DoublePrimeWindow
+          lean_lib SmallPrimeNumericsFromMinimal
           lean_lib FiniteHallUnion
           lean_lib IntegralBoundStart
           lean_lib IntegralLedger
@@ -116,6 +120,8 @@ jobs:
           cp research/integral_bound_2026_12_12/QuantitativeFromMinimal.lean /tmp/ep708wide/QuantitativeFromMinimal.lean
           cp research/integral_bound_2026_12_12/MinimalPrimePowerBound.lean /tmp/ep708wide/MinimalPrimePowerBound.lean
           cp research/integral_bound_2026_12_12/SmallPrimeNumerics.lean /tmp/ep708wide/SmallPrimeNumerics.lean
+          cp research/integral_bound_2026_12_12/DoublePrimeWindow.lean /tmp/ep708wide/DoublePrimeWindow.lean
+          cp research/integral_bound_2026_12_12/SmallPrimeNumericsFromMinimal.lean /tmp/ep708wide/SmallPrimeNumericsFromMinimal.lean
           cp research/integral_bound_2026_12_12/FiniteHallUnion.lean /tmp/ep708wide/FiniteHallUnion.lean
           # Exact source identity with the triggering Git commit:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -131,7 +137,7 @@ jobs:
         run: |
           lake update
           lake exe cache get
-          lake build WideIntervalUpper FiniteCofactorHall PrimeTopUp FiniteHallUnion WideRangeBridge ForcedReplacement MinAllocatedFactor SmallPrimeMultiplicity QuantitativeMultiplicity SmallPrimeSource SelectedValuation MinimalSmallPrime DivisorDeficit FactorAllocation SmallPrimeIntegrated MinimalCoverSize FullIntervalCapacity MinimalSizeFromSource SmallPrimeFinal MinimalPrimeLemma QuantitativeFromMinimal MinimalPrimePowerBound SmallPrimeNumerics MinimalCoverSize
+          lake build WideIntervalUpper FiniteCofactorHall PrimeTopUp FiniteHallUnion WideRangeBridge ForcedReplacement MinAllocatedFactor SmallPrimeMultiplicity QuantitativeMultiplicity SmallPrimeSource SelectedValuation MinimalSmallPrime DivisorDeficit FactorAllocation SmallPrimeIntegrated MinimalCoverSize FullIntervalCapacity MinimalSizeFromSource SmallPrimeFinal MinimalPrimeLemma QuantitativeFromMinimal MinimalPrimePowerBound SmallPrimeNumerics MinimalCoverSize SmallPrimeNumericsFromMinimal DoublePrimeWindow
           lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
           grep -q "cover_wide_interval_strict' depends on axioms:" /tmp/wide-axioms.txt
           ! grep -q sorryAx /tmp/wide-axioms.txt
@@ -198,5 +204,11 @@ jobs:
           lake env lean SmallPrimeNumerics.lean | tee /tmp/numeric-axioms.txt
           grep -q "seven_minimum' depends on axioms:" /tmp/numeric-axioms.txt
           ! grep -q sorryAx /tmp/numeric-axioms.txt
+          lake env lean SmallPrimeNumericsFromMinimal.lean | tee /tmp/integrated-numeric-axioms.txt
+          grep -q "two_three_five_seven_lower_bounds' depends on axioms:" /tmp/integrated-numeric-axioms.txt
+          ! grep -q sorryAx /tmp/integrated-numeric-axioms.txt
+          lake env lean DoublePrimeWindow.lean | tee /tmp/double-window-axioms.txt
+          grep -q "double_prime_window_of_minimal_failure' depends on axioms:" /tmp/double-window-axioms.txt
+          ! grep -q sorryAx /tmp/double-window-axioms.txt
           lake env lean WideRangeBridge.lean | tee /tmp/bridge-axioms.txt
           ! grep -q sorryAx /tmp/bridge-axioms.txt
