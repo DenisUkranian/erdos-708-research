@@ -1,0 +1,46 @@
+name: Lean 4.19 formalization audit
+on:
+  push:
+    branches:
+      - formal-audit-2026-12-12
+    paths:
+      - ".github/workflows/lean-formal-audit.yml"
+      - "research/integral_bound_2026_12_12/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out research repository
+        uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Recheck existing conditional development
+        run: sh research/integral_bound_2026_12_12/check-integral.sh
+      - name: Check new arithmetic and reduction modules
+        run: |
+          set -eu
+          cd research/integral_bound_2026_12_12
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          export LEAN_PATH="$work"
+          for name in IntegralBoundStart IntegralLedger SamplingGap LayerCount StrictPower Surplus ProductCover IntervalSupply FinalReduction
+          do
+            lean -DwarningAsError=true -o "$work/$name.olean" "$name.lean"
+          done
+          for name in IntegerAllocation Lemma9_RowBudget BaseRangePeriod ObligationEquivalence
+          do
+            echo "Checking $name"
+            lean -DwarningAsError=true -o "$work/$name.olean" "$name.lean"
+          done
+          for name in IntegerAllocation Lemma9_RowBudget BaseRangePeriod ObligationEquivalence
+          do
+            lean "$name.lean" | grep sorryAx && exit 1 || true
+          done
