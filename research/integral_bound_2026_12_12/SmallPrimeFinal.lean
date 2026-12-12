@@ -36,9 +36,14 @@ theorem forced_small_prime_multiplicity
     divisor_cover_has_exact_size A B M start D p (2*k+1)
       hp hA hDdiv hPdiv hBI hBcard hTcover hFailure
   have hBpositive : B.Nonempty := Finset.card_pos.mp (by omega)
+  have hFailureB : ∀ C : Finset ℕ, C ⊆ Ioc start (start+M) →
+      C.card ≤ B.card → ¬D ∣ ∏ c ∈ C, c := by
+    intro C hCI hc
+    apply hFailure C hCI
+    omega
   exact small_prime_multiplicity_of_cover
     A B start M D p k hp hsmall hA hAcard hDdiv
-    hBpositive hBexact hBI hPdiv hTcover hFailure
+    hBpositive hBexact hBI hPdiv hTcover hFailureB
 
 #print axioms forced_small_prime_multiplicity
 end Erdos708.SmallPrimeFinal
