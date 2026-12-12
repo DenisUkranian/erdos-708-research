@@ -1,0 +1,77 @@
+import RootCore
+import ScopedLaw
+
+open Erdos708.IntegralBound
+open Filter Asymptotics Real
+
+#print deficit
+#print SquareRootLaw
+#print requestedSaving
+#print RequestedBound
+#check large_band_witness
+#check deficit_product
+#check g_sqrt_lower
+#check g_exact_budget
+#check tendsto_ratio
+#check error_bigO
+
+#print KnownRange
+#print totalOmega
+#print sqrtSaving
+#print gOn
+#print valuesOn
+#print SquareRootLawOn
+#check sqrt_wide
+#check omega_square_root
+#check requested_known
+#check known_bounds
+#check squareRootLaw_wide
+#check squareRootLaw_semiprimes
+#check squareRootLaw_omega
+#check squareRootLaw_known
+
+#check tau_semiprime_upper
+#check pair_bounds
+#check pair_second_term
+#check sqrt_omega_extended
+#check requestedSaving_eq
+
+example : (fun n : ℕ => (gOn PairClass n:ℝ) - (2*(n:ℝ) - √(6*(n:ℝ))))
+    =O[atTop] (fun _ => (1:ℝ)) := pair_second_term
+
+#print CoreInstance
+#print CoreBound
+#check requested_iff_core
+#check squareRootLaw_iff_core
+#check squareRootLaw_of_requested
+
+example (n : ℕ) (hn : 0 < n) :
+    2*(n:ℝ) - √(6*(n:ℝ)) + 1/2 < (g n:ℝ) := g_sqrt_lower n hn
+example : Tendsto (fun n : ℕ => (g n:ℝ)/n) atTop (nhds 2) := tendsto_ratio
+example : (fun n : ℕ => 2*(n:ℝ) - (gOn KnownRange n:ℝ)) =Θ[atTop]
+    (fun n => √(n:ℝ)) := squareRootLaw_known
+example : SquareRootLaw ↔ ∃ K : ℕ, 8 ≤ K ∧ CoreBound K := squareRootLaw_iff_core
+example : RequestedBound ↔ CoreBound 20000000 := requested_iff_core
+
+#print axioms g_exact_budget
+#print axioms large_band_witness
+#print axioms deficit_product
+#print axioms g_sqrt_lower
+#print axioms tendsto_ratio
+#print axioms error_bigO
+#print axioms sqrt_wide
+#print axioms omega_square_root
+#print axioms requested_known
+#print axioms known_bounds
+#print axioms squareRootLaw_wide
+#print axioms squareRootLaw_semiprimes
+#print axioms squareRootLaw_omega
+#print axioms squareRootLaw_known
+#print axioms requested_iff_core
+#print axioms squareRootLaw_iff_core
+#print axioms squareRootLaw_of_requested
+#print axioms SPGraph.saving
+#print axioms SPGraph.count_edges
+#print axioms pair_bounds
+#print axioms pair_second_term
+#print axioms sqrt_omega_extended

@@ -18,7 +18,9 @@ cp "$src"/../formalization_2026_12_04/PairCoverPipeline.lean .
 cp "$src"/../formalization_2026_12_04/IntervalLevelCover.lean .
 cp "$src"/../article_2026_12_04/WideIntervalUpper.lean .
 cmp "$src"/../article_2026_12_04/WideIntervalUpper.lean WideIntervalUpper.lean
-modules='PairCoverPipeline IntervalLevelCover WideIntervalUpper FiniteCofactorHall
+cp "$src"/../formalization_2026_12_04/CoverBudget.lean .
+cp "$src"/../article_2026_12_04/LowerIndependent.lean .
+modules='CoverBudget LowerIndependent PairCoverPipeline IntervalLevelCover WideIntervalUpper FiniteCofactorHall
 PrimeTopUp ForcedReplacement MinAllocatedFactor SmallPrimeMultiplicity
 QuantitativeMultiplicity SmallPrimeSource SelectedValuation MinimalSmallPrime
 DivisorDeficit FactorAllocation SmallPrimeIntegrated MinimalCoverSize
@@ -47,7 +49,12 @@ CapShiftExact CapShiftGain CapShiftPack CapShiftScoredCore CapShiftTrunc
 CapShiftTruncBound CapShiftWeighted CapShiftWindow EntropyCombination EntropyMain
 EntropyTail EntropyWeighted ScalarBlocksCheck ScalarChebyshev ScalarLargeMask
 ScalarOmegaQuot ScalarPop
-CapShiftGainProof CapShiftHalf CapShiftScore CapShiftScored ScalarBelow StrictResult'
+CapShiftGainProof CapShiftHalf CapShiftScore CapShiftScored ScalarBelow StrictResult
+BandCenter BandCount BandLoad CommonPrime ExactBudget OmegaSaving PairSaving
+PayRemaining PrimeBands PrimeDrop RootCore RootRange ScopedLaw ShiftTau
+SquareRootLimit TriangularLower WideFinal WideOrdinary WidePack WidePlace WideTwin
+WideTwinDefs
+SPBad SPCount SPFacts SPGraph SPPay SPResult SPSelect SPTransfer SPUnion'
 for name in $modules
 do
     test -f "$name.lean" || cp "$src/$name.lean" .
@@ -62,7 +69,8 @@ if test -n "${EP708_DEPENDENCIES:-}"; then
     cp "$EP708_DEPENDENCIES/lake-manifest.json" .
 else
     MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-    lake exe cache get Mathlib.Tactic Mathlib.Combinatorics.Hall.Finite Mathlib.NumberTheory.Chebyshev Mathlib.Analysis.Complex.ExponentialBounds
+    lake exe cache get Mathlib.Tactic Mathlib.Combinatorics.Hall.Finite Mathlib.NumberTheory.Chebyshev Mathlib.Analysis.Complex.ExponentialBounds \
+        Mathlib.NumberTheory.SumPrimeReciprocals Mathlib.Data.Finset.Sym Mathlib.Analysis.SpecificLimits.Normed
 fi
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c5ea00351c28e24afc9f0f84379aa41082b1188f
 lake build $modules
@@ -82,4 +90,21 @@ if grep -q 'sorryAx' audit.txt; then
 fi
 if test -n "${EP708_AUDIT_OUTPUT:-}"; then
     cp audit.txt "$EP708_AUDIT_OUTPUT"
+fi
+
+cp "$src/AuditSquareRoot.lean" .
+lake env lean -DwarningAsError=true AuditSquareRoot.lean > square-root.txt
+cat square-root.txt
+for name in large_band_witness deficit_product g_sqrt_lower tendsto_ratio error_bigO \
+    pair_bounds pair_second_term sqrt_omega_extended sqrt_wide omega_square_root known_bounds squareRootLaw_known squareRootLaw_wide \
+    squareRootLaw_semiprimes squareRootLaw_omega requested_iff_core squareRootLaw_iff_core
+do
+    grep -Fq "${name}' depends on axioms: [propext, Classical.choice, Quot.sound]" square-root.txt
+done
+if grep -q 'sorryAx' square-root.txt; then
+    echo 'Unproved declaration found in square-root audit' >&2
+    exit 1
+fi
+if test -n "${EP708_ROOT_OUTPUT:-}"; then
+    cp square-root.txt "$EP708_ROOT_OUTPUT"
 fi

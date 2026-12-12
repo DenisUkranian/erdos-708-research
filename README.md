@@ -2,6 +2,8 @@
 
 **12 December 2026 · Strict bound verified in Lean.** For every $n\ge 1$, the [final theorem](research/integral_bound_2026_12_12/StrictResult.lean) proves $g(n)<2n$, equivalently $g(n)\le 2n-1$, in the at-most formulation. The covering theorem allows any interval of $M\ge\max A$ consecutive integers. The [proof guide](research/integral_bound_2026_12_12/LEAN.md) explains the three proofs and the new large-length argument. A [clean local Lean 4.30 audit](research/integral_bound_2026_12_12/strict-replay.txt) reports only standard axioms. Independent review of the formulation and manuscript is welcome.
 
+**Square-root deficit in Lean.** For every $n\ge1$, $2n-\sqrt{6n}+1/2<g(n)\le 2n-1$. For distinct semiprimes including squares, $g_{\rm sp}(n)=2n-\sqrt{6n}+O(1)$. The [square-root proof guide](research/integral_bound_2026_12_12/SQUARE_ROOT.md) lists the other classes with a two-sided law and the [remaining cases](research/integral_bound_2026_12_12/RootCore.lean) for the unrestricted upper bound. The general claim $2n-g(n)=\Theta(\sqrt n)$ is open in this development.
+
 [Read the manuscript](research/integral_bound_2026_12_12/EP708_Integral_Bound.pdf) · [LaTeX](research/integral_bound_2026_12_12/EP708_Integral_Bound.tex) · [Source archive](research/integral_bound_2026_12_12/EP708_Integral_Bound_Source.zip) · [Proof guide and reproducibility checks](research/integral_bound_2026_12_12/)
 
 **Asymptotic.** $g(n)=(2+o(1))n$ follows from the Lean-verified upper bound by **@begcdn**, with OpenAI Codex assistance, and the classical Erdős–Surányi lower bound. The corrected catalogue submission was pending when checked on 4 December 2026.

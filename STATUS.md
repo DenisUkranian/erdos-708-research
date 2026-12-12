@@ -12,6 +12,12 @@ The [12 December manuscript](research/integral_bound_2026_12_12/EP708_Integral_B
 - **Replayed computations.** Two implementations checked the scalar inequality for every $9\le N\le2{,}000{,}000$. The smallest margin was $1/4$, first attained at $N=13$. The [bounded-length Hall calculation](research/exact_2026_12_05/finite-cofactor-hall.md) passed for $2\le M\le2400$. A separate script checks the numerical constants by rational arithmetic.
 - **Verification scope.** This AI-assisted research draft awaits independent mathematical review. The Lean proof uses a weighted Chebyshev argument for large lengths. It does not rely on the explicit prime-counting estimates cited by the manuscript. Independent review of statement fidelity is welcome. See the [source, programs and reproduction instructions](research/integral_bound_2026_12_12/) and [replay logs](research/integral_bound_2026_12_12/logs/).
 
+## Square-root deficit
+
+* **All sources.** For every $n\ge1$ the [two-band construction](research/integral_bound_2026_12_12/BandCount.lean) proves $D(D+1)<6n$ for $D=2n-g(n)$. Combined with the strict bound this gives $2n-\sqrt{6n}+1/2<g(n)\le2n-1$ and a [second Lean proof](research/integral_bound_2026_12_12/SquareRootLimit.lean) of $g(n)/n\to2$.
+* **Restricted extrema.** [Semiprimes including squares](research/integral_bound_2026_12_12/SPResult.lean) satisfy $g_{\rm sp}(n)=2n-\sqrt{6n}+O(1)$. [Two-sided bounds](research/integral_bound_2026_12_12/ScopedLaw.lean) give a deficit of order $\sqrt n$ for $M\ge(2n)^5$ and several other classes. [The transfer theorem](research/integral_bound_2026_12_12/SPTransfer.lean) saves at least $\lceil\sqrt n/8\rceil$ when $n\ge4096$ and $\sum_{a\in A}\Omega(a)\le2n+2\lfloor\sqrt n\rfloor$.
+* **Open upper estimate.** The eventual saving $\max(2,\lfloor\sqrt n/20\,000\,000\rfloor)$ is equivalent to the corresponding estimate on [a reduced family](research/integral_bound_2026_12_12/RootCore.lean). The unrestricted $\Theta(\sqrt n)$ deficit requires such an estimate with some fixed denominator. See the [proof guide](research/integral_bound_2026_12_12/SQUARE_ROOT.md) and [Lean transcript](research/integral_bound_2026_12_12/square-root-replay.txt).
+
 <a id="what-remains-to-the-asymptotic"></a>
 <a id="how-the-asymptotic-is-completed"></a>
 
@@ -24,7 +30,7 @@ The [12 December manuscript](research/integral_bound_2026_12_12/EP708_Integral_B
 <a id="positive-density"></a>
 <a id="vanishing-density"></a>
 
-The external proof compares weighted prime-valuation excess across intervals and rounds a fractional cover. The [proof outline](research/external_asymptotic_2026_12_04/) explains the positive- and vanishing-density cases. The rounding estimate supplies an asymptotic error, so the unrestricted exact bound still requires a separate integral argument.
+The external proof compares weighted prime-valuation excess across intervals and rounds a fractional cover. The [proof outline](research/external_asymptotic_2026_12_04/) explains the positive- and vanishing-density cases. The separate integral argument above proves the strict bound.
 
 The [local sparse integral bridge](research/article_2026_12_04/independent-sparse-bridge.md) checks rounding and restoration under a fractional hypothesis on the small-prime core. The [local upper reduction](research/article_2026_12_04/UpperReduction.lean) requires both analytic comparisons only for $2n<M<2n^3$. The [alternative upper-route audit](research/article_2026_12_04/upper-route-audit.md) records the remaining Lean inputs for an unrestricted proof along the written occupancy route.
 

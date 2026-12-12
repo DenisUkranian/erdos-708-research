@@ -2,6 +2,8 @@
 
 Research draft, 12 December 2026. Theorem 1 claims the bound 2n − 1 for the maximum of the minimum cardinality of a product-divisibility cover. It applies to every length M at least max A. There are no unproved intermediate conjectures assumed in the manuscript. This is a proposed mathematical proof pending external review. The [Lean proof](LEAN.md) establishes the general bound. The [final theorem](StrictResult.lean) uses a separate argument for large lengths in the shift comparison. The [audit transcript](strict-replay.txt) gives its precise type and axiom dependencies.
 
+The [square-root extension](SQUARE_ROOT.md) proves a lower bound for the unrestricted extremum, a sharp second term for semiprimes and two-sided estimates in other restricted classes. The unrestricted square-root saving is still open here. This extension is separate from the manuscript.
+
 ## Guide for review
 
 The argument uses a minimal divisor D of the source product that would need at least 2n sites. Write L for 2n minus the fractional optimum.

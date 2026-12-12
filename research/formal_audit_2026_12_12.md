@@ -10,6 +10,10 @@ theorem g_lt_two_mul_unconditional (n : Nat) (hn : 0 < n) : g n < 2*n
 
 The [audit](integral_bound_2026_12_12/strict-replay.txt) checks each input of the original reduction and the final type. The proof terms for `narrow_base_proved`, `scaled_vertex_existence`, `capped_gap_proved` and the final bound use only `propext`, `Classical.choice` and `Quot.sound`. The [proof guide](integral_bound_2026_12_12/LEAN.md) explains the new certificates and the large-length inequality.
 
+## Square-root extension
+
+The expanded build covers 180 project modules and runs both audits. The [second transcript](integral_bound_2026_12_12/square-root-replay.txt) records the unconditional lower estimate, the restricted two-sided laws, the semiprime second term and the reduction of the open upper bound. The [guide](integral_bound_2026_12_12/SQUARE_ROOT.md) distinguishes each extremum and lists the remaining conditions.
+
 ## Historical notes
 
 The dated notes below describe intermediate stages. Their lists of outstanding hypotheses and CI results apply only to the versions discussed there.
