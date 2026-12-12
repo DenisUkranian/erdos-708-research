@@ -3,50 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Erdős Problem 708 – product covers in intervals | Denis Paliy</title>
-  <meta name="description" content="The Erdős–Surányi interval product problem. Read the asymptotic proof, see what is known about the exact bound, and reproduce the Lean checks.">
+  <title>Erdős Problem 708 · Denis Paliy</title>
+  <meta name="description" content="A Lean proof of the strict interval-product bound, a seven-entry example and a guide to the open square-root question.">
   <meta name="author" content="Denis Paliy">
   <link rel="canonical" href="https://denisukranian.github.io/erdos-708-research/">
   <link rel="stylesheet" href="style.css">
+  <script defer src="example.js"></script>
 </head>
 <body>
+  <header>
+    <span class="author">Denis Paliy</span>
+    <a href="https://github.com/DenisUkranian/erdos-708-research">GitHub repository <span aria-hidden="true">↗</span></a>
+  </header>
   <main>
-    <header>
-      <p class="byline">Denis Paliy</p>
-      <a href="https://github.com/DenisUkranian/erdos-708-research">GitHub repository</a>
-    </header>
     <article>
-      <h1>Erdős Problem 708<br>How many integers are needed to cover a product?</h1>
-      <p class="lead">Choose a set <var>A</var> of <var>n</var> distinct integers at least 2 and let <var>M</var> be its largest element. From any interval of <var>M</var> consecutive integers, select as few distinct entries as possible so that their product is divisible by the product of <var>A</var>. The worst-case number of entries is <var>g</var>(<var>n</var>).</p>
-      <p>The asymptotic is <strong class="formula"><var>g</var>(<var>n</var>) = (2 + <var>o</var>(1))<var>n</var></strong>. Begcdn’s Lean proof gives the upper bound for positive intervals, and the companion Lean reduction extends it to all integer intervals. The classical Erdős–Surányi lower bound supplies the other direction. The exact upper bound <span class="formula"><var>g</var>(<var>n</var>) ≤ 2<var>n</var></span> for every <var>n</var> remains open.</p>
-      <a class="entry" href="https://github.com/DenisUkranian/erdos-708-research/blob/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/research/external_asymptotic_2026_12_04/README.md">Read the asymptotic proof and attribution</a>
-
-      <h2>A product cover with two entries</h2>
-      <p>Take <var>A</var> = {4, 6}. Its product is 24, and the target interval below has length 6. The entries 8 and 9 multiply to 72. No entry in the interval is divisible by 24, so this cover is minimal.</p>
-      <figure>
-        <ul class="interval" aria-label="Target entries in order">
-          <li>7</li>
-          <li><strong>8<span class="visually-hidden"> selected</span></strong></li>
-          <li><strong>9<span class="visually-hidden"> selected</span></strong></li>
-          <li>10</li>
-          <li>11</li>
-          <li>12</li>
-        </ul>
-        <figcaption>The highlighted entries form a minimum cover of the source product.</figcaption>
-      </figure>
-
-      <h2>Read and verify</h2>
-      <ul>
-        <li><a href="https://github.com/begcdn/erdos-708/blob/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f/PrizeStatement.lean">Begcdn’s Lean theorem for the upper asymptotic</a></li>
-        <li><a href="https://github.com/DenisUkranian/erdos-708-research/blob/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/research/formalization_2026_12_04/README.md">Replay the Lean checks for exact special cases and supporting lemmas</a></li>
-        <li><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/STATUS.md">Current results, hypotheses and open steps</a></li>
-        <li><a href="https://www.erdosproblems.com/708">Original problem statement</a></li>
-      </ul>
+      <p class="eyebrow">Erdős problem 708 <span>·</span> Number theory</p>
+      <h1>How many integers<br>cover a product?</h1>
+      <p class="lead">Choose <i>n</i> distinct integers at least 2. Let <i>M</i> be the largest. From any run of <i>M</i> consecutive integers, select as few entries as possible so their product is divisible by the original product. The worst-case minimum is <i>g</i>(<i>n</i>).</p>
+      <section class="result" aria-label="Verified bound">
+        <div class="equation" aria-label="Two n minus the square root of six n plus one half is less than g of n, which is at most two n minus one.">
+          2<i>n</i> − √<span class="over">6<i>n</i></span> + ½ &lt; <i>g</i>(<i>n</i>) ≤ <strong>2<i>n</i> − 1</strong>
+        </div>
+        <p>For every <i>n</i> ≥ 1. In particular, <i>g</i>(<i>n</i>) / <i>n</i> tends to 2.</p>
+      </section>
+      <nav aria-label="Research materials">
+        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/EP708_Integral_Bound.pdf">Read the paper <span>PDF</span></a>
+        <a href="https://github.com/DenisUkranian/erdos-708-research/tree/main/lean">Verify in Lean <span aria-hidden="true">↗</span></a>
+        <a href="#example">Try the example <span aria-hidden="true">↓</span></a>
+      </nav>
     </article>
+
+    <section id="example">
+      <p class="eyebrow">A minimum cover</p>
+      <h2>Six inputs, seven entries</h2>
+      <p>Form all six products of the primes 17, 19 and 23, including squares. The inputs are 289, 323, 361, 391, 437 and 529. Their product is 17⁴ · 19⁴ · 23⁴.</p>
+      <p>Center the 529-entry interval at <i>c</i> = (17 · 19 · 23)² = 55,190,041. The seven buttons show offsets from <i>c</i>. Toggle one to see which factors remain.</p>
+      <div class="demo">
+        <div class="topline"><span>Offsets from the center</span><button type="button" id="reset">Restore all</button></div>
+        <div class="positions" aria-label="Select interval entries" role="group">
+          <button type="button" data-offset="-23" aria-pressed="true">−23</button>
+          <button type="button" data-offset="-19" aria-pressed="true">−19</button>
+          <button type="button" data-offset="-17" aria-pressed="true">−17</button>
+          <button type="button" data-offset="0" aria-pressed="true">0</button>
+          <button type="button" data-offset="17" aria-pressed="true">+17</button>
+          <button type="button" data-offset="19" aria-pressed="true">+19</button>
+          <button type="button" data-offset="23" aria-pressed="true">+23</button>
+        </div>
+        <div class="meters" aria-label="Copies of each prime">
+          <div data-prime="17"><span>17</span><span class="bar"></span><span class="count">4/4</span></div>
+          <div data-prime="19"><span>19</span><span class="bar"></span><span class="count">4/4</span></div>
+          <div data-prime="23"><span>23</span><span class="bar"></span><span class="count">4/4</span></div>
+        </div>
+        <p id="status" role="status" aria-live="polite">7 entries selected. All twelve prime factors are covered.</p>
+      </div>
+      <noscript>The center and the six entries at offsets ±17, ±19 and ±23 give a minimum cover. Enable JavaScript to change the selection.</noscript>
+      <p><strong>Why seven are necessary.</strong> The center supplies six prime factors. At every other entry the distance from the center is between 1 and 264. If an entry supplied two of these factors, their product would divide that distance. Even the smallest product, 17² = 289, is too large. Six more entries are therefore necessary.</p>
+    </section>
+
+    <section id="results">
+      <p class="eyebrow">Proof guide</p>
+      <h2>What the proofs establish</h2>
+      <dl>
+        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/STRICT.md">Strict bound</a></dt>
+          <dd>Every input has a cover of at most 2<i>n</i> − 1 entries. The proof also works for interval lengths greater than the largest input.</dd></div>
+        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/limit-replay.txt">General limit</a></dt>
+          <dd>The least uniform budget agrees for positive and signed intervals. Its ratio to <i>n</i> tends to 2 without a density restriction.</dd></div>
+        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/SQUARE_ROOT.md">Second term</a></dt>
+          <dd>For semiprimes, including squares, the deficit from 2<i>n</i> is √<span class="over">6<i>n</i></span> up to a bounded error. Several other classes have a deficit of order √<i>n</i>.</dd></div>
+      </dl>
+      <aside><h3>The open question</h3>
+        <p>Is there a constant <i>c</i> &gt; 0 such that <i>g</i>(<i>n</i>) ≤ 2<i>n</i> − <i>c</i>√<i>n</i> for every sufficiently large <i>n</i>? The <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/SupportCore.lean">Lean reduction</a> identifies the remaining cases.</p>
+      </aside>
+    </section>
   </main>
   <footer>
-    <p><a href="https://github.com/DenisUkranian/erdos-708-research/issues">Research discussion</a> · <a href="https://github.com/DenisUkranian/erdos-708-research/tree/97b2ca8c1d9f16465b5558f434ad27e50d1a0b59/research/archive_2026_11_24">Research history</a></p>
-    <p>Related projects by Denis Paliy · <a href="https://denisukranian.github.io/erdos-506-circles/">Erdős Problem 506</a> · <a href="https://denisukranian.github.io/erdos-634-tilings/">Erdős Problem 634</a></p>
+    <a href="https://www.erdosproblems.com/708">Problem record</a>
+    <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/PRIORITY.md">Earlier work and credits</a>
+    <a href="https://github.com/DenisUkranian/erdos-708-research/actions/workflows/lean.yml">Build log</a>
+    <p>12 December 2026 · AI-assisted research draft</p>
   </footer>
 </body>
 </html>
