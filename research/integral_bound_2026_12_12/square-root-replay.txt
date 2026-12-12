@@ -90,3 +90,43 @@ Erdos708.IntegralBound.squareRootLaw_of_requested (h : RequestedBound) : SquareR
 'Erdos708.IntegralBound.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.pair_second_term' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.sqrt_omega_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.totalDistinct : Finset ℕ → ℕ :=
+fun A => ∑ a ∈ A, a.primeFactors.card
+def Erdos708.IntegralBound.mixedPrimes : Finset ℕ → Finset ℕ :=
+fun A => {a ∈ A | 2 ≤ a.primeFactors.card}.biUnion Nat.primeFactors
+def Erdos708.IntegralBound.SupportRange : Finset ℕ → ℕ → Prop :=
+fun A M =>
+  KnownRange A M ∨
+    totalOmega A ≤ 2 * A.card + 2 * A.card.sqrt ∨
+      totalDistinct A ≤ 2 * A.card + A.card.sqrt / 256 ∨
+        2 * totalDistinct A + 2 * (A.card.sqrt / 256) ≤ 4 * A.card + (mixedPrimes A).card
+Erdos708.IntegralBound.mixed_credit (A : Finset ℕ) (M s : ℕ) (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) :
+  2 * tau A M s + (mixedPrimes A).card ≤ 2 * totalDistinct A
+Erdos708.IntegralBound.sqrt_distinct (A : Finset ℕ) (M s : ℕ) (hn : 2 ^ 128 ≤ A.card) (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M)
+  (budget : totalDistinct A ≤ 2 * A.card + A.card.sqrt / 256) : tau A M s + A.card.sqrt / 256 ≤ 2 * A.card
+Erdos708.IntegralBound.sqrt_two_bases (A : Finset ℕ) (M s : ℕ) (hn : 2 ^ 128 ≤ A.card) (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M)
+  (rank : ∀ a ∈ A, a.primeFactors.card ≤ 2) : tau A M s + A.card.sqrt / 256 ≤ 2 * A.card
+Erdos708.IntegralBound.requested_support (A : Finset ℕ) (M s : ℕ) (hn : 2 ^ 128 ≤ A.card)
+  (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) (ok : SupportRange A M) : tau A M s + requestedSaving A.card ≤ 2 * A.card
+Erdos708.IntegralBound.support_bounds (n : ℕ) (hn : 2 ^ 128 ≤ n) :
+  2 * ↑n - √(6 * ↑n) + 1 / 2 < ↑(gOn SupportRange n) ∧ gOn SupportRange n + n.sqrt / 256 ≤ 2 * n
+Erdos708.IntegralBound.squareRootLaw_support : SquareRootLawOn SupportRange
+def Erdos708.IntegralBound.ResidualInstance : Finset ℕ → ℕ → ℕ → Prop :=
+fun A M s =>
+  CoreInstance A M s ∧
+    2 * A.card + A.card.sqrt / 256 < totalDistinct A ∧
+      4 * A.card + (mixedPrimes A).card < 2 * totalDistinct A + 2 * (A.card.sqrt / 256)
+def Erdos708.IntegralBound.ResidualBound : ℕ → Prop :=
+fun K =>
+  ∀ᶠ (n : ℕ) in atTop, ∀ (A : Finset ℕ) (M s : ℕ), A.card = n → ResidualInstance A M s → tau A M s + n.sqrt / K ≤ 2 * n
+Erdos708.IntegralBound.requested_iff_residual : RequestedBound ↔ ResidualBound 20000000
+Erdos708.IntegralBound.squareRootLaw_iff_residual : SquareRootLaw ↔ ∃ K, 256 ≤ K ∧ ResidualBound K
+'Erdos708.IntegralBound.mixed_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.sqrt_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.sqrt_two_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.requested_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.tau_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.support_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.squareRootLaw_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.requested_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.squareRootLaw_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]

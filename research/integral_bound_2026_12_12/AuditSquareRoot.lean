@@ -1,5 +1,7 @@
 import RootCore
 import ScopedLaw
+import SupportCore
+import SupportLaw
 
 open Erdos708.IntegralBound
 open Filter Asymptotics Real
@@ -75,3 +77,32 @@ example : RequestedBound ↔ CoreBound 20000000 := requested_iff_core
 #print axioms pair_bounds
 #print axioms pair_second_term
 #print axioms sqrt_omega_extended
+
+#print totalDistinct
+#print mixedPrimes
+#print SupportRange
+#check mixed_credit
+#check sqrt_distinct
+#check sqrt_two_bases
+#check requested_support
+#check support_bounds
+#check squareRootLaw_support
+#print ResidualInstance
+#print ResidualBound
+#check requested_iff_residual
+#check squareRootLaw_iff_residual
+
+example : (fun n : ℕ => 2*(n:ℝ) - (gOn SupportRange n:ℝ)) =Θ[atTop]
+    (fun n => √(n:ℝ)) := squareRootLaw_support
+example : RequestedBound ↔ ResidualBound 20000000 := requested_iff_residual
+example : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K := squareRootLaw_iff_residual
+
+#print axioms mixed_credit
+#print axioms sqrt_distinct
+#print axioms sqrt_two_bases
+#print axioms requested_support
+#print axioms tau_support
+#print axioms support_bounds
+#print axioms squareRootLaw_support
+#print axioms requested_iff_residual
+#print axioms squareRootLaw_iff_residual

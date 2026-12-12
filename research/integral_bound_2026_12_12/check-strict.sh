@@ -54,7 +54,9 @@ BandCenter BandCount BandLoad CommonPrime ExactBudget OmegaSaving PairSaving
 PayRemaining PrimeBands PrimeDrop RootCore RootRange ScopedLaw ShiftTau
 SquareRootLimit TriangularLower WideFinal WideOrdinary WidePack WidePlace WideTwin
 WideTwinDefs
-SPBad SPCount SPFacts SPGraph SPPay SPResult SPSelect SPTransfer SPUnion'
+SPBad SPCount SPFacts SPGraph SPPay SPResult SPSelect SPTransfer SPUnion
+AtomLift AtomSites PowerSplit IsolatedPowers PowerLabels PowerBound PowerLog
+SupportSaving SupportRange SupportCore SupportLaw'
 for name in $modules
 do
     test -f "$name.lean" || cp "$src/$name.lean" .
@@ -97,7 +99,9 @@ lake env lean -DwarningAsError=true AuditSquareRoot.lean > square-root.txt
 cat square-root.txt
 for name in large_band_witness deficit_product g_sqrt_lower tendsto_ratio error_bigO \
     pair_bounds pair_second_term sqrt_omega_extended sqrt_wide omega_square_root known_bounds squareRootLaw_known squareRootLaw_wide \
-    squareRootLaw_semiprimes squareRootLaw_omega requested_iff_core squareRootLaw_iff_core
+    squareRootLaw_semiprimes squareRootLaw_omega requested_iff_core squareRootLaw_iff_core \
+    mixed_credit sqrt_distinct sqrt_two_bases requested_support tau_support support_bounds \
+    squareRootLaw_support requested_iff_residual squareRootLaw_iff_residual
 do
     grep -Fq "${name}' depends on axioms: [propext, Classical.choice, Quot.sound]" square-root.txt
 done

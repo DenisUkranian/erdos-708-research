@@ -37,6 +37,29 @@ For $n\ge65$ this implies the proposed saving $\max(2,\lfloor\sqrt n/20\,000\,00
 
 The lower construction occurs in the wide class and the factor-count class simultaneously. The theorems `squareRootLaw_wide`, `squareRootLaw_omega`, `squareRootLaw_semiprimes` and `squareRootLaw_known` prove $2n-g_P(n)=\Theta(\sqrt n)$ for the corresponding extrema. The lower bound is existential over instances of each size.
 
+## Counting distinct prime factors instead of multiplicities
+
+Write $\omega(a)$ for the number of different prime divisors of $a$, $d=\sum_{a\in A}\omega(a)$ and $t=\lfloor\sqrt n/256\rfloor$. Let $P$ be the union of the prime divisors of the rows with at least two different prime factors.
+
+[SupportSaving](SupportSaving.lean) proves the following inequalities for arbitrary shifts and any $M\ge\max A$.
+
+* $2\tau+|P|\le 2d$ for every such source.
+* If $n\ge2^{128}$ and $d\le2n+t$, then $\tau+t\le 2n$. This includes all sources with at most two distinct prime divisors per row, with unrestricted exponents. The threshold is a sufficient bound from a dyadic estimate.
+
+To prove the first inequality, assign each row with at least two prime factors to a multiple in the interval. [AtomSites](AtomSites.lean) retains a representative for each pair consisting of a position and a prime base. Each occupied position retains at least two labels, and the number of retained pairs is at least $|P|$. [AtomLift](AtomLift.lean) uses the [level-cover argument](../formalization_2026_12_04/IntervalLevelCover.lean) to pay for each remaining row and prime pair with at most one additional position. Each credit covers the full prime power in its row.
+
+For the second inequality, the wide case is already known. Otherwise assume a saving of $t$ fails. Then $|P|\le4t$ by the first inequality. [PowerSplit](PowerSplit.lean) isolates the prime powers with base outside $P$. Their product is coprime to all other rows, so [IsolatedPowers](IsolatedPowers.lean) saves at least their number. Hence fewer than $t$ rows are isolated.
+
+For the remaining rows with at most two prime bases, use the labels $(p,j)$ with $p\in P$ and $p^j\le M$. At most $19|P|$ labels have $j<20$. For $j\ge20$, the bound $M<(2n)^5$ forces $p\le(2n)^{1/4}$. [PowerLog](PowerLog.lean) bounds the number of these extra labels by $\lfloor\sqrt n\rfloor/16$. [PowerLabels](PowerLabels.lean) encodes each such row by two labels, allowing the value one. [PowerBound](PowerBound.lean) bounds the resulting number of rows by $n/4$. Every other row contributes at least three to $d$, contradicting $d\le2n+t$.
+
+[SupportRange](SupportRange.lean) takes the union of the previous cases, $d\le 2n+t$ and $2d+2t\le4n+|P|$. For $n\ge2^{128}$, [SupportLaw](SupportLaw.lean) proves
+
+$$
+2n-\sqrt{6n}+\tfrac12 < g_{\rm SupportRange}(n)\le 2n-\lfloor\sqrt n/256\rfloor .
+$$
+
+The two-sided theorem is named `squareRootLaw_support`.
+
 ## A precise second term for semiprimes
 
 Let $g_{\rm sp}$ denote the extremum over distinct products of two primes, allowing squares. [SPResult](SPResult.lean) proves, for every $n\ge1$,
@@ -73,6 +96,23 @@ $$
 | `squareRootLaw_iff_core` | `SquareRootLaw ↔ ∃ K, 8 ≤ K ∧ CoreBound K` |
 
 The reverse implications use [prime deletion](PrimeDrop.lean), [division by a common prime](CommonPrime.lean) and [periodicity](ShiftTau.lean). An induction uses the saving $\min(n-N,\lfloor\sqrt n/K\rfloor)$ above an eventual threshold $N$ so that deleting rows across the threshold is valid. The remaining family is finite at each $n$, with $n$ unbounded. Neither equivalence supplies its right-hand side.
+
+### Further reduction by distinct prime factors
+
+[SupportCore](SupportCore.lean) defines `ResidualInstance` by adding both inequalities
+
+$$
+d>2n+t,\qquad 2d+2t>4n+|P|
+$$
+
+to the conditions above, where $d,t,P$ are as in the distinct-prime estimate. For $K\ge256$, `core_iff_residual` proves that restricting to these instances preserves the eventual statement. The final equivalences are
+
+```lean
+requested_iff_residual       : RequestedBound ↔ ResidualBound 20000000
+squareRootLaw_iff_residual   : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K
+```
+
+The estimate on this smaller family remains open.
 
 ## Replay
 

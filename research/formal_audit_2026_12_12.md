@@ -12,7 +12,7 @@ The [audit](integral_bound_2026_12_12/strict-replay.txt) checks each input of th
 
 ## Square-root extension
 
-The expanded build covers 180 project modules and runs both audits. The [second transcript](integral_bound_2026_12_12/square-root-replay.txt) records the unconditional lower estimate, the restricted two-sided laws, the semiprime second term and the reduction of the open upper bound. The [guide](integral_bound_2026_12_12/SQUARE_ROOT.md) distinguishes each extremum and lists the remaining conditions.
+The expanded build covers 191 project modules and runs both audits. The [second transcript](integral_bound_2026_12_12/square-root-replay.txt) records the unconditional lower estimate, the restricted two-sided laws, the semiprime second term and the reduction of the open upper bound. The [guide](integral_bound_2026_12_12/SQUARE_ROOT.md) distinguishes each extremum and lists the remaining conditions.
 
 ## Historical notes
 
