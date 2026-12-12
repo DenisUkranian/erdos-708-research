@@ -35,12 +35,12 @@ jobs:
           do
             lean -DwarningAsError=true -o "$work/$name.olean" "$name.lean"
           done
-          for name in IntegerAllocation Lemma9_RowBudget BaseRangePeriod ObligationEquivalence NarrowReduction NarrowBaseResidue FiniteHallPruning MatrixAllocation
+          for name in IntegerAllocation Lemma9_RowBudget BaseRangePeriod ObligationEquivalence NarrowReduction NarrowBaseResidue FiniteHallPruning MatrixAllocation MinimalFailure
           do
             echo "Checking $name"
             lean -DwarningAsError=true -o "$work/$name.olean" "$name.lean"
           done
-          for name in IntegerAllocation Lemma9_RowBudget BaseRangePeriod ObligationEquivalence NarrowReduction NarrowBaseResidue FiniteHallPruning MatrixAllocation
+          for name in IntegerAllocation Lemma9_RowBudget BaseRangePeriod ObligationEquivalence NarrowReduction NarrowBaseResidue FiniteHallPruning MatrixAllocation MinimalFailure
           do
             lean "$name.lean" | grep sorryAx && exit 1 || true
           done
