@@ -1,5 +1,9 @@
 import RoughFinal
 
+/-!
+# The unrestricted theorem and its integral consequences
+-/
+
 namespace Erdos708.IntegralBound.Root
 open Filter Asymptotics Real
 

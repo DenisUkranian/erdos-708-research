@@ -15,16 +15,20 @@ package ep708wide where
 require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.30.0"
 EOF
 export LC_ALL=C
+# Recreate the original Hall table in this temporary build only.
+# Lean checks every factorization and cumulative total.
+cp "$src"/src/*.lean "$src/audit/BaseDemandGenerate.py" .
+python3 -X utf8 BaseDemandGenerate.py
+test "$(git hash-object BaseDemandData.lean)" = 75112b560c2ff9aff28abefb6b377c2ece890545
 set --
-for file in "$src"/src/*.lean
+for file in "$src"/src/*.lean BaseDemandData.lean
 do
-    cp "$file" .
     name=$(basename "$file" .lean)
     echo "lean_lib $name" >> lakefile.lean
     set -- "$@" "$name"
 done
 echo "Building $# project modules"
-test "$#" -eq 241
+test "$#" -eq 28
 if test -n "${EP708_DEPENDENCIES:-}"; then
     # Reuse pinned external packages only, never project oleans.
     mkdir -p .lake

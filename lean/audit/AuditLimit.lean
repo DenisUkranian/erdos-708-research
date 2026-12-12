@@ -1,5 +1,4 @@
 import SquareRootLimit
-import ExactBudget
 
 /-! Audit of the unrestricted ratio limit for positive intervals.
 The interval starts at a positive integer and has length max A.

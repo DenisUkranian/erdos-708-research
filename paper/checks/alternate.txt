@@ -1,1 +1,0 @@
-Incremental check passed for 1999992 lengths. First minimum (64 x margin, N) (16, 13)

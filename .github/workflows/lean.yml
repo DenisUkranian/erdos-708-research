@@ -2,9 +2,9 @@ name: Verify Erdős 708
 on:
   push:
     branches: [main, review-708]
-    paths: ["lean/**", ".github/workflows/lean.yml"]
+    paths: ["lean/**", "paper/checks/**", ".github/workflows/lean.yml"]
   pull_request:
-    paths: ["lean/**", ".github/workflows/lean.yml"]
+    paths: ["lean/**", "paper/checks/**", ".github/workflows/lean.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,9 +16,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Check the finite calculations in the integral paper
+        run: python3 paper/checks/verify.py
       - name: Install Lean 4.30.0
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.30.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build all modules and check the strict bound, the limit and the square-root statements
-        run: sh lean/check.sh
+      - name: Build all proofs and compare the four Lean audit logs
+        run: sh paper/checks/check708.sh

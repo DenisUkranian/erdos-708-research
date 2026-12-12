@@ -1,2 +1,0 @@
-N from 9 through 2000000 checked 1999992 vacuous 0
-Minimum margin times 64 and first N attaining it (16, 13)

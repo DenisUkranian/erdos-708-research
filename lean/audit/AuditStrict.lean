@@ -1,5 +1,4 @@
 import StrictResult
-import OneGap
 
 open Erdos708.IntegralBound
 

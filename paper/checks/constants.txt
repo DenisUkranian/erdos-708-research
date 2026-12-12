@@ -1,2 +1,0 @@
-Cardinality, exponent bounds, residual sizes and strict inequalities passed.
-Analytic endpoint comparisons passed using rational logarithm enclosures.

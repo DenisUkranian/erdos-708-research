@@ -1,4 +1,4 @@
-"""External replay of scalarBlock in ScalarLargeBlocks.lean.
+"""External replay of scalarBlock in ScalarBelow.lean.
 
 The output columns give L, U and k. A zero k marks a vacuous block.
 This checks the stated finite range with Python 3 integer arithmetic.
