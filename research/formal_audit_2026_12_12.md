@@ -66,3 +66,40 @@ They replay compilation and inspect the declared axioms. The `main` branch is no
 ## Unproved obligations
 
 A complete EP708 proof would still require a verified translation of the external bounded-length Hall certificates (`verify_cofactor_hall.py`) into Lean and a proof of `NarrowBuild`: primal-dual LP data, rational scaling, sampling transfer across all shifts, the exceptional prime witness, and conservation plus universal row allocation. No result in this branch declares the general theorem unconditional.
+
+
+## Follow-up audit: exact checked source and new formal obligations
+
+The comment preceding `cover_wide_interval_strict` was stale. CI run
+[48903823304](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48903823304)
+used the source at commit
+`926dd7da297feeb7a5825c417e477a1e81342921`.
+The theorem appears in that exact file, which had Git blob SHA
+`966c54371a241e4f43e5a5be7d9a6b1cd3b0b7c8`; the run prints its
+axioms as `[propext, Classical.choice, Quot.sound]`. The outdated comment
+is now replaced by the source and run identification. The Mathlib CI
+workflow now checks both `git rev-parse HEAD = GITHUB_SHA` and byte-for-byte
+source equality via `git show HEAD:path | cmp - compiled-file`, and
+requires the theorem's axiom audit to appear in the log.
+
+New Lean 4.19.0 module `MinimalFailure.lean` constructs a minimal failing
+divisor by strong induction. Kernel replay:
+[48905744646](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48905744646).
+
+New Mathlib 4.30.0 module `FiniteCofactorHall.lean` proves the abstract
+two-anchor Hall placement theorem `match_from_fiber_counts`; request
+budgets follow from actual label fiber counts, with no assumption of
+distinct cofactor labels. Another module, `FiniteHallUnion.lean`,
+proves `union_lower_bound_step`, the pairwise-overlap lower bound used
+by the finite Hall verifier. Both were accepted by the Lean kernel and
+the axiom audit reported no `sorryAx` in
+[run 48906137434](https://github.com/DenisUkranian/erdos-708-research/actions/runs/48906137434).
+That *overall run failed* because of a separate syntax/implicit-argument
+problem in `PrimeTopUp.lean`; do not treat its conclusion as a passed run.
+The defective argument has been corrected and is pending a separate
+successful replay.
+
+Importantly, neither the complete numerical Hall certificates for
+`NarrowBase`, nor the general LP/analytic certificates for `NarrowBuild`,
+has yet been formalized. The unrestricted bound remains **open in this
+development**.
