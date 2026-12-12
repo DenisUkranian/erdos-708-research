@@ -77,11 +77,7 @@ jobs:
         run: |
           lake update
           lake exe cache get
-          lake build WideIntervalUpper
-          lake build FiniteCofactorHall
-          lake build PrimeTopUp
-          lake build FiniteHallUnion
-          lake build WideRangeBridge
+          lake build WideIntervalUpper FiniteCofactorHall PrimeTopUp FiniteHallUnion WideRangeBridge
           lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
           grep -q "cover_wide_interval_strict' depends on axioms:" /tmp/wide-axioms.txt
           ! grep -q sorryAx /tmp/wide-axioms.txt
