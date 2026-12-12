@@ -33,7 +33,8 @@ theorem minimal_failure_is_nonzero {n d T : Nat} {I : List Nat}
     (hT : 0 < T) (hd : d ∣ T) : 0 < d := by
   by_cases hz : d = 0
   · subst d
-    have hzero : T = 0 := Nat.zero_dvd_iff.mp hd
+    obtain ⟨k, hk⟩ := hd
+    have hzero : T = 0 := by simpa using hk
     omega
   · omega
 
