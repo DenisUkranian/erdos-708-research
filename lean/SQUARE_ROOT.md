@@ -77,7 +77,13 @@ Thus `pair_second_term` gives $g_{\rm sp}(n)=2n-\sqrt{6n}+O(1)$. The [earlier no
 * [SPUnion](src/SPUnion.lean) drops one label per site. The union $U$ of retained labels has size at most $S$ and at most $S$ nonloop edges have an endpoint outside $U$. [SPBad](src/SPBad.lean) bounds nonloop edges whose smaller prime is unmarked by $4S$. There are at most $|T|$ loops.
 * [SPCount](src/SPCount.lean) counts both orientations of every remaining edge in $U^2\setminus(U\setminus T)^2$. Including the exceptions gives $6n\le u^2+30u$, which yields the stated bound.
 
-## The unrestricted upper bound still needed
+## Marked sites and the proposed general proof
+
+The [new draft](../paper/SquareRoot.pdf) gives a proposed proof of the upper estimate. Sections 1–5, the treatment of saturated powers, and the large-prime and sieve arguments still need formal verification as a combined argument.
+
+[HotDifferences](src/HotDifferences.lean) proves that if every row has a proper divisor whose multiples in the interval are all marked, then at most $\binom{h}{2}$ such rows exist for $h$ marked sites. [HotWeight](src/HotWeight.lean) proves that for the capped valuation sum $V$ and $S=\sum_{x\in I}\min(1,(V(x)-1)_+)$, the number of rows with $\Omega(a)\ge3$ and $V(a)\ge1.9$ is at most $50 S^2$. The audit checks both statements.
+
+## The unrestricted upper bound still needed in Lean
 
 [SquareRootLimit](src/SquareRootLimit.lean) formulates `SquareRootLaw` with Mathlib's two-sided asymptotic relation and proves it equivalent to $\exists K\in\mathbb N,\ \forall n\ge1,\ n\le K D(n)^2$. The separate statement `RequestedBound` requires eventually
 

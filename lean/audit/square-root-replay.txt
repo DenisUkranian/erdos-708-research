@@ -130,3 +130,19 @@ Erdos708.IntegralBound.squareRootLaw_iff_residual : SquareRootLaw ↔ ∃ K, 256
 'Erdos708.IntegralBound.squareRootLaw_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.requested_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.squareRootLaw_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos708.IntegralBound.hotCapped : Finset ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun P z a => ∑ p ∈ P, min 1 (z p * ↑(a.factorization p))
+Erdos708.IntegralBound.hot_differences (A H : Finset ℕ) (M s : ℕ) (ha : A ⊆ Finset.Ioc 0 M)
+  (hot : ∀ a ∈ A, ∃ d, 0 < d ∧ d < a ∧ d ∣ a ∧ ∀ x ∈ Finset.Ioc s (s + M), d ∣ x → x ∈ H) :
+  2 * A.card ≤ H.card * H.card - H.card
+Erdos708.IntegralBound.hot_weight_bound (A : Finset ℕ) (M s : ℕ) (V : ℕ → ℝ) (T : ℝ) (ha : A ⊆ Finset.Ioc 0 M)
+  (budget : ∑ x ∈ Finset.Ioc s (s + M), min 1 (max (V x - 1) 0) ≤ T)
+  (hot : ∀ a ∈ A, ∃ d, 0 < d ∧ d < a ∧ d ∣ a ∧ ∀ x ∈ Finset.Ioc s (s + M), d ∣ x → 11 / 10 ≤ V x) :
+  2 * ↑A.card ≤ (10 * T) ^ 2
+Erdos708.IntegralBound.hot_capped_triples (A : Finset ℕ) (M s : ℕ) (P : Finset ℕ) (z : ℕ → ℝ) (T : ℝ)
+  (ha : A ⊆ Finset.Ioc 0 M) (hz : ∀ p ∈ P, 0 ≤ z p)
+  (budget : ∑ x ∈ Finset.Ioc s (s + M), min 1 (max (hotCapped P z x - 1) 0) ≤ T)
+  (rows : ∀ a ∈ A, 3 ≤ a.primeFactorsList.length ∧ 19 / 10 ≤ hotCapped P z a) : 2 * ↑A.card ≤ (10 * T) ^ 2
+'Erdos708.IntegralBound.hot_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.hot_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.hot_capped_triples' depends on axioms: [propext, Classical.choice, Quot.sound]

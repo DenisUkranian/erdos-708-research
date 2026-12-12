@@ -31,7 +31,11 @@ The inputs require four copies of each prime. The center supplies two of each. E
 | Semiprimes, including squares | $g_{\rm sp}(n)=2n-\sqrt{6n}+O(1)$ | [Second term](lean/src/SPResult.lean) |
 | Additional restricted classes | $2n-g_P(n)=\Theta(\sqrt n)$ | [Conditions and proofs](lean/SQUARE_ROOT.md) |
 
-**Open in this project.** For arbitrary inputs, is $2n-g(n)\ge c\sqrt n$ for some fixed $c>0$ and all large $n$? The [remaining cases](lean/src/SupportCore.lean) are stated precisely in Lean.
+## Proposed square-root bound
+
+[Read the seven-page proof draft](paper/SquareRoot.pdf) · [Source](paper/SquareRoot.md) · [Lean checks](lean/src/HotWeight.lean)
+
+The new argument proposes $2n-g(n)=\Theta(\sqrt n)$ for unrestricted inputs. It counts source rows by differences of interval entries and uses a sieve to bound the number of large primes. The constant is unspecified. **Independent review and full Lean verification are pending.** Lean checks the marked-pair count and the earlier results above. The [formal reduction](lean/src/SupportCore.lean) identifies the outstanding general estimate.
 
 [Problem statement](https://www.erdosproblems.com/708) · [Proof history and attribution](PRIORITY.md) · [Research archive](https://github.com/DenisUkranian/erdos-708-research/tree/cfb6bd8a34b9af02a5e75ed0377355175dcb400d/research)
 

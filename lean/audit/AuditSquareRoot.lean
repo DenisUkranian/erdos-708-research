@@ -2,6 +2,7 @@ import RootCore
 import ScopedLaw
 import SupportCore
 import SupportLaw
+import HotWeight
 
 open Erdos708.IntegralBound
 open Filter Asymptotics Real
@@ -106,3 +107,12 @@ example : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K := square
 #print axioms squareRootLaw_support
 #print axioms requested_iff_residual
 #print axioms squareRootLaw_iff_residual
+
+
+#print hotCapped
+#check hot_differences
+#check hot_weight_bound
+#check hot_capped_triples
+#print axioms hot_differences
+#print axioms hot_weight_bound
+#print axioms hot_capped_triples
