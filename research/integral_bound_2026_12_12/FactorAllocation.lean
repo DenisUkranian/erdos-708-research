@@ -50,13 +50,16 @@ theorem allocate_divisor_to_sites
           calc
             g * t = T := hTsplit.symm
             _ ∣ b * (∏ x ∈ S, x) := hsrc
-            _ = g * ((b / g) * (∏ x ∈ S, x)) := by rw [hbsplit]; ring
+            _ = g * ((b / g) * (∏ x ∈ S, x)) := by
+              conv_lhs => rw [hbsplit]
+              ring
         exact (Nat.mul_dvd_mul_iff_left hgPos).mp h
       have hcoprime : t.Coprime (b / g) := by
         dsimp [t, g]
         exact Nat.coprime_div_gcd_div_gcd hgPos
-      have hrest : t ∣ ∏ x ∈ S, x :=
-        hcoprime.dvd_of_dvd_mul_right htrim
+      have hrest : t ∣ ∏ x ∈ S, x := by
+        apply hcoprime.dvd_of_dvd_mul_right
+        simpa only [Nat.mul_comm (b/g) (∏ x ∈ S, x)] using htrim
       obtain ⟨f,hf,hprod⟩ := ih t htPos hrest
       let allocated : ℕ → ℕ := fun x => if x = b then g else f x
       have hS : ∀ x ∈ S, allocated x = f x := by
@@ -68,8 +71,10 @@ theorem allocate_divisor_to_sites
         simp [allocated, hne]
       refine ⟨allocated, ?_, ?_⟩
       · intro x hx
-        rcases Finset.mem_insert.mp hx with rfl | hxS
-        · simpa [allocated] using (show 0 < g ∧ g ∣ b from ⟨hgPos,hgB⟩)
+        rcases Finset.mem_insert.mp hx with heq | hxS
+        · have hxb : x = b := heq
+          subst x
+          simpa [allocated] using (show 0 < g ∧ g ∣ b from ⟨hgPos,hgB⟩)
         · rw [hS x hxS]
           exact hf x hxS
       · have heq : (∏ x ∈ S, allocated x) = ∏ x ∈ S, f x := by
