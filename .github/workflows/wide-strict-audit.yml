@@ -3,6 +3,7 @@ on:
   push:
     branches: [formal-audit-2026-12-12]
     paths:
+      - "research/integral_bound_2026_12_12/**"
       - ".github/workflows/wide-strict-audit.yml"
       - "research/article_2026_12_04/WideIntervalUpper.lean"
       - "research/integral_bound_2026_12_12/WideRangeBridge.lean"
@@ -254,3 +255,7 @@ jobs:
           ! grep -q sorryAx /tmp/windows-axioms.txt
           lake env lean WideRangeBridge.lean | tee /tmp/bridge-axioms.txt
           ! grep -q sorryAx /tmp/bridge-axioms.txt
+      - name: Build the strict bound and audit its three explicit hypotheses
+        env:
+          EP708_DEPENDENCIES: /tmp/ep708wide
+        run: sh research/integral_bound_2026_12_12/check-strict.sh

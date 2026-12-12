@@ -25,6 +25,23 @@ Checking FinalReduction.lean
 'Erdos708.IntegralBound.strict_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.cover_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductMass.lean
+Checking SmallMass.lean
+Checking PowerGrowth.lean
+Checking CofactorSizes.lean
+Checking RowBasics.lean
+Checking LargeCofactor.lean
+'Erdos708.IntegralBound.cofactor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoExceptions.lean
+Checking RowBound.lean
+'Erdos708.IntegralBound.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowAccounting.lean
+'Erdos708.IntegralBound.collect_residuals' depends on axioms: [propext, Quot.sound]
+Checking StockBound.lean
+Checking PrimeRowTests.lean
+'Erdos708.IntegralBound.ledger_factor' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.priced_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BasisMass.lean
 Erdos708.IntegralBound.reduction (base : BaseRange) (build : Build) : IntervalClaim
 def Erdos708.IntegralBound.IntervalClaim : Prop :=
 ∀ (A : List Nat) (M start : Nat),
@@ -68,3 +85,38 @@ fun n T I => ∃ B, B.Sublist I ∧ B.Nodup ∧ B.length < 2 * n ∧ T ∣ produ
 'Erdos708.IntegralBound.sum_rows' depends on axioms: [propext, Quot.sound]
 'Erdos708.IntegralBound.support_product' depends on axioms: [propext, Quot.sound]
 'Erdos708.IntegralBound.target_gap' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.product_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.product_half_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.small_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.tiny_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.exponent_scaled_of_minimal_power' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.exponent_growth' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.remove_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.remove_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.square_complement' depends on axioms: [propext]
+'Erdos708.IntegralBound.small_constants' does not depend on any axioms
+'Erdos708.IntegralBound.FactorOK.pos' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.FactorOK.epos' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.FactorOK.at_least_two' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.FactorOK.cheap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.FactorOK.price_bound' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.price2' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.price3' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.sum_perm_nat' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.base_in_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.short_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.cofactor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.small_row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.collect_residuals' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.base_parts' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.stock_parts_le' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.mem_stock_range' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.stock_power' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.price_count_sum' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.stock_cofactor' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.ledger_factor' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.priced_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.fractional_row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.basis_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

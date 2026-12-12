@@ -4,7 +4,7 @@ Updated 12 December 2026. The asymptotic $g(n)=(2+o(1))n$ is proved. A proposed 
 
 ## Candidate proof of the integral bound
 
-**Partial Lean check.** The [Lean 4.19.0 development](research/integral_bound_2026_12_12/LEAN.md) checks 36 public statements, including helper lemmas. It proves the strict bound for $M<2n$ and for $n=1$ and verifies the rounding and summation arguments from explicit assumptions. The [final theorem](research/integral_bound_2026_12_12/FinalReduction.lean) requires both `BaseRange` and `Build`. Neither has been discharged. [Clean replay and axiom audit](research/integral_bound_2026_12_12/lean-replay.txt).
+**Partial Lean check.** The [Lean 4.30 entry point](research/integral_bound_2026_12_12/StrictBound.lean) defines the minimum and supremum and proves `g_lt_two_mul` given three explicit inputs. The finite base `NarrowBaseResidue`, the LP existence statement `ScaledVertexExistence` and the shifted inequality `CappedGap` remain open. The [clean local replay](research/integral_bound_2026_12_12/strict-replay.txt) includes the strict wide theorem and the conditional result. The [core replay](research/integral_bound_2026_12_12/lean-replay.txt) checks 71 declarations in Lean 4.19. See the [dependency guide](research/integral_bound_2026_12_12/LEAN.md) for the exact scope and commands.
 
 The [12 December manuscript](research/integral_bound_2026_12_12/EP708_Integral_Bound.pdf) claims that for $n\ge1$ distinct integers $A\subseteq\{2,\ldots,M\}$ and every interval $I$ of $M$ consecutive integers, some $B\subseteq I$ satisfies $|B|\le 2n-1$ and $\prod_{a\in A} a\mid\prod_{b\in B}b$. This would imply $g(n)\le2n-1$.
 

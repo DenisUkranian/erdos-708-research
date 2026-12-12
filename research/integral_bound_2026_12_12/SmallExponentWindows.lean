@@ -40,7 +40,7 @@ private theorem scaled_exponent_rewrite (E k : ℕ) :
   have he : E^(2*k+1) = (E^2)^k*E := by rw [pow_succ,pow_mul]
   calc
     10000^k*E^(2*k+1) = (10000^k*(E^2)^k)*E := by rw[he]; ring
-    _ = (10000*(E*E))^k*E := by rw [mul_pow,pow_two]; ring
+    _ = (10000*(E*E))^k*E := by rw [mul_pow,pow_two]
     _ = E*(10000*E*E)^k := by ring
 
 theorem exceptional_exponent_window

@@ -1,0 +1,58 @@
+def Erdos708.IntegralBound.NarrowBaseResidue : Prop :=
+∀ (A : List ℕ) (M start : ℕ),
+  A.Nodup →
+    2 ≤ A.length →
+      (∀ a ∈ A, 2 ≤ a ∧ a ≤ M) →
+        2 * A.length ≤ M →
+          M ≤ 2400 → M < 2 * A.length ^ 3 → start < product A → Covered A.length (product A) (List.range' (start + 1) M)
+def Erdos708.IntegralBound.ScaledVertexExistence : Prop :=
+∀ (M start T : ℕ),
+  2401 ≤ M → 0 < T → T ∣ product (intervalList M start) → Nonempty (ScaledVertex T (intervalList M start) (primesOf T))
+def Erdos708.IntegralBound.CappedGap : Prop :=
+∀ (M start : ℕ) (D : ℤ) (ps : List ℕ) (z : ℕ → ℕ),
+  2401 ≤ M →
+    0 < D →
+      ps.Nodup →
+        (∀ p ∈ ps, Nat.Prime p) →
+          (∀ p ∈ ps, p ≤ M) →
+            (∀ p ∈ ps, ↑(z p) ≤ D) →
+              2 * (List.map (fun i => max (siteCap D ps z i - 2 * D) 0) (List.range' 1 M)).sum +
+                  (List.map (siteWeight D ps z) (intervalList M start)).sum ≤
+                2 * (List.map (fun i => hinge D (siteCap D ps z i)) (intervalList M start)).sum
+def Erdos708.IntegralBound.gValues : ℕ → Set ℕ :=
+fun n => {k | ∃ A M start, A.card = n ∧ M ∈ A ∧ (∀ a ∈ A, 2 ≤ a ∧ a ≤ M) ∧ tau A M start = k}
+def Erdos708.IntegralBound.g : ℕ → ℕ :=
+fun n => sSup (gValues n)
+Erdos708.IntegralBound.interval_from_three (base : NarrowBaseResidue) (lp : ScaledVertexExistence) (gap : CappedGap) :
+  IntervalClaim
+Erdos708.IntegralBound.signed_cover_of_claim (claim : IntervalClaim) (A : Finset ℕ) (M : ℕ) (s : ℤ) (hn : 0 < A.card)
+  (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) : ∃ B ⊆ Finset.Ioc s (s + ↑M), B.card < 2 * A.card ∧ ↑(∏ a ∈ A, a) ∣ ∏ b ∈ B, b
+Erdos708.IntegralBound.g_lt_two_mul (base : NarrowBaseResidue) (lp : ScaledVertexExistence) (gap : CappedGap) (n : ℕ)
+  (hn : 0 < n) : g n < 2 * n
+'Erdos708.WideIntervalUpper.cover_wide_interval_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.MinimalPrimePowerBound.prime_exponent_power_bound_of_minimal_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos708.IntegralBound.list_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.stock_cofactor' depends on axioms: [propext, Quot.sound]
+'Erdos708.IntegralBound.actual_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.source_factor_rows_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.source_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.basis_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.priced_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.LPData.expensive_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.actual_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.stock_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.four_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.actual_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.bonus_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.gap_to_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.vertex_of_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.site_loss_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.shifted_of_capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.interval_from_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.tau_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.signed_cover_of_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_bound_of_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.g_lt_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]

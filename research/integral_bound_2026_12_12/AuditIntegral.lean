@@ -1,4 +1,6 @@
-import FinalReduction
+import PrimeRowTests
+import StockBound
+import BasisMass
 
 open Erdos708.IntegralBound
 
@@ -42,3 +44,39 @@ open Erdos708.IntegralBound
 #print axioms Erdos708.IntegralBound.sum_rows
 #print axioms Erdos708.IntegralBound.support_product
 #print axioms Erdos708.IntegralBound.target_gap
+
+#print axioms Erdos708.IntegralBound.product_mass
+#print axioms Erdos708.IntegralBound.product_half_mass
+#print axioms Erdos708.IntegralBound.small_mass
+#print axioms Erdos708.IntegralBound.tiny_shape
+#print axioms Erdos708.IntegralBound.exponent_scaled_of_minimal_power
+#print axioms Erdos708.IntegralBound.exponent_growth
+#print axioms Erdos708.IntegralBound.remove_factor
+#print axioms Erdos708.IntegralBound.remove_again
+#print axioms Erdos708.IntegralBound.square_complement
+#print axioms Erdos708.IntegralBound.small_constants
+#print axioms Erdos708.IntegralBound.FactorOK.pos
+#print axioms Erdos708.IntegralBound.FactorOK.epos
+#print axioms Erdos708.IntegralBound.FactorOK.at_least_two
+#print axioms Erdos708.IntegralBound.FactorOK.cheap_small
+#print axioms Erdos708.IntegralBound.FactorOK.price_bound
+#print axioms Erdos708.IntegralBound.price2
+#print axioms Erdos708.IntegralBound.price3
+#print axioms Erdos708.IntegralBound.sum_perm_nat
+#print axioms Erdos708.IntegralBound.base_in_product
+#print axioms Erdos708.IntegralBound.short_cost
+#print axioms Erdos708.IntegralBound.cofactor_cost
+#print axioms Erdos708.IntegralBound.pair_cost
+#print axioms Erdos708.IntegralBound.small_row_cost
+#print axioms Erdos708.IntegralBound.row_cost
+#print axioms Erdos708.IntegralBound.collect_residuals
+#print axioms Erdos708.IntegralBound.base_parts
+#print axioms Erdos708.IntegralBound.stock_parts_le
+#print axioms Erdos708.IntegralBound.mem_stock_range
+#print axioms Erdos708.IntegralBound.stock_power
+#print axioms Erdos708.IntegralBound.price_count_sum
+#print axioms Erdos708.IntegralBound.stock_cofactor
+#print axioms Erdos708.IntegralBound.ledger_factor
+#print axioms Erdos708.IntegralBound.priced_admissible
+#print axioms Erdos708.IntegralBound.fractional_row_mass
+#print axioms Erdos708.IntegralBound.basis_mass

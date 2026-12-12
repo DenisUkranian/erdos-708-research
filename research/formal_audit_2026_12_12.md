@@ -2,6 +2,17 @@
 
 **Research status: partial, not a complete proof of Erdős Problem 708.**
 
+## Current result on the audit branch
+
+The [strict-bound development](integral_bound_2026_12_12/LEAN.md) now includes the full row estimate from the prime ledger, the expensive-prime argument, strict surplus from the shifted comparison, and a theorem about the supremum of the actual minima. A clean local Lean 4.30.0 replay compiled 81 modules against Mathlib v4.30.0. [Exact hypotheses and axioms](integral_bound_2026_12_12/strict-replay.txt).
+
+```lean
+theorem g_lt_two_mul (base : NarrowBaseResidue) (lp : ScaledVertexExistence)
+    (gap : CappedGap) (n : Nat) (hn : 0 < n) : g n < 2*n
+```
+
+These three inputs remain unproved. The dated CI notes below describe intermediate stages of the same branch. Their earlier lists of open obligations are historical.
+
 ## Unconditional theorem for the wide range
 
 `research/article_2026_12_04/WideIntervalUpper.lean` now contains:
@@ -254,14 +265,8 @@ Additional **kernel-checked**, unconditional *structural* Lean statements:
   and repeated prime occurrences. The overall run failed in another
   module (small-prime case split) and is not a green full-suite result.
 
-The following newly added files are **candidate** connections pending
-a successful CI run and are not yet claimed kernel-checked:
-`PrimePowerFromMinimal.lean` (uniform `p^E>M` for all primes with
-`E≥3`), `SmallExponentWindows.lean` (E=3,4 numerical thresholds
-3.19 and 4.31).
+## Integrated local replay
 
-**The full problem remains open in this development.**
-`NarrowBase` still lacks verified finite numerical Hall certificates,
-and `NarrowBuild` still lacks complete LP and shift-transfer
-construction and a proof that all real row charges satisfy the
-abstract hypotheses.
+The local build checks both `PrimePowerFromMinimal.lean` and `SmallExponentWindows.lean`, including the numerical windows for exponents three and four. In the latter, rewriting the powers in `scaled_exponent_rewrite` already closes the goal in Lean 4.30. Removing the redundant trailing tactic fixes the build. These checks and the new reduction are reproducible with `sh research/integral_bound_2026_12_12/check-strict.sh`.
+
+The formalization of the general bound remains conditional on the three inputs at the top of this page.

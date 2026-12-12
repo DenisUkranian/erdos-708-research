@@ -6,7 +6,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export LEAN_PATH="$work"
 lean --version
-for name in IntegralBoundStart IntegralLedger SamplingGap LayerCount StrictPower Surplus ProductCover IntervalSupply FinalReduction
+for name in IntegralBoundStart IntegralLedger SamplingGap LayerCount StrictPower Surplus ProductCover IntervalSupply FinalReduction ProductMass SmallMass PowerGrowth CofactorSizes RowBasics LargeCofactor TwoExceptions RowBound RowAccounting StockBound PrimeRowTests BasisMass
 do
     echo "Checking $name.lean"
     lean -DwarningAsError=true -o "$work/$name.olean" "$name.lean"

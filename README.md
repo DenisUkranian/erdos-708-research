@@ -1,6 +1,6 @@
 # Erdős–Surányi Problem 708
 
-**12 December 2026 · Candidate proof of the exact bound.** The new draft proposes $g(n)\le 2n-1$ for every $n\ge 1$ in the at-most formulation. It covers all shifts and all lengths $M\ge\max A$. The finite checks have been replayed. The general argument awaits independent review. The [partial Lean verification](research/integral_bound_2026_12_12/LEAN.md) proves some ranges and a conditional reduction. Two obligations remain.
+**12 December 2026 · Candidate proof of the exact bound.** The new draft proposes $g(n)\le 2n-1$ for every $n\ge 1$ in the at-most formulation. It covers all shifts and all lengths $M\ge\max A$. The finite checks have been replayed. The general argument awaits independent review. The [Lean verification](research/integral_bound_2026_12_12/LEAN.md) now reaches a [conditional theorem for g(n)](research/integral_bound_2026_12_12/StrictBound.lean). Three inputs remain open — the finite base, the scaled LP vertex and a shifted comparison for capped valuations.
 
 [Read the manuscript](research/integral_bound_2026_12_12/EP708_Integral_Bound.pdf) · [LaTeX](research/integral_bound_2026_12_12/EP708_Integral_Bound.tex) · [Source archive](research/integral_bound_2026_12_12/EP708_Integral_Bound_Source.zip) · [Proof guide and reproducibility checks](research/integral_bound_2026_12_12/)
 
@@ -26,7 +26,7 @@ Then $g(n)=\sup_{A,I}\tau(A,I)$. The formalization also handles signed intervals
 | --- | --- |
 | Unrestricted asymptotic | The independently rebuilt [external Lean proof](research/external_asymptotic_2026_12_04/#verification-and-attribution) establishes the upper bound. The lower bound is classical. |
 | Separate asymptotic proof chain | The [occupancy route](research/alternative_routes_2026_12_04/occupancy-route.md) combines Chen Zhisui's dense comparison with the project's sparse argument. Its estimates use written and computational proofs. |
-| Exact covers | Lean verifies $\tau(A,I)\le2n$ when $M\le2n$, when [$M\ge 2n^3$](research/article_2026_12_04/wide-interval-upper.md), or when the average number of distinct prime factors is at most two. A [written argument](research/alternative_routes_2026_12_04/three-prime-factors.md) also proves the bound for sufficiently large $M$ when each source integer has at most four distinct prime factors. |
+| Exact covers | Lean proves $\tau(A,I)<2n$ when $M\ge 2n^3$ or $M<2n$. The earlier verification gives $\tau(A,I)\le2n$ when $M\le2n$, when [$M\ge 2n^3$](research/article_2026_12_04/wide-interval-upper.md), or when the average number of distinct prime factors is at most two. A [written argument](research/alternative_routes_2026_12_04/three-prime-factors.md) also proves the bound for sufficiently large $M$ when each source integer has at most four distinct prime factors. |
 | Small sizes | Lean proves $g(1)=1$ and $g(2)=2$. The [finite-case ledger](STATUS.md#finite-claims) records the later bounds and their dependencies. |
 
 The [Lean replay](research/formalization_2026_12_04/#reproduce-the-lean-checks) builds the in-repository modules against the pinned external proof. The [verification table](research/formalization_2026_12_04/#checked-statements) records the scope of each module. The [file manifest](MANIFEST_SHA256.txt) identifies the current materials.
