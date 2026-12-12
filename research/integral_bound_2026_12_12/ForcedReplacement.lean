@@ -78,6 +78,7 @@ theorem forced_multiples_of_failed_cover
     · exact hxI
     · exact hBI (erase_subset _ _ hy)
   have hc : C.card ≤ B.card := by
+    have hBpos : 0 < B.card := Finset.card_pos.mpr ⟨b, hb⟩
     dsimp [C]
     rw [Finset.card_insert_of_notMem hxnot, card_erase_of_mem hb]
     omega
