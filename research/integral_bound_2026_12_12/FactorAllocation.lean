@@ -20,7 +20,7 @@ theorem allocate_divisor_to_sites
       (∀ b ∈ B, 0 < allocated b ∧ allocated b ∣ b) ∧
       (∏ b ∈ B, allocated b) = T := by
   classical
-  induction B generalizing T using Finset.induction_on with
+  induction B using Finset.induction_on generalizing T with
   | empty =>
       have ht1 : T = 1 := Nat.dvd_one.mp (by simpa using hdiv)
       refine ⟨fun _ => 1, ?_, ?_⟩
