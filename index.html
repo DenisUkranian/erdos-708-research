@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Erdős Problem 708 · Denis Paliy</title>
-  <meta name="description" content="A Lean proof of the strict interval-product bound, a seven-entry example and a guide to the open square-root question.">
+  <meta name="description" content="Erdős Problem 708. The deficit 2n − g(n) has order √n. Explore a minimum cover, read both preprints and verify the proofs in Lean.">
   <meta name="author" content="Denis Paliy">
   <link rel="canonical" href="https://denisukranian.github.io/erdos-708-research/">
   <link rel="stylesheet" href="style.css">
@@ -19,15 +19,16 @@
     <article>
       <p class="eyebrow">Erdős problem 708 <span>·</span> Number theory</p>
       <h1>How many integers<br>cover a product?</h1>
-      <p class="lead">Choose <i>n</i> distinct integers at least 2. Let <i>M</i> be the largest. From any run of <i>M</i> consecutive integers, select as few entries as possible so their product is divisible by the original product. The worst-case minimum is <i>g</i>(<i>n</i>).</p>
-      <section class="result" aria-label="Verified bound">
-        <div class="equation" aria-label="Two n minus the square root of six n plus one half is less than g of n, which is at most two n minus one.">
-          2<i>n</i> − √<span class="over">6<i>n</i></span> + ½ &lt; <i>g</i>(<i>n</i>) ≤ <strong>2<i>n</i> − 1</strong>
+      <p class="lead">Take <i>n</i> distinct integers at least 2, with largest value <i>M</i>. In any interval of <i>M</i> consecutive integers, choose as few entries as possible so their product is divisible by the product of the inputs. The largest such minimum is <i>g</i>(<i>n</i>).</p>
+      <section class="result" aria-label="Results verified in Lean">
+        <div class="equation" role="math" aria-label="Two n minus g of n has order square root of n.">
+          2<i>n</i> − <i>g</i>(<i>n</i>) = <strong>Θ(√<span class="over"><i>n</i></span>)</strong>
         </div>
-        <p>For every <i>n</i> ≥ 1. In particular, <i>g</i>(<i>n</i>) / <i>n</i> tends to 2.</p>
+        <p>For every <i>n</i> ≥ 1, <span class="bound" role="math" aria-label="two n minus the square root of six n plus one half is less than g of n, which is at most two n minus one.">2<i>n</i> − √<span class="over">6<i>n</i></span> + ½ &lt; <i>g</i>(<i>n</i>) ≤ 2<i>n</i> − 1.</span></p>
       </section>
       <nav aria-label="Research materials">
-        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/EP708_Integral_Bound.pdf">Read the paper <span>PDF</span></a>
+        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/EP708_Integral_Bound.pdf">Strict bound <span>PDF</span></a>
+        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/SquareRoot.pdf">Square-root law <span>PDF</span></a>
         <a href="https://github.com/DenisUkranian/erdos-708-research/tree/main/lean">Verify in Lean <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
         <a href="#example">Try the example <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M8 1v13M2.5 8.5 8 14l5.5-5.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
       </nav>
@@ -36,8 +37,8 @@
     <section id="example">
       <p class="eyebrow">A minimum cover</p>
       <h2>Six inputs, seven entries</h2>
-      <p>Form all six products of the primes 17, 19 and 23, including squares. The inputs are 289, 323, 361, 391, 437 and 529. Their product is 17⁴ · 19⁴ · 23⁴.</p>
-      <p>Center the 529-entry interval at <i>c</i> = (17 · 19 · 23)² = 55,190,041. The seven buttons show offsets from <i>c</i>. Toggle one to see which factors remain.</p>
+      <p>Pair the primes 17, 19 and 23 in all six ways, including squares. The inputs 289, 323, 361, 391, 437 and 529 have product 17⁴ · 19⁴ · 23⁴.</p>
+      <p>Center the 529 entries at <i>c</i> = (17 · 19 · 23)² = 55,190,041. Toggle an offset from <i>c</i> to see which factors are missing.</p>
       <div class="demo">
         <div class="topline"><span>Offsets from the center</span><button type="button" id="reset">Restore all</button></div>
         <div class="positions" aria-label="Select interval entries" role="group">
@@ -57,30 +58,34 @@
         <p id="status" role="status" aria-live="polite">7 entries selected. All twelve prime factors are covered.</p>
       </div>
       <noscript>The center and the six entries at offsets ±17, ±19 and ±23 give a minimum cover. Enable JavaScript to change the selection.</noscript>
-      <p><strong>Why seven are necessary.</strong> The center supplies six prime factors. At every other entry the distance from the center is between 1 and 264. If an entry supplied two of these factors, their product would divide that distance. Even the smallest product, 17² = 289, is too large. Six more entries are therefore necessary.</p>
+      <p><strong>Why seven?</strong> The center supplies six of the twelve prime factors. Every other entry supplies at most one. If it supplied two, their product would divide its distance from the center. Even 17² = 289 exceeds the largest distance, 264.</p>
     </section>
 
     <section id="results">
       <p class="eyebrow">Proof guide</p>
-      <h2>What the proofs establish</h2>
+      <h2>What Lean verifies</h2>
       <dl>
-        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/STRICT.md">Strict bound</a></dt>
-          <dd>Every input has a cover of at most 2<i>n</i> − 1 entries. The proof also works for interval lengths greater than the largest input.</dd></div>
-        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/limit-replay.txt">General limit</a></dt>
-          <dd>The least uniform budget agrees for positive and signed intervals. Its ratio to <i>n</i> tends to 2 without a density restriction.</dd></div>
-        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/SQUARE_ROOT.md">Second term</a></dt>
-          <dd>For semiprimes, including squares, the deficit from 2<i>n</i> is √<span class="over">6<i>n</i></span> up to a bounded error. Several other classes have a deficit of order √<i>n</i>.</dd></div>
+        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/StrictResult.lean">Strict bound</a></dt>
+          <dd>At most 2<i>n</i> − 1 entries suffice for any interval of length at least <i>M</i>.</dd></div>
+        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/RootConclusion.lean">Square-root law</a></dt>
+          <dd>For large <i>n</i>, the saving 2<i>n</i> − <i>g</i>(<i>n</i>) lies between two positive constant multiples of √<i>n</i>. In particular, <i>g</i>(<i>n</i>) / <i>n</i> tends to 2.</dd></div>
+        <div><dt>Semiprimes</dt>
+          <dd>For inputs that are products of two primes, including squares, the saving is √<span class="over">6<i>n</i></span> up to a bounded error.</dd></div>
       </dl>
-      <aside><h3>The open question</h3>
-        <p>Is there a constant <i>c</i> &gt; 0 such that <i>g</i>(<i>n</i>) ≤ 2<i>n</i> − <i>c</i>√<i>n</i> for every sufficiently large <i>n</i>? The <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/SupportCore.lean">Lean reduction</a> identifies the remaining cases.</p>
-      </aside>
+      <p>The proof gives no explicit coefficient for the guaranteed saving. The <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/SupportCore.lean">proposed bound</a> of at least ⌊√<i>n</i> / 20,000,000⌋ saved entries for large <i>n</i> remains unproved.</p>
+      <nav aria-label="Lean audit logs">
+        <span>Audit logs</span>
+        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/strict-replay.txt">Strict bound</a>
+        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/limit-replay.txt">Ratio limit</a>
+        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/square-root-replay.txt">Second terms</a>
+      </nav>
     </section>
   </main>
   <footer>
     <a href="https://www.erdosproblems.com/708">Problem record</a>
     <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/PRIORITY.md">Earlier work and credits</a>
     <a href="https://github.com/DenisUkranian/erdos-708-research/actions/workflows/lean.yml">Build log</a>
-    <p>12 December 2026 · AI-assisted research draft</p>
+    <p>12 December 2026 · AI-assisted preprints for independent review</p>
   </footer>
 </body>
 </html>
