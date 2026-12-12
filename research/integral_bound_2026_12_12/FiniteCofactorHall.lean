@@ -44,7 +44,10 @@ theorem match_avoiding_two_anchors
         exact x.property
       have hEcard : E.card = S.card := by
         exact card_image_of_injective _ Subtype.val_injective
-      have hD : D ⊆ rows.image label := (image_mono hE)
+      have hD : D ⊆ rows.image label := by
+        intro d hd
+        obtain ⟨e,he,rfl⟩ := mem_image.mp hd
+        exact mem_image.mpr ⟨e,hE he,rfl⟩
       have hDne : D.Nonempty := by
         have hSn : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr he
         obtain ⟨r,hr⟩ := hSn
