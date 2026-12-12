@@ -248,4 +248,252 @@ theorem cover_wide_interval {A : Finset ℕ} {s M : ℕ} (hAM : A ⊆ Ioc 0 M)
 
 #print axioms cover_wide_interval
 
+/-!
+  Append this theorem INSIDE namespace Erdos708.WideIntervalUpper in
+  research/article_2026_12_04/WideIntervalUpper.lean, just before its final `end`.
+  It uses the two private helper theorems `split_blocks` and `placeBlocks`
+  already defined in that same file. Mathlib is required by the parent project.
+
+  Status: proof draft. Lean kernel compilation has NOT been run in this environment.
+-/
+
+/-- The extra site in the existing 2n-cover proof is unnecessary: reserve one
+    full source integer first, then place the other n-1 rows avoiding that site.
+    Unlike `cover_wide_interval`, the final budget is STRICTLY smaller than 2n. -/
+theorem cover_wide_interval_strict {A : Finset ℕ} {s M : ℕ}
+    (hAM : A ⊆ Ioc 0 M) (hn : 0 < A.card)
+    (wide : 2*A.card^3 ≤ M) :
+    ∃ C ⊆ Ioc s (s+M), C.card < 2*A.card ∧
+      (∏ a ∈ A,a) ∣ ∏ c ∈ C,c := by
+  classical
+  obtain ⟨a₀, ha₀⟩ := card_pos.mp hn
+  let R := A.erase a₀
+  have rsub : R ⊆ A := erase_subset _ _
+  have rcard : R.card + 1 = A.card := by
+    have he := card_erase_of_mem ha₀
+    dsimp [R]
+    omega
+  let I := Ioc s (s+M)
+
+  -- An entire source row uses ONE position, even if that position is the
+  -- unique multiple of a₀ in the interval.
+  have apos : ∀ a ∈ ({a₀} : Finset ℕ), 0 < a := by
+    intro a ha
+    have ae : a = a₀ := by simpa using ha
+    subst a
+    exact (mem_Ioc.mp (hAM ha₀)).1
+  have acap : ∀ a ∈ ({a₀} : Finset ℕ),
+      (({a₀} : Finset ℕ).card + (∅ : Finset ℕ).card)*a ≤ M := by
+    intro a ha
+    have ae : a = a₀ := by simpa using ha
+    subst a
+    simpa using (mem_Ioc.mp (hAM ha₀)).2
+  obtain ⟨anchorMap, _, anchor_spec⟩ :=
+    placeBlocks {a₀} ∅ s M (fun a => a) apos acap
+  let anchor := anchorMap a₀
+  have ahit : anchor ∈ I ∧ a₀ ∣ anchor := by
+    have hs := anchor_spec a₀ (by simp)
+    exact ⟨(mem_sdiff.mp hs.1).1, hs.2⟩
+
+  -- Apply the existing split lemma to the OTHER n-1 source rows, using
+  -- the original n as the capacity parameter throughout.
+  have row (a : R) := split_blocks
+    (mem_Ioc.mp (hAM (rsub a.property))).1.ne'
+    (mem_Ioc.mp (hAM (rsub a.property))).2 hn wide
+  choose second chosen firstBudget secondBudget using row
+  let S (a : ℕ) := if ha : a ∈ R then second ⟨a,ha⟩ else ∅
+  have rowSub (a : ℕ) (ha : a ∈ R) : S a ⊆ a.primeFactors := by
+    simpa only [S, dif_pos ha] using chosen ⟨a,ha⟩
+  have noAnchor : S a₀ = ∅ := by
+    simp [S, R]
+  let w₁ (a : ℕ) := ∏ p ∈ a.primeFactors \ S a, p^a.factorization p
+  let w₂ (a : ℕ) := ∏ p ∈ S a, p^a.factorization p
+  have w₁anchor : w₁ a₀ = a₀ := by
+    change (∏ p ∈ a₀.primeFactors \ S a₀, p^a₀.factorization p) = a₀
+    rw [noAnchor, sdiff_empty]
+    exact Nat.prod_factorization_pow_eq_self (mem_Ioc.mp (hAM ha₀)).1.ne'
+  have wpos (a : ℕ) (F : Finset ℕ) (hF : F ⊆ a.primeFactors) :
+      0 < ∏ p ∈ F, p^a.factorization p :=
+    prod_pos fun p hp => pow_pos (Nat.prime_of_mem_primeFactors (hF hp)).pos _
+  have fcapacity : ∀ a ∈ R,
+      (R.card + ({anchor} : Finset ℕ).card)*w₁ a ≤ M := by
+    intro a ha
+    have cost := firstBudget ⟨a,ha⟩
+    have eqsize : R.card + ({anchor} : Finset ℕ).card = A.card := by
+      simpa using rcard
+    rw [eqsize]
+    simpa only [w₁,S,dif_pos ha] using cost
+  obtain ⟨fR, finjR, hfR⟩ := placeBlocks R {anchor} s M w₁
+    (fun a _ => wpos a _ sdiff_subset) fcapacity
+
+  -- Combine the reserved anchor with the injection on the other rows.
+  let f (a : ℕ) := if a = a₀ then anchor else fR a
+  have finj : Set.InjOn f (A : Set ℕ) := by
+    intro a ha b hb heq
+    by_cases ea : a = a₀
+    · subst a
+      by_cases eb : b = a₀
+      · subst b; rfl
+      · have hbr : b ∈ R := mem_erase.mpr ⟨eb,hb⟩
+        have no : fR b ∉ ({anchor} : Finset ℕ) :=
+          (mem_sdiff.mp (hfR b hbr).1).2
+        have ee : anchor = fR b := by simpa [f,eb] using heq
+        have : fR b ∈ ({anchor} : Finset ℕ) := by simpa [←ee]
+        exact (no this).elim
+    · have har : a ∈ R := mem_erase.mpr ⟨ea,ha⟩
+      by_cases eb : b = a₀
+      · subst b
+        have no : fR a ∉ ({anchor} : Finset ℕ) :=
+          (mem_sdiff.mp (hfR a har).1).2
+        have ee : fR a = anchor := by simpa [f,ea] using heq
+        have : fR a ∈ ({anchor} : Finset ℕ) := by simpa [ee]
+        exact (no this).elim
+      · have hbr : b ∈ R := mem_erase.mpr ⟨eb,hb⟩
+        exact finjR har hbr (by simpa [f,ea,eb] using heq)
+  have hf : ∀ a ∈ A, f a ∈ I ∧ w₁ a ∣ f a := by
+    intro a ha
+    by_cases ea : a = a₀
+    · subst a
+      simpa only [f, if_pos rfl, w₁anchor] using ahit
+    · have har : a ∈ R := mem_erase.mpr ⟨ea,ha⟩
+      have hs := hfR a har
+      simpa only [f, if_neg ea] using
+        (show fR a ∈ I ∧ w₁ a ∣ fR a from
+          ⟨(mem_sdiff.mp hs.1).1, hs.2⟩)
+  let F := A.image f
+  have fI : F ⊆ I := by
+    intro b hb
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp hb
+    exact (hf a ha).1
+  have fcard : F.card = A.card := card_image_of_injOn finj
+
+  let G := R.filter (fun a => 2*A.card*w₂ a ≤ M)
+  have gsub : G ⊆ R := filter_subset _ _
+  have gbsub : G ⊆ A := gsub.trans rsub
+  obtain ⟨g,ginj,hg⟩ := placeBlocks G F s M w₂
+    (fun a ha => wpos a _ (rowSub a (gsub ha))) (fun a ha => by
+      have hcost := (mem_filter.mp ha).2
+      have gc : G.card ≤ A.card := card_le_card gbsub
+      rw [fcard]
+      exact (Nat.mul_le_mul_right _ (by omega : G.card+A.card ≤ 2*A.card)).trans hcost)
+  let B := F ∪ G.image g
+  have bI : B ⊆ I := union_subset fI (by
+    intro b hb
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp hb
+    exact (mem_sdiff.mp (hg a ha).1).1)
+  have bCost : B.card ≤ A.card + G.card := by
+    unfold B
+    exact (card_union_le _ _).trans (Nat.add_le_add fcard.le card_image_le)
+
+  -- Reuse the original source-atom credit scheme. Every atom of the
+  -- anchor row is paid by f(a₀), since S(a₀)=∅ and w₁(a₀)=a₀.
+  let T := atoms A
+  let paid := T.filter (fun x => x.2 ∉ S x.1 ∨ x.1 ∈ G)
+  let value (p a : ℕ) := a.factorization p
+  let exponent (x : ℕ × ℕ) := x.1.factorization x.2
+  have atom {a p : ℕ} : (a,p) ∈ T ↔ a ∈ A ∧ p ∈ a.primeFactors := by
+    simp [T,atoms,mem_biUnion,mem_image]
+  have missing (x : ℕ × ℕ) (hx : x ∈ T \ paid) :
+      x.1 ∈ R \ G ∧ x.2 ∈ S x.1 := by
+    obtain ⟨hT,hp⟩ := mem_sdiff.mp hx
+    have ne : ¬(x.2 ∉ S x.1 ∨ x.1 ∈ G) :=
+      fun h => hp (mem_filter.mpr ⟨hT,h⟩)
+    push Not at ne
+    have hxR : x.1 ∈ R := by
+      by_contra nr
+      have : S x.1 = ∅ := by simp [S,nr]
+      exact (by simpa [this] using ne.1)
+    exact ⟨mem_sdiff.mpr ⟨hxR,ne.2⟩,ne.1⟩
+  have unplacedCost : (T \ paid).card ≤ (R \ G).card := by
+    apply card_le_card_of_injOn Prod.fst
+    · exact fun x hx => (missing x hx).1
+    · intro x hx y hy eq
+      have ha : x.1 ∈ R := (mem_sdiff.mp (missing x hx).1).1
+      have notGood := (mem_sdiff.mp (missing x hx).1).2
+      have cap := secondBudget ⟨x.1,ha⟩
+      have singleton : (S x.1).card ≤ 1 := by
+        rcases cap with h | h
+        · exact (notGood (mem_filter.mpr ⟨ha,by
+            simpa only [w₂,S,dif_pos ha] using h⟩)).elim
+        · simpa only [S,dif_pos ha] using h
+      have hyS : y.2 ∈ S x.1 := eq ▸ (missing y hy).2
+      exact Prod.ext eq (card_le_one.mp singleton _ (missing x hx).2 _ hyS)
+
+  have layer {a p b : ℕ} {D : Finset ℕ} (hb : b ∈ I)
+      (hp : p ∈ D) (prime : p.Prime)
+      (dvd : (∏ q ∈ D, q^a.factorization q) ∣ b) :
+      a.factorization p ≤ b.factorization p := by
+    have nz := (Nat.zero_le s |>.trans_lt (mem_Ioc.mp hb).1).ne'
+    exact (prime.pow_dvd_iff_le_factorization nz).mp ((dvd_prod_of_mem _ hp).trans dvd)
+  let loc (x : ℕ × ℕ) := if x.2 ∈ S x.1 then g x.1 else f x.1
+  have credit (p : ℕ) (_ : p ∈ T.image Prod.snd) (j : ℕ) :
+      chargeCount paid Prod.snd exponent p j ≤ level B (value p) j := by
+    unfold chargeCount level
+    apply card_le_card_of_injOn loc
+    · intro x hx
+      obtain ⟨hp, base, hj⟩ := mem_filter.mp hx
+      obtain ⟨hT, hpaid⟩ := mem_filter.mp hp
+      have aA := (atom.mp hT).1
+      have prime := Nat.prime_of_mem_primeFactors (atom.mp hT).2
+      have jx : j ≤ x.1.factorization x.2 := hj
+      by_cases hs : x.2 ∈ S x.1
+      · have ga : x.1 ∈ G := hpaid.resolve_left (not_not_intro hs)
+        have gb : g x.1 ∈ B := mem_union_right _ (mem_image_of_mem _ ga)
+        have hval := layer (bI gb) hs prime (hg x.1 ga).2
+        exact mem_filter.mpr ⟨by simpa only [loc,if_pos hs] using gb,by
+          simpa only [loc,if_pos hs,value,← base] using jx.trans hval⟩
+      · have fb : f x.1 ∈ B := mem_union_left _ (mem_image_of_mem _ aA)
+        have ps := mem_sdiff.mpr ⟨(atom.mp hT).2,hs⟩
+        have hval := layer (bI fb) ps prime (hf x.1 aA).2
+        exact mem_filter.mpr ⟨by simpa only [loc,if_neg hs] using fb,by
+          simpa only [loc,if_neg hs,value,← base] using jx.trans hval⟩
+    · intro x hx y hy eq
+      obtain ⟨hx, xp, _⟩ := mem_filter.mp hx
+      obtain ⟨hy, yp, _⟩ := mem_filter.mp hy
+      obtain ⟨xt, xa⟩ := mem_filter.mp hx
+      obtain ⟨yt, ya⟩ := mem_filter.mp hy
+      have xy : x.2 = y.2 := xp.trans yp.symm
+      by_cases xs : x.2 ∈ S x.1 <;> by_cases ys : y.2 ∈ S y.1
+      · rw [show loc x = g x.1 from if_pos xs, show loc y = g y.1 from if_pos ys] at eq
+        exact Prod.ext (ginj (xa.resolve_left (not_not_intro xs))
+          (ya.resolve_left (not_not_intro ys)) eq) xy
+      · have xf := (mem_sdiff.mp (hg x.1 (xa.resolve_left (not_not_intro xs))).1).2
+        have yf : f y.1 ∈ F := mem_image_of_mem _ (atom.mp yt).1
+        rw [show loc x = g x.1 from if_pos xs, show loc y = f y.1 from if_neg ys] at eq
+        exact (xf (by rwa [eq])).elim
+      · have yf := (mem_sdiff.mp (hg y.1 (ya.resolve_left (not_not_intro ys))).1).2
+        have xf : f x.1 ∈ F := mem_image_of_mem _ (atom.mp xt).1
+        rw [show loc x = f x.1 from if_neg xs, show loc y = g y.1 from if_pos ys] at eq
+        exact (yf (by rwa [← eq])).elim
+      · rw [show loc x = f x.1 from if_neg xs, show loc y = f y.1 from if_neg ys] at eq
+        exact Prod.ext (finj (atom.mp xt).1 (atom.mp yt).1 eq) xy
+  have capacity (p : ℕ) (hp : p ∈ T.image Prod.snd) (j : ℕ) :
+      chargeCount T Prod.snd exponent p j ≤ level I (value p) j := by
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp hp
+    exact atomCapacity hAM s x.2 j (Nat.prime_of_mem_primeFactors (atom.mp hx).2)
+  obtain ⟨C,cI,_,cost,levels⟩ := coverFromCredits (T.image Prod.snd) I B bI T paid
+    (filter_subset _ _) value Prod.snd exponent capacity credit
+  have partition : (R \ G).card + G.card = R.card :=
+    card_sdiff_add_card_eq_card gsub
+  refine ⟨C,cI,by omega,?_⟩
+  apply productOfLevelCover A C
+    (fun a ha => (mem_Ioc.mp (hAM ha)).1.ne')
+    (fun b hb => (Nat.zero_le s |>.trans_lt (mem_Ioc.mp (cI hb)).1).ne')
+  intro p _ j hj
+  by_cases hp : p ∈ T.image Prod.snd
+  · rw [← charge_eq_level A p j hj]
+    exact levels p hp j
+  · have zero : level A (value p) j = 0 := by
+      apply card_eq_zero.mpr
+      apply filter_false_of_mem
+      intro a ha hlevel
+      apply hp
+      refine mem_image.mpr ⟨(a,p),atom.mpr ⟨ha,?_⟩,rfl⟩
+      rw [← Nat.support_factorization,Finsupp.mem_support_iff]
+      exact (hj.trans_le hlevel).ne'
+    rw [zero]
+    exact Nat.zero_le _
+
+#print axioms cover_wide_interval_strict
+
 end Erdos708.WideIntervalUpper
