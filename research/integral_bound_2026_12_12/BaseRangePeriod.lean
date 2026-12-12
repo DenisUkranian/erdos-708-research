@@ -38,8 +38,7 @@ private theorem range_shift (first M T : Nat) :
   | succ k ih =>
     simp only [List.range'_succ, List.map_cons]
     rw [ih]
-    congr 1
-    omega
+    simp [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
 
 theorem covered_shift_period (n T M start : Nat)
     (h : Covered n T (List.range' (start + 1) M)) :
@@ -53,7 +52,8 @@ theorem covered_shift_period (n T M start : Nat)
   have hnodup' : (B.map f).Nodup := by
     apply hnodup.map
     intro x y he
-    exact Nat.add_right_cancel he
+    intro eq
+    exact he (Nat.add_right_cancel eq)
   refine ⟨B.map f, hmap, hnodup', ?_, ?_⟩
   · simpa using hcard
   · exact product_dvd_shift T B hdiv
