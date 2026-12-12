@@ -90,7 +90,7 @@ theorem integer_exponent_bound_of_minimal_failure
     apply hFailure C hc
     omega
   obtain ⟨b,hb,hmin,hpower⟩ :=
-    exists_min_allocated_factor B allocated hBnonempty
+    exists_min_allocated_factor B allocated ⟨w,hw⟩
   have hSourceBound : (∏ a ∈ A, a) ≤ M^(k+1) := by
     simpa only [hAcard] using source_product_le_power A M
       (fun a ha => (hA a ha).2)
