@@ -66,7 +66,7 @@ theorem prime_power_exceeds_interval
     calc
       E^(21*k) = (E^21)^k := by rw [pow_mul]
       _ ≤ (p^(10*(E-2)))^k := Nat.pow_le_pow_left hkernel k
-      _ = p^((10*(E-2))*k) := by rw [pow_mul]
+      _ = p^((10*(E-2))*k) := (pow_mul p (10*(E-2)) k).symm
   have hEbound : E^(10*(2*k+1)) ≤ p^((10*(E-2))*k) :=
     hE1.trans hE2
   have htenth :
