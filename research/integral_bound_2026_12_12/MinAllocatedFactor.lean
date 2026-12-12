@@ -23,7 +23,7 @@ private theorem uniform_power_le_product
         intro x hx
         exact hlower x (by simp [hx])
       have hprod := ih htail
-      rw [Finset.card_insert_of_not_mem hb, Finset.prod_insert hb, pow_succ]
+      rw [Finset.card_insert_of_notMem hb, Finset.prod_insert hb, pow_succ]
       simpa only [mul_comm] using Nat.mul_le_mul hprod hhead
 
 /-- One selected position carries a factor d whose m-th power does
@@ -67,7 +67,7 @@ theorem multiplicity_at_least_two
       (p * d) ^ (2 * k + 1) =
         (p * d ^ (2 * k + 1)) * (p * p) ^ k := by
     rw [mul_pow, hexp]
-    ac_rfl
+    ring
   have hpower : (p * p) ^ k ≤ M ^ k :=
     Nat.pow_le_pow_left hroot k
   have hproduct : (p * d ^ (2 * k + 1)) * (p * p) ^ k ≤
