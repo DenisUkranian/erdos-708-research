@@ -79,7 +79,7 @@ theorem forced_multiples_of_failed_cover
     · exact hBI (erase_subset _ _ hy)
   have hc : C.card ≤ B.card := by
     dsimp [C]
-    rw [card_insert_of_not_mem hxnot, card_erase_of_mem hb]
+    rw [Finset.card_insert_of_notMem hxnot, card_erase_of_mem hb]
     omega
   have hd : D ∣ ∏ y ∈ C, y :=
     replacement_covers B allocated D p b x hb hxB halloc hD hpx
@@ -117,14 +117,25 @@ theorem forced_integer_product_bound
       C.card ≤ B.card → ¬ D ∣ ∏ y ∈ C, y)
     (hexact : (∑ y ∈ B, y.factorization p) = E - 1) :
     M < (p * allocated b) * E := by
-  have hq : 0 < p * allocated b := Nat.mul_pos hp.pos hd
-  have hfloor := forced_prime_exponent_from_failure s M D E p b hp hE
-    B hBI hb allocated hd halloc hD failure hexact
-  have hEbound : M / (p * allocated b) + 1 ≤ E := by omega
-  have hproduct := Nat.mul_le_mul_right (p * allocated b) hEbound
-  have hrem := Nat.mod_lt M hq
-  have hdiv := Nat.mod_add_div M (p * allocated b)
-  omega
+  let q := p * allocated b
+  have hq : 0 < q := Nat.mul_pos hp.pos hd
+  have hfloor : M / q < E := by
+    simpa [q] using forced_prime_exponent_from_failure s M D E p b hp hE
+      B hBI hb allocated hd halloc hD failure hexact
+  have hEbound : M / q + 1 ≤ E := by omega
+  have hdiv : M = (M / q) * q + M % q := by
+    simpa [Nat.add_comm, Nat.mul_comm] using (Nat.mod_add_div M q).symm
+  have hstrict : M < (M / q + 1) * q := by
+    calc
+      M = (M / q) * q + M % q := hdiv
+      _ < (M / q) * q + q := Nat.add_lt_add_left (Nat.mod_lt M hq) _
+      _ = (M / q + 1) * q := by ring
+  have hbound : M < q * E := by
+    calc
+      M < (M / q + 1) * q := hstrict
+      _ ≤ E * q := Nat.mul_le_mul_right q hEbound
+      _ = q * E := Nat.mul_comm E q
+  simpa [q] using hbound
 
 #print axioms replacement_covers
 #print axioms forced_multiples_of_failed_cover
