@@ -36,6 +36,7 @@ jobs:
           lean_lib PairCoverPipeline
           lean_lib IntervalLevelCover
           lean_lib WideIntervalUpper
+          lean_lib FiniteCofactorHall
           lean_lib IntegralBoundStart
           lean_lib IntegralLedger
           lean_lib SamplingGap
@@ -51,6 +52,11 @@ jobs:
           cp research/formalization_2026_12_04/PairCoverPipeline.lean /tmp/ep708wide/PairCoverPipeline.lean
           cp research/formalization_2026_12_04/IntervalLevelCover.lean /tmp/ep708wide/IntervalLevelCover.lean
           cp research/article_2026_12_04/WideIntervalUpper.lean /tmp/ep708wide/WideIntervalUpper.lean
+          cp research/integral_bound_2026_12_12/FiniteCofactorHall.lean /tmp/ep708wide/FiniteCofactorHall.lean
+          # Exact source identity with the triggering Git commit:
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show "HEAD:research/article_2026_12_04/WideIntervalUpper.lean" | cmp - /tmp/ep708wide/WideIntervalUpper.lean
+          grep -q "theorem cover_wide_interval_strict" /tmp/ep708wide/WideIntervalUpper.lean
           for name in IntegralBoundStart IntegralLedger SamplingGap LayerCount StrictPower Surplus ProductCover IntervalSupply FinalReduction NarrowReduction WideRangeBridge; do
             cp "research/integral_bound_2026_12_12/${name}.lean" "/tmp/ep708wide/${name}.lean"
           done
@@ -62,8 +68,13 @@ jobs:
           lake update
           lake exe cache get
           lake build WideIntervalUpper
+          lake build FiniteCofactorHall
           lake build WideRangeBridge
           lake env lean WideIntervalUpper.lean | tee /tmp/wide-axioms.txt
+          grep -q "cover_wide_interval_strict' depends on axioms:" /tmp/wide-axioms.txt
           ! grep -q sorryAx /tmp/wide-axioms.txt
+          lake env lean FiniteCofactorHall.lean | tee /tmp/hall-axioms.txt
+          grep -q "match_avoiding_two_anchors' depends on axioms:" /tmp/hall-axioms.txt
+          ! grep -q sorryAx /tmp/hall-axioms.txt
           lake env lean WideRangeBridge.lean | tee /tmp/bridge-axioms.txt
           ! grep -q sorryAx /tmp/bridge-axioms.txt
