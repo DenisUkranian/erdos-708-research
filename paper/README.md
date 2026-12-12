@@ -2,7 +2,7 @@
 
 [Read the paper](EP708_Integral_Bound.pdf) · [TeX source](EP708_Integral_Bound.tex) · [Lean proof](../lean/STRICT.md)
 
-The [square-root follow-up](SquareRoot.pdf) is a separate proposal for independent review. Its [source](SquareRoot.md) states which results have formal checks.
+The [square-root follow-up](SquareRoot.pdf) is a separate proposal for independent review. The [source](SquareRoot.md) records the status at drafting. See the [updated Lean proof map](../lean/SQUARE_ROOT.md#price-estimates) for later checks and the remaining hypothesis.
 
 This is the original research draft dated 12 December 2026. Its preliminary status line predates the [completed Lean proof of the theorem](../lean/src/StrictResult.lean). The formal proof uses a different large-length estimate. The written argument remains available for independent mathematical review.
 

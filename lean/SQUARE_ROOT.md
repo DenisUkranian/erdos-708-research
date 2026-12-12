@@ -9,7 +9,7 @@ $$
 2n-\sqrt{6n}+\tfrac12<g(n)\le 2n-1.
 $$
 
-The [limit theorems](src/SquareRootLimit.lean) include $g(n)/n\to 2$ and $D(n)=O(\sqrt n)$. The other direction $D(n)=\Omega(\sqrt n)$ remains open in this development. The final section specifies the remaining cases.
+The [limit theorems](src/SquareRootLimit.lean) include $g(n)/n\to 2$ and $D(n)=O(\sqrt n)$. The other direction $D(n)=\Omega(\sqrt n)$ remains open in this development. The [price estimates](#price-estimates) below give a second route to the remaining direction.
 
 See the [comparison with earlier work](../PRIORITY.md), including the sharper semiprime results of Tripodo and Chen.
 
@@ -123,3 +123,33 @@ squareRootLaw_iff_residual   : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ Resi
 The estimate on this smaller family remains open.
 
 [Build guide](README.md) · [Audit](audit/AuditSquareRoot.lean) · [Transcript](audit/square-root-replay.txt)
+
+## Price estimates
+
+The [new reduction](src/RootEstimates.lean) proves `Root.PriceEstimates → SquareRootLaw`. **The premise is open.** The [audit](audit/square-root-replay.txt) prints the records, hypotheses, theorem types and axiom lists. This route uses the [draft](../paper/SquareRoot.md) with a quadratic formulation that avoids ceiling operations.
+
+For an integer $C$, take the least positive $n$ with $n>(C D(n))^2$ and an instance attaining $g(n)$. If the law fails, such a [record](src/RootRecords.lean) exists for every $C$. For $C\ge5$ it has $C^2<n$ and $M<(2n)^5$. The [deletion argument](src/RootPrivate.lean) bounds a private prime in a failing divisor by $2n$.
+
+### Checked finite estimates
+
+* [Row classification](src/WeightedRows.lean) and [counting](src/WeightedCount.lean) work for arbitrary prime prices in $[0,1]$. If $k$ bounds $\lfloor M/p^j\rfloor$ whenever $p^j\le M$ and $jz_p>33/20$, then
+
+$$
+ n\le N_{\rm low}+kN_{\rm pow}+100S^2+(N_{\rm light}+10G/9)^2.
+$$
+
+Here $N_{\rm low}$ counts source integers of uncapped weight below $39/20$, $N_{\rm pow}$ counts bases of the indicated powers, and $N_{\rm light}$ counts primes up to $\sqrt M$ of price at least $19/20$. The [pure power charge](src/RootCharge.lean) bounds both prime counts by $10/3$ times `remainder`.
+* $S$ is the sum of capped hinges. $G$ here denotes the [gain](src/PrimeReturn.lean) in the sum of uncapped hinges of capped weights when large primes are restored. The proof handles coincident sites.
+* For $M\ge2401$ and prices with a common denominator on primes up to $M$, the [scaled comparison](src/RootGap.lean) gives $S\le2F$ and $G\le F+E$, where $F$ is the draft's comparison gap and $E$ is the increase of the source excess.
+* [Cofactor counting](src/RootFibers.lean) bounds $E$ by a weighted sum over $d\le\sqrt M$. If each positive-weight cofactor has a list of interval multiples of size at least the number of products $dq\le M$ with supported primes $q>\sqrt M$ divided by $L$, and each site occurs on at most $L$ lists, then $E\le L^2 S$.
+
+### Open input
+
+For all sufficiently large $C$ and every such narrow record, construct one system of supported rational prices, a width $k$ and lists with parameter $L$ satisfying the conditions above and, with $r=\lfloor\sqrt n\rfloor$,
+
+$$
+ 2N_{\rm low}\le n,\quad 100k\le r,\quad 400\,\mathrm{remainder}\le r,
+ \quad 200F\le r,\quad 400L^2F\le r.
+$$
+
+These require the rounding and weight estimates in Sections 2–5 and the sieve construction in the appendix. Lean proves that the simultaneous bounds contradict the finite row count. No specific saving constant follows from this conditional argument.

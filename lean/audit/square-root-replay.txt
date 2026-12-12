@@ -146,3 +146,128 @@ Erdos708.IntegralBound.hot_capped_triples (A : Finset ℕ) (M s : ℕ) (P : Fins
 'Erdos708.IntegralBound.hot_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.hot_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos708.IntegralBound.hot_capped_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Erdos708.IntegralBound.Root.Record (C n : ℕ) (A : Finset ℕ) (M s : ℕ) : Prop
+number of parameters: 5
+fields:
+  Erdos708.IntegralBound.Root.Record.pos : 0 < n
+  Erdos708.IntegralBound.Root.Record.size : A.card = n
+  Erdos708.IntegralBound.Root.Record.top : M ∈ A
+  Erdos708.IntegralBound.Root.Record.bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M
+  Erdos708.IntegralBound.Root.Record.attains : tau A M s = g n
+  Erdos708.IntegralBound.Root.Record.fails : (C * deficit n) ^ 2 < n
+  Erdos708.IntegralBound.Root.Record.prior : ∀ m < n, 0 < m → m ≤ (C * deficit m) ^ 2
+constructor:
+  Erdos708.IntegralBound.Root.Record.mk {C n : ℕ} {A : Finset ℕ} {M s : ℕ} (pos : 0 < n) (size : A.card = n)
+    (top : M ∈ A) (bound : ∀ a ∈ A, 2 ≤ a ∧ a ≤ M) (attains : tau A M s = g n) (fails : (C * deficit n) ^ 2 < n)
+    (prior : ∀ m < n, 0 < m → m ≤ (C * deficit m) ^ 2) : Root.Record C n A M s
+def Erdos708.IntegralBound.Root.mass : Finset ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun P z a => ∑ p ∈ P, z p * ↑(a.factorization p)
+def Erdos708.IntegralBound.Root.low : Finset ℕ → Finset ℕ → (ℕ → ℝ) → Finset ℕ :=
+fun A P z => {a ∈ A | Root.mass P z a < 39 / 20}
+def Erdos708.IntegralBound.Root.powers : Finset ℕ → (ℕ → ℝ) → ℕ → Finset ℕ :=
+fun P z M => {p ∈ P | ∃ j, p ^ j ≤ M ∧ 33 / 20 < z p * ↑j}
+def Erdos708.IntegralBound.Root.cost : Finset ℕ → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun P z M s => ∑ x ∈ Finset.Ioc s (s + M), min 1 (max (hotCapped P z x - 1) 0)
+def Erdos708.IntegralBound.Root.remainder : Finset ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun P z M => ∑ p ∈ P, max (Root.pure p M (z p) - (1 - z p)) 0
+def Erdos708.IntegralBound.Root.gain : Finset ℕ → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun P z M s => ∑ x ∈ Finset.Ioc s (s + M), (max (hotCapped P z x - 1) 0 - max (hotCapped (Root.small P M) z x - 1) 0)
+def Erdos708.IntegralBound.Root.gap : Finset ℕ → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun P z M s => ∑ x ∈ Finset.Ioc s (s + M), max (hotCapped P z x - 1) 0 - Root.excess P z M
+def Erdos708.IntegralBound.Root.fiber : Finset ℕ → ℕ → ℕ → Finset ℕ :=
+fun P M d => Finset.image (fun q => q * d) ({q ∈ P | M < q * q ∧ q * d ≤ M})
+structure Erdos708.IntegralBound.Root.Lists (P : Finset ℕ) (z : ℕ → ℝ) (M s L : ℕ) (B : ℕ → Finset ℕ) : Prop
+number of parameters: 6
+fields:
+  Erdos708.IntegralBound.Root.Lists.sites : ∀ d ∈ Root.cofactors M, ∀ x ∈ B d, x ∈ Finset.Ioc s (s + M) ∧ d ∣ x
+  Erdos708.IntegralBound.Root.Lists.many : ∀ d ∈ Root.cofactors M,
+      1 < hotCapped P z d → (Root.fiber P M d).card ≤ L * (B d).card
+  Erdos708.IntegralBound.Root.Lists.overlap : ∀ x ∈ Finset.Ioc s (s + M), {d ∈ Root.cofactors M | x ∈ B d}.card ≤ L
+constructor:
+  Erdos708.IntegralBound.Root.Lists.mk {P : Finset ℕ} {z : ℕ → ℝ} {M s L : ℕ} {B : ℕ → Finset ℕ}
+    (sites : ∀ d ∈ Root.cofactors M, ∀ x ∈ B d, x ∈ Finset.Ioc s (s + M) ∧ d ∣ x)
+    (many : ∀ d ∈ Root.cofactors M, 1 < hotCapped P z d → (Root.fiber P M d).card ≤ L * (B d).card)
+    (overlap : ∀ x ∈ Finset.Ioc s (s + M), {d ∈ Root.cofactors M | x ∈ B d}.card ≤ L) : Root.Lists P z M s L B
+structure Erdos708.IntegralBound.Root.Estimates (n : ℕ) (A P : Finset ℕ) (z : ℕ → ℝ) (M s k : ℕ) : Prop
+number of parameters: 7
+fields:
+  Erdos708.IntegralBound.Root.Estimates.prime : ∀ p ∈ P, Nat.Prime p
+  Erdos708.IntegralBound.Root.Estimates.unit : ∀ p ∈ P, 0 ≤ z p ∧ z p ≤ 1
+  Erdos708.IntegralBound.Root.Estimates.localize : ∀ p ∈ P, ∀ (j : ℕ), p ^ j ≤ M → 33 / 20 < z p * ↑j → M / p ^ j ≤ k
+  Erdos708.IntegralBound.Root.Estimates.few : 2 * (Root.low A P z).card ≤ n
+  Erdos708.IntegralBound.Root.Estimates.width : 100 * k ≤ n.sqrt
+  Erdos708.IntegralBound.Root.Estimates.budget : 400 * Root.remainder P z M ≤ ↑n.sqrt
+  Erdos708.IntegralBound.Root.Estimates.support : ∀ p ∈ P, p ≤ M
+  Erdos708.IntegralBound.Root.Estimates.scaled : Root.Scaled P z
+  Erdos708.IntegralBound.Root.Estimates.comparisonGap : 200 * Root.gap P z M s ≤ ↑n.sqrt
+  Erdos708.IntegralBound.Root.Estimates.sieve : ∃ L B,
+      Root.Lists P z M s L B ∧ 400 * ↑L ^ 2 * Root.gap P z M s ≤ ↑n.sqrt
+constructor:
+  Erdos708.IntegralBound.Root.Estimates.mk {n : ℕ} {A P : Finset ℕ} {z : ℕ → ℝ} {M s k : ℕ}
+    (prime : ∀ p ∈ P, Nat.Prime p) (unit : ∀ p ∈ P, 0 ≤ z p ∧ z p ≤ 1)
+    (localize : ∀ p ∈ P, ∀ (j : ℕ), p ^ j ≤ M → 33 / 20 < z p * ↑j → M / p ^ j ≤ k)
+    (few : 2 * (Root.low A P z).card ≤ n) (width : 100 * k ≤ n.sqrt) (budget : 400 * Root.remainder P z M ≤ ↑n.sqrt)
+    (support : ∀ p ∈ P, p ≤ M) (scaled : Root.Scaled P z) (comparisonGap : 200 * Root.gap P z M s ≤ ↑n.sqrt)
+    (sieve : ∃ L B, Root.Lists P z M s L B ∧ 400 * ↑L ^ 2 * Root.gap P z M s ≤ ↑n.sqrt) : Root.Estimates n A P z M s k
+def Erdos708.IntegralBound.Root.PriceEstimates : Prop :=
+∀ᶠ (C : ℕ) in atTop,
+  ∀ (n : ℕ) (A : Finset ℕ) (M s : ℕ), Root.Record C n A M s → M < (2 * n) ^ 5 → ∃ P z k, Root.Estimates n A P z M s k
+Erdos708.IntegralBound.Root.records (h : ¬SquareRootLaw) (C : ℕ) : ∃ n A M s, Root.Record C n A M s
+'Erdos708.IntegralBound.Root.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Record.narrow {C n M s : ℕ} {A : Finset ℕ} (r : Root.Record C n A M s) (hc : 5 ≤ C) :
+  M < (2 * n) ^ 5
+'Erdos708.IntegralBound.Root.Record.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Record.step {C n M s : ℕ} {A : Finset ℕ} (r : Root.Record C n A M s) (hc : 0 < C)
+  (hn : 1 < n) : g (n - 1) + 1 < g n
+'Erdos708.IntegralBound.Root.Record.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.Record.private_bound {C n M s : ℕ} {A : Finset ℕ} (r : Root.Record C n A M s) (hc : 1 ≤ C)
+  (a q d T : ℕ) (ha : a ∈ A) (pr : Nat.Prime q) (da : q * d ∣ a) (rest : T ∣ ∏ x ∈ A.erase a, x) (priv : ¬q ∣ T)
+  (fails : ∀ X ⊆ Finset.Ioc s (s + M), X.card < g n → ¬q * d * T ∣ ∏ x ∈ X, x) : q ≤ 2 * n
+'Erdos708.IntegralBound.Root.Record.private_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.classify (P : Finset ℕ) (z : ℕ → ℝ) (pr : ∀ p ∈ P, Nat.Prime p)
+  (hz : ∀ p ∈ P, 0 ≤ z p ∧ z p ≤ 1) (a : ℕ) (ha : 0 < a) (high : 39 / 20 ≤ Root.mass P z a) :
+  Root.strong P z a ∨
+    Root.marked P z a ∨
+      3 ≤ a.primeFactorsList.length ∧ 19 / 10 ≤ hotCapped P z a ∨
+        ∃ p ∈ P, ∃ q ∈ P, a = p * q ∧ 19 / 20 ≤ z p ∧ 19 / 20 ≤ z q
+'Erdos708.IntegralBound.Root.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.large_return (P : Finset ℕ) (z : ℕ → ℝ) (M s : ℕ) (pr : ∀ p ∈ P, Nat.Prime p)
+  (hz : ∀ p ∈ P, 0 ≤ z p) : 9 / 10 * ↑(Root.large P z M).card ≤ Root.gain P z M s
+'Erdos708.IntegralBound.Root.large_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.power_count (A P : Finset ℕ) (z : ℕ → ℝ) (M k : ℕ) (ha : A ⊆ Finset.Ioc 0 M)
+  (pr : ∀ p ∈ P, Nat.Prime p) (localize : ∀ p ∈ P, ∀ (j : ℕ), p ^ j ≤ M → 33 / 20 < z p * ↑j → M / p ^ j ≤ k) :
+  (Finset.filter (Root.strong P z) A).card ≤ (Root.powers P z M).card * k
+'Erdos708.IntegralBound.Root.power_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.row_count (A P : Finset ℕ) (z : ℕ → ℝ) (M s k : ℕ) (ha : A ⊆ Finset.Ioc 0 M)
+  (pr : ∀ p ∈ P, Nat.Prime p) (hz : ∀ p ∈ P, 0 ≤ z p ∧ z p ≤ 1)
+  (localize : ∀ p ∈ P, ∀ (j : ℕ), p ^ j ≤ M → 33 / 20 < z p * ↑j → M / p ^ j ≤ k) :
+  ↑A.card ≤
+    ↑(Root.low A P z).card + ↑(Root.powers P z M).card * ↑k + (10 * Root.cost P z M s) ^ 2 +
+      (↑(Root.lights P z M).card + 10 / 9 * Root.gain P z M s) ^ 2
+'Erdos708.IntegralBound.Root.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.charge_count (P : Finset ℕ) (z : ℕ → ℝ) (M : ℕ) (pr : ∀ p ∈ P, Nat.Prime p)
+  (hi : ∀ p ∈ P, z p ≤ 1) : 3 / 10 * ↑(Root.powers P z M).card ≤ Root.remainder P z M
+'Erdos708.IntegralBound.Root.charge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.lights_subset (P : Finset ℕ) (z : ℕ → ℝ) (M : ℕ) : Root.lights P z M ⊆ Root.powers P z M
+'Erdos708.IntegralBound.Root.lights_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.comparison (P : Finset ℕ) (z : ℕ → ℝ) (M s : ℕ) (hm : 2401 ≤ M) (pr : ∀ p ∈ P, Nat.Prime p)
+  (pm : ∀ p ∈ P, p ≤ M) (hi : ∀ p ∈ P, z p ≤ 1) (sc : Root.Scaled P z) : Root.cost P z M s ≤ 2 * Root.gap P z M s
+'Erdos708.IntegralBound.Root.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.gain_le (P : Finset ℕ) (z : ℕ → ℝ) (M s : ℕ) (hm : 2401 ≤ M) (pr : ∀ p ∈ P, Nat.Prime p)
+  (pm : ∀ p ∈ P, p ≤ M) (hi : ∀ p ∈ P, z p ≤ 1) (sc : Root.Scaled P z) :
+  Root.gain P z M s ≤ Root.gap P z M s + (Root.excess P z M - Root.excess (Root.small P M) z M)
+'Erdos708.IntegralBound.Root.gain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.fiber_bound (P : Finset ℕ) (z : ℕ → ℝ) (M : ℕ) (pr : ∀ p ∈ P, Nat.Prime p)
+  (nn : ∀ p ∈ P, 0 ≤ z p) :
+  Root.excess P z M - Root.excess (Root.small P M) z M ≤
+    ∑ d ∈ Root.cofactors M, ↑(Root.fiber P M d).card * Root.layer (hotCapped P z d)
+'Erdos708.IntegralBound.Root.fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.sieve_bound (P : Finset ℕ) (z : ℕ → ℝ) (M s L : ℕ) (B : ℕ → Finset ℕ)
+  (pr : ∀ p ∈ P, Nat.Prime p) (nn : ∀ p ∈ P, 0 ≤ z p) (ls : Root.Lists P z M s L B) :
+  Root.excess P z M - Root.excess (Root.small P M) z M ≤ ↑L ^ 2 * Root.cost P z M s
+'Erdos708.IntegralBound.Root.sieve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.incompatible {n M s k : ℕ} {A P : Finset ℕ} {z : ℕ → ℝ} (hm : 2401 ≤ M) (hn : 0 < n)
+  (size : A.card = n) (sub : A ⊆ Finset.Ioc 0 M) (e : Root.Estimates n A P z M s k) : False
+'Erdos708.IntegralBound.Root.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos708.IntegralBound.Root.squareRootLaw_of_estimates (h : Root.PriceEstimates) : SquareRootLaw
+'Erdos708.IntegralBound.Root.squareRootLaw_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]

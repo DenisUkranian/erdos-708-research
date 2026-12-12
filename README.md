@@ -35,7 +35,7 @@ The inputs require four copies of each prime. The center supplies two of each. E
 
 [Read the seven-page proof draft](paper/SquareRoot.pdf) · [Source](paper/SquareRoot.md) · [Lean checks](lean/src/HotWeight.lean)
 
-The new argument proposes $2n-g(n)=\Theta(\sqrt n)$ for unrestricted inputs. It counts source rows by differences of interval entries and uses a sieve to bound the number of large primes. The constant is unspecified. **Independent review and full Lean verification are pending.** Lean checks the marked-pair count and the earlier results above. The [formal reduction](lean/src/SupportCore.lean) identifies the outstanding general estimate.
+The new argument proposes $2n-g(n)=\Theta(\sqrt n)$ for unrestricted inputs. It counts source rows by differences of interval entries and uses a sieve to bound the number of large primes. The constant is unspecified. **Independent review and full Lean verification are pending.** Lean now checks the [finite counting argument and conditional conclusion](lean/SQUARE_ROOT.md#price-estimates). The outstanding hypothesis is the existence of suitable prices and lists on first counterexamples.
 
 [Problem statement](https://www.erdosproblems.com/708) · [Proof history and attribution](PRIORITY.md) · [Research archive](https://github.com/DenisUkranian/erdos-708-research/tree/cfb6bd8a34b9af02a5e75ed0377355175dcb400d/research)
 

@@ -3,6 +3,7 @@ import ScopedLaw
 import SupportCore
 import SupportLaw
 import HotWeight
+import RootEstimates
 
 open Erdos708.IntegralBound
 open Filter Asymptotics Real
@@ -116,3 +117,48 @@ example : SquareRootLaw ↔ ∃ K : ℕ, 256 ≤ K ∧ ResidualBound K := square
 #print axioms hot_differences
 #print axioms hot_weight_bound
 #print axioms hot_capped_triples
+
+#print Root.Record
+#print Root.mass
+#print Root.low
+#print Root.powers
+#print Root.cost
+#print Root.remainder
+#print Root.gain
+#print Root.gap
+#print Root.fiber
+#print Root.Lists
+#print Root.Estimates
+#print Root.PriceEstimates
+#check Root.records
+#print axioms Root.records
+#check Root.Record.narrow
+#print axioms Root.Record.narrow
+#check Root.Record.step
+#print axioms Root.Record.step
+#check Root.Record.private_bound
+#print axioms Root.Record.private_bound
+#check Root.classify
+#print axioms Root.classify
+#check Root.large_return
+#print axioms Root.large_return
+#check Root.power_count
+#print axioms Root.power_count
+#check Root.row_count
+#print axioms Root.row_count
+#check Root.charge_count
+#print axioms Root.charge_count
+#check Root.lights_subset
+#print axioms Root.lights_subset
+#check Root.comparison
+#print axioms Root.comparison
+#check Root.gain_le
+#print axioms Root.gain_le
+#check Root.fiber_bound
+#print axioms Root.fiber_bound
+#check Root.sieve_bound
+#print axioms Root.sieve_bound
+#check Root.incompatible
+#print axioms Root.incompatible
+#check Root.squareRootLaw_of_estimates
+#print axioms Root.squareRootLaw_of_estimates
