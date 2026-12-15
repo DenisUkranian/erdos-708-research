@@ -2,90 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Erdős Problem 708 · Denis Paliy</title>
-  <meta name="description" content="Erdős Problem 708. The deficit 2n − g(n) has order √n. Explore a minimum cover, read both preprints and verify the proofs in Lean.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07162a">
+  <title>Erdős Problems · Denis Paliy</title>
+  <meta name="description" content="Explore Erdős problems 506, 634 and 708 with interactive geometric constructions, a divisibility experiment, preprints and proof checks by Denis Paliy.">
   <meta name="author" content="Denis Paliy">
+  <meta name="google-site-verification" content="q1a8_2qVgd2MLT1jb9Q2CIZ07GhmooRBJK14SFGPnp8">
   <link rel="canonical" href="https://denisukranian.github.io/erdos-708-research/">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="example.js"></script>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="tiles.js"></script>
+  <script defer src="knot.js"></script>
+  <script defer src="atlas.js"></script>
 </head>
 <body>
-  <header>
-    <span class="author">Denis Paliy</span>
-    <a href="https://github.com/DenisUkranian/erdos-708-research">GitHub repository <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
-  </header>
-  <main>
-    <article>
-      <p class="eyebrow">Erdős problem 708 <span>·</span> Number theory</p>
-      <h1>How many integers<br>cover a product?</h1>
-      <p class="lead">Take <i>n</i> distinct integers at least 2, with largest value <i>M</i>. In any interval of <i>M</i> consecutive integers, choose as few entries as possible so their product is divisible by the product of the inputs. The largest such minimum is <i>g</i>(<i>n</i>).</p>
-      <section class="result" aria-label="Results verified in Lean">
-        <div class="equation" role="math" aria-label="Two n minus g of n has order square root of n.">
-          2<i>n</i> − <i>g</i>(<i>n</i>) = <strong>Θ(√<span class="over"><i>n</i></span>)</strong>
-        </div>
-        <p>For every <i>n</i> ≥ 1, <span class="bound" role="math" aria-label="two n minus the square root of six n plus one half is less than g of n, which is at most two n minus one.">2<i>n</i> − √<span class="over">6<i>n</i></span> + ½ &lt; <i>g</i>(<i>n</i>) ≤ 2<i>n</i> − 1.</span></p>
-      </section>
-      <nav aria-label="Research materials">
-        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/EP708_Integral_Bound.pdf">Strict bound <span>PDF</span></a>
-        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/SquareRoot.pdf">Square-root law <span>PDF</span></a>
-        <a href="https://github.com/DenisUkranian/erdos-708-research/tree/main/lean">Verify in Lean <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
-        <a href="#example">Try the example <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16"><path d="M8 1v13M2.5 8.5 8 14l5.5-5.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
-      </nav>
-    </article>
-
-    <section id="example">
-      <p class="eyebrow">A minimum cover</p>
-      <h2>Six inputs, seven entries</h2>
-      <p>Pair the primes 17, 19 and 23 in all six ways, including squares. The inputs 289, 323, 361, 391, 437 and 529 have product 17⁴ · 19⁴ · 23⁴.</p>
-      <p>Center the 529 entries at <i>c</i> = (17 · 19 · 23)² = 55,190,041. Toggle an offset from <i>c</i> to see which factors are missing.</p>
-      <div class="demo">
-        <div class="topline"><span>Offsets from the center</span><button type="button" id="reset">Restore all</button></div>
-        <div class="positions" aria-label="Select interval entries" role="group">
-          <button type="button" data-offset="-23" aria-pressed="true">−23</button>
-          <button type="button" data-offset="-19" aria-pressed="true">−19</button>
-          <button type="button" data-offset="-17" aria-pressed="true">−17</button>
-          <button type="button" data-offset="0" aria-pressed="true">0</button>
-          <button type="button" data-offset="17" aria-pressed="true">+17</button>
-          <button type="button" data-offset="19" aria-pressed="true">+19</button>
-          <button type="button" data-offset="23" aria-pressed="true">+23</button>
-        </div>
-        <div class="meters" aria-label="Copies of each prime">
-          <div data-prime="17"><span>17</span><span class="bar"></span><span class="count">4/4</span></div>
-          <div data-prime="19"><span>19</span><span class="bar"></span><span class="count">4/4</span></div>
-          <div data-prime="23"><span>23</span><span class="bar"></span><span class="count">4/4</span></div>
-        </div>
-        <p id="status" role="status" aria-live="polite">7 entries selected. All twelve prime factors are covered.</p>
-      </div>
-      <noscript>The center and the six entries at offsets ±17, ±19 and ±23 give a minimum cover. Enable JavaScript to change the selection.</noscript>
-      <p><strong>Why seven?</strong> The center supplies six of the twelve prime factors. Every other entry supplies at most one. If it supplied two, their product would divide its distance from the center. Even 17² = 289 exceeds the largest distance, 264.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#home"><img src="mark.svg" width="40" height="40" alt="">Denis Paliy</a>
+  <nav aria-label="Main">
+    <a href="#home" id="nav-home">Problems</a>
+    <a href="#papers" id="nav-papers">Papers</a>
+    <a href="#about" id="nav-about">About</a>
+    <a class="github" href="https://github.com/DenisUkranian" aria-label="Denis Paliy on GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.24c-3.33.72-4.04-1.41-4.04-1.41-.54-1.4-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.46-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.23v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .4Z"/></svg><span>GitHub</span></a>
+  </nav>
+</div></header>
+<main id="main" tabindex="-1">
+  <noscript>
+    <section class="wrap reading">
+      <h1>Erdős Problems</h1><p>Research by Denis Paliy. Enable JavaScript to use the interactive examples.</p>
+      <h2>506 · Determined circles</h2><p>Eight points can determine just 17 circles. For nine points, a regular octagon and its center give 25. <a href="https://github.com/DenisUkranian/erdos-506-circles">Manuscript and checks</a></p>
+      <h2>634 · Triangle tilings</h2><p>A triangle with sides 90, 90 and 140 splits into 280 congruent triangles with sides 5, 6 and 9. <a href="https://github.com/DenisUkranian/erdos-634-tilings">Papers and coordinates</a></p>
+      <h2>708 · Interval products</h2><p>The worst-case saving 2n − g(n) has order √n. <a href="https://github.com/DenisUkranian/erdos-708-research">Papers and Lean proofs</a></p>
     </section>
-
-    <section id="results">
-      <p class="eyebrow">Proof guide</p>
-      <h2>What Lean verifies</h2>
-      <dl>
-        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/StrictResult.lean">Strict bound</a></dt>
-          <dd>At most 2<i>n</i> − 1 entries suffice for any interval of length at least <i>M</i>.</dd></div>
-        <div><dt><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/RootConclusion.lean">Square-root law</a></dt>
-          <dd>For large <i>n</i>, the saving 2<i>n</i> − <i>g</i>(<i>n</i>) lies between two positive constant multiples of √<i>n</i>. In particular, <i>g</i>(<i>n</i>) / <i>n</i> tends to 2.</dd></div>
-        <div><dt>Semiprimes</dt>
-          <dd>For inputs that are products of two primes, including squares, the saving is √<span class="over">6<i>n</i></span> up to a bounded error.</dd></div>
-      </dl>
-      <p>The proof gives no explicit coefficient for the guaranteed saving. The <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/src/SupportCore.lean">proposed bound</a> of at least ⌊√<i>n</i> / 20,000,000⌋ saved entries for large <i>n</i> remains unproved.</p>
-      <nav aria-label="Lean audit logs">
-        <span>Audit logs</span>
-        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/strict-replay.txt">Strict bound</a>
-        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/limit-replay.txt">Ratio limit</a>
-        <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/square-root-replay.txt">Second terms</a>
-      </nav>
-    </section>
-  </main>
-  <footer>
-    <a href="https://www.erdosproblems.com/708">Problem record</a>
-    <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/PRIORITY.md">Earlier work and credits</a>
-    <a href="https://github.com/DenisUkranian/erdos-708-research/actions/workflows/lean.yml">Build log</a>
-    <p>12 December 2026 · AI-assisted preprints for independent review</p>
-  </footer>
-</body>
-</html>
+  </noscript>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Denis Paliy</span><a href="#about">About this research</a><a href="https://www.erdosproblems.com/">Erdős Problems archive</a></div></footer>
+</body></html>
