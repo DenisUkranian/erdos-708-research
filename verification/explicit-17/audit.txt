@@ -1,0 +1,85 @@
+Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Mathlib c5ea00351c28e24afc9f0f84379aa41082b1188f
+DenisUkranian/erdos-708-research 9726e364d0d1a15eb68c1f048c9fec614e08848c
+241 upstream modules. All 3 upstream audit logs matched exactly.
+40 local modules, including Audit708. 54 axiom reports.
+Local Lean inventory SHA-256 290066501edc606c9580bafdab53b9c6bf6724ca98682d2b561ae3a85689a94c
+Erdos708.IntegralBound.Explicit.all_intervals (A : Finset ℕ) (s : ℤ) (hn : 0 < A.card) (ha : ∀ a ∈ A, 2 ≤ a) :
+  ∃ B ⊆ Finset.Ioc s (s + ↑(A.sup id)), B.card + ⌈√↑A.card / 17⌉₊ ≤ 2 * A.card ∧ ↑(∏ a ∈ A, a) ∣ ∏ b ∈ B, b
+Erdos708.IntegralBound.Explicit.all_n (n : ℕ) (hn : 0 < n) :
+  Erdos708.IntegralBound.Article.signedG n + ⌈√↑n / 17⌉₊ ≤ 2 * n
+Erdos708.IntegralBound.Explicit.all_real (n : ℕ) (hn : 0 < n) :
+  √↑n / 17 ≤ 2 * ↑n - ↑(Erdos708.IntegralBound.Article.signedG n)
+Erdos708.IntegralBound.Explicit.integral (n : ℕ) (hn : 0 < n) :
+  n ≤ (17 * (2 * n - Erdos708.IntegralBound.Article.signedG n)) ^ 2
+Erdos708.IntegralBound.Explicit.starting_at_290 (n : ℕ) (h : 290 ≤ n) :
+  Erdos708.IntegralBound.Article.signedG n + 2 ≤ 2 * n
+def Erdos708.IntegralBound.Article.signedSizes : Finset ℕ → ℤ → Set ℕ :=
+fun A s => {k | ∃ B ⊆ Finset.Ioc s (s + ↑(A.sup id)), B.card = k ∧ ↑(∏ a ∈ A, a) ∣ ∏ b ∈ B, b}
+def Erdos708.IntegralBound.Article.signedTau : Finset ℕ → ℤ → ℕ :=
+fun A s => sInf (Erdos708.IntegralBound.Article.signedSizes A s)
+def Erdos708.IntegralBound.Article.signedValues : ℕ → Set ℕ :=
+fun n => {k | ∃ A, A.card = n ∧ (∀ a ∈ A, 2 ≤ a) ∧ ∃ s, Erdos708.IntegralBound.Article.signedTau A s = k}
+def Erdos708.IntegralBound.Article.signedG : ℕ → ℕ :=
+fun n => sSup (Erdos708.IntegralBound.Article.signedValues n)
+Erdos708.IntegralBound.Article.signed_maximum (n : ℕ) (hn : 0 < n) :
+  IsGreatest (Erdos708.IntegralBound.Article.signedValues n) (Erdos708.IntegralBound.g n)
+Erdos708.IntegralBound.Article.signedG_eq (n : ℕ) (hn : 0 < n) :
+  Erdos708.IntegralBound.Article.signedG n = Erdos708.IntegralBound.g n
+'Erdos708.IntegralBound.Article.signed_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Article.signedTau_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Article.signed_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Article.signedG_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Tight.two_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.narrow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.WideTwo.cover_wide_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.integer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.data_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.initial_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.partner_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.charge_of_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.uniform_of_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.saving_of_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.Record.cubic17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.Data.multiplicity17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.Data.nonSingleton14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.Data.nonSingleton15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.Data.nonSingleton23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Root.Demand.large_radius_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.CapShift.Explicit.drop_one_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.CapShift.Explicit.large_prime_partners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos708.Endgame17.stock_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.share_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.small_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.partners_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.large_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Records17.marks12_capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Records17.large_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Records17.proposition_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite17.Layers.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite17.replacement_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finite17.real_cases_of_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.ordinary_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.singleton_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.all_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.all_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.IntegralBound.Explicit.starting_at_290' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.unpaid_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.large_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Endgame17.small_singleton_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked the project dependencies of Explicit.all_n.
