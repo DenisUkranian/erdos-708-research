@@ -5,7 +5,7 @@ function mountKnot(stage) {
   const {sin,cos,PI,hypot} = Math, tau=2*PI;
   const normalize = v=>{const m=hypot(...v);return v.map(w=>w/m)};
   const cross = ([a,b,c],[i,j,k])=>[b*k-c*j,c*i-a*k,a*j-b*i];
-  const rings=158, steps=36, mesh=[];
+  const rings=152, steps=42, mesh=[];
   for(let i=0;i<rings;i++){
     const t=tau*i/rings;
     const p=[1.31*(sin(t)+2*sin(t*2)), .9*(cos(t)-2*cos(t*2))-.21, -1.16*sin(t*3)];
@@ -17,7 +17,7 @@ function mountKnot(stage) {
       return [...p.map((x,k)=>x+.59*n[k]), ...n];
     }));
   }
-  let spin=0, pitch=.33, yaw=-.21, roll=-.19, frame, last=0, visible=true, dragging=null;
+  let spin=0, pitch=.31, yaw=-.24, roll=-.25, frame, last=0, visible=true, dragging=null;
   let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   let W,H,scale;
   function render(){
@@ -46,21 +46,21 @@ function mountKnot(stage) {
     panels.sort((p,q)=>p[4]-q[4]);
     ctx.clearRect(0,0,W,H);
     ctx.save();
-    const zoom=Math.min(1.03, H*.818/(B-T), W*.88/(R-L));
+    const zoom=Math.min(1.03, H*.855/(B-T), W*.89/(R-L));
     ctx.translate(W*.5,H*.5);ctx.scale(zoom,zoom);ctx.translate(-(R+L)/2,-(B+T)/2);
     ctx.lineJoin="round";
     for(const [p,q,r,s,depth,i,j] of panels){
       const light=(p[4]+q[4]+r[4]+s[4])/4, spec=Math.pow(Math.max(0,light),3);
       const rim=1-Math.min(1,Math.max(0,p[3]));
-      const hue=195+42*(p[0]/W)+15*sin(i*tau/rings*3+spin*.35);
-      const lum=18+9*light+depth*.8+spec*9;
+      const hue=166+54*(p[0]/W)+17*sin(i*tau/rings*2+spin*.35);
+      const lum=21+10*light+depth*.75+spec*10;
       ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.lineTo(s[0],s[1]);ctx.closePath();
       ctx.strokeStyle=ctx.fillStyle='hsl('+hue+' 88% '+lum+'%)';
       ctx.lineWidth=.72;ctx.stroke();ctx.fill();
-      ctx.strokeStyle='hsl('+hue+' 98% '+(54+26*spec+16*rim+depth*1.38)+'%)';
-      ctx.lineWidth=.88;
+      ctx.strokeStyle='hsl('+hue+' 98% '+(55+24*spec+15*rim+depth*1.17)+'%)';
+      ctx.lineWidth=1.05;
       ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(s[0],s[1]);ctx.stroke();
-      ctx.lineWidth=.67;
+      ctx.lineWidth=.69;
       ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.lineTo(s[0],s[1]);ctx.stroke();
     }
     ctx.restore();
@@ -70,10 +70,10 @@ function mountKnot(stage) {
     const dpi=Math.min(2.5,Math.max(1.45,window.devicePixelRatio));
     canvas.width=W*dpi;canvas.height=H*dpi;
     ctx.setTransform(dpi,0,0,dpi,0,0);
-    scale=Math.min(W/9.2,H/7.1);render();
+    scale=Math.min(W/8.5,H/6.8);render();
   }
   function loop(t){
-    if(t-last>=48){spin+=Math.min(80,t-last)*.00035;last=t;render()}
+    if(t-last>=50){spin+=Math.min(80,t-last)*.00035;last=t;render()}
     frame=requestAnimationFrame(loop);
   }
   function run(){

@@ -1,40 +1,181 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07162a">
-  <title>Erdős Problems · Denis Paliy</title>
-  <meta name="description" content="Explore Erdős problems 506, 634 and 708 with interactive geometric constructions, a divisibility experiment, preprints and proof checks by Denis Paliy.">
-  <meta name="author" content="Denis Paliy">
-  <meta name="google-site-verification" content="q1a8_2qVgd2MLT1jb9Q2CIZ07GhmooRBJK14SFGPnp8">
-  <link rel="canonical" href="https://denisukranian.github.io/erdos-708-research/">
-  <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="atlas.css">
-  <script defer src="tiles.js"></script>
-  <script defer src="knot.js"></script>
-  <script defer src="atlas.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denis Paliy · Lean 4 proof engineering and discrete mathematics</title>
+<meta name="description" content="Denis Paliy’s portfolio of Lean 4 proofs, SAT certificates and interactive examples for Erdős problems 506, 634 and 708. Explore the results, citations and verification services.">
+<meta name="author" content="Denis Paliy">
+<meta name="theme-color" content="#08192a">
+<meta name="google-site-verification" content="q1a8_2qVgd2MLT1jb9Q2CIZ07GhmooRBJK14SFGPnp8">
+<link rel="canonical" href="https://denisukranian.github.io/erdos-708-research/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Denis Paliy · Proof engineering in Lean 4">
+<meta property="og:description" content="Explore three Erdős problems through interactive examples, formal proofs and reproducible computations.">
+<meta property="og:url" content="https://denisukranian.github.io/erdos-708-research/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/ProofText_400Regular.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/ProofGrotesk_400Regular.woff" crossorigin>
+<link rel="stylesheet" href="atlas.css?v=20261223">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Denis Paliy","url":"https://denisukranian.github.io/erdos-708-research/","sameAs":["https://github.com/DenisUkranian"],"knowsAbout":["Lean 4","Discrete geometry","Number theory","Formal verification"]}}</script>
+<script defer src="tiles.js"></script>
+<script defer src="knot.js?v=20261223"></script>
+<script defer src="atlas.js?v=20261223"></script>
+<noscript><style>.model,.art,.filters,.cite,.menu-toggle,.client,.sample-copy{display:none!important}.bar #menu{display:flex;flex-wrap:wrap;position:static}.bar{flex-wrap:wrap;height:auto;padding:16px 0}.intro{width:100%}.projects{padding-bottom:24px}.summary{padding-top:30px}.project-link{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="#home"><img src="mark.svg" width="40" height="40" alt="">Denis Paliy</a>
-  <nav aria-label="Main">
-    <a href="#home" id="nav-home">Problems</a>
-    <a href="#papers" id="nav-papers">Papers</a>
-    <a href="#about" id="nav-about">About</a>
-    <a class="github" href="https://github.com/DenisUkranian" aria-label="Denis Paliy on GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.24c-3.33.72-4.04-1.41-4.04-1.41-.54-1.4-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.46-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.23v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .4Z"/></svg><span>GitHub</span></a>
+  <nav aria-label="Main" id="menu">
+    <a href="#portfolio">Portfolio</a><a href="#citations">Citations</a><a href="#services">Services</a><a href="#papers">Papers</a><a href="#about">About</a>
   </nav>
+  <div class="actions">
+    <a href="#contact" class="contact-link"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Get in touch</a>
+    <button type="button" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" class="menu-toggle"><span></span><span></span></button>
+  </div>
 </div></header>
 <main id="main" tabindex="-1">
-  <noscript>
-    <section class="wrap reading">
-      <h1>Erdős Problems</h1><p>Research by Denis Paliy. Enable JavaScript to use the interactive examples.</p>
-      <h2>506 · Determined circles</h2><p>Eight points can determine just 17 circles. For nine points, a regular octagon and its center give 25. <a href="https://github.com/DenisUkranian/erdos-506-circles">Manuscript and checks</a></p>
-      <h2>634 · Triangle tilings</h2><p>A triangle with sides 90, 90 and 140 splits into 280 congruent triangles with sides 5, 6 and 9. <a href="https://github.com/DenisUkranian/erdos-634-tilings">Papers and coordinates</a></p>
-      <h2>708 · Interval products</h2><p>The worst-case saving 2n − g(n) has order √n. <a href="https://github.com/DenisUkranian/erdos-708-research">Papers and Lean proofs</a></p>
-    </section>
-  </noscript>
+<div id="landing">
+<section class="hero" aria-labelledby="headline"><div class="wrap mast">
+  <div class="intro">
+    <p class="eyebrow">Independent researcher</p>
+    <h1 id="headline">Proof engineering<br><em>in Lean 4</em></h1>
+    <p class="lead">I’m Denis Paliy. I turn mathematical arguments into formal proofs and build checks that other researchers can run.</p>
+    <div class="buttons"><a class="primary" href="#portfolio">Explore my work</a><a class="ghost" href="#services">View services</a></div>
+  </div>
+  <figure class="model">
+    <div class="guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <canvas tabindex="0" aria-label="Interactive trefoil knot. Drag or use the arrow keys to rotate. Use the space bar to pause or play."></canvas>
+    <figcaption><span>Trefoil knot</span><span class="drag">Drag to rotate</span></figcaption>
+    <button type="button" class="motion" aria-label="Pause rotation"></button>
+  </figure>
+</div></section>
+<section class="wrap projects" id="portfolio">
+  <div class="section-head"><h2>Selected work</h2><a class="git" href="https://github.com/DenisUkranian"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.24c-3.33.72-4.04-1.41-4.04-1.41-.54-1.4-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.46-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.23v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .4Z"/></svg>GitHub profile</a></div>
+  <div class="project-grid">
+    <article class="project blue"><a href="#506" class="project-link" aria-label="Explore Erdős 506, determined circles"><div class="art" data-art="506"><span class="badge">Erdős 506</span></div></a>
+    <div class="summary"><p class="label">Discrete geometry</p><h3><a href="#506">Determined circles</a></h3>
+      <p>With Stijn Cambie and Rafał Wrona, I gave short proofs of the exact minimum for eight points and for every <i>n</i> ≥ 15. I built SAT checks for smaller cases in a separate project.</p>
+      <div class="project-actions"><a href="#506-example">Count circles</a><a href="#506-results">Results</a></div>
+    </div></article>
+    <article class="project violet"><a href="#634" class="project-link" aria-label="Explore Erdős 634, triangle tilings"><div class="art" data-art="634"><span class="badge">Erdős 634</span></div></a>
+    <div class="summary"><p class="label">Combinatorial geometry</p><h3><a href="#634">Triangle tilings</a></h3>
+      <p>I proved which tile counts admit infinitely many shapes and bounded the search for all other counts. Inspect the coordinates of each piece in my 280-tile construction.</p>
+      <div class="project-actions"><a href="#634-example">Inspect tiles</a><a href="#634-results">Results</a></div>
+    </div></article>
+    <article class="project teal"><a href="#708" class="project-link" aria-label="Explore Erdős 708, interval products"><div class="art" data-art="708"><span class="badge">Erdős 708</span></div></a>
+    <div class="summary"><p class="label">Number theory</p><h3><a href="#708">Interval products</a></h3>
+      <p>I proved <i>g</i>(<i>n</i>) ≤ 2<i>n</i> − 1 and showed that the saving below 2<i>n</i> grows on the order of √<i>n</i>. The Lean 4 project includes the proofs, build instructions and axiom checks.</p>
+      <div class="project-actions"><a href="#708-example">Test a cover</a><a href="#708-results">Results</a></div>
+    </div></article>
+  </div>
+  <noscript><p>Enable JavaScript for interactive examples and citation tools. The papers and sources below are available directly.</p></noscript>
+</section>
+<section class="wrap block refs" id="citations" aria-labelledby="refs-heading">
+  <div class="section-head"><h2 id="refs-heading">Citations &amp; reuse</h2><span class="meta">Updated 23 December 2026</span></div>
+  <div class="sources">
+   <a href="https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2610.18918"><span class="badge blue">506</span><strong>Google DeepMind</strong><span>Published a Lean 4 formalization of the main theorem in our joint preprint, covering <i>n</i> = 8 and <i>n</i> ≥ 15.</span></a>
+   <a href="https://mathworld.wolfram.com/MinimumNumberofDeterminedCircles.html"><span class="badge blue">506</span><strong>Wolfram MathWorld</strong><span>Cites our short proofs and illustrates the extremal eight-point configuration in its entry on determined circles.</span></a>
+   <a href="https://arxiv.org/pdf/1206.2229v6#page=62"><span class="badge violet">634</span><strong>Michael Beeson</strong><span>Describes my 322-tile construction in §11.3 of <i>Triangle Tiling III</i> and credits me with Theorems 15 and 18.</span></a>
+   <a href="https://github.com/mfflanag1/erdos-708/blob/main/eventual/README.md#sources-and-authorship"><span class="badge teal">708</span><strong>Maxwell Flanagan</strong><span>Uses 241 of my Lean files unchanged in his work on the eventual exact formula for the interval product problem.</span></a>
+  </div>
+  <details class="more"><summary>More citations and independent checks</summary>
+  <div class="sources">
+   <a href="https://erdosproblems.ai/wiki/library/discrete_geometry/cambie_paliy_wrona_2026_short_proofs_minimum_number_determined_circles"><span class="badge blue">506</span><strong>Plasma AI</strong><span>Summarizes the joint paper, the parallel investigations and my computational work on the finite cases.</span></a>
+   <a href="https://github.com/ElVec1o/erdos634_primes_and_N200/blob/main/README.md#priority"><span class="badge violet">634</span><strong>Vico Bonfioli</strong><span>Credits my September 2026 proof for prime tile counts and records an independent proof of the same result.</span></a>
+   <a href="https://github.com/mocca95/erdos-634-triangle-dissections/blob/main/paper.md"><span class="badge violet">634</span><strong>Tony Montero Canete</strong><span>Uses my reduction to thirteen families and cites my results on tile counts of the form 8<i>p</i> and on higher powers.</span></a>
+   <a href="https://erdosproblems.ai/wiki/problems/discrete_geometry/E0634/claims/2026_09_29_paliy"><span class="badge violet">634</span><strong>Plasma AI</strong><span>Records an independent check of the exact coordinates for my 4,830-tile construction.</span></a>
+   <a href="https://www.erdosproblemaday.com/day/708-two-n-for-every-n-flanagan-lean-rebuilt"><span class="badge teal">708</span><strong>An Erdős Problem a Day</strong><span>Reports a successful rebuild of my strict bound with standard axioms. Matching the definition to Formal Conjectures remained a separate step.</span></a>
+   <a href="https://github.com/mfflanag1/erdos-708/blob/main/sharp/README.md#what-the-paper-adds"><span class="badge teal">708</span><strong>Maxwell Flanagan</strong><span>Credits the unrestricted square-root law and adapts my comparison and rounding arguments in his sharper estimate.</span></a>
+  </div></details>
+</section>
+<section class="service-bg" id="services"><div class="wrap block">
+  <div class="section-head"><h2>Verification services</h2></div>
+  <div class="services-layout">
+    <div><p class="service-intro">Start with one claim. Send the statement, the source and the question you need answered. I’ll propose a scope, fee and acceptance test before work begins.</p>
+    <div class="options">
+      <details open name="offer"><summary>Lean 4 proof audit</summary><p>I rebuild a fixed revision, inspect the theorem’s assumptions and axioms, and compare it with the written claim. You get the commands, a build log and a list of gaps or mismatches.</p>
+      <a href="#contact" data-topic="Lean 4 proof audit">Discuss a proof audit</a></details>
+      <details name="offer"><summary>Formalization in Lean 4</summary><p>I translate a selected lemma or theorem into Lean. We agree on definitions and dependencies first. The deliverable includes source code, pinned versions, a build guide and the axiom report.</p>
+      <a href="#contact" data-topic="Lean 4 formalization">Discuss a formalization</a></details>
+      <details name="offer"><summary>Computational verification</summary><p>I reproduce a finite search or check a certificate against its input. The report distinguishes what the checker established from the mathematical assumptions behind the reduction.</p>
+      <a href="#contact" data-topic="Computational verification">Discuss a computation</a></details>
+    </div></div>
+    <aside class="sample">
+     <div class="sample-head"><span class="sample-tag">Example audit</span><a href="#708">Erdős 708</a></div>
+     <h3>What does Lean check?</h3>
+     <p>The strict bound holds for every positive input size. My audit records the exact Lean statement and all axioms it uses.</p>
+     <div class="snippet"><code>sh paper/checks/check708.sh</code><button type="button" class="sample-copy" aria-label="Copy build command"></button></div>
+     <dl><dt>Toolchain</dt><dd>Lean 4.30.0</dd><dt>Theorem</dt><dd>g_le_two_mul_sub_one</dd><dt>Axioms</dt><dd>propext, Classical.choice, Quot.sound</dd></dl>
+     <div class="sample-links"><a href="https://github.com/DenisUkranian/erdos-708-research/tree/main/lean#verification">Reproduce the build</a><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/lean/audit/strict-replay.txt">Read the log</a></div>
+    </aside>
+  </div>
+</div></section>
+<section class="wrap block paper-section" id="papers">
+ <div class="section-head"><h2>Papers &amp; preprints</h2><div class="filters" role="group" aria-label="Filter papers by problem"><button data-filter="0" aria-pressed="true">All</button><button data-filter="506" aria-pressed="false">506</button><button data-filter="634" aria-pressed="false">634</button><button data-filter="708" aria-pressed="false">708</button></div></div>
+ <div class="paper-list" id="library"><article data-paper="506" class="paper blue">
+      <span class="badge">506</span>
+      <div class="paper-info"><a class="paper-title" href="https://arxiv.org/abs/2610.18918">Short Proofs for the Minimum Number of Determined Circles</a><span>Stijn Cambie, Denis Paliy and Rafał Wrona · 2026</span></div>
+      <a href="https://arxiv.org/abs/2610.18918" class="type" aria-label="Open Short Proofs for the Minimum Number of Determined Circles"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>arXiv</a>
+      <button class="cite" data-cite="2" aria-label="Cite Short Proofs for the Minimum Number of Determined Circles">Cite</button>
+    </article><article data-paper="506" class="paper blue">
+      <span class="badge">506</span>
+      <div class="paper-info"><a class="paper-title" href="https://github.com/DenisUkranian/erdos-506-circles/blob/main/publication/2026-12-02/erdos506_preprint.pdf">The Minimum Number of Circles Determined by Planar Point Sets under the Elliott–Purdy–Smith Convention</a><span>Denis Paliy · 2026</span></div>
+      <a href="https://github.com/DenisUkranian/erdos-506-circles/blob/main/publication/2026-12-02/erdos506_preprint.pdf" class="type" aria-label="Open The Minimum Number of Circles Determined by Planar Point Sets under the Elliott–Purdy–Smith Convention"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>PDF</a>
+      <button class="cite" data-cite="0" aria-label="Cite The Minimum Number of Circles Determined by Planar Point Sets under the Elliott–Purdy–Smith Convention">Cite</button>
+    </article><article data-paper="506" class="paper blue">
+      <span class="badge">506</span>
+      <div class="paper-info"><a class="paper-title" href="https://github.com/DenisUkranian/erdos-506-circles/blob/main/publication/2026-12-02/erdos506_computational_supplement.pdf">Computational supplement for the finite cases</a><span>Denis Paliy · 2026</span></div>
+      <a href="https://github.com/DenisUkranian/erdos-506-circles/blob/main/publication/2026-12-02/erdos506_computational_supplement.pdf" class="type" aria-label="Open Computational supplement for the finite cases"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>PDF</a>
+      <button class="cite" data-cite="1" aria-label="Cite Computational supplement for the finite cases">Cite</button>
+    </article><article data-paper="634" class="paper violet">
+      <span class="badge">634</span>
+      <div class="paper-info"><a class="paper-title" href="https://github.com/DenisUkranian/erdos-634-tilings/blob/main/paper/EP634_Angle_Classification.pdf">Deciding congruent triangle dissections with a quadratic list of shape pairs</a><span>Denis Paliy · 2026</span></div>
+      <a href="https://github.com/DenisUkranian/erdos-634-tilings/blob/main/paper/EP634_Angle_Classification.pdf" class="type" aria-label="Open Deciding congruent triangle dissections with a quadratic list of shape pairs"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>PDF</a>
+      <button class="cite" data-cite="3" aria-label="Cite Deciding congruent triangle dissections with a quadratic list of shape pairs">Cite</button>
+    </article><article data-paper="634" class="paper violet">
+      <span class="badge">634</span>
+      <div class="paper-info"><a class="paper-title" href="https://github.com/DenisUkranian/erdos-634-tilings/blob/main/paper/EP634_Bivariate.pdf">Congruent triangle dissections via bivariate polynomials</a><span>Denis Paliy · 2026</span></div>
+      <a href="https://github.com/DenisUkranian/erdos-634-tilings/blob/main/paper/EP634_Bivariate.pdf" class="type" aria-label="Open Congruent triangle dissections via bivariate polynomials"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>PDF</a>
+      <button class="cite" data-cite="4" aria-label="Cite Congruent triangle dissections via bivariate polynomials">Cite</button>
+    </article><article data-paper="708" class="paper teal">
+      <span class="badge">708</span>
+      <div class="paper-info"><a class="paper-title" href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/EP708_Integral_Bound.pdf">An integral bound for Erdős Problem 708</a><span>Denis Paliy · 2026</span></div>
+      <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/EP708_Integral_Bound.pdf" class="type" aria-label="Open An integral bound for Erdős Problem 708"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>PDF</a>
+      <button class="cite" data-cite="5" aria-label="Cite An integral bound for Erdős Problem 708">Cite</button>
+    </article><article data-paper="708" class="paper teal">
+      <span class="badge">708</span>
+      <div class="paper-info"><a class="paper-title" href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/SquareRoot.pdf">A square-root deficit for the Erdős–Surányi interval product problem</a><span>Denis Paliy · 2026</span></div>
+      <a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/paper/SquareRoot.pdf" class="type" aria-label="Open A square-root deficit for the Erdős–Surányi interval product problem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>PDF</a>
+      <button class="cite" data-cite="6" aria-label="Cite A square-root deficit for the Erdős–Surányi interval product problem">Cite</button>
+    </article>
+</div>
+ <noscript><p><a href="https://arxiv.org/abs/2610.18918">Short Proofs for the Minimum Number of Determined Circles</a></p><p>Browse papers and code for <a href="https://github.com/DenisUkranian/erdos-506-circles">506</a>, <a href="https://github.com/DenisUkranian/erdos-634-tilings">634</a> and <a href="https://github.com/DenisUkranian/erdos-708-research">708</a>.</p></noscript>
+ <p class="notice">The joint paper is on arXiv. My other manuscripts and computational supplement are available for independent review. Each entry includes a citation you can copy or download.</p>
+</section>
+<section class="wrap block about" id="about"><h2>About me</h2>
+  <div><p>I’m Denis Paliy, an independent researcher working in discrete geometry and number theory. I use Lean 4, exact arithmetic and SAT solvers to study questions from the <a href="https://www.erdosproblems.com/">Erdős Problems archive</a>.</p>
+  <p>My papers and code include AI-assisted work. I document the tools, assumptions and limits of each check. For client work, I agree on permitted tools and data use before starting.</p>
+  <div class="resources"><a href="https://github.com/DenisUkranian/erdos-506-circles/blob/main/AI_USAGE_DISCLOSURE.md">506 methods</a><a href="https://github.com/DenisUkranian/erdos-634-tilings/blob/main/PRIORITY.md">634 prior work</a><a href="https://github.com/DenisUkranian/erdos-708-research/blob/main/PRIORITY.md">708 prior work</a></div>
+  </div>
+</section>
+</div>
+<div id="problem-page" hidden></div>
 </main>
-<footer><div class="wrap foot"><span>© 2026 Denis Paliy</span><a href="#about">About this research</a><a href="https://www.erdosproblems.com/">Erdős Problems archive</a></div></footer>
+<section id="contact" class="dark"><div class="wrap block contact-grid">
+ <div><h2>Discuss a project</h2><p>What should the proof establish? Include a public source link, the scope you have in mind and any deadline.</p></div>
+ <div class="reach">
+ <div id="topic"></div><div class="contact-actions"><a class="primary" id="inquiry" href="mailto:denisukranian608@gmail.com">Draft an email</a><button id="copy-mail" type="button" class="ghost client">Copy email</button></div>
+ <a id="mail-address" href="mailto:denisukranian608@gmail.com">denisukranian608@gmail.com</a>
+ </div>
+</div></section>
+<footer class="dark"><div class="wrap foot"><span>© 2026 Denis Paliy</span><a href="#home">Back to top</a><a href="https://github.com/DenisUkranian">GitHub</a><a href="https://www.erdosproblems.com/">Erdős Problems</a></div></footer>
+<dialog id="citation" aria-labelledby="cite-heading"><form method="dialog"><button class="close" aria-label="Close citation">×</button></form>
+ <h2 id="cite-heading">Cite this work</h2>
+ <div class="filters" role="group" aria-label="Citation format"><button data-format="text" aria-pressed="true">Text</button><button data-format="bib" aria-pressed="false">BibTeX</button></div>
+ <pre tabindex="0"></pre><div class="buttons"><button class="primary" id="copy-cite">Copy citation</button><a id="download">Download .bib</a></div>
+ <p role="status" class="copied"></p>
+</dialog>
+<div id="feedback" role="status"></div>
 </body></html>

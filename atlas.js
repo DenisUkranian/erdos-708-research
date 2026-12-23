@@ -1,8 +1,10 @@
 'use strict';
 const $ = (sel,node=document)=>node.querySelector(sel);
 const $$ = (sel,node=document)=>[...node.querySelectorAll(sel)];
-const main=$('main');
+const main=$('#problem-page');
+const landing=$('#landing');
 const svgIcon={
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/>',
   pause:'<path fill="currentColor" stroke="none" d="M6 4h4v16H6zM14 4h4v16h-4z"/>',
   play:'<path fill="currentColor" d="M7 4v16l12-8z"/>',
   book:'<path d="M12 6c-4-2-7-2-10-1v14c4-1 6-1 10 1 4-2 6-2 10-1V5c-4-1-6-1-10 1v14"/>',
@@ -69,48 +71,27 @@ function thumbnail(id) {
     </g><g fill="#14524f" font-family="Georgia,serif" font-size="16" font-style="italic" text-anchor="middle"><text x="-123" y="54">c − 23</text><text x="0" y="54">c</text><text x="123" y="54">c + 23</text></g>`;
   return `<svg viewBox="-180 -106 360 212" aria-hidden="true">${art}</svg>`;
 }
-function home(){
-  main.innerHTML=`<div class="hero"><div class="wrap mast">
-    <div class="intro"><p class="eyebrow">Interactive research</p>
-    <h1>Erdős Problems</h1>
-    <p>Explore three problems in geometry and number theory through interactive examples, papers, and formal proofs.</p></div>
-    <div class="model">
-      <canvas tabindex="0" aria-label="A rotating trefoil knot. Drag or use the arrow keys to rotate. Press space to pause or resume."></canvas>
-      <button type="button" class="motion" aria-label="Pause rotation">${icon('pause',16)}</button>
-    </div>
-  </div></div>
-  <section class="wrap problems" aria-label="Problems">
-    ${catalog.map(p=>`<a class="card ${p.color}" href="#${p.id}">
-      <div class="art">${thumbnail(p.id)}<span class="badge">#${p.id}</span></div>
-      <div class="summary"><span class="label">${p.area}</span>
-      <h2>${p.name}</h2><p>${p.short}</p>
-      <span class="open">${icon('play',15)} Explore problem</span></div>
-    </a>`).join('')}
-  </section>
-  <section class="wrap paper-section" id="papers">
-    <div class="section-head"><h2>Papers</h2><div class="filters" role="group" aria-label="Filter papers by problem">${[0,506,634,708].map(id=>`<button data-filter="${id}" aria-pressed="${id===0}">${id?'#'+id:'All'}</button>`).join('')}</div></div>
-    ${paperList()}
-  </section>
-  <section class="wrap about" id="about">
-    <div><h2>About this research</h2><p>Denis Paliy</p></div>
-    <div><p>I study questions from the <a href="https://www.erdosproblems.com/">Erdős Problems archive</a>. These examples show how a construction works in one case. Each problem page links to the general argument and the checks behind it.</p>
-    <p>My AI-assisted preprints are available for independent review. The project notes credit earlier work, identify separate formalizations, and explain which claims the computations verify.</p>
-    <div class="resources">${catalog.map(p=>`<a href="${repo(p.id)}">${icon('code')} #${p.id} repository</a>`).join('')}</div></div>
-  </section>`;
-  const dispose=mountKnot($('.model'));
-  $$('[data-filter]').forEach(b=>b.onclick=()=>{
-    $$('[data-filter]').forEach(c=>c.setAttribute('aria-pressed',c===b));
-    $$('[data-paper]').forEach(el=>el.hidden=b.dataset.filter!=='0'&&el.dataset.paper!==b.dataset.filter);
-  });
-  return dispose;
-}
-function paperList(one){
-  return `<div class="paper-list">${papers.filter(([n])=>!one||one===n).map(([n,t,url,by])=>`
-    <a class="paper ${problem(n).color}" data-paper="${n}" href="${by?url:source(n,url)}">
-    <span class="badge">#${n}</span><span class="paper-info"><strong>${t}</strong><span>${by||'Denis Paliy'}</span></span>
-    <span class="type">${icon('file',16)}${by?'arXiv':'PDF'}</span></a>`).join('')}</div>`;
-}
 
+// Metadata for the preprints, in the same order as the sources above.
+const publicationKeys = ['PaliyCircles2026','PaliyCirclesChecks2026','CambiePaliyWrona2026','PaliyDissections2026','PaliyBivariate2026','PaliyIntegral2026','PaliyDeficit2026'];
+const urlOf = ([id,,url])=>url.startsWith('https://') ? url : source(id,url);
+const paperOrder = [2,0,1,3,4,5,6];
+function paperList(only){
+  return paperOrder.filter(i=>!only||papers[i][0]===only).map(i=>{
+    const [id,title,,by]=papers[i];
+    return `<article data-paper="${id}" class="paper ${problem(id).color}">
+      <span class="badge">${id}</span>
+      <div class="paper-info"><a class="paper-title" href="${urlOf(papers[i])}">${title}</a><span>${by||'Denis Paliy'} · 2026</span></div>
+      <a href="${urlOf(papers[i])}" class="type" aria-label="Open ${title}">${icon('file',17)}${by?'arXiv':'PDF'}</a>
+      <button class="cite" data-cite="${i}" aria-label="Cite ${title}">Cite</button>
+    </article>`
+  }).join('');
+}
+const reuse={
+  506:'<a href="https://mathworld.wolfram.com/MinimumNumberofDeterminedCircles.html">Wolfram MathWorld</a> cites the short proofs and illustrates the eight-point construction. <a href="https://xsci.com/preprint/doi/10.66977/xsci.2611.006a">XSci</a> hosts the revised joint preprint and review history.',
+  634:'Michael Beeson describes my 322-tile construction in <a href="https://arxiv.org/pdf/1206.2229v6#page=62">Triangle Tiling III, §11.3</a>. The <a href="https://github.com/maddog107/erdos-634-n284/blob/main/README.md#prior-work-and-credits">independent 284-tile study</a> discusses the coordinates for the 280-tile example above.',
+  708:'<a href="https://www.erdosproblemaday.com/day/708-two-n-for-every-n-flanagan-lean-rebuilt">An Erdős Problem a Day</a> reports rebuilding my strict bound. Maxwell Flanagan’s <a href="https://github.com/mfflanag1/erdos-708/blob/main/eventual/README.md#sources-and-authorship">later work</a> uses my definition of the budget, my lower construction and the comparison estimates.'
+};
 const notes={
   506:{
     title:'The minimum number of circles',
@@ -119,15 +100,16 @@ const notes={
     <h3>Why the construction works</h3>
     <p>Put all but one point on a circle, pairing as many opposite points as possible. Put the last point at the center. Each pair on the rim gives a circle through the center unless the points are opposite. A circle through the center can meet the rim in at most two points, so each of these circles is distinct. Count the rim itself once.</p>
     <p>For nine points there are 28 pairs, four diameters and one outer circle. That gives 25. Showing that every admissible set gives at least this many circles is the harder direction.</p>
-    <h3>Scope of the checks</h3><p>The finite cases use computational certificates. The joint paper with Stijn Cambie and Rafał Wrona gives short proofs at eight points and from fifteen onward. Rafał Wrona’s Lean proof of the Euclidean theorem is a separate formalization.</p>`,
-    links:[['Proofs by case','verification/README.md'],['Reproduce the checks','REPRODUCIBILITY.md'],['Audit scope','PROOF_GAP_REGISTER.md'],['Wrona’s Lean proof','verification/lean/README.md'],['Citation','PUBLICATION_STATUS.md'],['Errata','history/README.md'],['AI disclosure','AI_USAGE_DISCLOSURE.md'],['License','LICENSE-DOCUMENTATION.md']]
+    <h3>Scope of the checks</h3><p>The finite cases use computational certificates. The joint paper with Stijn Cambie and Rafał Wrona gives short proofs at eight points and from fifteen onward. <a href="https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2610.18918">Google DeepMind’s Lean project</a> covers the main result of that joint paper. <a href="https://erdosproblems.ai/wiki/library/discrete_geometry/wrona_2026_erdos_506_reviewer_artifact">Rafał Wrona’s separate Lean formalization</a> gives the full minimum for every <i>n</i> ≥ 4.</p>
+    <p>My <a href="${source(506,'verification/audit/2026-12-04/README.md')}">4 December audit</a> records 47 required computational stages and nine local arithmetic theorems in Lean. I regenerated 122 SAT instances and checked two downloadable proof samples. The reduction to these checks also uses written geometric arguments.</p>`,
+    links:[['Proofs by case','verification/README.md'],['Reproduce the checks','REPRODUCIBILITY.md'],['Audit scope','PROOF_GAP_REGISTER.md'],['Wrona’s Lean proof','verification/lean/README.md'],['My verification record','verification/audit/2026-12-04/README.md'],['Citation','PUBLICATION_STATUS.md'],['Errata','history/README.md'],['AI disclosure','AI_USAGE_DISCLOSURE.md'],['License','LICENSE-DOCUMENTATION.md']]
   },
   634:{
     title:'Which counts admit infinitely many shapes?',
     formula:'<i>N</i> = <i>k</i>² &nbsp; or &nbsp; <i>N</i> = 2<i>k</i>² &nbsp; (<i>k</i> ≥ 1, integer)',
     text:`<p>These are exactly the counts with infinitely many tile shapes, outer triangle shapes, or pairs of shapes up to similarity. A grid divides any triangle into <i>k</i>² copies. For the second family, reflect a right triangle across a leg, then subdivide both halves.</p>
     <h3>A finite search for other counts</h3><p>The angle paper gives a decision procedure from <i>N</i> alone. When one angle label occurs at least four times at the three outer corners, the vertex count bounds the common angle denominator by 33. The resulting bound of 58,387 + 1,025(<i>N</i> + 1)² counts candidate shape pairs before a placement test that allows split edges. The second paper gives a criterion using integer arithmetic.</p>
-    <p>The placement search can still be exponential. Neither preprint settles <i>N</i> = 2,875. The credits discuss Michael Beeson’s earlier observation about finite search and the role of real quantifier elimination.</p>`,
+    <p>The placement search can still be exponential. The two preprints address decidability and the number of candidate shapes. They do not decide the specific case <i>N</i> = 2,875. The credits discuss Michael Beeson’s earlier observation about finite search and the role of real quantifier elimination.</p>`,
     links:[['Exact coordinates','paper/checks/tiling_280.csv'],['Pairwise check','paper/checks/verify.py'],['Strip check','paper/checks/verify_slices.py'],['Lean verification','/tree/main/lean#verification'],['Angle criterion','lean/angles/EP634/FanFinal.lean'],['Integer criterion','lean/bivariate/EP634/TwoGrid.lean'],['Earlier work and credits','PRIORITY.md'],['Citation index','STATUS.md'],['AI disclosure','AI_USAGE_DISCLOSURE.md'],['License','LICENSE-DOCUMENTATION.md']]
   },
   708:{
@@ -149,7 +131,7 @@ function detail(id,query){
   const p=problem(id), result=notes[id];
   main.innerHTML=`<article class="wrap detail ${p.color}">
     <nav class="subnav" aria-label="Problems">
-      <a href="#home">${icon('dots',17)} All problems</a>
+      <a href="#portfolio">${icon('dots',17)} Portfolio</a>
       ${catalog.map(t=>`<a href="#${t.id}" class="${t.color}" ${id===t.id?'aria-current="page"':''}>#${t.id}</a>`).join('')}
     </nav>
     <div class="heading"><span class="label">Erdős problem ${id} &nbsp; · &nbsp; ${p.area}</span>
@@ -159,12 +141,13 @@ function detail(id,query){
     <div class="share"><button id="copy">${icon('link',17)} Copy example link</button><span role="status"></span><input readonly aria-label="Link to this example" hidden></div>
     <section id="results" class="reading"><h2>${result.title}</h2><div class="formula">${result.formula}</div>
     ${result.text}
+    <h3>How this work is used</h3><p>${reuse[id]}</p>
     <h3>Sources and verification</h3>
     <div class="resources"><a href="https://www.erdosproblems.com/${id}">Original problem</a>
     ${result.links.map(([name,path])=>`<a href="${source(id,path)}">${name}</a>`).join('')}</div>
     </section>
     <section id="problem-papers" class="paper-section"><div class="section-head"><h2>Papers on #${id}</h2><a href="#papers">All papers</a></div>
-    ${paperList(id)}<p class="notice">Denis Paliy’s AI-assisted preprints are available for independent review.</p></section>
+    <div class="paper-list">${paperList(id)}</div><p class="notice">Denis Paliy’s AI-assisted preprints are available for independent review.</p></section>
   </article>`;
   const params=({506:circles,634:tilings,708:products})[id]($('#example'),query);
   const status=$('.share span'), fallback=$('.share input');
@@ -335,30 +318,110 @@ function products(el,query){
   refresh();
   return ()=>({cover:multiple,mask:$$('.offsets button').reduce((v,b,i)=>b.getAttribute('aria-pressed')==='true'?v|(1<<i):v,0)});
 }
-let cleanup,active;
+
+// The home sections stay in the document so back navigation keeps filters and disclosures.
+const homeTitle=document.title;
+const inquiry=$('#inquiry'), address=$('#mail-address').textContent;
+function setTopic(topic='Project inquiry'){
+  const request = {
+    'Lean 4 proof audit': 'I’d like a Lean 4 audit of the following claim.',
+    'Lean 4 formalization': 'I’d like to formalize the following result in Lean 4.',
+    'Computational verification': 'I’d like to verify the following computation.'
+  };
+  const body=['Hi Denis,','', request[topic] || 'I’d like to discuss a project.','','Statement or public link: ','Expected deliverable: ','Deadline, if any: ','Restrictions on AI or data use: ','','Best,',''].join('\n');
+  inquiry.href='mailto:'+address+'?subject='+encodeURIComponent(topic)+'&body='+encodeURIComponent(body);
+  $('#topic').textContent=topic==='Project inquiry'?'':topic;
+}
+setTopic();
+const menu=$('.menu-toggle');
+function showMenu(open){
+  menu.setAttribute('aria-expanded',String(open));
+  $('.bar').classList.toggle('menu-open',open);
+}
+menu.onclick=()=>showMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){showMenu(false);menu.focus()}});
+$('.bar').addEventListener('focusout',e=>{if(!$('.bar').contains(e.relatedTarget))showMenu(false)});
+const dialog=$('#citation');
+let current=0,format='text',downloadURL;
+function prepareCitation(){
+  const paper=papers[current], [,title,,by]=paper, url=urlOf(paper);
+  const author=by?'Cambie, Stijn and Paliy, Denis and Wrona, Rafał':'Paliy, Denis';
+  const plain=(by||'Denis Paliy')+'. '+title+'. '+(by?'arXiv:2610.18918':current===1?'Computational supplement':'Preprint')+', 2026. '+url;
+  const bib=['@misc{'+publicationKeys[current]+',','  author = {'+author+'},','  title = {{'+title+'}},','  year = {2026},',by?'  eprint = {2610.18918},\n  archivePrefix = {arXiv},':'  note = {'+(current===1?'Computational supplement':'Preprint')+'},','  url = {'+url+'}','}'].join('\n');
+  $('pre',dialog).textContent=format==='bib'?bib:plain;
+  $$('.filters button',dialog).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.format===format)));
+  if(downloadURL)URL.revokeObjectURL(downloadURL);
+  downloadURL=URL.createObjectURL(new Blob([bib+'\n'],{type:'application/x-bibtex;charset=utf-8'}));
+  $('#download').href=downloadURL;
+  $('#download').download=publicationKeys[current]+'.bib';
+  $('.copied').textContent='';
+}
+let feedbackTimer;
+async function copyText(value,node,ok){
+  const status=dialog.open?$('.copied'):$('#feedback');
+  try{await navigator.clipboard.writeText(value); status.textContent=ok}
+  catch{
+    const range=document.createRange();range.selectNodeContents(node);
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+    status.textContent='Text selected. Use your device’s copy command.';
+  }
+  if(status.id==='feedback'){
+    clearTimeout(feedbackTimer);
+    feedbackTimer=setTimeout(()=>status.textContent='',3300);
+  }
+}
+$('#copy-cite').onclick=()=>copyText($('pre',dialog).textContent,$('pre',dialog),'Citation copied.');
+$('#copy-mail').onclick=()=>copyText(address,$('#mail-address'),'Email address copied.');
+$('.sample-copy').innerHTML=icon('copy');
+$('.sample-copy').onclick=()=>copyText($('.snippet code').textContent,$('.snippet code'),'Build command copied.');
+dialog.addEventListener('click',e=>{
+  if(e.target.dataset.format){format=e.target.dataset.format; prepareCitation()}
+  if(e.target===dialog){const r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}
+});
+$$('[data-art]').forEach(el=>el.insertAdjacentHTML('afterbegin',thumbnail(+el.dataset.art)));
+$$('.project-actions a:first-child').forEach(el=>el.insertAdjacentHTML('afterbegin',icon('play',15)));
+$$('.sources a').forEach(el=>el.insertAdjacentHTML('beforeend',icon('link',17)));
+if(!$('#library').children.length)$('#library').innerHTML=paperList();
+$$('[data-filter]').forEach(b=>b.onclick=()=>{
+  $$('[data-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+  $$('[data-paper]',landing).forEach(el=>el.hidden=b.dataset.filter!=='0'&&el.dataset.paper!==b.dataset.filter);
+});
+let active=0,cleanup;
+const anchors=['portfolio','services','papers','citations','about','contact'];
 function route(){
+  if(dialog.open)dialog.close();
   let [part,args]=location.hash.slice(1).split('?');
   if(['example','results','reset','status'].includes(part))part='708-'+(part==='results'?'results':'example');
   const [key,target]=part.split('-');
-  const id=problem(Number(key))?.id;
-  const nav=(!id&&['papers','about'].includes(part))?part:'home';
-  $$('.bar nav a').forEach(a=>{
-    if(a.id==='nav-'+nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  const id=problem(Number(key))?.id||0;
+  const sectionName=anchors.includes(part)?part:'home';
+  $$('#menu a').forEach(a=>{
+    if(a.hash==='#'+(id?'portfolio':sectionName))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  if(active!==(id||'home')||(id&&args)){
-    cleanup?.();cleanup=null;
-    active=id||'home';
-    if(id)detail(id,new URLSearchParams(args));else cleanup=home();
-    document.title=id?'Erdős '+id+' · '+problem(id).name+' · Denis Paliy':'Erdős Problems · Denis Paliy';
+  // Jumping to the footer from a detail page keeps the current problem visible.
+  const stay=sectionName==='contact'&&active;
+  if(!stay){
+    if(id!==active||id&&args){
+      cleanup?.(); cleanup=null;
+      landing.hidden=!!id;main.hidden=!id;
+      if(id) detail(id,new URLSearchParams(args));else main.replaceChildren();
+      active=id;
+    }
+    if(!id&&!cleanup)cleanup=mountKnot($('.model'));
+    document.title=id?'Erdős '+id+' · '+problem(id).name+' · Denis Paliy':homeTitle;
   }
-  const focus=id?(target==='papers'?'problem-papers':target):nav;
-  const section=['problem-papers','example','results','papers','about'].includes(focus)&&document.getElementById(focus);
+  const focus=id?(target==='papers'?'problem-papers':target):sectionName;
+  const section=[...anchors,'problem-papers','example','results'].includes(focus)&&document.getElementById(focus);
   if(section){section.tabIndex=-1;section.focus({preventScroll:true});section.scrollIntoView()}
-  else {window.scrollTo(0,0);main.focus({preventScroll:true})}
+  else if(location.hash||id){window.scrollTo(0,0);$('#main').focus({preventScroll:true})}
 }
-$('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
+$('.skip').onclick=e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView()};
 document.addEventListener('click',e=>{
+  if(!e.target.closest('.menu-toggle'))showMenu(false);
+  const cite=e.target.closest('[data-cite]');
+  if(cite){current=+cite.dataset.cite; format='text'; prepareCitation();dialog.showModal();return}
   const link=e.target.closest('a[href^="#"]');
+  if(link?.hash==='#contact')setTopic(link.dataset.topic);
   if(link&&link.hash===location.hash&&link.hash!=='#main'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();route()}
 });
 window.addEventListener('hashchange',route);
